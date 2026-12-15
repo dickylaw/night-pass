@@ -1,14 +1,24 @@
 # 港山夜行　｜　回程留燈
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=4.0)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=5.0)
 
 支援手機橫向觸控及電腦鍵盤。故事模式有七章，按畫面可快轉一個鏡頭，按暫停可重看。車手紀錄保存在目前瀏覽器。
+
+## R5 德記賞車
+
+[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=5.0&car=H16&view=1)
+
+十款車均更新了車身接縫、窗框、立體燈組、輪圈、煞車及排氣細節。車窗透過視差模擬座椅及右軚內裝。
+
+在「我的車房」按「賞車」，拖動全車可環繞 360°，或用 1 至 4 鍵切換全車、車頭、輪圈及車尾。按「上一款」或「下一款」以相同鏡頭比較其他車款。返回車房後按「儲存並使用」才會更換出賽座駕。
+
+![R4 及 R5 車模相同角度比較](assets/compare.webp)
 
 ![山路經典五款遊戲車模](assets/classics.webp)
 
 ## R4 山路經典
 
-[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=4.0&car=H16)
+[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=5.0&car=H16)
 
 登場車型包括輕量後驅 H16、雙轉子跑車 V13、四驅房車 X20、中置雙座 M20 和高轉掀背 F18。每架車的引擎聲在瀏覽器中合成。按「試聽」聽引擎拉轉，或在山路對決按右上「對手」揀車。
 
