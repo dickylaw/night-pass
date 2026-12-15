@@ -1,12 +1,26 @@
 # 港山夜行　｜　回程留燈
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=7.0)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=8.0)
 
 支援手機橫向觸控及電腦鍵盤。故事模式有七章，按畫面可快轉一個鏡頭，按暫停可重看。車手紀錄保存在目前瀏覽器。
 
+## R8 山頂夜雨試乘
+
+[直接試乘海景段](https://dickylaw.github.io/night-pass/?v=8.0&drive=peak&ride=4)　·　[山頂第一身對決](https://dickylaw.github.io/night-pass/?v=8.0&drive=peak)　·　[山頂乾地](https://dickylaw.github.io/night-pass/?v=8.0&drive=harbour)
+
+![從 T24 駕駛席望向海港，遊戲引擎畫面](assets/drive8.webp)
+
+- 選「山路對決」，揀好路線、天氣、時段、座駕和對手，按「試乘」便可跟前車遊覽全程。五條賽道都可正反向試乘，採用現有改車設定，不會改寫成績或贏取獎勵。
+- 點畫面收起或顯示按鈕。底部五個圓點可跳到不同路段。按右上角切換車廂和追車鏡頭，按「由起點出賽」就能自己駕駛。鍵盤支援 H 顯示選單、P 暫停、C 切鏡、右方向鍵跳到下一段，Esc 返回。
+- 山頂、飛鵝山及大帽山有近景住宅、分層城市遠景和海港燈光。清晨有穿過樹蔭的陽光，夜雨時可見護欄和尾燈在積水上的倒影。起終點設有計時站及起步燈。
+- WebGL 2 車廂加入縫線、儀錶玻璃和手套接觸陰影，駕駛席的反光會跟隨彎道和街燈改變。相容模式使用繪製的座艙及城市遠景，部分燈光和計時站細節僅在 WebGL 2 顯示。
+- 道路與城市景觀為原創演繹。近景屋苑採用立體模型，遠景天際線採用程式繪製的全景圖，按視點移動。
+
+![M20 山頂夜雨同位置比較，隱藏觸控介面](assets/r8.webp)
+
 ## R7 第一身山路對決
 
-[大帽山夜雨](https://dickylaw.github.io/night-pass/?v=7.0&drive=rain)　·　[清晨乾地](https://dickylaw.github.io/night-pass/?v=7.0&drive=dawn)
+[大帽山夜雨](https://dickylaw.github.io/night-pass/?v=8.0&drive=rain)　·　[清晨乾地](https://dickylaw.github.io/night-pass/?v=8.0&drive=dawn)
 
 按「第一身出賽」，用目前座駕挑戰大帽山下坡。途中可切換鏡頭，回主選單後仍會沿用原來的預設視角。
 
@@ -22,7 +36,7 @@
 
 ## R6 右軚駕駛席
 
-[坐進 T24](https://dickylaw.github.io/night-pass/?v=7.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=7.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=7.0&car=M20&view=5)
+[坐進 T24](https://dickylaw.github.io/night-pass/?v=8.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=8.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=8.0&car=M20&view=5)
 
 ![大帽山夜雨車廂視角，遊戲引擎渲染](assets/driver.webp)
 
@@ -35,7 +49,7 @@
 
 ## R5 德記賞車
 
-[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=7.0&car=H16&view=1)
+[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=8.0&car=H16&view=1)
 
 十款車均更新了車身接縫、窗框、立體燈組、輪圈、煞車及排氣細節。R6 的車房在平衡和細緻畫質會透過車窗顯示立體內裝，省電模式、相容模式及賽事外部鏡頭沿用視差模擬。
 
@@ -47,7 +61,7 @@
 
 ## R4 山路經典
 
-[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=7.0&car=H16)
+[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=8.0&car=H16)
 
 登場車型包括輕量後驅 H16、雙轉子跑車 V13、四驅房車 X20、中置雙座 M20 和高轉掀背 F18。每架車的引擎聲在瀏覽器中合成。按「試聽」聽引擎拉轉，或在山路對決按右上「對手」揀車。
 
