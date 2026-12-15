@@ -1,54 +1,60 @@
 # 港山夜行　｜　回程留燈
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=9.0)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=10.0)
 
 支援手機橫向觸控及電腦鍵盤。故事模式有七章，按畫面可快轉一個鏡頭，按暫停可重看。車手紀錄保存在目前瀏覽器。
 
-## R9 沿香港山路試乘
+## R10　大帽山道至荃灣
 
-[大帽山日間落山](https://dickylaw.github.io/night-pass/?v=9.0&drive=mo&ride=2)　·　[由荃錦公路上山](https://dickylaw.github.io/night-pass/?v=9.0&drive=summit&ride=1)　·　[山頂廣場夜雨](https://dickylaw.github.io/night-pass/?v=9.0&drive=peak&ride=1)
+[親自落山](https://dickylaw.github.io/night-pass/?v=10.0&drive=mo)　·　[超車練習](https://dickylaw.github.io/night-pass/?v=10.0&drive=mo&practice=1)　·　[川龍試乘](https://dickylaw.github.io/night-pass/?v=10.0&drive=mo&ride=6)　·　[荃灣山腳試乘](https://dickylaw.github.io/night-pass/?v=10.0&drive=mo&ride=10)　·　[由荃灣上山](https://dickylaw.github.io/night-pass/?v=10.0&drive=summit&ride=1)
 
-![大帽山道，遊戲內第一身畫面](assets/drive9.webp)
+![大帽山道超車練習，遊戲第一身畫面](assets/drive10.webp)
 
-按「山路對決」，揀路線、方向、時段和天氣。點「試乘」可跟前車看完整段路，點畫面可收起或叫出選單，底部五個圓點可跳到不同路段。按「由起點出賽」就能駕駛自己的車。試乘不計分，鍵盤可按 H 收起選單、P 暫停、C 切鏡、右方向鍵跳到下一段，Esc 返回。
+在「山路對決」選大帽山，即可切換全段和上段。兩段均可選擇上山、落山、日間、清晨、夜間和雨天。全段由大帽山道閘口起步，接荃錦公路，經川龍、光板田，於荃錦交匯處入口衝線。迴旋處和支路僅作景觀。
 
-下表列出遊戲賽段的正向起終點，長度與高度均為遊戲模型估計。點路名可直接試乘。
+- 位置圖和進度條以薄荷綠標出 12 段較闊路面，每段長 114 至 310 米。上段包含其中 3 段。遊戲為封閉賽事，路闊和標線按玩法調整，並非實地超車指引。
+- 點「超車練習」揀路段，倒數後已在行駛。可先試下山第 1 段，按油門並輕按右掣，切出後跟彎修正方向。無碰撞超前一個車身即過關。練習不改變個人紀錄、勝率或故事進度。
+- 按「試乘」可以跟車遊覽，輕觸畫面顯示或收起選單。全段底部有十個分段按鈕。按「由起點出賽」可親自駕駛。鍵盤可按 H 收起選單，P 暫停，C 切鏡，右方向鍵跳至下一段，Esc 返回。
+
+下表為遊戲正向賽段，距離與高度均是模型估算。點路名可直接試乘。
 
 | 賽段 | 起點 | 終點 | 里程 | 起終點高度 |
 | --- | --- | --- | ---: | ---: |
-| [大帽山道](https://dickylaw.github.io/night-pass/?v=9.0&drive=mo&ride=1) | 大帽山道閘口 | 荃錦公路 | 1.98 km | 707 → 466 m |
-| [石澳道](https://dickylaw.github.io/night-pass/?v=9.0&drive=shek&ride=1) | 歌連臣角 | 土地灣 | 4.05 km | 152 → 131 m |
-| [飛鵝山道](https://dickylaw.github.io/night-pass/?v=9.0&drive=fei&ride=1) | 飛鵝山觀景台 | 茶寮坳 | 3.81 km | 531 → 175 m |
-| [山頂道](https://dickylaw.github.io/night-pass/?v=9.0&drive=victoria&ride=1) | 山頂廣場 | 司徒拔道迴旋處 | 3.77 km | 399 → 244 m |
-| [清水灣道](https://dickylaw.github.io/night-pass/?v=9.0&drive=clear&ride=1) | 坑口迴旋處 | 大坳門迴旋處 | 4.34 km | 72 → 107 m |
+| [大帽山全段](https://dickylaw.github.io/night-pass/?v=10.0&drive=mo&ride=1) | 大帽山道閘口 | 荃錦交匯處 | 8.18 km | 707 → 32 m |
+| [大帽山上段](https://dickylaw.github.io/night-pass/?v=10.0&drive=upper&ride=1) | 大帽山道閘口 | 荃錦公路 | 1.98 km | 707 → 466 m |
+| [石澳道](https://dickylaw.github.io/night-pass/?v=10.0&drive=shek&ride=1) | 歌連臣角 | 土地灣 | 4.05 km | 152 → 131 m |
+| [飛鵝山道](https://dickylaw.github.io/night-pass/?v=10.0&drive=fei&ride=1) | 飛鵝山觀景台 | 茶寮坳 | 3.81 km | 531 → 175 m |
+| [山頂道](https://dickylaw.github.io/night-pass/?v=10.0&drive=victoria&ride=1) | 山頂廣場 | 司徒拔道迴旋處 | 3.77 km | 399 → 244 m |
+| [清水灣道](https://dickylaw.github.io/night-pass/?v=10.0&drive=clear&ride=1) | 坑口迴旋處 | 大坳門迴旋處 | 4.34 km | 72 → 107 m |
 
 飛鵝山試乘連結以茶寮坳往觀景台的上山方向開始。遊戲採用虛構封閉賽事設定，為兩車並排加闊了部分狹路，提供現實單向路段的反向遊玩。請勿以遊戲作導航或駕駛參考。
 
-![日間與夜雨，四個遊戲內場景](assets/r9.webp)
+![日間與夜雨，四個遊戲內場景](assets/r10.webp)
 
 ### 地圖及參考資料
 
 - 香港路網、部分建築和水塘範圍取自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，使用 [Geofabrik 香港摘錄](https://download.geofabrik.de/asia/china/hong-kong.html)。經處理的道路走線、水塘及接駁路資料 [road9.json](assets/road9.json) 和代表性建築群資料 [clusters9.json](assets/clusters9.json) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 - 地形採用[香港特別行政區政府地政總署數碼地形模型](https://data.gov.hk/tc-data/dataset/hk-landsd-openmap-5m-grid-dtm)。原始 5 米網格源於 2014 及 2015 年航攝資料。[產品規格](https://www.landsd.gov.hk/en/spatial-data/open-data/kf_dtm.html)說明高度精度及限制。遊戲將道路按約兩米間距取樣並平滑坡度，大帽山沿線另加密地形，遠景依距離簡化。站點參考[城巴 15 號](https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/15/inbound)、[城巴 9 號](https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/9/outbound)及[九巴 91 號](https://data.etabus.gov.hk/v1/transport/kmb/route-stop/91/outbound/1)。政府和相關機構保留其資料的權利，詳見 [DATA.GOV.HK 使用條款](https://data.gov.hk/tc/terms-and-conditions)。
 - 大帽山沿途景物對照了 [iPlayHK 行山相片](https://www.iplayhk.com/荃灣-輕鬆行上全港最高峰－大帽山/) 和 [Fitz 路口及閘口照片](https://fitz.hk/sports/hiking/一招解決大帽山塞車問題/)。山頂巴士總站參考[山頂廣場](https://www.hanglung.com/en-us/properties/hong-kong-properties/the-peak/peak-galleria)及站位。路面、樓宇、路牌和植被以程式重建，尺寸及個別擺位經估算。網頁未收錄第三方實景相片。
-- 新賽段有獨立圈速、分段時間和計時目標。舊記錄保留在原瀏覽器，車房、故事進度及獎勵沿用。相容模式採用簡化地形與車廂，部分 3D 地標只在 WebGL 2 顯示。
+- 荃錦公路沿線另參考[九巴 51 線站序](https://data.etabus.gov.hk/v1/transport/kmb/route-stop/51/outbound/1)、[專線小巴 80 號路線](https://h2-app-rr.hkemobility.gov.hk/ris_page/get_gmb_detail.php?lang=TC&route_id=2007999)、[荃錦交匯處](https://commons.wikimedia.org/wiki/File:Tsuen_Kam_Interchange_overview.JPG)和[石圍角邨](https://commons.wikimedia.org/wiki/File:Shek_Wai_Kok_Estate_201806.jpg)照片。村屋與茶樓、站牌、行車橋、隔音屏和樓宇高度均作近似重建。
+- 大帽山全段與上段各有獨立紀錄、分段時間和計時目標。舊記錄保留在原瀏覽器，車房、故事進度及獎勵沿用。相容模式採用簡化地形與車廂，部分 3D 地標只在 WebGL 2 顯示。
 
 ## 駕駛席與車房
 
-[坐進 T24](https://dickylaw.github.io/night-pass/?v=9.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=9.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=9.0&car=M20&view=5)
+[坐進 T24](https://dickylaw.github.io/night-pass/?v=10.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=10.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=10.0&car=M20&view=5)
 
 
 
 - 在主選單按「駕駛席」或在「賞車」選「車廂」。拖動環顧，按「看座椅」檢視內飾，按「試聽」可見轉數錶隨引擎聲上落。
 - 「內飾」有原裝、朱紅、冰藍、琥珀、松綠和鈦灰。每部車的 A、B 方案可分開設定。按「車房」返回，再按「儲存並使用」保留變更。
 - 在車廂按「試車」，可直接以駕駛席鏡頭試跑，離開後保留原本的預設視角。比賽中點右上角相機或按 C 切換追車、車廂、車頭、遠景。在「駕駛設定」可開關後視鏡。
-- 五條賽段的雨天均有雙雨撥及水珠，WebGL 另有濕地反光和彎前標記。相容模式使用固定角度的儀錶台，保留動態儀錶、轉向及雨撥。
+- 所有賽段的雨天均有雙雨撥及水珠，WebGL 另有濕地反光和彎前標記。相容模式使用固定角度的儀錶台，保留動態儀錶、轉向及雨撥。
 
 ![T24 原裝中控及冰藍座椅，車房實機畫面](assets/cabin.webp)
 
 ## R5 德記賞車
 
-[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=9.0&car=H16&view=1)
+[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=10.0&car=H16&view=1)
 
 十款車均更新了車身接縫、窗框、立體燈組、輪圈、煞車及排氣細節。R6 的車房在平衡和細緻畫質會透過車窗顯示立體內裝，省電模式、相容模式及賽事外部鏡頭沿用視差模擬。
 
@@ -60,7 +66,7 @@
 
 ## R4 山路經典
 
-[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=9.0&car=H16)
+[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=10.0&car=H16)
 
 登場車型包括輕量後驅 H16、雙轉子跑車 V13、四驅房車 X20、中置雙座 M20 和高轉掀背 F18。每架車的引擎聲在瀏覽器中合成。按「試聽」聽引擎拉轉，或在山路對決按右上「對手」揀車。
 
