@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R32
+# 港山夜行　｜　NIGHT PASS　·　R33
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=32.0)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=32.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=32.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=32.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=33.0)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=33.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=33.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=33.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=33.0&hub=dyno)
+
+## R33　故事劇本重修
+
+- 三季合共 347 組廣東話台詞、選項及分支文字重寫。第一季補足阿翔與阿婷的三年心結，第二季加深卓仔和各學徒對工位的需要，第三季將尋找舊相與畢業紀念連成一條完整情感線。
+- 保留逐句演出、原鏡頭編號、舊存檔、三季解鎖以及比賽勝負分支；配對/公開排行榜無新增。
+- 原來的真人風格分層美術與道路資產保持不變。新版可由故事模式重溫已完成章節。
 
 德記車房交舖前一晚，德叔將一條舊車匙推到阿翔面前。車一撻着，電話就響起。三年冇打嚟嘅阿婷，仲留住當年嗰張卡片。
 

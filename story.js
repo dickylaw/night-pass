@@ -158,6 +158,7 @@ const NightStory=(()=>{
  }
  const modeKey='np.reading.29';
  function mount(film,A,part,lines,watch,choices,outcome,audible=()=>false,won30=false){
+  NightScript.revise(lines);
   let script=plan(A,part,lines,choices,outcome,won30);
   const history=new Map(),q=film.querySelector('#subtitle');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -270,6 +271,7 @@ const NightStory=(()=>{
    paint(now||reduced)
   }
   function begin(n,d,line,isChoice){
+   line=NightScript.spoken(d,line);
    const s=script[n];elapsed=0;j=n;interactive=isChoice;printing=null;
    const inScene=!!s?.left,action=d.options||d.action;
    dialogue=!!(line||watch&&d.options);
@@ -341,7 +343,7 @@ const NightStory=(()=>{
    if(C&&auto)k(false);
    return true
   }
-  return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line})},open:()=>transcript,
+  return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line:NightScript.spoken(lines[k],line)})},open:()=>transcript,
    keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto||!!speaking&&elapsed<voiceLimit,
    reveal:()=>{if(!printing)return false;paint(true);return true}}
  }
