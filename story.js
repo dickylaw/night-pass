@@ -100,7 +100,8 @@ const NightStory=(()=>{
   const key=A===NightPrologue.reel?9:index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
   let room=raw.shift()||'s0';
   return lines.map((d,j)=>{
-   if(d.shot43)return {plate:'./assets/'+d.shot43+'.webp',insert:true,key,still:d.shot43};
+   if(d.shot43)return {plate:'./assets/'+d.shot43+'.webp',insert:true,key,still:d.shot43,
+    other:d.promise44?'./assets/garage44.webp':undefined};
    let step=key===9?d.cue:raw[j]||'-';
    // Story inserts are tied to a particular line, choice and race result.
    if(part==='post'&&key===11&&j===2&&outcome===0&&choice.bet!==1)step='!i13';
@@ -122,7 +123,14 @@ const NightStory=(()=>{
    }
    const cue=key+(part==='post'?'b':'a')+j;
    if(choice.hello===1&&cue==='10a15')step='X14T14~X12';
-   if(choice.hello===1&&cue==='16b10')step='X5T1';
+   if(key===16&&part==='post'&&lines[7]?.promise44){
+    if(j===4)step='X6D0~X1';
+    if(j===5)step='X1D0~D1';
+    if(j===6)step='X5D1';
+    if(j===8)step='X4T0~T2';
+    if(j===11)step='X6D0~X4';
+   }
+   if(choice.hello===1&&cue==='16b10')step='X5T1~X1';
    if(choice.bet===1&&cue==='11a4')step='X5T10';
    if(choice.bet===1&&cue==='11a5')step='X11T1';
    if(choice.rain===1&&cue==='13b5')step='X4T2';
@@ -138,7 +146,8 @@ const NightStory=(()=>{
    const [both,after]=step.split('~');
    let poses=both.match(/[A-Z]\d+/g);
    const [left,right]=poses;
-   return {key,plate:art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
+   const closing44=key===16&&part==='post'&&j>=4&&lines[7]?.promise44;
+   return {key,plate:closing44?'./assets/garage44.webp':art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
   });
  }
 
@@ -240,6 +249,14 @@ const NightStory=(()=>{
    const s=script[n];
    if(!s)return '';
    if(s.insert){
+    if(d.promise44){
+     const photo=d.action==='snapshot44';
+     const label=photo?'德叔終於同阿翔、阿婷一齊入鏡，阿翔手上拎住爸爸張相。':'阿婷揭開竹籠，今次第一隻蝦餃留畀德叔。';
+     return '<div class="still29 memory44" data-shot="'+s.still+'">'+
+      '<div class="before44">'+plate({plate:s.other})+
+      '<div class="finder44"><small>三年前的約定</small><b>'+(photo?'今次，影齊人。':'德叔，你食先。')+'</b></div></div>'+
+      '<div class="print44" role="img" aria-label="'+label+'">'+plate(s)+'<img src="'+s.plate+'" alt=""></div></div>'
+    }
     if(prologue)return '<div class="still29" data-shot="'+d.style+'">'+plate(s)+NightPrologue.dressing(d)+'</div>';
     if(d.s2Card?.includes('class="print27"'))return '<div class="still29 table29">'+plate({plate:art(s.key<37?'p7':'s15')})+'</div>';
     if(s.still==='s9'||s.still==='s10'||s.still==='s11')return '<div class="still29 full29">'+plate(s)+'<img src="'+s.plate+'" alt="德記畢業相"></div>';
@@ -340,7 +357,7 @@ const NightStory=(()=>{
       current.style.visibility='hidden';
       actor.classList.remove('later29');
       const shot=script[j];
-      if(shot.key>=20&&!actor.classList.contains('active29')){
+      if((shot.key>=20||shot.key===16&&part==='post')&&!actor.classList.contains('active29')){
        actor.classList.add('listening38');
        if(shot.cut&&!shot.radio&&!shot.phone&&!shot.single&&!reduced){
         actor.parentElement.classList.add('single29','reaction38')
@@ -382,7 +399,7 @@ const NightStory=(()=>{
   }
   return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line:NightScript.spoken(lines[k],line)})},open:()=>transcript,
    keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto||!!speaking&&elapsed<voiceLimit,
-   reveal:()=>{if(!printing)return false;paint(true);if(script[j]?.key>=20)react();return true}}
+   reveal:()=>{if(!printing)return false;paint(true);if(script[j]?.key>=20||script[j]?.key===16&&part==='post')react();return true}}
  }
  // Apply callbacks to the freshly built season, before NightScript revises
  // and the player seeds its transcript. Never infer a past car from today's garage.

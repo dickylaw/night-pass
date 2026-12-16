@@ -1,6 +1,29 @@
-# 港山夜行　｜　NIGHT PASS　·　R43
+# 港山夜行　｜　NIGHT PASS　·　R44
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=43.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=43.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=43.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=43.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=43.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=43.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=43.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=44.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=44.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=44.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=44.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=44.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=44.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=44.0&hub=dyno)
+
+## R44　三年前的約定
+
+[00 序章](https://dickylaw.github.io/night-pass/?v=44.0&chapter=00)　·　[01 回程](https://dickylaw.github.io/night-pass/?v=44.0&chapter=01)　·　[第一季通關後重溫約定](https://dickylaw.github.io/night-pass/?v=44.0&memories=1)　·　[川龍村口](https://dickylaw.github.io/night-pass/?v=44.0&drive=mo&ride=6&tour=1&view=bonnet&at=3715)　·　[芙蓉山路口](https://dickylaw.github.io/night-pass/?v=44.0&drive=mo&ride=10&tour=1&view=bonnet&at=7882)
+
+「我今日逐張睇過。張張都冇佢。」
+
+你在 00 跟阿婷約好的那件事，兩人都記了三年。01 駛過川龍時，留意她提起甚麼。到 07 決賽結束，交舖前還有一個鐘。回到德記，記得親手按下快門，或者揭開籠蓋。
+
+- **回程對講機**　各站從完整的一段對話開始。阿婷回話的時間會顧及車速和讀字時間。按暫停可查閱已駛過路段的「對講機紀錄」。回到賽道後，路名和當前字幕會接續顯示。
+- **兩段回憶**　通關後，第一季第 07 章右上角有「重溫約定」，可以單獨看兩種演出。舊玩家即使當年沒有看過序章，也可在通關後重溫。原有選項、車隊賽果和存檔都會保留。
+- **舊存檔**　第二、三季舊賽果只要有有效時間和勝負，缺少碰撞詳情也能續玩。未知碰撞次數不計零碰撞。起步前重溫沿用已選答案，匯入後會返回目前的網頁版本。
+- **觸控**　兩指同時按住油門和煞車時優先煞車，鬆開煞車後會讀取仍按着的油門。轉屏時清除已錯位的觸點。
+- **街景**　川龍村屋加上信箱、簷篷和天台上蓋。簡化畫面補上 80 線小巴、石牆、樹叢和站前設施。荃灣山腳重構芙蓉山路口，加入雙語路牌、支路及綠頂小巴。支路只供觀賞，賽道路線不變。參考康文署的[川龍](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)及[芙蓉山路](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)照片、運輸署的[專線小巴路線資料](https://h2-app-rr.hkemobility.gov.hk/ris_page/get_gmb_detail.php?lang=TC&route_id=2008589)。街景按路段特徵重構，並非逐棟實測。
+
+<details>
+<summary>演出素材與測試</summary>
+
+[朝早的德記](assets/garage44.webp)、[全家福](assets/family44.webp)和[頭啖茶](assets/tea44.webp)為新增原創寫實風格劇照。以遊戲中的阿翔、阿婷、德叔及車房為參照，使用 ImageGen 製作並轉成 WebP。角色對白、聽者反應和按鍵提示分層顯示。回程對講機以字幕演出。
+
+在專案根目錄執行 `node --test tests/*.test.cjs` 可檢查賽事、演出、兩種約定、回程訊息、觸控、舊存檔及生涯紀錄。
+
+</details>
 
 ## R43　由大帽山駛到那盞燈下
 
