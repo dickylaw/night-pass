@@ -1,0 +1,34 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const night = fs.readFileSync('night.js', 'utf8');
+const index = fs.readFileSync('index.html', 'utf8');
+const readme = fs.readFileSync('README.md', 'utf8');
+
+test('R50 cache keys and public label move together', () => {
+  assert.match(index, /紅磚校門 · R50/);
+  assert.match(index, /night\.js\?v=50\.0/);
+  assert.match(index, /NIGHT PASS　\/　R50/);
+  assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=49\.0/);
+});
+
+test('Clear Water Bay college has distinct flanking blocks', () => {
+  assert.match(night, /\[2778,-1,"school","三育行政樓","HKAC ADMINISTRATION BLOCK"\]/);
+  assert.match(night, /\[2836,-1,"school","三育教學樓","HKAC TEACHING BLOCK"\]/);
+  assert.match(night, /\[2807,-1,"school",[^,\]]+,"Hong Kong Adventist College"\]/);
+  assert.match(night, /zt\[4\]\.some\(entry=>entry\[0\]===school50\[0\]/);
+});
+
+test('low-memory renderer keeps the campus frontage', () => {
+  assert.match(night, /S===4&&v===-1&&l1>=2768&&l1<=2850/);
+  assert.match(night, /三育行政樓/);
+  assert.match(night, /三育教學樓/);
+  assert.match(night, /HK ADVENTIST COLLEGE/);
+});
+
+test('release notes state the geometry and save boundaries', () => {
+  assert.match(readme, /^# 港山夜行.*R50/m);
+  assert.match(readme, /古物古蹟辦事處：香港三育書院/);
+  assert.match(readme, /存檔鍵名、序章及羈絆資料均未改動/);
+});

@@ -5274,6 +5274,24 @@ if(S===1&&l1>=3942&&l1<=3978){
   if((v<0&&l1===3966||v>0&&l1===3950)&&r1.z<94&&i1.z>1.23)vD(n,F+Y*T*.269,K-.12*T,T,Y,[v,"stop46","土地灣","9"],B,l1);
   continue
  }
+ // R50 lightweight view: retain the college as a continuous red-brick
+ // frontage on low-memory phones instead of reverting to a bare tree slope.
+ if(S===4&&v===-1&&l1>=2768&&l1<=2850){
+  const pad50=(d,z,col)=>O(F,K-z*T,x1,N1-z*H1,x1+Y*d*H1,N1-z*H1,F+Y*d*T,K-z*T,col);
+  pad50(9.2,.105,B?"#2d333b":"#a8a093");
+  P1(-.04,.11,B?"#242934":"#756d63");
+  const brick50=B?"#4d302f":"#914e42",cream50=B?"#9c907a":"#ead9bc";
+  O(F+Y*2.3*T,K-.12*T,x1+Y*2.3*H1,N1-.12*H1,x1+Y*7.9*H1,N1-2.78*H1,F+Y*7.9*T,K-2.78*T,brick50);
+  O(F+Y*2.28*T,K-2.46*T,x1+Y*2.28*H1,N1-2.46*H1,x1+Y*8.05*H1,N1-2.81*H1,F+Y*8.05*T,K-2.81*T,cream50);
+  if(l1%4===0){
+   for(const d50 of[3.15,4.45,5.75,7.05]){
+    J(F+Y*d50*T,K-.47*T,x1+Y*d50*H1,N1-.47*H1,.24*T,B?"#17242d":"#33464b");
+    J(F+Y*d50*T,K-1.36*T,x1+Y*d50*H1,N1-1.36*H1,.24*T,B?"#17242d":"#33464b")
+   }
+  }
+  if((l1===2778||l1===2808||l1===2836)&&r1.z<108)vD(n,F+Y*.53*T,K-.12*T,T,Y,[-1,"flat",l1===2778?"三育行政樓":l1===2836?"三育教學樓":"香港三育書院","HK ADVENTIST COLLEGE"],B,l1);
+  continue
+ }
  if(S===4&&(v===1&&l1>=4312&&l1<=4344||v===-1&&l1>=4304&&l1<=4316)){
  const pad=(d,z,col)=>O(F,K-z*T,x1,N1-z*H1,x1+Y*d*H1,N1-z*H1,F+Y*d*T,K-z*T,col);
  pad(v===1?12:4,.117,B?"#34363d":"#afa796");
@@ -6624,6 +6642,12 @@ function litePeak45(road,project,quad,night,polarity,depth,height,width,model=pe
    const a=pix[f.a],b=pix[f.b],c=pix[f.c],d=pix[f.d];
    quad(a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y,f[night?'night':'day'])
  }
+}
+// R50 extends the road-facing college across the approach instead of leaving
+// the historic campus as one short generic block. The centre entry is kept;
+// these flanking low red-brick blocks share the existing batched school mesh.
+for(const school50 of [[2778,-1,"school","三育行政樓","HKAC ADMINISTRATION BLOCK"],[2836,-1,"school","三育教學樓","HKAC TEACHING BLOCK"]]){
+ if(!zt[4].some(entry=>entry[0]===school50[0]&&entry[2]==="school"))zt[4].push(school50)
 }
 function Ta(A,e,t,i,o){let{route:a,reverse:s,day:r}=t;if(!zt[a])return;let n=e.length/Gi[a],l=s?-1:1,{mat:g,get:B}=Eu(a,r),h=new Map,c=S=>s?e.length-S*n:S*n,Q=9936801,w=2584674,C=2438453,E=7355680,D=14736324,f=8750462,R=4475209;function x(S,I){let U=c(S),p=i(e,U),d=I*l,H=i(e,U,d*p.w),_=Math.cos(p.a),P=Math.sin(p.a),Z=Math.floor(U/96);h.has(Z)||h.set(Z,[]);let t1=h.get(Z);function o1([k,Y,y],i1){if(i1)return[H.x+d*k*_+l*y*P,H.y+Y,H.z+d*k*P-l*y*_];let N=i(e,U+y*l);return[N.x+Math.cos(N.a)*d*(N.w+k),N.y+Y,N.z+Math.sin(N.a)*d*(N.w+k)]}function s1(k,Y,y,i1,N,F=1,K=0,T=null,l1=!1){let[D1,A1,v,b]=T||[0,0,1,1];for(let W=0;W<4;W++){let a1=W===0?k:W===1?Y:W===2?y:i1,n1=(F[W]??F)/255;t1.push(...o1(a1,l1),W===0||W===3?D1:v,W<2?A1:b,(N>>16)*n1,(N>>8&255)*n1,(N&255)*n1,K)}}function E1(k,Y,y,i1,N,F,K,T=!1,l1=0){let D1=k-i1*.5,A1=k+i1*.5,v=y-F*.5,b=y+F*.5,W=Y+N,a1=(n1,p1,f1,M1,Y1)=>s1([n1,Y,p1],[f1,Y,M1],[f1,W,M1],[n1,W,p1],K,[.74*Y1,.74*Y1,Y1,Y1],l1,null,T);a1(D1,v,A1,v,.83),a1(D1,b,A1,b,.68),a1(D1,v,D1,b,.96),a1(A1,b,A1,v,.64),s1([D1,W,v],[A1,W,v],[A1,W,b],[D1,W,b],K,1.15,l1,null,T),Y>1.5&&s1([D1,Y,v],[A1,Y,v],[A1,Y,b],[D1,Y,b],K,.51,0,null,T)}function X(k,Y,y,i1,N,F){for(let K=0;K<8;K++){let T=(l1,D1)=>[k+i1*Math.cos(l1*Math.PI/4),D1,y+i1*Math.sin(l1*Math.PI/4)];s1(T(K,Y),T(K+1,Y),T(K+1,Y+N),T(K,Y+N),F,.81-.24*Math.cos(K*Math.PI/4))}}function V(k,Y,y,i1,N,F,K=.22,T=-I,l1=2){let D1=Math.cos(K)*i1/2*T*I,A1=Math.sin(K)*i1/2*I,v=[k-D1,Y,y-A1],b=[k+D1,Y,y+A1];s1(v,b,[b[0],Y+N,b[2]],[v[0],Y+N,v[2]],16777215,1,l1,F)}function $(k,Y,y,i1,N,F,K=1){let T=y+I*i1/2,l1=y-I*i1/2;s1([k,Y,T],[k,Y,l1],[k,Y+N,l1],[k,Y+N,T],16777215,1,K,F)}function r1(k,Y){for(let y=-k;y<k;y+=1){let i1=Y;s1([.039,.126,y],[.039,.126,y+1],[i1,.126,y+1],[i1,.126,y],f,[.98,.98,.64,.64]),s1([i1,.126,y],[i1,.126,y+1],[i1,-3,y+1],[i1,-3,y],R,[1,1,.4,.4]),s1([.039,.116,y],[.039,.116,y+.026],[i1,.135,y+.026],[i1,.135,y],R,.79)}}function C1(k){X(.51,.12,k,.17,.14,7026736),X(.51,.26,k,.104,.62,12855839),X(.51,.58,k,.137,.06,7148047),X(.51,.87,k,.15,.08,13252643),E1(.51,.65,k,.19,.16,.47,10889500),E1(.51,.94,k,.17,.1,.17,12727328);for(let Y of[-1,1])E1(.51,.65,k+Y*.236,.12,.15,.029,15849914)}function h1(k){let Y=a===1?15174439:15040544;X(.96,.12,k,.199,.09,C),X(.96,.21,k,.227,.692,Y),X(.96,.9,k,.236,.042,R),X(.96,.94,k,.22,.12,Y),E1(.732,.66,k,.045,.176,.28,3221028)}function I1(k,Y){let y=a===1,i1=y?w:6649461,N=1.92*I;r1(Y?6:4,Y?2.65:1.69);let F=Y?-N:0;X(.62,.12,F,.046,2.64,y?Q:9709105),E1(.62,2.2,F,.6,.43,.08,y?14653221:13182006),V(.62,2.231,F+.047*I,.59,.37,B("stop",k),0),V(.62,2.231,F-.047*I,.59,.37,B("stop",k),0,I),E1(.62,1.02,F,.36,.94,.085,y?14975497:13053481);for(let T=0;T<5;T++)V(.62,1.063+T*.176,F+.048*I,.319,.158,B("table"),0);X(.62,.13,F,.113,.127,R);let K=3.9;for(let T=0;T<6;T++){let l1=F+(T-3)*K/6*-I,D1=F+(T-2)*K/6*-I,A1=-1.06,v=B("bus"),b=v[1],W=(v[3]-b)/6;s1([A1+.792,.016,l1],[A1-.792,.016,l1],[A1-.792,.016,D1],[A1+.792,.016,D1],14935519,.96,3,[v[0],b+T*W,v[2],b+(T+1)*W])}if(Y){for(let T of[-1.65,1.65])E1(1.88,.12,T,.102,2.37,.117,i1),E1(1.88,.12,T,.21,.17,.22,R),E1(1.24,2.31,T,1.58,.093,.09,i1);for(let T=0;T<6;T++)E1(.52+T*.276,2.381+.076*Math.sin(.64*T),0,.29,.088,4.27,Q);E1(.433,2.281,0,.13,.223,4.29,i1),E1(.51,2.2,0,.118,.052,3.91,13756899,!1,-1),E1(1.8,.21,0,.061,1.9,1.15,R),$(1.763,1.195,0,1.08,.818,B("map"));for(let T=0;T<3;T++)$(1.762,.64+T*.168,0,1.06,.151,B("table"));for(let T=0;T<4;T++)E1(1.28+T*.1,.513,0,.093,.051,2.97,Q);for(let T of[-1.1,0,1.1])E1(1.43,.133,T,.323,.38,.061,R);for(let T of[-2.07,2.07])E1(1.22,2.28,T,1.65,.14,.09,i1);for(const T of[-1,1])E1(1.84,.718,1.06*T,.061,.535,.819,4216411),E1(1.797,.755,1.06*T,.034,.436,.738,8295832),E1(.578,2.064,2.028*T,.111,.292,.088,i1),E1(1.217,2.311,2.028*T,1.55,.127,.108,y?16362527:12860716),s1([1.82,1.675,1.65*T],[.829,2.305,1.65*T],[.955,2.305,1.65*T],[1.82,1.803,1.65*T],i1);for(const T of[-1.73,-.67,.67,1.73])E1(1.261,2.347,T,1.472,.058,.045,11383205);E1(1.198,2.273,0,.257,.07,2.613,14080978),E1(1.198,2.218,0,.216,.057,2.541,16772552,!1,-1),E1(.354,2.328,0,.063,.069,4.338,y?16429069:12761002);for(let T=-5;T<5;T++)E1(.288,.129,T*.31,.29,.012,.294,13544535);for(const T of[-1.31,1.31])E1(1.43,.506,T,.358,.179,.044,i1);h1(3.35*I),C1(-3.47*I)}}function c1(k,Y){if(r1(Y?4:3,3.15),Y){for(let i1 of[-1,1])E1(1.91,.11,i1*.97,.139,2.21,.141,E);E1(1.91,.61,0,.11,1.63,2.19,6242868),$(1.84,.71,0,1.96,1.1,B("map")),$(1.84,1.86,0,1.99,.321,B("trail",k)),E1(1.82,2.25,0,.75,.12,2.5,4275240),E1(1.82,2.36,0,.47,.1,2.5,6837316),E1(1.97,.13,2.88,.54,1.03,.76,Q);for(let i1=0;i1<5;i1++)E1(1.69,.876+i1*.034,2.88,.028,.01,.54,R)}let y=Y?-1.78:0;E1(1.18,.12,y,.129,1.59,.136,E),V(1.18,1.671,y,1.49,.55,B("trail",k),.31,-I,1),V(1.18,1.671,y-.015*I,1.49,.55,B("trail",k),-.31,I,1);for(let i1=0;i1<7;i1++)E1(2.24+i1*.321,.132+i1*.155-1.5,y,.326,1.507,1.18,9470580);Y||h1(1.72)}function g1(k){r1(2,1.75),E1(.83,.11,0,.076,2.45,.08,Q);let Y=k.length>4?1.88:1.4;E1(.83,2.1,0,Y,.493,.054,Q);for(let y of[-1,1])V(.83,2.102,-y*.031,Y,.486,B("road",k),0,y)}return{pt:o1,quad:s1,box:E1,disc:X,panel:V,roadside:$,slab:r1,hydrant:C1,rubbish:h1,frameStop:I1,path:c1,sign:g1}}for(let[S,I,U,p,d,H]of zt[a]){let{quad:_,box:P,disc:Z,roadside:t1,slab:o1,hydrant:s1,rubbish:E1,frameStop:X,path:V,sign:$}=x(S,I);if(a===1&&S===3955&&U==="trail"){
    const {points,faces}=dragonBack46(),site=x(3956,-1);

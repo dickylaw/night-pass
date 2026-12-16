@@ -1,6 +1,16 @@
-# 港山夜行　｜　NIGHT PASS　·　R49
+# 港山夜行　｜　NIGHT PASS　·　R50
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=49.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=49.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=49.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=49.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=49.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=49.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=49.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=50.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=50.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=50.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=50.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=50.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=50.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=50.0&hub=dyno)
+
+## R50　紅磚校門
+
+[三育書院日間正向](https://dickylaw.github.io/night-pass/?v=50.0&drive=clear&ride=4&tour=1&view=bonnet&places=1&at=2740)　·　[三育書院雨夜反向](https://dickylaw.github.io/night-pass/?v=50.0&drive=clear&ride=2&tour=1&view=bonnet&places=1&reverse=1&at=1490&wet=1&time=night)
+
+- **三育書院路段**　原本只有一小截通用紅牆，正向接近時幾乎看不到校園。現沿清水灣道補成行政樓、原入口及教學樓三段連續的低層紅磚校園，加入米色橫帶、門柱、鐵閘、窗格及雙語校名，兩個方向都能在行車速度下辨認。
+- **實景依據**　古物古蹟辦事處資料顯示校園仍保存行政樓、教學大樓、學生宿舍、教員宿舍及五家教員宿舍五座早期建築；電影服務統籌科亦記錄其低層紅磚建築特徵。遊戲重構臨路輪廓，不複製第三方模型或貼圖，位置與尺度按行車視線調整。
+- **手機與舊進度**　新增校舍沿用原有靜態批次和共用材質；省電畫面另補紅磚牆、米色橫帶、窗格和校名，不增加圖檔下載。賽道、碰撞、計時、存檔鍵名、序章及羈絆資料均未改動。
+
+參考：[古物古蹟辦事處：香港三育書院](https://www.amo.gov.hk/tc/heritage-trails/greater-bay-area-education-trail/theme-c/hkac/index.html)　·　[電影服務統籌科：香港三育書院](https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1581)
 
 ## R49　灣岸白樓
 
