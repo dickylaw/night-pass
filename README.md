@@ -1,22 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R32
+# 港山夜行　｜　NIGHT PASS　·　R31
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=32.0)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=32.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=32.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=32.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=31.0)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=31.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=31.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=31.0&hub=dyno)
 
 德記車房交舖前一晚，德叔將一條舊車匙推到阿翔面前。車一撻着，電話就響起。三年冇打嚟嘅阿婷，仲留住當年嗰張卡片。
 
-## R32　荃錦交匯處
-
-[日間落山](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1&tour=1&spot=4&view=chase)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&reverse=1&ride=1&tour=1&spot=4&view=chase&time=night&wet=1)　·　[三季故事](https://dickylaw.github.io/night-pass/?v=32.0&hub=story)
-
-- 荃錦交匯處加入雙向交通燈組、行人燈、按鈕箱及黃色觸覺地磚。新設施併入原有分段街景批次，不另開材質或貼圖。
-- 交通燈兩面均有燈號；日間、夜雨及反向試乘共用同一組幾何，避免換方向後只看見空殼。
-- 重跑全新、第一季舊存檔、只完成第一季及完成首兩季四種狀態；三季仍依次解鎖，既有進度可繼續。
-
-![荃錦交匯處日間及反向雨夜試乘](assets/road32.webp)
-
 ## R31　沿途取景
 
-[八個試乘點](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1&tour=1&places=1&view=chase)　·　[山腰草坡](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1&tour=1&spot=5&view=chase)　·　[光板田村](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1&tour=1&spot=7&view=chase)　·　[川龍雨夜取景](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=1&tour=1&spot=1&reverse=1&photo=1&view=chase)
+[八個試乘點](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=1&tour=1&places=1&view=chase)　·　[山腰草坡](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=1&tour=1&spot=5&view=chase)　·　[光板田村](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=1&tour=1&spot=7&view=chase)　·　[川龍雨夜取景](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=1&tour=1&spot=1&reverse=1&photo=1&view=chase)
 
 由山腰望落荃灣，路旁的芒草漸漸換成林蔭。駛過郊野公園木牌，沿路找找川龍的綠頂小巴、光板田的鋅頂村屋，還有站在路邊舉機拍車的人。
 
@@ -40,7 +30,7 @@
 
 ## R30　川龍到荃灣
 
-[大帽山沿途景點](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1&tour=1&places=1&view=chase)　·　[雨夜第一身](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=6&tour=1&at=3651)　·　[荃灣街段](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=10&tour=1&at=7888&view=chase)
+[大帽山沿途景點](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=1&tour=1&places=1&view=chase)　·　[雨夜第一身](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=6&tour=1&at=3651)　·　[荃灣街段](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=10&tour=1&at=7888&view=chase)
 
 在大帽山全段試乘中，點一下畫面，再按「沿途景點」。選大帽山閘口、彩龍茶樓、川龍村口、荃灣街段或荃錦交匯處，就會在附近開始慢遊。沿途景點會跟上山與落山方向排序。仍可隨時換鏡頭及挑戰本段。
 
@@ -79,9 +69,9 @@
 
 ## 今晚先跑邊一段？
 
-- **雙回合攻防**　由「山路對決」按「雙回合」，選最後 1.60 公里或全程。第一局落後 12 米追車，第二局由你領放。兩局合計用時較短的一方勝出。可選固定難度，或讓對手在賽前參考近期成績，兩局沿用同一步速設定。也可試[飛鵝山上山](https://dickylaw.github.io/night-pass/?v=32.0&drive=fei&relay=1)。
-- **超車練習**　各條路都有練習段，可先試[大潭道](https://dickylaw.github.io/night-pass/?v=32.0&drive=taitam&practice=1)。前車會在彎前守位，並排後留出空間，狹窄路段仍有碰撞風險。
-- **慢遊**　直接試乘[川龍茶樓](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=6&tour=1&at=3656)或[荃灣雨夜](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=10&tour=1&at=7891)。沿路新增招牌、茶客、的士、小巴、屋苑平台及雨夜反光。建築按路段特徵重構，街旁車輛與人物以場景陳設為主。
+- **雙回合攻防**　由「山路對決」按「雙回合」，選最後 1.60 公里或全程。第一局落後 12 米追車，第二局由你領放。兩局合計用時較短的一方勝出。可選固定難度，或讓對手在賽前參考近期成績，兩局沿用同一步速設定。也可試[飛鵝山上山](https://dickylaw.github.io/night-pass/?v=31.0&drive=fei&relay=1)。
+- **超車練習**　各條路都有練習段，可先試[大潭道](https://dickylaw.github.io/night-pass/?v=31.0&drive=taitam&practice=1)。前車會在彎前守位，並排後留出空間，狹窄路段仍有碰撞風險。
+- **慢遊**　直接試乘[川龍茶樓](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=6&tour=1&at=3656)或[荃灣雨夜](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=10&tour=1&at=7891)。沿路新增招牌、茶客、的士、小巴、屋苑平台及雨夜反光。建築按路段特徵重構，街旁車輛與人物以場景陳設為主。
 - **第一身**　進入 3D 駕駛席，開啟「內裝配件」可換軚環、波棍和副錶。按「看細節」檢視，返回車房儲存。車內油溫、水溫及動力房數值均為遊戲模擬。
 - **動力房**　從車房「調校」進入。更換 ECU、終傳和煞車碟，對照 A、B 方案的輪上功率、加速、煞停距離和連續重煞後碟溫。套用到車房後再儲存，亦可先試車。
 - **音量及效能**　在設定獨立調整背景音樂及行車聲效，亦可關閉最後 500 米的音樂加速。自動模式在幀率持續偏低時降低 3D 解像度，儀錶文字維持原有解像度。
@@ -90,7 +80,7 @@
 
 ## 車隊、相簿和存檔
 
-[車隊生涯](https://dickylaw.github.io/night-pass/?v=32.0&hub=career)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=32.0&hub=story)　·　[車手存檔](https://dickylaw.github.io/night-pass/?v=32.0&hub=save)　·　[好友競速](https://dickylaw.github.io/night-pass/?v=32.0&hub=online)
+[車隊生涯](https://dickylaw.github.io/night-pass/?v=31.0&hub=career)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=31.0&hub=story)　·　[車手存檔](https://dickylaw.github.io/night-pass/?v=31.0&hub=save)　·　[好友競速](https://dickylaw.github.io/night-pass/?v=31.0&hub=online)
 
 - **生涯**　完成車隊合約和正賽提升聲望，從見習車手升到山路傳奇。六場邀請賽各有獎盃和拉花，另可約十位對手再戰。同隊達標三次或聲望達 275 可解鎖工場版 ECU。
 - **第三季《少咗邊個》**　第一班學員畢業，翻開相簿才發現每次合照都少了一個人。每輪五場，途中兩次選路。勝出三場可選年刊封面，三場零碰撞可選彩色跨頁，亦可以將照片留在冰室。第二、三季重賽失手都會保留上一場勝局。只看劇情不會改寫進度。
@@ -122,13 +112,13 @@
 
 | 路線 | 正向起點 | 正向終點 | 單程 |
 |---|---|---|---:|
-| [東涌道](https://dickylaw.github.io/night-pass/?v=32.0&drive=tung&ride=4&tour=1&at=5300) | 松仁路 | 嶼南道 | 7.146 km |
-| [嶼南道](https://dickylaw.github.io/night-pass/?v=32.0&drive=lantau&ride=3&tour=1&at=4100) | 梅窩碼頭路 | 長沙大橋 | 8.408 km |
-| [大潭道](https://dickylaw.github.io/night-pass/?v=32.0&drive=taitam&ride=3&tour=1&at=1800) | 石澳道 | 赤柱峽道 | 4.698 km |
-| [淺水灣道](https://dickylaw.github.io/night-pass/?v=32.0&drive=repulse&ride=4&tour=1&at=3480) | 黃泥涌峽 | 赫蘭道 | 5.646 km |
-| [大埔公路大埔滘段](https://dickylaw.github.io/night-pass/?v=32.0&drive=taipo&ride=3&tour=1&at=2140) | 赤泥坪 | 雍宜路 | 4.338 km |
-| [北潭路](https://dickylaw.github.io/night-pass/?v=32.0&drive=paktam&ride=3&tour=1&at=2635) | 鯽魚湖 | 黃石碼頭 | 5.552 km |
-| [鹿頸路](https://dickylaw.github.io/night-pass/?v=32.0&drive=luk&ride=5&tour=1&at=2180) | 石涌凹 | 新娘潭路 | 2.388 km |
+| [東涌道](https://dickylaw.github.io/night-pass/?v=31.0&drive=tung&ride=4&tour=1&at=5300) | 松仁路 | 嶼南道 | 7.146 km |
+| [嶼南道](https://dickylaw.github.io/night-pass/?v=31.0&drive=lantau&ride=3&tour=1&at=4100) | 梅窩碼頭路 | 長沙大橋 | 8.408 km |
+| [大潭道](https://dickylaw.github.io/night-pass/?v=31.0&drive=taitam&ride=3&tour=1&at=1800) | 石澳道 | 赤柱峽道 | 4.698 km |
+| [淺水灣道](https://dickylaw.github.io/night-pass/?v=31.0&drive=repulse&ride=4&tour=1&at=3480) | 黃泥涌峽 | 赫蘭道 | 5.646 km |
+| [大埔公路大埔滘段](https://dickylaw.github.io/night-pass/?v=31.0&drive=taipo&ride=3&tour=1&at=2140) | 赤泥坪 | 雍宜路 | 4.338 km |
+| [北潭路](https://dickylaw.github.io/night-pass/?v=31.0&drive=paktam&ride=3&tour=1&at=2635) | 鯽魚湖 | 黃石碼頭 | 5.552 km |
+| [鹿頸路](https://dickylaw.github.io/night-pass/?v=31.0&drive=luk&ride=5&tour=1&at=2180) | 石涌凹 | 新娘潭路 | 2.388 km |
 
 新增路段共 38.176 公里，沿用 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的 [Geofabrik 香港摘錄](https://download.geofabrik.de/asia/china/hong-kong.html) 和香港特別行政區政府[地政總署 5 米數碼地形模型](https://data.gov.hk/tc-data/dataset/hk-landsd-openmap-5m-grid-dtm)。衍生路網資料 [road19.json](assets/road19.json) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。以約兩米間距取樣，平滑坡度並推算橋面及水壩高度。路闊、植被、建築和店名按遊戲調整，並非逐棟實測。遊戲設定為封閉賽道，請勿用作導航。
 
@@ -138,9 +128,9 @@
 
 ## R13　沿路街景與慢遊
 
-[川龍茶樓](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=6&at=3635&tour=1)　·　[荃灣山腳](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=10&at=7850&tour=1)　·　[荃灣夜雨](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=10&at=8040&tour=1)　·　[大帽山遊客中心](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=3&at=1815&tour=1)　·　[銀線灣](https://dickylaw.github.io/night-pass/?v=32.0&drive=clear&ride=2&at=326&tour=1)
+[川龍茶樓](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=6&at=3635&tour=1)　·　[荃灣山腳](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=10&at=7850&tour=1)　·　[荃灣夜雨](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=10&at=8040&tour=1)　·　[大帽山遊客中心](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=3&at=1815&tour=1)　·　[銀線灣](https://dickylaw.github.io/night-pass/?v=31.0&drive=clear&ride=2&at=326&tour=1)
 
-[山頂廣場](https://dickylaw.github.io/night-pass/?v=32.0&drive=victoria&ride=1&tour=1)　·　[川龍夜雨](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=6&at=3635&tour=1)　·　[清晨上山](https://dickylaw.github.io/night-pass/?v=32.0&drive=dawn&reverse=1&ride=6&at=4410&tour=1)　·　[山頂道夜雨](https://dickylaw.github.io/night-pass/?v=32.0&drive=peak&ride=5&at=2536&tour=1)
+[山頂廣場](https://dickylaw.github.io/night-pass/?v=31.0&drive=victoria&ride=1&tour=1)　·　[川龍夜雨](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=6&at=3635&tour=1)　·　[清晨上山](https://dickylaw.github.io/night-pass/?v=31.0&drive=dawn&reverse=1&ride=6&at=4410&tour=1)　·　[山頂道夜雨](https://dickylaw.github.io/night-pass/?v=31.0&drive=peak&ride=5&at=2536&tour=1)
 
 試乘時輕觸畫面，按右上角「慢遊」即可切換車速。開啟後直路約每小時 38 公里，過急彎時會再減速。按相機可依次切換駕駛席、車頭及車尾追拍。按暫停可停低看街景，按「挑戰本段」就由這一段的起點開始計時。慢遊只影響試乘。
 
@@ -157,7 +147,7 @@
 
 ## R12　山路攻防與 600 米衝刺
 
-[大帽山 600 米衝刺](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&dash=1)　·　[夜雨衝刺](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&dash=1)　·　[清晨上山](https://dickylaw.github.io/night-pass/?v=32.0&drive=dawn&reverse=1&dash=1)　·　[由閘口直落荃灣](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&race=1)
+[大帽山 600 米衝刺](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&dash=1)　·　[夜雨衝刺](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&dash=1)　·　[清晨上山](https://dickylaw.github.io/night-pass/?v=31.0&drive=dawn&reverse=1&dash=1)　·　[由閘口直落荃灣](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&race=1)
 
 ![大帽山山路對決，遊戲畫面](assets/drive12.webp)
 
@@ -180,7 +170,7 @@
 
 ## R11　分段計時與重播
 
-[挑戰大帽山山腰草坡](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&sector=2)　·　[川龍村](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&sector=6)　·　[清晨上山試乘](https://dickylaw.github.io/night-pass/?v=32.0&drive=dawn&reverse=1&ride=9&at=7390)　·　[荃灣夜雨試乘](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=10)
+[挑戰大帽山山腰草坡](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&sector=2)　·　[川龍村](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&sector=6)　·　[清晨上山試乘](https://dickylaw.github.io/night-pass/?v=31.0&drive=dawn&reverse=1&ride=9&at=7390)　·　[荃灣夜雨試乘](https://dickylaw.github.io/night-pass/?v=31.0&drive=rain&ride=10)
 
 ![大帽山晨光，遊戲第一身畫面](assets/drive11.webp)
 
@@ -202,7 +192,7 @@
 
 ## R10　大帽山道至荃灣
 
-[親自落山](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo)　·　[超車練習](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&practice=1)　·　[川龍試乘](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=6)　·　[荃灣山腳試乘](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=10)　·　[由荃灣上山](https://dickylaw.github.io/night-pass/?v=32.0&drive=summit&ride=1)
+[親自落山](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo)　·　[超車練習](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&practice=1)　·　[川龍試乘](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=6)　·　[荃灣山腳試乘](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=10)　·　[由荃灣上山](https://dickylaw.github.io/night-pass/?v=31.0&drive=summit&ride=1)
 
 ![大帽山道超車練習，遊戲第一身畫面](assets/drive10.webp)
 
@@ -216,12 +206,12 @@
 
 | 賽段 | 起點 | 終點 | 里程 | 起終點高度 |
 | --- | --- | --- | ---: | ---: |
-| [大帽山全段](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=1) | 大帽山道閘口 | 荃錦交匯處 | 8.18 km | 707 → 32 m |
-| [大帽山上段](https://dickylaw.github.io/night-pass/?v=32.0&drive=upper&ride=1) | 大帽山道閘口 | 荃錦公路 | 1.98 km | 707 → 466 m |
-| [石澳道](https://dickylaw.github.io/night-pass/?v=32.0&drive=shek&ride=1) | 歌連臣角 | 土地灣 | 4.05 km | 152 → 131 m |
-| [飛鵝山道](https://dickylaw.github.io/night-pass/?v=32.0&drive=fei&ride=1) | 飛鵝山觀景台 | 茶寮坳 | 3.81 km | 531 → 175 m |
-| [山頂道](https://dickylaw.github.io/night-pass/?v=32.0&drive=victoria&ride=1) | 山頂廣場 | 司徒拔道迴旋處 | 3.77 km | 399 → 244 m |
-| [清水灣道](https://dickylaw.github.io/night-pass/?v=32.0&drive=clear&ride=1) | 坑口迴旋處 | 大坳門迴旋處 | 4.34 km | 72 → 107 m |
+| [大帽山全段](https://dickylaw.github.io/night-pass/?v=31.0&drive=mo&ride=1) | 大帽山道閘口 | 荃錦交匯處 | 8.18 km | 707 → 32 m |
+| [大帽山上段](https://dickylaw.github.io/night-pass/?v=31.0&drive=upper&ride=1) | 大帽山道閘口 | 荃錦公路 | 1.98 km | 707 → 466 m |
+| [石澳道](https://dickylaw.github.io/night-pass/?v=31.0&drive=shek&ride=1) | 歌連臣角 | 土地灣 | 4.05 km | 152 → 131 m |
+| [飛鵝山道](https://dickylaw.github.io/night-pass/?v=31.0&drive=fei&ride=1) | 飛鵝山觀景台 | 茶寮坳 | 3.81 km | 531 → 175 m |
+| [山頂道](https://dickylaw.github.io/night-pass/?v=31.0&drive=victoria&ride=1) | 山頂廣場 | 司徒拔道迴旋處 | 3.77 km | 399 → 244 m |
+| [清水灣道](https://dickylaw.github.io/night-pass/?v=31.0&drive=clear&ride=1) | 坑口迴旋處 | 大坳門迴旋處 | 4.34 km | 72 → 107 m |
 
 飛鵝山試乘連結以茶寮坳往觀景台的上山方向開始。遊戲採用虛構封閉賽事設定，為兩車並排加闊了部分狹路，提供現實單向路段的反向遊玩。請勿以遊戲作導航或駕駛參考。
 
@@ -237,7 +227,7 @@
 
 ## 駕駛席與車房
 
-[坐進 T24](https://dickylaw.github.io/night-pass/?v=32.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=32.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=32.0&car=M20&view=5)
+[坐進 T24](https://dickylaw.github.io/night-pass/?v=31.0&car=T24&view=5)　·　[試坐 H16](https://dickylaw.github.io/night-pass/?v=31.0&car=H16&view=5)　·　[試坐 M20](https://dickylaw.github.io/night-pass/?v=31.0&car=M20&view=5)
 
 
 
@@ -250,7 +240,7 @@
 
 ## R5 德記賞車
 
-[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=32.0&car=H16&view=1)
+[直接賞車 · H16](https://dickylaw.github.io/night-pass/?v=31.0&car=H16&view=1)
 
 十款車均更新了車身接縫、窗框、立體燈組、輪圈、煞車及排氣細節。R6 的車房在平衡和細緻畫質會透過車窗顯示立體內裝，省電模式、相容模式及賽事外部鏡頭沿用視差模擬。
 
@@ -262,7 +252,7 @@
 
 ## R4 山路經典
 
-[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=32.0&car=H16)
+[直接到車房看 H16](https://dickylaw.github.io/night-pass/?v=31.0&car=H16)
 
 登場車型包括輕量後驅 H16、雙轉子跑車 V13、四驅房車 X20、中置雙座 M20 和高轉掀背 F18。每架車的引擎聲在瀏覽器中合成。按「試聽」聽引擎拉轉，或在山路對決按右上「對手」揀車。
 
