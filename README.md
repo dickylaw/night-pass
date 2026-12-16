@@ -1,6 +1,30 @@
-# 港山夜行　｜　NIGHT PASS　·　R35
+# 港山夜行　｜　NIGHT PASS　·　R43
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=35.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=35.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=35.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=35.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=35.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=35.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=35.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=43.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=43.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=43.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=43.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=43.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=43.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=43.0&hub=dyno)
+
+## R43　由大帽山駛到那盞燈下
+
+[第一季 01](https://dickylaw.github.io/night-pass/?v=43.0&chapter=01)　·　[山海巡迴](https://dickylaw.github.io/night-pass/?v=43.0&hub=career&series=1)　·　[川龍茶樓](https://dickylaw.github.io/night-pass/?v=43.0&drive=mo&ride=6&tour=1&view=bonnet&at=3675)　·　[荃灣雨夜上山](https://dickylaw.github.io/night-pass/?v=43.0&drive=rain&ride=1&tour=1&view=chase&at=185&reverse=1&wet=1&time=night)
+
+「……你等我返嚟先落閘，好唔好？」
+
+初次遊玩先看 00《兩格空白》。在 01 跑完大帽山上段 1.976 公里，選「經川龍落山」，親自駛完餘下 6.202 公里。茶樓、村口、山腳的燈，沿途都有對講機字幕。當年約好影全家福，還是約好上川龍飲茶，阿婷都記得。
+
+- **回程存檔**　計時在上段終點結束。回程設八個續玩位置，離開後在「繼續回程」由最近一站出發。想先看劇情，可在暫停選單按「直接到山腳」。看完重逢才開放 02。
+- **舊進度**　已跑過 01 的玩家可在 01 選章頁按「重走回程」。重溫保留原有故事進度。沒選過序章約定的存檔會看到另一段對話。
+- **人物與賽果**　東峰 23 號阿健在 02 露面。07 飛鵝山決賽，阿婷會跟車、讓線或找機會超前。第二段落後、終點反先時，結算會標明。賽後留言隨兩車合計成績改變。第二、三季加上聽者表情和反應特寫，培叔會按實際參賽車款及賽果回應。
+- **街景**　彩龍茶樓加入露台和上蓋，光板田村有鋅板外牆、晾衣架和高低不同的屋基。荃灣石圍角一帶補上屋苑平台通風口和冷氣機。參考[彩龍茶樓照片](https://www.discoverhongkong.cn/content/dam/dhk/data/poi/media/c/choi-lung-restaurant/choi-lung-teahouse-01.jpg)、[香港電影服務統籌科場景資料](https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=1462)及[石圍角邨照片](https://commons.wikimedia.org/wiki/File:Shek_Wai_Kok_Estate_201806.jpg)。建築按路段特徵重構，位置及比例經遊戲化調整。
+- **駕駛席與車身**　T24 和 T24 S 分別用隆起進氣口和分層百葉，調整側裙及尾擴散器。3D 駕駛席新增八段油門和煞車顯示。簡化畫面重用路面取樣、保留每幀投影，修正近處路面偶爾露底。
+- **山海巡迴**　車隊生涯新增六站，由鹿頸起步，經大埔滘、淺水灣、大潭及北潭，最後在大帽山迎戰阿婷。各站有不同過關條件。零碰撞勝出可獲金章，集齊六枚再得 8,000 CR 和 50 聲望。巡迴進度隨生涯存檔匯出。A/B 試車最佳紀錄只在本機保留最近 240 組。
+
+<details>
+<summary>新增鏡頭與測試</summary>
+
+[重逢](assets/meeting43.webp)及[阿健](assets/ken43.webp)是此版新增的原創寫實風格靜態劇照，以 ImageGen 製作並轉為 WebP。重逢參照遊戲中阿翔和阿婷的造型，兩人在荃灣山腳停車場隔着街燈對望。阿健穿深藍白色賽車服，靠在銀色 23 號車旁。其餘人物反應沿用獨立角色、背景與對白圖層。
+
+在專案根目錄執行 `node --test tests/*.test.cjs`，涵蓋序章與選章、分支台詞、演出、回程保存、車隊計時、山海巡迴及試車紀錄。
+
+</details>
 
 ## R35　第一季從 00 開始
 
@@ -317,7 +341,7 @@ Photoreal very wide 2.15:1 cinematic still from a Hong Kong motorsport drama. De
 
 - 從「我的車房」揀車，每款車可分別保存 A、B 兩個方案。獨立調校引擎、輪胎、齒比及煞車。性能欄反映遊戲內的設定值，實際加速會隨車速、轉速及坡度改變。
 - 「外觀」可改車漆、拉花、輪圈、尾翼及包圍，按「＋」自訂色彩。「車牌」可輸入最多八個英文字母、數字或空格。拖動車身或用方向鍵檢視。
-- 「試車」可用草稿直接出賽，完賽後可換另一方案試同一賽段。相同賽段、方向、天氣、時段、轉向輔助及車款可比較兩方案各自當前性能設定的最佳時間，重新整理頁面會清除試車時間。「儲存並使用」保存所有方案，返回箭頭則捨棄尚未儲存的變更。
+- 「試車」可用草稿直接出賽，完賽後可換另一方案試同一賽段。相同賽段、方向、天氣、時段、轉向輔助及車款可比較兩方案各自當前性能設定的最佳時間，本機會保留最近 240 組設定的最佳試車時間。「儲存並使用」保存所有方案，返回箭頭則捨棄尚未儲存的變更。
 - 「車手挑戰」可分次完成勝出、限時、零碰撞三個目標。勝出後到對應車款的「外觀」，按車手名字套用專屬車隊款式。可繼續自訂車漆、車牌及零件。
 - 山路對決、計時挑戰及試車支援十二條路線、兩個方向、日間、清晨及夜間、乾地及雨天。故事預設駕駛紅色 T24，出發前可改用自己的車。
 

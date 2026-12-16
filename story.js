@@ -35,53 +35,53 @@ const NightStory=(()=>{
  'p2 !f9 !p2 X0T6 X6T6 X5T1 X0T11 X1T0 -',
  's3 X0T1 X1T6 X5T11 !s6 s1:X6D0 X0D2 X4D1~X1 !i7 s0:X4T6 !f13 X2T6~X5 X6D0 X5D0 !f31'],
  20:[
- 's4 - !p3 - !f31 s4|p5:X7T6 X12T12 X7T14 X14T13~X13 !p5 p5:X6T6 X4T1~X5 X2W0 X6W2~X0 p4:X0Z1 X3Z0~Z2 -',
- 'p4 !p4 X6Z1 X11Z0 X2Z2~X4 X0T11 X5T10'],
+ 's4 - !p3 - !f31 s4|p5:X7T12~T14 X12T12 X7T14 X14T13~X13 !p5 p5:X6T6~T2 X4T1~X5 X2W0 X6W0~X0 p4:X0Z1 X3Z0~Z2 -',
+ 'p4 !p4 X6Z1 X11Z0~Z2 X2Z2~X4 X0T11 X5T10'],
  21:[
- 'p0 !p0 X6T11 X0L0 X3L1 - !f23 -',
+ 'p0 !p0 X6T11 X0L0 X3L0~L1 - !f23 -',
  'p0 !p6 X0L1 X4T6 X2T10 X11T6 X0T1~X1'],
  22:[
- 'p1 !p1 X11T4 X0T10 X6T6 !i2 X4Q2~X5 -',
- 'p4 !s4 X0Q1 X6Q0 X2T11 !f16 X5T6'],
+ 'p1 !p1 X11T4~T2 X0T10 X6T2~T6 !i2 X4Q2~X5 -',
+ 'p4 !s4 X0Q1 X6Q2~Q1 X2T11 !f16 X5T6~T5'],
  23:[
- 's7 !s7 X0T2 X1T6 X5T10 !i3 X6D1 X11D0 X0D0~X5 X0S0~S1 -',
- 's7 !f9 X4D0 X6D0 X6D2 X2D1 !i5 X5T6'],
+ 's7 !s7 X0T2 X1T6~T1 X5T10 !i3 X6D1~X4 X11D0 X0D0~X5 X0S0~S1 -',
+ 's7 !f9 X4D0 X6D0 X6D2~D0 X2D1 !i5 X5T6'],
  24:[
- 's6 !s6 X2T6 X11T6 X0T1 X1T11 X4M0~M1 !p3 -',
- 's4 !s4 X4T6 X6T11 X2T6 X5T10'],
+ 's6 !s6 X2T6 X11T2~T6 X0T1 X1T11~T1 X4M0~M1 !p3 -',
+ 's4 !s4 X4T6~T2 X6T11 X2T6~T11 X5T10'],
  25:[
- 'p1 !p4 X6T4 X11T2 X2W0~X5 X5Z2 X6Z0 !f16 X0J0 -',
- 'p1 !p1 X5J0 X6J0 X0J1 X5T0 !s6'],
+ 'p1 !p4 X6T4 X11T2 X2W0~X5 X5Z2 X6Z2~Z1 !f16 X0J0 -',
+ 'p1 !p1 X5J0 X6J0~J1 X0J1 X5T0~X1 !s6'],
  26:[
- 'p2 !p2 X4D0 X6D0 X0T2 X5T6 X0Z0 X3Z1 !f13 - !f25 -',
- 'p2 !i3 X5Z1 !s3 X6T8 X8T6'],
- 27:['','s5 X2T10 X11T6 !f13 - !i5 X4D2 X6D0 X0D1 X5D0 X0T11 X4T6 X1T10~T1 !s5'],
- 28:['','p2 X0Z2 X11Z0 X5T8 !i6 - !p5 s5:X8D0 X11D0 X4D1 !s5'],
- 29:['','p2 X4Z2 X2Z0 X6Z1~X5 !f13 - !p6 s5:X6D0 X0D0 X4T1 X1T6 !i5'],
+ 'p2 !p2 X4D0 X6D0~D1 X0T2 X5T6~T5 X0Z0 X3Z0~Z1 !f13 - !f25 -',
+ 'p2 !i3 X5Z1 !s3 X6T8 X8T2~T6'],
+ 27:['','s5 X2T10 X11T6~T1 !f13 - !i5 X4D2 X6D0 X0D1 X5D0~D1 X0T11 X4T6~T10 X1T10~T1 !s5'],
+ 28:['','p2 X0Z2 X11Z0~Z1 X5T8 !i6 - !p5 s5:X8D0 X11D0~D1 X4D1 !s5'],
+ 29:['','p2 X4Z2 X2Z0 X6Z1~X5 !f13 - !p6 s5:X6D0 X0D0 X4T1 X1T6~T1 !i5'],
  30:[
- 'p4 - !f23 - !s15 - !p4 X2T11 X5T6 X0T9 !f22 X9T2 X4D0 X6W0 X0W1 X6T11 X0T6 X3T1 X5H0 -',
- 'p4 !s15 X0H1 X5T11 X6T6 X0T9 !s15 X9T6 X5T9'],
+ 'p4 - !f23 - !s15 - !p4 X2T11 X5T2~T6 X0T9 !f22 X9T9~T2 X4D0 X6W0 X0W1 X6T11 X0T6 X3T1 X5H0~H1 -',
+ 'p4 !s15 X0H1 X5T11 X6T6~T5 X0T9 !s15 X9T2~T9 X5T9'],
  31:[
- 'p4 !p4 X2K0 X11K0 X4K1 !p6 X0T3 -',
- 'p4 !p1 X5K1 !f22 X9T6 X6T9~X2 X2T2'],
+ 'p4 !p4 X2K0 X11K1~K0 X4K1 !p6 X0T3 -',
+ 'p4 !p1 X5K1 !f22 X9T9~T4 X6T9~X2 X2T2~T6'],
  32:[
- 's7 !s7 X0J0 X6J0 X5J1 X0T11 X1J1 -',
- 's7 !s7 X0J1 !s12 X9J0 X2J1 X5T1'],
+ 's7 !s7 X0J0 X6J0~J1 X5J1 X0T11 X1J1 -',
+ 's7 !s7 X0J1 !s12 X9J0 X2J1~X6 X5T1'],
  33:[
- 's1 !s1 X9P0 X2P0 !f22 X11P0 X4P1 X0T1 -',
- 's7 !i3 X5P0 X11P0 X4P1 X2T11 X4P1~X1 X2T6 X5T0'],
+ 's1 !s1 X9P0 X2P0~X6 !f22 X11P0~P1 X4P1 X0T1 -',
+ 's7 !i3 X5P0 X11P0 X4P1 X2T11 X4P1~X1 X2T6~T4 X5T6~X0'],
  34:[
- 's2 !s2 X0L0 X11L0 X0L1 X4T2 !s13 -',
- 's2 !p3 X5L1 X6T6 !p3 X0T11 X3T6'],
+ 's2 !s2 X0L0 X11L0~L1 X0L1 X4T2 !s13 -',
+ 's2 !p3 X5L1 X6T6~T2 !p3 X0T11 X3T2~T6'],
  35:[
- 'p4 !p4 X5Q0 X2Q0 X4Q1 X0T11 -',
- 'p4 !s4 X6Q0 X11Q0 X2Q1 !s14 X6T6 X0T2 X5T1'],
+ 'p4 !p4 X5Q0 X2Q0~Q1 X4Q1 X0T11 -',
+ 'p4 !s4 X6Q0 X11Q0 X2Q1~X5 !s14 X6T6 X0T2~T1 X5T1'],
  36:[
- 's7 !s7 X6T11 X11T6 X0T1 X4D2 X0D0 X1D1 !s8 X5T1 - -',
- 's3 !i3 X0T0 X6T6 X4D0 T6D0~D1'],
- 37:['','s5 T6W0 T11W2 X5D1 X1D0 !s8 !s8 X3T0 !s10 - s3:X0D0 X1D0 X5D1 !s9'],
- 38:['','s5 X6W0 !f22 X9T6 X0T9 !s8 !s8 X3T0 !s9 - s3:X2D0 X6D0 X5D0 !s10'],
- 39:['','s3 X6D0 X0D1 X5T1 !s8 !s8 X3T0 !s10 - s1:X5D1 X6D0 X1D1 !s11']
+ 's7 !s7 X6T11 X11T6~T5 X0T1 X4D2 X0D0 X1D1 !s8 X5T8 - -',
+ 's3 !i3 X0T0 X6D2~D0 X4D0 T6D0~D1'],
+ 37:['','s5 T2W0~T9 T11W0~W1 X5D1 X1D0~D1 !s8 !s8 X3T0 !s10 - s3:X0D0 X1D0~D1 X5D1 !s9'],
+ 38:['','s5 X6W0 !f22 X9T9~T5 X0T9 !s8 !s8 X3T0 !s9 - s3:X2D0 X6D0 X5D0~D1 !s10'],
+ 39:['','s3 X6D0~D1 X0D1 X5T1 !s8 !s8 X3T0 !s10 - s1:X5D1 X6D0~D1 X1D1 !s11']
  };
  const gallery=[['s0','p4','p6','i4','p1','i3','s3'],['s4','p0','p1','s7','s6','p4','p2'],['s15','p4','s12','s1','s13','s14','s7']];
  const art=k=>k?'./assets/'+({s:'set',p:'pass',i:'ins',f:'frame',g:'prologue34-'}[k[0]]||'')+k.slice(1)+'.webp':'';
@@ -92,12 +92,15 @@ const NightStory=(()=>{
  const url=p=>p?'./assets/'+people[p[0]][1]+p.slice(1)+'.webp':'';
  const name=p=>people[p?.[0]]?.[0];
  // Switch to a close single on specific beats instead of resizing the two-shot mid-line.
- const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21b5 22a2 23a7 23b4 24a1 24b4 25a3 26a4 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31b4 32a4 33b6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
+ const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21a1 22a2 23a3 23b4 24a1 24b4 25a1 26a3 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31a5 32a4 33a6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
+ // On these beats the camera cuts to the listener once the line lands.
+ const listenerCuts=new Set('22b5 23a7 24a4 26a4 26b4 27b10 30a10 31b3 33b6 34b5 35b6 36b4 37b0 38b2 39b9'.split(' '));
  const isRadio=d=>!d.signal&&d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
  function plan(A,part,lines,choice={},outcome=0,won30=false){
   const key=A===NightPrologue.reel?9:index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
   let room=raw.shift()||'s0';
   return lines.map((d,j)=>{
+   if(d.shot43)return {plate:'./assets/'+d.shot43+'.webp',insert:true,key,still:d.shot43};
    let step=key===9?d.cue:raw[j]||'-';
    // Story inserts are tied to a particular line, choice and race result.
    if(part==='post'&&key===11&&j===2&&outcome===0&&choice.bet!==1)step='!i13';
@@ -127,14 +130,15 @@ const NightStory=(()=>{
    if(outcome===1&&cue==='16b0')step='X4T1';
    if(outcome===1&&cue==='16b1')step='X4T6';
    if(cue==='26b3'&&typeof d.words==='string'&&d.words.includes('卓仔攞咗'))step='X6T4';
-   if(cue==='26b4'&&String(lines[3]?.words).includes('卓仔攞咗'))step='X11T2';
+   if(cue==='26b4'&&String(lines[3]?.words).includes('卓仔攞咗'))step='X11T2~T6';
    if(cue==='33a1'&&String(d.words).includes('仲有冇'))step='X11P0';
    if(choice.reply===1&&cue==='30a16')step='X3T3';
    if(choice.face===1&&cue==='36a6')step='X1D0~D1';
+   if((cue==='37b6'||cue==='38b6'||cue==='39b5')&&d.who==='阿婷')step='X0T0~X1';
    const [both,after]=step.split('~');
    let poses=both.match(/[A-Z]\d+/g);
    const [left,right]=poses;
-   return {key,plate:art(place),place,other:art(alt),left,right,after,radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
+   return {key,plate:art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
   });
  }
 
@@ -323,13 +327,26 @@ const NightStory=(()=>{
   function tick(dt){
    elapsed+=dt;
    paint();
-   if(poseAt&&elapsed>=poseAt&&script[j]?.after){
+   if(poseAt&&elapsed>=poseAt&&script[j]?.after)react()
+  }
+  function react(){
+   if(poseAt&&script[j]?.after){
     const after=script[j].after;
     const actor=stock.querySelector('.later29');
     if(actor&&actor.complete&&actor.naturalWidth){
      const current=stock.querySelector('[data-id="'+after[0]+'"]:not(.later29)');
      poseAt=0;
-     if(current){current.style.visibility='hidden';actor.classList.remove('later29')}
+     if(current){
+      current.style.visibility='hidden';
+      actor.classList.remove('later29');
+      const shot=script[j];
+      if(shot.key>=20&&!actor.classList.contains('active29')){
+       actor.classList.add('listening38');
+       if(shot.cut&&!shot.radio&&!shot.phone&&!shot.single&&!reduced){
+        actor.parentElement.classList.add('single29','reaction38')
+       }
+      }
+     }
     }
    }
   }
@@ -365,7 +382,39 @@ const NightStory=(()=>{
   }
   return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line:NightScript.spoken(lines[k],line)})},open:()=>transcript,
    keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto||!!speaking&&elapsed<voiceLimit,
-   reveal:()=>{if(!printing)return false;paint(true);return true}}
+   reveal:()=>{if(!printing)return false;paint(true);if(script[j]?.key>=20)react();return true}}
  }
- return {plan,mount,warm,art,cover};
+ // Apply callbacks to the freshly built season, before NightScript revises
+ // and the player seeds its transcript. Never infer a past car from today's garage.
+ function photo38(round,pre,post,run,car,choices){
+  if(round===3){
+   const t24=(run?run.car38:car)===0;
+   pre[5].words=t24?'呢架 T24 把聲，我隔條街都認得。陪我跑一轉，落車先同你講。':
+     '想聽落去？你阿爸以前最鍾意邊揸車邊傾偈。陪我跑一轉先。';
+   if(run){
+    post[1].words=t24?
+      (run.win?'輸得抵。頭先架 T24 過我嗰陣，我以為係你阿爸。':
+       '今次我快咗啲。聽到架 T24 喺後面，又諗起你阿爸。'):
+      (run.win?'輸畀你喇。你一除頭盔就追住我問，同你阿爸一個樣。':
+       '今次我贏喇。抖啖氣先，答應咗你嘅嘢，我記得。')
+   }
+  }
+  if(round===6){
+   if(choices?.reply===1)pre[1].words='你第一晚問我會唔會同你跑。嗱，我嚟喇。贏嗰個撳自拍掣。';
+   if(choices?.reply===0)pre[1].words='第一晚你話點都要影到德叔。今日贏嗰個負責撳掣，得唔得？';
+   if(choices?.face===0)post[4].words='後排中間。德叔，今次到我哋扮馬騮氹你笑。';
+   if(choices?.face===1)post[4].words='後排中間。梳都帶埋畀你喇，仲有咩藉口呀？'
+  }
+ }
+ function cup38(round,pre,post,first,final){
+  if(round!==6||!first)return;
+  pre[5].words=first.win?'翔哥，第一晚輸畀你，我話仲有四場。咁快就到最後一場喇。':
+   '翔哥，第一晚我贏咗你，返去同兩個徒弟講到天光。今日佢哋嚟咗。';
+  if(final)post[1].words=first.win?
+   (final.win?'頭尾兩場都輸畀你。啱啱有個細路問我，可唔可以跟你學。':
+     '第一晚係你等我，今日輪到我等你。快啲，個太陽出嚟喇。'):
+   (final.win?'第一晚我贏，今次你贏。下個星期三，教埋我班細路點入嗰隻彎吖。':
+     '我兩個徒弟見我贏咗，第一句竟然係問你幾時嚟教佢哋。')
+ }
+ return {plan,mount,warm,art,cover,photo38,cup38};
 })();

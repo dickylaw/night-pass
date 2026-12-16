@@ -285,3 +285,37 @@
 .chapters35 button:focus-visible{outline:.3rem solid #faf3d5;outline-offset:.22rem}
 .prologue34 #transport .filmFoot button.end35{flex:0 0 auto;width:auto;min-width:12rem;gap:.65rem;white-space:nowrap;color:#ffdb9c}
 .prologue34 .filmFoot button.end35:before{content:attr(data-label);font-size:1.65rem;letter-spacing:.05em;font-weight:750}
+
+/* New response poses are lit like their scene partner. For close reactions
+   the caption and its speaker tag stay put while the listener fills the frame. */
+.narrative29 .actor29.listening38{filter:drop-shadow(0 .1rem 1.2rem #12060536)}
+.narrative29 .reaction38 .actor29:not(.listening38){visibility:hidden}
+.narrative29 .reaction38 .actor29.listening38{top:8.7%;height:122%}
+.narrative29 .reaction38 .actor29[data-id=T].listening38{height:117%}
+@container(max-aspect-ratio:1.65){
+ .narrative29 .reaction38 .actor29.listening38{top:13%;height:101%}
+ .narrative29 .reaction38 .actor29[data-id=T].listening38{height:97%}
+}
+/* Keep the eighth career tab and wallet on one line, even with six-figure CR. */
+.n17 .n17tabs button{padding-inline:1.04rem}
+.n17 .n17tabs button:nth-child(5){margin-left:.26rem}
+.n17 .n17tabs{gap:.45rem}
+.n17 .n17wallet{gap:1rem}
+.n17 .n17wallet b{font-size:2.1rem}
+.n17 .n17wallet span,.n17 .n17wallet i{font-size:1.6rem}
+.n17 .series43 article>p{font-weight:750}
+
+/* 01, 荃錦公路. Keep the road, mirrors and both thumb zones clear. */
+.race .clock.return43{font:700 1.9rem/1.6 system-ui,sans-serif;color:#ffe2ad;letter-spacing:.06em}
+.race .call43{position:absolute;z-index:3;left:50%;top:20.5%;transform:translateX(-50%);display:flex;align-items:center;width:max-content;max-width:57%;gap:1rem;background:linear-gradient(107deg,#09131ef5,#0d1b27d9);border-left:.35rem solid #f4bd76;box-shadow:0 .3rem 1rem #0003;border-radius:.25rem;color:#fff;pointer-events:none;padding:.7rem 1.4rem;line-height:1.4;font-size:clamp(13px,1.76rem,23px);font-weight:600;text-shadow:0 1px 2px #000}
+.race .call43[hidden],.race:has(.call43:not([hidden])) .split{display:none}
+.call43 b{white-space:nowrap;letter-spacing:.08em;color:#ffda97;font-weight:800}
+@media(prefers-reduced-motion:no-preference){.call43:not([hidden]){animation:radio43 .18s ease-out}}
+@keyframes radio43{from{opacity:0;transform:translate(-50%,.5rem)}}
+.still29[data-shot=ken43] .plate29{background-position:50% 8%}
+.still29[data-shot=meeting43] .plate29{background-position:50% 21%}
+.film:has([data-shot=meeting43]) .stamp{top:auto;bottom:18%;padding:.6rem 1rem;background:linear-gradient(90deg,#07121cd9,transparent)}
+/* Preserve both faces in the narrower inner display. */
+@media(max-aspect-ratio:13/10){
+ .still29[data-shot=meeting43] .plate29{background-size:contain;background-repeat:no-repeat;background-position:center}
+}
