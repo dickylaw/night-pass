@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R51
+# 港山夜行　｜　NIGHT PASS　·　R51.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.1&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.1&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.1&hub=dyno)
+
+## R51.1　夜鏡曝光
+
+[荃灣山腳日間駕駛席](https://dickylaw.github.io/night-pass/?v=51.1&drive=mo&ride=1&tour=1&reverse=1)　·　[川龍雨夜駕駛席](https://dickylaw.github.io/night-pass/?v=51.1&drive=mo&ride=6&tour=1&reverse=1&wet=1&time=night)　·　[大帽山閘口雨夜駕駛席](https://dickylaw.github.io/night-pass/?v=51.1&drive=mo&ride=1&tour=1&wet=1&time=night)
+
+- **後鏡暗部**　移動中的 720×336 駕駛席核對顯示，川龍雨夜中央後鏡的平均亮度只有前路約一半，樓宇、車燈和路邊輪廓容易沉黑。現在中央及右側鏡加入只作用於低亮度像素的自適應曝光；亮部接近原值，保留夜色、雨珠和鏡面暗角。
+- **第一身核對**　同一位置、同一日夜及雨況重新截圖和量度，並檢查中央鏡、右側鏡、雨撥、儀表和前路。日間不作全畫面增亮，夜間前方路景、濕地反光和車燈亦沒有改動。
+- **進度邊界**　改動只在 WebGL 鏡面合成器及靜態快取版本；AI、操控、碰撞、賽事時間、改裝數值、故事、00 解鎖、羈絆、相片、存檔和私人邀請均不變。
 
 ## R51　高速定舵
 

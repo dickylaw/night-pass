@@ -6892,6 +6892,8 @@ void main(){
     vec3 c=texture2D(rear,.5+v*vec2(.678,.762)).rgb;
     c*=vec3(.924,.97,1.008)*(1.-.48*dot(v,v));
     c+=vec3(.01,.017,.022)+.033*smoothstep(.55,.94,vUv.y);
+    float rearLuma=dot(c,vec3(.2126,.7152,.0722));
+    c*=1.+.24*(1.-smoothstep(.13,.42,rearLuma));
     vec3 casing=mix(vec3(.021,.026,.035),vec3(.165,.175,.20),smoothstep(.05,.55,v.y));
     c=mix(c,casing,smoothstep(-.042,-.023,edge));
     gl_FragColor=vec4(c,1.);
@@ -6900,6 +6902,8 @@ void main(){
     uv.x+=.032*(v.x-.5)*abs(v.y-.5);
     vec3 rgb=texture2D(rear,uv).rgb*vec3(.82,.94,1.);
     rgb+=vec3(.039,.06,.078)+.063*smoothstep(.53,1.,v.y);
+    float sideLuma=dot(rgb,vec3(.2126,.7152,.0722));
+    rgb*=1.+.22*(1.-smoothstep(.14,.44,sideLuma));
     if(wet>.5){
      vec2 cells=v*vec2(22.,10.);
      vec2 cell=floor(cells);

@@ -6,10 +6,10 @@ const night = fs.readFileSync('night.js', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
-test('R50 scenery survives the R51 cache release', () => {
-  assert.match(index, /高速定舵 · R51/);
-  assert.match(index, /night\.js\?v=51\.0/);
-  assert.match(index, /NIGHT PASS　\/　R51/);
+test('R50 scenery survives the R51.1 cache release', () => {
+  assert.match(index, /夜鏡曝光 · R51\.1/);
+  assert.match(index, /night\.js\?v=51\.1/);
+  assert.match(index, /NIGHT PASS　\/　R51\.1/);
   assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=50\.0/);
 });
 
