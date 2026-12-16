@@ -181,3 +181,13 @@
  .stage29.single29 .actor29.right29{left:57%}
  .stage29.single29 .actor29[data-id=T]{height:110%;top:15%}
 }
+
+/* Keep the actor's eyes above the text in wide landscape. */
+.still29[data-shot=i12] .plate29{background-position:center 89%}
+@media(min-aspect-ratio:1.5){.narrative29.words29[data-scene="10"][data-frame="3"] #subtitle{left:33%;right:4%}}
+.still29[data-shot=i10] .plate29{background-position:center 65%}
+.still29[data-shot=i11] .plate29{background-position:center 67%}
+.still29[data-shot=i13] .plate29,.still29[data-shot=i15] .plate29{background-position:50% 24%}
+#log29 [data-film=say30]{background:#193238;color:#c8ebef;font-size:1.96rem;margin-left:auto;margin-right:2rem;border:1px solid #92bac369}
+#log29 [data-film=say30][aria-pressed=true]{background:#86e6d0;color:#0f2633}
+#log29 [hidden]{display:none}

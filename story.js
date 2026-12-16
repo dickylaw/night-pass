@@ -1,6 +1,6 @@
 // 港山夜行 · 台本與走位。每格對應原本的一個鏡頭。
 // <location>:<left><right>~<reaction>  |  !<insert>  |  - in-engine / slate
-// Locations s0..15 (sets), p0..7 (passes), i0..7 (inserts), f (archive).
+// Locations s0..15 (sets), p0..7 (passes), i0..19 (inserts), f (archive).
 // Actor IDs and poses are art-directed per line. A "~" cue changes the listener's pose at the end of the sentence.
 const NightStory=(()=>{
  const people={
@@ -15,7 +15,7 @@ const NightStory=(()=>{
  const scenes={
  10:[
  's0 - !i0 !f23 - - !f12 X2D0~X6 !f13 X4D0 X0D1~X5 !f13 !f25 !p3 p3|s2:X12T12 X7T7 X14T12~X13 X7T12 X13T13 !f23',
- 's2 !f16 X5T0~X0 X0T2 X0T11~X4 !i1 X4T6 X0T11~X6 X5T1'],
+ 's2 !f16 X5T0~X0 X0T2 !i12 !i11 X4T6 X0T11~X6 X5T1'],
  11:[
  'p4 - X6W0 X0T11 X6T6 X5T1~X4 X4T6 !i0 -',
  's2 X2T11 X11T6 X0T1~X1 !f19 X5T2 X6T6~T4 X2T4 !f16'],
@@ -26,11 +26,11 @@ const NightStory=(()=>{
  'p1 - X6T2 X2T3 X11T3~T4 X4T11 !i0 -',
  'p1 X0T3 X4T2 X2T11 X4T3~X2 X2T4 X4T4~T2 X4T2 !i2 X2T11~X5'],
  14:[
- 'p1 X5T6 X0T11 X1T2~T1 X4T6 X5T4 !f23 X2W2 -',
+ 'p1 !i14 X0T11 X1T2~T1 X4T6 X5T4 !f23 X2W2 -',
  's4 X2T3 X6T2 !i1 X4T5~X6 X6T6 X5T11~T1 !i4'],
  15:[
  'p2 !p2 X6D1 X1T0 X11D0 X0D1~X6 -',
- 'p5 !f20 !f21 !f22 !f20 !f22 !f14 X2D0 X10D1~X5 !i3'],
+ 'p5 !i8 !f21 !i9 X10D1 X4D2 !i10 X2D0 X10D1~X5 !i3'],
  16:[
  'p2 !f9 !p2 X0T6 X6T6 X5T1 X0T11 X1T0 -',
  's3 X0T1 X1T6 X5T11 !s6 s1:X6D0 X0D2 X4D1~X1 !i7 s0:X4T6 !f13 X2T6~X5 X6D0 X5D0 !f31'],
@@ -93,12 +93,22 @@ const NightStory=(()=>{
  const name=p=>people[p?.[0]]?.[0];
  // Switch to a close single on specific beats instead of resizing the two-shot mid-line.
  const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21b5 22a2 23a7 23b4 24a1 24b4 25a3 26a4 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31b4 32a4 33b6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
- const isRadio=d=>d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
- function plan(A,part,lines,choice={},outcome=0){
+ const isRadio=d=>!d.signal&&d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
+ function plan(A,part,lines,choice={},outcome=0,won30=false){
   const key=index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
   let room=raw.shift()||'s0';
   return lines.map((d,j)=>{
    let step=raw[j]||'-';
+   // Story inserts are tied to a particular line, choice and race result.
+   if(part==='post'&&key===11&&j===2&&outcome===0&&choice.bet!==1)step='!i13';
+   if(part==='post'&&key===16&&j===2&&outcome!==1&&d.words?.duo30===2&&
+      (outcome===0||won30))step='!i15';
+   if(key===21&&part==='post'&&j===2)step='!i16';
+   if(key===21&&part==='post'&&j===4)step='!i17';
+   if(key===30&&part==='pre'&&j===9)step='!s15';
+   if(key===30&&part==='post'&&j===5)step='!i19';
+   if(key===34&&part==='pre'&&j===5)step='!i18';
+   if(key>=37&&part==='post'&&j===4)step='!i18';
    if(step.includes(':'))[room,step]=step.split(':');
    const [place,alt]=room.split('|');
    if(step==='-'&&typeof d.image!=='number')return null;
@@ -147,8 +157,8 @@ const NightStory=(()=>{
   [...new Set(shots.slice(0,j+1).flatMap(needs))].slice(0,7).forEach(s=>load(s,true))
  }
  const modeKey='np.reading.29';
- function mount(film,A,part,lines,watch,choices,outcome){
-  let script=plan(A,part,lines,choices,outcome);
+ function mount(film,A,part,lines,watch,choices,outcome,audible=()=>false,won30=false){
+  let script=plan(A,part,lines,choices,outcome,won30);
   const history=new Map(),q=film.querySelector('#subtitle');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let auto=!!watch,elapsed=0,interactive=false,dialogue=false,poseAt=0,j=-1;
@@ -156,6 +166,49 @@ const NightStory=(()=>{
   if(!watch)try{auto=localStorage.getItem(modeKey)==='auto'}catch{}
   const btnAuto=film.querySelector('[data-film=auto]'), stock=film.querySelector('#stock');
   const panel=film.querySelector('#log29');
+  // A local, explicitly enabled accessibility reader. Never send lines to
+  // an online TTS provider and don't silently substitute another dialect.
+  let speaking=null,voiceLimit=0,useVoice=false,paused30=false;
+  const synth=window.speechSynthesis;
+  try{useVoice=localStorage.getItem('np.localVoice.30')==='yes'}catch{}
+  const voices=()=>{
+   try{return synth?.getVoices().filter(v=>v.localService===true&&/^(yue(?:[-_]|$)|zh[-_](?:Hant[-_])?HK$)/i.test(v.lang))||[]}
+   catch{return []}
+  };
+  const say=document.createElement('button');
+  say.type='button';say.dataset.film='say30';say.hidden=true;
+  panel.querySelector('header').insertBefore(say,panel.querySelector('button'));
+  function refreshVoice(){
+   say.hidden=!voices().length;
+   say.textContent='粵語朗讀　'+(useVoice?'開':'關');
+   say.setAttribute('aria-pressed',String(useVoice))
+  }
+  function stop30(){
+   if(!speaking)return;
+   speaking=null;
+   try{synth.cancel()}catch{}
+  }
+  function readLine(test=false){
+   stop30();
+   if(!useVoice||!audible()||document.hidden||(!test&&paused30))return;
+   const d=history.get(j),bank=voices();
+   if(!bank.length||!window.SpeechSynthesisUtterance||(!d&&!test))return;
+   const who=d?.speaker||'阿翔',sentence=d?.line||'粵語朗讀已開啟。';
+   const second=['阿婷','嘉雯','家琪','晴姐','小喬'].includes(who);
+   const kid=who.includes('細個'),old=who.includes('老竇')||who==='德叔'||who==='培叔';
+   const u=new SpeechSynthesisUtterance(sentence);
+   u.voice=bank[second&&bank.length>1?1:0];u.lang=u.voice.lang;
+   u.rate=old?.88:kid?1.02:.97;u.pitch=old?.83:kid?1.23:second?1.08:.96;
+   u.volume=.83;voiceLimit=elapsed+Math.min(11,1.6+.32*sentence.length);
+   speaking=u;u.onend=u.onerror=()=>{if(speaking===u)speaking=null};
+   try{synth.speak(u)}catch{speaking=null}
+  }
+  function pause30(value){
+   paused30=value;stop30();
+   if(!value&&dialogue)readLine()
+  }
+  if(synth)voices();
+
   function updateMode(){
    btnAuto.classList.toggle('running',auto);
    btnAuto.textContent=auto?'自動 ▸':'手動';
@@ -176,7 +229,7 @@ const NightStory=(()=>{
    if(s.insert){
     if(d.s2Card?.includes('class="print27"'))return '<div class="still29 table29">'+plate({plate:art(s.key<37?'p7':'s15')})+'</div>';
     if(s.still==='s9'||s.still==='s10'||s.still==='s11')return '<div class="still29 full29">'+plate(s)+'<img src="'+s.plate+'" alt="德記畢業相"></div>';
-    return '<div class="still29">'+plate(s)+'</div>'
+    return '<div class="still29" data-shot="'+s.still+'">'+plate(s)+'</div>'
    }
    const a=d.options?'阿翔':d.who,swap=s.after;
    const actor=(p,left)=>portrait(p,left,a===name(p))+(swap&&swap[0]===p[0]?portrait(swap,left,a===name(p),true):'');
@@ -235,30 +288,38 @@ const NightStory=(()=>{
    }
    q.removeAttribute('aria-label');
    if(dialogue)text(line||q.querySelector('strong')?.textContent,d.options?'阿翔':d.who);
-   if(dialogue||action||!auto)film.classList.remove('quiet')
+   if(dialogue||action||!auto)film.classList.remove('quiet');
+   if(dialogue&&!isChoice)readLine()
   }
   function respond(line){
    interactive=false;
    if(!line)return;
-   script=plan(A,part,lines,choices,outcome);
+   script=plan(A,part,lines,choices,outcome,won30);
    film.classList.remove('choice29');film.classList.add('words29');
-   text(line,'阿翔',true)
+   text(line,'阿翔',true);readLine()
   }
   function tick(dt){
    elapsed+=dt;
    paint();
    if(poseAt&&elapsed>=poseAt&&script[j]?.after){
-    poseAt=0;
     const after=script[j].after;
     const actor=stock.querySelector('.later29');
     if(actor&&actor.complete&&actor.naturalWidth){
      const current=stock.querySelector('[data-id="'+after[0]+'"]:not(.later29)');
+     poseAt=0;
      if(current){current.style.visibility='hidden';actor.classList.remove('later29')}
     }
    }
   }
   function command(key,k,C){
+   if(key==='say30'){
+    useVoice=!useVoice;
+    try{localStorage.setItem('np.localVoice.30',useVoice?'yes':'no')}catch{}
+    refreshVoice();if(useVoice) readLine(true);else stop30();
+    return true
+   }
    if(key==='log'){
+    if(!transcript)refreshVoice();
     if(!transcript){
      wasPaused=C;if(!C)k(true);
      panel.querySelector('.lines29').replaceChildren();
@@ -280,8 +341,8 @@ const NightStory=(()=>{
    if(C&&auto)k(false);
    return true
   }
-  return {layers,prepare,begin,respond,tick,command,open:()=>transcript,
-   keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto,
+  return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line})},open:()=>transcript,
+   keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto||!!speaking&&elapsed<voiceLimit,
    reveal:()=>{if(!printing)return false;paint(true);return true}}
  }
  return {plan,mount,warm,art,cover};
