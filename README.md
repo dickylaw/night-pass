@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R54.0
+# 港山夜行　｜　NIGHT PASS　·　R54.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=54.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=54.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=54.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=54.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=54.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=54.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=54.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=54.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=54.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=54.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=54.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=54.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=54.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=54.1&hub=seat)
+
+## R54.1　決勝聲場
+
+賽事進入最後 500 米時新增一次性的四音升調提示和短促氣流聲，讓玩家不必移開視線看距離，也能聽出已進入決勝段。提示綁定當前賽事物件，同一場只會響一次；暫停、切換分頁或播放終段重播都不會重複觸發。關閉「最後 500 米音樂」後，提示與原有節拍加速會一併停用。
+
+勝出或落敗旋律開始後，背景音樂會在 1.12 秒內降至 24%，再平滑回復；引擎、輪胎、雨聲和碰撞屬於獨立行車聲道，不會被一同壓低。這讓賽果旋律更清楚，同時保留車仍在運轉的臨場感。沒有增加音訊檔案、網絡流量或存檔欄位，所有聲音仍由 Web Audio 即時合成。
 
 ## R54.0　終段重播
 

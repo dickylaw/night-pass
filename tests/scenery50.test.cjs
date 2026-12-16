@@ -7,10 +7,10 @@ const index = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
 test('R50 scenery survives the R54 cache release', () => {
-  assert.match(index, /終段重播 · R54\.0/);
-  assert.match(index, /night\.js\?v=54\.0/);
-  assert.match(index, /NIGHT PASS　\/　R54\.0/);
-  assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1|53\.0)/);
+  assert.match(index, /決勝聲場 · R54\.1/);
+  assert.match(index, /night\.js\?v=54\.1/);
+  assert.match(index, /NIGHT PASS　\/　R54\.1/);
+  assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1|53\.0|54\.0)/);
 });
 
 test('Clear Water Bay college has distinct flanking blocks', () => {

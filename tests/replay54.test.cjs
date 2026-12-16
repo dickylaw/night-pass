@@ -23,11 +23,11 @@ test('extended replay keeps both live car voices and remains read-only', () => {
   assert.doesNotMatch(replay, /localStorage|K2\(\)|W1\.[A-Za-z0-9_$]+\s*=/);
 });
 
-test('R54.0 release boundary and notes are complete', () => {
-  assert.match(index, /終段重播 · R54\.0/);
-  assert.ok((index.match(/v=54\.0/g) || []).length >= 10);
-  assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0)/);
-  assert.match(readme, /^# 港山夜行.*R54\.0/m);
+test('R54.0 replay survives the R54.1 release', () => {
+  assert.match(index, /決勝聲場 · R54\.1/);
+  assert.ok((index.match(/v=54\.1/g) || []).length >= 10);
+  assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0)/);
+  assert.match(readme, /^# 港山夜行.*R54\.1/m);
   assert.match(readme, /186 幀提高至 360 幀/);
   assert.match(readme, /自動播放的結算鏡頭維持原來 4 秒/);
   assert.match(readme, /不會再次計分、派獎或改動章節及羈絆/);
