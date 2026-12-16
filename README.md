@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R48
+# 港山夜行　｜　NIGHT PASS　·　R49
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=48.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=48.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=48.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=48.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=48.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=48.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=48.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=49.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=49.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=49.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=49.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=49.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=49.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=49.0&hub=dyno)
+
+## R49　灣岸白樓
+
+[淺水灣日間正向](https://dickylaw.github.io/night-pass/?v=49.0&drive=repulse&ride=4&tour=1&view=bonnet&places=1&at=3480)　·　[淺水灣雨夜反向](https://dickylaw.github.io/night-pass/?v=49.0&drive=repulse&ride=2&tour=1&view=bonnet&places=1&reverse=1&at=2046&wet=1&time=night)
+
+- 依照 [The Repulse Bay 官方歷史資料](https://www.therepulsebay.com/en/about/repulse-bay-hotel-history)所示淺水灣道 109 號地標的白色雙翼、中央通風開口、層疊露台及臨路裙樓輪廓，重建淺水灣海灘路段；為原創低面數近似模型，沒有複製第三方模型或貼圖。
+- 正向、反向採用同一組實景地標；雨夜亦保留輪廓、窗光與濕地反射，沿路不再只剩通用住宅方塊。
+- 新建築併入既有靜態路景批次，沒有增加貼圖下載或獨立動畫；保留 R47 存檔救援、00 序章及 R48 電影式開場。
 
 ## R48　半秒
 
