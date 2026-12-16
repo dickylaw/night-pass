@@ -1,6 +1,22 @@
-# 港山夜行　｜　NIGHT PASS　·　R44
+# 港山夜行　｜　NIGHT PASS　·　R45
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=44.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=44.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=44.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=44.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=44.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=44.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=44.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=45.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=45.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=45.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=45.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=45.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=45.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=45.0&hub=dyno)
+
+## R45　同行者
+
+[人物羈絆](https://dickylaw.github.io/night-pass/?v=45.0&hub=bonds)　·　[由 00 開始](https://dickylaw.github.io/night-pass/?v=45.0&chapter=00)　·　[飛鵝山觀景台](https://dickylaw.github.io/night-pass/?v=45.0&drive=fei&ride=5&tour=1&view=bonnet&at=3770)　·　[山頂廣場](https://dickylaw.github.io/night-pass/?v=45.0&drive=victoria&ride=1&tour=1&view=bonnet&at=0)
+
+「你又走去揸機？」
+「我影完你哋，即刻企返埋嚟。」
+「咁我數到二就撳㗎喇。」
+
+在「故事模式」右上角打開「人物羈絆」，點選連在阿翔身邊的人。三季共有 14 位人物和 46 個圖鑑欄位。尚未遇到的人物可查看相遇提示。打開「羈絆足跡」可查每次加分的原因和下一步。賽果有影響，落敗也可以留下回憶。
+
+- **角色片段**　Ⅰ、Ⅱ、Ⅲ、Ⅳ 階分別要 1、30、60、90 點。除阿翔本人外，每位角色到第二階都有一段可以重溫的雙人短劇。阿婷會記住你在序章的約定，阿健會記住決賽的較量。第四階短劇尾接一張珍藏圖。全螢幕看相時輕觸照片可收起或顯示文字。
+- **相簿**　五張新番外照分別是阿婷在石澳、嘉雯收工後、小喬買宵夜、家琪坐渡輪及晴姐相約看戲。以原有成年虛構角色造型為參考生成，隨各自的第四階開放。未解鎖照片不在圖鑑載入。圖鑑的進度限制在遊戲端執行，公開靜態網站沒有伺服器端素材存取限制。
+- **存檔**　從原有章節、選項、有效賽果和已看結局還原。重溫不覆寫，重跑同一事件不重複加分。第一季保留勝出紀錄，第二、三季完成後開新一輪會帶走已選路線的紀錄。舊版本已覆蓋的分支無法憑空還原。測試指令為 `node --test tests/*.test.cjs`。
+- **實景**　飛鵝山觀景亭補上斜頂、石凳、綠色欄杆和木牌。山頂道補總站入口、的士站指示和站內細節，簡化畫面同時補上商場和雙層巴士。保留原有路線和比賽距離。觀景亭在遊戲終點前約 14 米，位置按視線調整。飛鵝山試乘預設上山，也可用[雨夜反向入口](https://dickylaw.github.io/night-pass/?v=45.0&drive=fei&ride=1&tour=1&view=bonnet&at=1&reverse=0&time=night&wet=1)下山。
+- **街景參考**　[飛鵝山觀景亭照片](https://resource02.ulifestyle.com.hk/place/65c43b69a1c7b.webp)、[山頂總站](https://commons.wikimedia.org/wiki/File:The_Peak_Terminus_06-11-2021%284%29.jpg)、[山頂的士站](https://commons.wikimedia.org/wiki/File:The_Peak_Terminus_Taxi_Stand_27-08-2022.jpg)。遊戲以程式繪製這些場景，未嵌入參考照片。
 
 ## R44　三年前的約定
 

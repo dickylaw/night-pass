@@ -1,0 +1,198 @@
+// 港山夜行 · 同行者。The room is a read-only projection of three story slots.
+const BondRoom45 = (() => {
+ const stages=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'], season=['','第一季','第二季','第三季'];
+ const scenes=[0,2,4,1];
+ const link='<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="8" cy="13" r="6"/><circle cx="24" cy="13" r="6"/><path d="M8 13h16"/></svg>';
+ const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M12 14v4"/></svg>';
+ const left='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>';
+ const entry=()=>'<button data-a="bonds" class="kinEntry45">'+link+'人物羈絆</button>';
+ const face=p=>p.met?'<img alt="" draggable="false" class="face45 '+p.id+'" src="'+p.portrait+'">':lock;
+ const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
+ const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
+  [[17,29],[50,14],[83,29],[17,69],[50,85],[83,69]],[[22,28],[78,28],[50,83]]];
+ let root,people,gates,leave,click,page,chosen,mode,index,hidden;
+ const main=()=>people.find(p=>p.id==='xiang');
+ const roster=()=>people.filter(p=>p.season===page&&p.id!=='xiang');
+ const openCount=p=>p.art.filter(a=>a.open).length;
+ function open(el,list,unlocked,exit,fx){
+  root=el;people=list;gates=unlocked;leave=exit;click=fx;
+  root.addEventListener('click',action);
+  root.addEventListener('keydown',arrows);
+  select(1)
+ }
+ function select(n){
+  if(!gates[n-1])return;
+  page=n;chosen=roster().find(p=>p.met)||main();draw()
+ }
+ function node(p,x,y){
+  const center=p.id==='xiang',is=p===chosen;
+  return '<button class="kinNode45 '+(p.met?'seen':'unknown')+(center?' centre':'')+'" data-person="'+p.id+'" '+
+    'style="left:'+x+'%;top:'+y+'%" aria-label="'+p.name+' '+p.rank+'" aria-pressed="'+is+'">'+
+    '<span class="kinFace45">'+face(p)+'</span><b>'+p.name+(p.met&&!center?'<i>'+stages[p.level]+'</i>':'')+'</b></button>'
+ }
+ function map(){
+  const crew=roster(),xy=pads[page-1];
+  const rays=crew.map((p,i)=>{
+   const [x,y]=xy[i];
+   return '<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" stroke-width="'+(p===chosen?3:p.met?1+p.level*.32:1)+'" vector-effect="non-scaling-stroke" class="'+(p===chosen?'lit':p.met?'seen':'dim')+'"/>'
+  }).join('');
+  return '<div class="kinMap45"><div class="kinTabs45">'+[1,2,3].map(n=>'<button data-chapter="'+n+'" aria-pressed="'+(n===page)+'" '+(gates[n-1]?'':'disabled')+'>'+(gates[n-1]?'':lock)+season[n]+'</button>').join('')+
+   '</div><div class="kinWheel45"><svg class="rays45" viewBox="0 0 100 100" preserveAspectRatio="none">'+rays+'</svg>'+node(main(),50,50)+crew.map((p,i)=>node(p,...xy[i])).join('')+'</div></div>'
+ }
+ // Each interlude is performed from the speakers' own portrait sets.
+ // One complete exchange at stage II. Stage IV adds the memento after it.
+ function vignette(p){
+  if(!p.met||p.level<2||p.id==='xiang')return null;
+  const event=id=>p.events.find(e=>e.id===id),close=p.level===4;
+  const promise=event('promise34')?.points;
+  const lines={
+   ting:promise===5?['留個位','set0','你又走去揸機？','我影完你哋，即刻企返埋嚟。','咁我數到二就撳㗎喇。','喂，等埋我呀！']:
+    promise===6?['窗邊張枱','set1','咦，你件蝦餃點解仲喺度嘅？','留畀你㗎。你話鍾意食。','我話鍾意嚟呢度咋，幾時話鍾意食蝦餃？','咁……下個禮拜，仲嚟唔嚟？']:
+    ['紅燈','pass4','頭先停燈，你做乜搖低隻窗？','想問你肚唔肚餓。','隔住條馬路，邊聽到㗎。','咁而家問。食唔食宵夜？'],
+   de:['兩餸飯','set0','你個飯盒喺枱底呀。','今日冇叫飯喎。','我知。買兩盒平三蚊。','德叔，今日我洗碗。'],
+   wen:['試咪','pass4','廿四號，聽唔聽到？','收到。仲有咩要補簽？','冇。問你杯茶走唔走甜咋。','少甜。你嗰杯我請。'],
+   ken:event('duel')?.points===38?['慢鏡','pass4','你條尾燈，我尋晚睇咗成廿次。','想知我喺邊度過你呀？','想知你幾時開始咁快。','下次跟貼啲，睇清楚。']:
+    ['起步紙','pass4','呢張紙，仲有冇用？','三年前張起步紙？你仲留住？','想你自己喺個名隔籬打返個剔。','畀支筆我。阿婷嗰格，留返畀佢。'],
+   zhuo:['師傅','set5','頭先嗰兩個叫你做乜？','師傅囉。做咩？','我教咗成年，佢哋仲叫緊我卓仔。','卓師傅，收唔收多個徒弟呀？'],
+   luo:['車尾箱','pass0','你望住個車尾箱做咩？','想借條索帶。你有冇？','黑定白？長定短？','……借埋你返去幫手得唔得？'],
+   qing:['功課簿','set5','阿女叫我問你，呔紋點解要有坑？','等啲水有路走。佢做緊常識功課？','佢話考吓你，啱先准你教我喎。','咁麻煩小老師畀個剔我。'],
+   sen:['第一課','set7','頭先嗰隻彎，你會點教？','我會叫佢望遠啲。','幾遠？','坐低先。我畫張圖畀你睇。'],
+   qian:['半秒','pass0','你話我仲有半秒可以慳？','有，睇返第二段。','我記低先。你講慢啲。','支筆借嚟，呢個位我都成日錯。'],
+   qiao:['收工未','set6','你仲喺度？唔係話唔使等咩？','我排緊隊買雞蛋仔。','間舖頭一個人都冇喎。','……咁你想食原味定朱古力？'],
+   xi:['企過少少','pass1','你向左行半步。','影車咋喎，我行開啲啦。','你一行開，張相又淨係得架車。','咁你校自拍，一齊入鏡。'],
+   jia:['借兩日','set4','借你兩日，點解今晚就拎返嚟？','驚你要用。入面啲嘢我抹乾淨晒。','把扳手上面嗰個名，你睇到啦？','嗯。我細個刻㗎，個翔字仲寫錯咗。'],
+   pei:['茶位','set1','你細個飲茶，次次要坐門口。','我阿爸話我鍾意睇車。','睇車？佢一泊好架車，你就衝出去喇。','原來我係等緊佢。']
+  };
+  const [title,place,...script]=lines[p.id];
+  return {title,place,script,close}
+ }
+ function perform(frame=0){
+  const cut=vignette(chosen);
+  if(!cut)return;
+  const {script,title,place}=cut;
+  if(frame>=script.length){
+   back();
+   if(cut.close){hidden=false;photo(chosen.art.length-1)}
+   return
+  }
+  const id=chosen.id,first=frame%2===0;
+  const actor=chosen.name,me=main().name;
+  const steps=script.map((s,i)=>'<i class="'+(i<=frame?'on':'')+'"></i>').join('');
+  const poses={ting:[6,2,1,5],de:[0,2,1,1],wen:[2,0,1,1],zhuo:[0,2,1,1],qing:[0,2,1,1]};
+  const portrait=id==='ken'?'ken43':id+(poses[id]||[0,0,1,1])[frame];
+  const boy='xiang'+(id==='pei'?[0,4,6,5]:[0,6,5,1])[frame];
+  const scene=(root.querySelector('.kinDuet45')||document.createElement('section'));
+  if(!frame&&mode!=='duet'){
+   for(const el of root.children)el.inert=true;
+   scene.className='kinDuet45';scene.setAttribute('role','dialog');
+   scene.innerHTML='<div class="duoBackdrop45" style="background-image:url(./assets/'+place+'.webp)"></div>'+
+    '<div class="duoPair45"><img class="player45" alt="阿翔"><img alt="'+actor+'" class="other45 '+id+'"></div>'+
+    '<div class="duoTitle45"><strong>'+title+'</strong><span>'+me+'　'+link+'　'+actor+'　·　'+stages[chosen.level]+' '+chosen.rank+'</span></div>'+
+    '<button data-return>'+left+'人物羈絆</button><button class="duoAdvance45" data-advance aria-label="下一句"></button>'+
+    '<div class="duoDialogue45" aria-live="polite"></div><button data-prev>'+left+'上一句</button>';
+   root.appendChild(scene);
+   scene.querySelector('[data-advance]').focus({preventScroll:true});
+  }
+  mode='duet';index=frame;
+  scene.dataset.line=String(frame);
+  scene.querySelector('.duoPair45').classList.toggle('speaking45',first);
+  scene.querySelector('.player45').src='./assets/'+boy+'.webp';
+  scene.querySelector('.other45').src='./assets/'+portrait+'.webp';
+  scene.querySelector('[data-prev]').disabled=frame===0;
+  const last=frame===script.length-1,end=last?(cut.close?'珍藏相片':'返回圖鑑'):'下一句';
+  scene.querySelector('[data-advance]').setAttribute('aria-label',end);
+  scene.querySelector('.duoDialogue45').innerHTML='<b>'+(first?actor:me)+'</b><p>'+script[frame]+'</p><div>'+steps+'<span>'+end+'　›</span></div>'
+ }
+ function profile(){
+  const p=chosen;
+  const who='<div class="kinId45"><small>'+(p.role||season[p.season])+'</small><h2>'+p.name+'</h2>'+
+   (p.met?'<p>'+p.relation+'</p>':'')+'</div>';
+  const status='<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' <em>/ 100</em></span></div>'+points(p);
+  const intro=p.met?'<button class="kinLevel45" data-trail>'+status+'<small>羈絆足跡　›</small></button>':'';
+  const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:'第 '+a.level+' 階解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?'<img alt="" draggable="false" src="'+a.src+'"><b>'+a.title+'</b>':lock+'<b>'+stages[a.level]+'</b>')+'</button>').join('');
+  return '<article class="bondDetail45 '+(p.met?'known':'secret')+'"><div class="kinScene45" style="background-image:url(./assets/set'+scenes[page]+'.webp)">'+
+    (p.met?face(p):'<span>'+lock+'</span>')+'</div>'+who+intro+
+    (p.met&&p.id!=='xiang'?'<button class="kinPlay45" data-duet '+(p.level<2?'disabled':'')+'>'+(p.level<2?lock+'Ⅱ 階片段':'▶　羈絆片段')+'</button>':'')+
+    '<div class="kinCopy45">'+(p.met?'<p>'+p.bio+'</p><q>'+p.quote+'</q>':'<h3>尚未結識</h3><p>'+p.next+'</p>')+'</div>'+
+    '<div class="kinPhotos45"><header>相簿　<span>'+openCount(p)+' / '+p.art.length+'</span><small>'+(p.met?(p.level===4?'已收齊':'下一階　'+p.target+' 點'):'結識後開放')+'</small></header><div>'+cards+'</div></div></article>'
+ }
+ function draw(){
+  mode='map';
+  const album=people.flatMap(p=>p.art);
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span><span>圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'</span></header>'+map()+profile()
+ }
+ function trail(){
+  const p=chosen;
+  if(!p.met)return;
+  mode='trail';
+  root.querySelector('.bondDetail45').innerHTML='<div class="kinTrail45"><header><button data-return>'+left+p.name+'</button><b>羈絆足跡</b></header>'+
+   '<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
+   '<p>'+(p.next?'下一步　'+p.next:'相簿已集齊　・　'+p.rank)+'</p><ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
+   '</ol><small>同一件事只計一次，羈絆上限 100。</small></div>'
+ }
+ function photo(n){
+  const a=chosen.art[n];
+  if(!a?.open)return;
+  index=n;mode='art';
+  root.querySelector('.kinView45')?.remove();
+  root.insertAdjacentHTML('beforeend','<section class="kinView45" role="dialog" aria-label="'+a.title+'"><button data-hide aria-label="切換相片說明"><img src="'+a.src+'" alt="'+a.title+'"></button><div class="kinCaption45"><h2>'+a.title+'</h2><p>'+chosen.name+'　「'+a.caption+'」</p></div><button data-return>'+left+'相簿</button>'+
+   (openCount(chosen)>1?'<button data-step="-1" aria-label="上一張">'+left+'</button><button data-step="1" aria-label="下一張">'+left+'</button>':'')+
+   '<span>'+(index+1)+' / '+openCount(chosen)+'</span></section>');
+  for(const el of root.children)el.inert=!el.classList.contains('kinView45');
+  root.querySelector('.kinView45').classList.toggle('uncaptioned',hidden);
+  root.querySelector('.kinView45 [data-hide]').focus({preventScroll:true})
+ }
+ function step(d){
+  const indices=chosen.art.map((a,i)=>a.open?i:-1).filter(i=>i>=0);
+  if(indices.length>1)photo(indices[(indices.indexOf(index)+d+indices.length)%indices.length])
+ }
+ function arrows(e){
+  if(mode==='duet'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();perform(Math.max(0,index+(e.key==='ArrowRight'?1:-1)));return}
+  if(mode!=='art'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+ }
+ function back(){
+  if(mode==='duet'){
+   root.querySelector('.kinDuet45')?.remove();
+   for(const el of root.children)el.inert=false;
+   mode='map';root.querySelector('[data-duet]').focus({preventScroll:true})
+  }else if(mode==='art'){
+   root.querySelector('.kinView45')?.remove();
+   for(const el of root.children)el.inert=false;
+   mode='map';root.querySelector('[data-art="'+index+'"]')?.focus({preventScroll:true})
+  }else if(mode==='trail')draw();else{root=null;leave()}
+ }
+ function action(e){
+  const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+  click();
+  const d=btn.dataset;
+  if('return' in d)back();
+  else if(d.chapter)select(+d.chapter);
+  else if(d.person){chosen=people.find(p=>p.id===d.person);draw()}
+  else if('duet' in d)perform();
+  else if('advance' in d)perform(index+1);
+  else if('prev' in d)perform(Math.max(0,index-1));
+  else if('trail' in d)trail();
+  else if('art' in d){hidden=false;photo(+d.art)}
+  else if('step' in d)step(+d.step);
+  else if('hide' in d){hidden=!hidden;root.querySelector('.kinView45').classList.toggle('uncaptioned',hidden)}
+ }
+ // No input interception, no timers on the film. The card belongs to its
+ // current scene, so skipping or leaving immediately disposes of the cue.
+ function cue(changes,kind){
+  const app=document.getElementById('app');
+  if(!app||document.getElementById('bonds45'))return;
+  const first=changes.find(c=>c.id!=='xiang')||changes[0];
+  const rest=changes.filter(c=>c!==first&&c.id!=='xiang');
+  const level=first.level>first.from;
+  const flash=document.createElement('aside');
+  flash.className='kinCue45 for45-'+kind+(level?' up45':'');flash.setAttribute('role','status');
+  flash.innerHTML='<div>'+face(first)+'</div><section><strong>'+first.name+' <i>+'+first.delta+'</i>　'+
+   (level?(first.from?stages[first.from]+' → ':'')+stages[first.level]+' '+first.rank:'羈絆 '+first.points)+
+   (level&&first.level===2&&first.id!=='xiang'?'　<span>新片段</span>':first.newArt.length?'　<span>新相片</span>':'')+'</strong><p>'+first.reason+'</p>'+
+   (rest.length?'<small>'+rest.map(p=>p.name+' +'+p.delta).join('　')+'</small>':'')+'</section>';
+  app.querySelector('.kinCue45')?.remove();
+  app.appendChild(flash);setTimeout(()=>flash.remove(),3950)
+ }
+ return {open,entry,back,cue}
+})();
