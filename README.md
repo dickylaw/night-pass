@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R34
+# 港山夜行　｜　NIGHT PASS　·　R35
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=34.0)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=34.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=34.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=34.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=34.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=34.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=35.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=35.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=35.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=35.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=35.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=35.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=35.0&hub=dyno)
+
+## R35　第一季從 00 開始
+
+- 第一季新增 00《兩格空白》選章頁。首次遊玩要看完序章才會進入 01。中途可離開、回看和逐句續玩。最後一幕顯示「進入 01」。
+- 已進入 01 或之後章節的存檔保留原有位置。選擇 00 即可獨立重溫，選項不會覆蓋主線。01 的預覽和重新開始只播放該章。
+- 00 不計入七場主線賽事。第一季與第二季分別完成後，才會開放下一季。
+- 簡化畫面的川龍 51 巴士站加上白色拱頂、紅欄與雙語站名，80 小巴站仍沿用綠牌。造型參考[康文署的川龍照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)。
+- 可用 `node tests/chapters.test.cjs`、`node tests/prologue.test.cjs` 和 `node tests/story-script.test.cjs` 檢查選章、分鏡和對白。
 
 ## R34　序章《兩格空白》
 
@@ -9,7 +17,7 @@
 三年前，荃灣。阿翔和阿婷準備代表德記參加飛鵝山的雙人計時賽。兩架車都驗好，兩人連比賽後去哪裏也約好。到了公布賽果那一刻，成績表上卻有兩格空白。
 
 - 首次開始第一季，會先播放這段 23 鏡的互動序章。選擇會在第一章和第七章的賽後對話中再出現，賽果與解鎖條件不變。
-- 可在序章逐句續玩、回看或略過。已有第一季進度可按「重溫序章」獨立播放，重溫期間的選擇不寫入主線。
+- 可在序章逐句續玩、回看，重溫時亦可略過。已有第一季進度可按「重溫序章」獨立播放，重溫期間的選擇不寫入主線。
 - 本作的車會、車房與封路賽事均屬虛構。美術以香港為背景，屬戲劇創作。
 - 劇本與分鏡測試可在專案根目錄執行 `node tests/story-script.test.cjs` 及 `node tests/prologue.test.cjs`。
 

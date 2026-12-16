@@ -157,13 +157,15 @@ const NightStory=(()=>{
   [...new Set(shots.slice(0,j+1).flatMap(needs))].slice(0,7).forEach(s=>load(s,true))
  }
  const modeKey='np.reading.29';
- function mount(film,A,part,lines,watch,choices,outcome,audible=()=>false,won30=false){
+ function mount(film,A,part,lines,watch,choices,outcome,audible=()=>false,won30=false,introRequired=false){
   NightScript.revise(lines);
   const prologue=A===NightPrologue.reel;
   if(prologue){
    film.classList.add('prologue34');
-   film.querySelector('.reelNum').textContent='序章';
-   film.querySelector('[data-film=skip]').setAttribute('aria-label','略過序章');
+   film.querySelector('.reelNum').textContent='CH. 00　序章';
+   const skip=film.querySelector('[data-film=skip]');
+   if(introRequired)skip.remove();
+   else skip.setAttribute('aria-label','結束重溫序章');
   }
   let script=plan(A,part,lines,choices,outcome,won30);
   const history=new Map(),q=film.querySelector('#subtitle');
@@ -290,7 +292,17 @@ const NightStory=(()=>{
    film.classList.toggle('tape29',!!d.signal);
    film.dataset.frame=n;
    film.dataset.scene=String(s?.key||'');
-   if(prologue)film.classList.toggle('voice34',d.who==='阿翔・旁白');
+   if(prologue){
+    film.classList.toggle('voice34',d.who==='阿翔・旁白');
+    const next=film.querySelector('.filmFoot [data-film=next]');
+    if(next){
+     const last=n===lines.length-1;
+     next.classList.toggle('end35',last);
+     const label=last?(introRequired?'進入 01':'返回章節'):'下一鏡';
+     next.setAttribute('aria-label',label);
+     next.dataset.label=last?label:'';
+    }
+   }
    for(const k of history.keys())if(k>=j)history.delete(k);
    if(inScene){
     const notes=film.querySelector('#cineNote');

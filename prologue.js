@@ -62,5 +62,27 @@ const NightPrologue = (() => {
     '<tr><td>晨光</td><td>26</td><td>卓仔</td><td>03:14.926</td></tr></tbody></table></div>';
   return '';
  }
- return {reel,chapter,dressing};
+ // Read the existing validated checkpoint, so an R30–34 save never has to
+ // repeat the introduction. Season 1's seven race indices stay zero-based.
+ function entry(cleared,mark){
+  if(cleared>0 || mark && mark.part!=='prologue')
+   return {required:false,mode:'bonus',label:'重溫序章'};
+  if(mark)return {required:true,mode:'resume',label:'繼續序章',
+   counter:(mark.frame+1)+' / '+pre.length};
+  return {required:true,mode:'start',label:'開始序章'};
+ }
+ function strip(state,selected,last,chapters,clears,lock){
+  const slot=(id,title,number,locked,done)=>{
+   const on=selected===number;
+   const label=number===0?'00 序章　'+title:'0'+number+'　'+title;
+   return '<button type="button" data-a="'+id+'" class="'+(on?'on ':'')+(done?'done':'')+'"'+
+    (on?' aria-current="step"':'')+(locked?' disabled aria-disabled="true"':'')+
+    ' aria-label="'+label+(locked?'　尚未解鎖':done?'　已完成':'')+'">'+
+    '0'+number+(locked?lock:'')+'</button>';
+  };
+  return '<div class="chIdx chapters35" role="group" aria-label="第一季章節">'+
+   slot('introCard',reel.title,0,false,!state.required)+
+   chapters.map((ch,j)=>slot('ch'+j,ch.title,j+1,state.required||j>last,!!clears[j])).join('')+'</div>';
+ }
+ return {reel,chapter,dressing,entry,strip};
 })();

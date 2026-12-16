@@ -266,3 +266,22 @@
  .prologue34 .sheet34{width:78cqw}
  .prologue34 .sheet34 th,.prologue34 .sheet34 td{font-size:2.3rem}
 }
+
+/* 00 belongs in the chapter row but never consumes a race slot. */
+.storyVeil.introVeil35{
+ background:linear-gradient(90deg,#060a14ed 2%,#090d16c7 27%,#0c0f1b65 50%,transparent 76%),
+ linear-gradient(0deg,#040610f5,transparent 39%,transparent 74%,#060a14a8)
+}
+.introVeil35~.chS p{max-width:23em;line-height:1.55;text-wrap:balance}
+.tail35 .tiny{line-height:1.32;color:#ebebef;font-size:1.63rem;letter-spacing:.06em}
+.chIdx.chapters35{gap:.85rem}
+.chapters35 button{position:relative;width:5.5rem;height:5.68rem}
+.chapters35 button:disabled{opacity:1;cursor:default;color:#b7bbc7;border-color:#bdc3d044;
+ background:linear-gradient(135deg,#191f2be6,#0d1420c2);font-size:2.02rem;padding-right:1.05rem}
+.chapters35 button:disabled svg{position:absolute;width:1.28rem;right:.38rem;top:.53rem;color:#bcc5d2}
+.chapters35 button:first-child{margin-right:.77rem}
+.chapters35 button:first-child:after{content:'';position:absolute;right:-.93rem;top:9%;height:82%;width:1px;background:#ebe8db6b}
+.chapters35 button.done:not(.on){color:#ffe4b0;border-bottom-color:#ffc170}
+.chapters35 button:focus-visible{outline:.3rem solid #faf3d5;outline-offset:.22rem}
+.prologue34 #transport .filmFoot button.end35{flex:0 0 auto;width:auto;min-width:12rem;gap:.65rem;white-space:nowrap;color:#ffdb9c}
+.prologue34 .filmFoot button.end35:before{content:attr(data-label);font-size:1.65rem;letter-spacing:.05em;font-weight:750}
