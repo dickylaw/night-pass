@@ -157,3 +157,47 @@
 }
 #bonds45 .duoAdvance45:focus-visible{outline:none}
 .duoAdvance45:focus-visible+.duoDialogue45 span{outline:1px solid #f6d59d77;outline-offset:.37rem}
+
+/* R46 · persistent entry points for the collection. */
+#game .bondHome46{position:relative;isolation:isolate;display:flex;align-items:center;gap:.9rem;padding:0 1.35rem 0 .28rem;overflow:hidden;height:6.55rem;border:1px solid #ffe5ab;box-shadow:0 .52rem 2rem #0209147a,inset .1rem 0 #fff5c7;border-radius:.6rem;background:linear-gradient(109deg,#1f2733 0%,#131922 36%,#3a2b21 100%);color:#ffe0a2}
+#game .bondHome46 span{position:relative;display:block;height:100%;width:7.85rem;background:radial-gradient(ellipse,#ffcc89b5,transparent 72%)}
+#game .bondHome46 img{position:absolute;object-fit:contain;height:120%;min-width:86%;bottom:-24%;left:-1rem}
+#game .bondHome46 img+img{left:1.62rem;height:117%;bottom:-22%}
+#game .bondHome46 b{text-align:left;font-size:2.02rem;font-weight:850;letter-spacing:.08em;line-height:1.27;white-space:nowrap}
+#game .bondHome46 small{display:block;letter-spacing:0;color:#f0eddf;font-size:1.33rem;font-weight:540;font-variant-numeric:tabular-nums}
+#game .bondHome46 i{font-size:2.45rem;line-height:1;font-style:normal;font-weight:400}
+#game .kinEntry45.chapter46{padding:0 1.25rem;font-size:1.77rem;height:4.75rem}
+#game .kinEntry45.finish46,#game button.kinCue45.for45-race{position:absolute;inset:auto auto 1.55% 5%;cursor:pointer;pointer-events:auto;animation:none}
+#game button.kinCue45.for45-race{border:1px solid #ecbe798f;max-width:49%;padding:.43rem 1.12rem .43rem .82rem;gap:1rem;white-space:nowrap}
+#game button.kinCue45.for45-race section{text-align:left;font-weight:500}
+#game button.kinCue45.for45-race>b{font-size:1.48rem;color:#ffe0a2;border-left:1px solid #fff4;padding:.6rem 0 .6rem 1.1rem}
+#game button.kinCue45.for45-race strong{font-size:1.57rem}
+#game button.kinCue45.for45-race small{font-size:1.41rem}
+#game button.kinCue45.for45-race p{font-size:1.51rem}
+#game .kinEntry45.finish46{height:5.4rem}
+.kinHead45 button[data-shelf]{color:#ffdd98;border-color:#f7c07991;background:#543a2180;padding:0 1.65rem}
+.filters46{display:flex;gap:.7rem}
+.filters46 button{height:4.62rem}
+.filters46 [aria-pressed=true]{color:#1c1b1a;background:#f4d397}
+.filters46 :disabled{opacity:.54;cursor:default}
+.pins46{position:absolute;inset:17% 4% 17%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.24rem}
+.pic46{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(123deg,#213649,#131a28);border-radius:.45rem;border:1px solid #9ab9d870}
+.pic46 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-1}
+.pic46 b{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;text-shadow:0 1px .4rem #000;padding:4rem 1.2rem 1rem;gap:.8rem;background:linear-gradient(transparent,#060c15f7);color:#ffdd9d;font-size:1.78rem}
+.pic46 b span{color:#fff;font-weight:550;font-size:1.62rem}
+.pic46 small{position:absolute;top:.76rem;left:.85rem;border-radius:.34rem;color:#ffe8be;background:#0c1624c9;min-width:3.1rem;border:1px solid #f7cd828c;font-size:1.5rem;padding:.23rem .45rem}
+.pins46 aside{grid-area:1 / 3 / 3 / 5;align-self:center;padding:0 6%;font-size:1.95rem;color:#f3f6f8;line-height:1.7}
+.pins46 aside b{display:block;font-size:2.45rem;color:#ffda96;margin-bottom:1rem}
+.pins46>.pic46:has(+aside){grid-area:1 / 1 / 3 / 3}
+.pins46>.pic46:has(+aside) img{object-fit:contain}
+.pages46{position:absolute;inset:auto 4% 3.3%;height:10.2%;display:flex;align-items:center;gap:1.62rem;font-variant-numeric:tabular-nums}
+.pages46 span{margin-right:auto;color:#f5d79e;font-size:1.75rem}
+.pages46 button{width:6.4rem;height:100%;max-height:6rem;border:1px solid #b6c2cd80;border-radius:.4rem;background:#1222349c}
+.pages46 button:disabled{opacity:.45}
+.pages46 [data-turn="1"] svg{transform:rotate(180deg)}
+@media(max-aspect-ratio:3/2) and (orientation:landscape),(max-aspect-ratio:1/1) and (min-aspect-ratio:2/3){
+ #game .homeTop{gap:.85rem}
+ #game .homeTop .bondHome46{gap:.52rem;height:6.35rem;padding-right:.79rem}
+ .pic46 b{display:block;text-align:left}
+ .pic46 b span{display:block}
+}

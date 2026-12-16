@@ -134,6 +134,9 @@ const NightStory=(()=>{
    if(choice.bet===1&&cue==='11a4')step='X5T10';
    if(choice.bet===1&&cue==='11a5')step='X11T1';
    if(choice.rain===1&&cue==='13b5')step='X4T2';
+   if(d.trust46&&cue==='16a2')step=d.trust46>=3&&choice.rain===1?'X4T4~T6':'X0T11~X6';
+   if(d.trust46&&cue==='16a3')step='X6T0~T6';
+   if(d.trust46&&cue==='16a4')step='X5T6~T1';
    if(choice.meal===1&&cue==='16a6')step='X5T3';
    if(outcome===1&&cue==='16b0')step='X4T1';
    if(outcome===1&&cue==='16b1')step='X4T6';

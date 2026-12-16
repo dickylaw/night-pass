@@ -1,6 +1,16 @@
-# 港山夜行　｜　NIGHT PASS　·　R45
+# 港山夜行　｜　NIGHT PASS　·　R46
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=45.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=45.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=45.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=45.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=45.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=45.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=45.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=46.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=46.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=46.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=46.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=46.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=46.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=46.0&hub=dyno)
+
+## R46　同行默契
+
+[直接打開人物羈絆](https://dickylaw.github.io/night-pass/?v=46.0&hub=bonds)　·　[石澳道土地灣](https://dickylaw.github.io/night-pass/?v=46.0&drive=shek&ride=5&tour=1&view=bonnet&at=3930)　·　[清水灣道大坳門](https://dickylaw.github.io/night-pass/?v=46.0&drive=clear&ride=5&tour=1&view=bonnet&at=4304)
+
+- **人物羈絆**　首頁右上方「存檔」左邊，找阿翔和阿婷的雙人頭像。三季選章頁都能進入，故事賽後點羈絆提示可直接查看該角色。退出時保留原本選章或賽果，方便繼續故事。
+- **相片圖鑑**　在人物羈絆右上角進入，跨季翻看已收藏的相片，亦可只看第四階珍藏。首次遊玩只有阿翔的第一張相，從 00 開始逐步遇見車友。用原來的瀏覽器開啟遊戲即可讀取本機進度。
+- **第 07 章《留盞燈》**　阿婷羈絆達 Ⅱ 階，可在「出發前」選擇「直路帶風」，Ⅲ 階會按車速和彎位提示急彎。預設關閉，開啟後按實際跟車情況計算尾流時間。兩架車的完賽時間仍按原規則相加。賽前對話回應石澳的選擇，賽後阿健的留言會因配合和勝負而變化。舊賽果沒有尾流紀錄時保留原留言。
+- **路邊地標**　石澳道加入龍脊入口、站亭、路線牌及地圖。大坳門補上士多轉角招牌、櫥窗及巴士站。兩種畫面模式均保留原有路線。建築按遊戲比例重構，位置和距離有取捨。
+- **街景參考**　[漁護署龍脊照片](https://www.hiking.gov.hk/console/public/uploads/trail/watermark/65a7759c20ab3.jpg)、[港島環島徑照片](https://www.roundislandtrail.gov.hk/images/routes/route-28/5dc159b264a39.jpg)、[大坳門士多照片](https://static.hkhl.hk/prod/image/2023/1/f7afaaf7295848b0a64e8b83297b397f.jpg?x-oss-process=image%2Fresize%2Ch_2160%2Cm_lfit)、[九巴路線資料](https://www.kmb.hk/storage/files/91A%20Leaflet.pdf#page=2)。相片只供參考。
 
 ## R45　同行者
 

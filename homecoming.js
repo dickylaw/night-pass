@@ -61,7 +61,7 @@ const NightHomecoming=(()=>{
    }
   }
  }
- function chapter(ch,index,team,choices={}){
+ function chapter(ch,index,team,choices={},trust46=0){
   if(index===0){
    const post=ch.post.slice();
    post[0]={...post[0],shot43:'meeting43',sec:2.65,stamp:'荃灣山腳　／　停車場'};
@@ -78,6 +78,22 @@ const NightHomecoming=(()=>{
    return {...ch,pre}
   }
   if(index===6){
+   // Keep the original indices, including the player's meal choice at frame 5.
+   if(trust46>=2&&ch.pre?.length>=7){
+    const pre=ch.pre.slice(),notes=trust46>=3;
+    const lines=notes?[
+     choices.rain===1?'嗰晚喺石澳，你話有啲嘢唔敢開口。今日呢？':'阿翔，平時練車你成日嫌我嘈。今日要唔要我收聲呀？',
+     '唔好收聲呀。尤其係嗰隻急右，你早少少提我，好冇？',
+     '好呀。咁你都應承我，過咗線要等埋我。'
+    ]:[
+     '阿翔，如果出彎我行先，你就跟住我，等我幫你擋風。',
+     '咁如果係我行先呢？',
+     '咪輪到你幫我囉。嗱，過咗線都要等埋我㗎。'
+    ];
+    if(notes&&choices.rain===1)lines[1]='今日敢喇。嗰隻急右，你早少少提我，好冇？';
+    lines.forEach((words,i)=>{pre[i+2]={...pre[i+2],words,trust46}});
+    ch={...ch,pre}
+   }
    const validTeam=team&&[team.xiang,team.ting,team.goal].every(Number.isFinite);
    const pick=choices.promise34,chosen=pick===0||pick===1;
    if(!validTeam&&!chosen)return ch;
@@ -85,6 +101,10 @@ const NightHomecoming=(()=>{
    // Resolve the team result on arrival. The physical keepsake follows
    // Uncle Tak's lines, without renumbering any chapter checkpoints.
    if(validTeam)post[chosen?3:7]={image:12,who:'阿健・語音留言',fx:'phone',words:
+    Number.isFinite(team.draft46)&&team.draft46>=1?
+     (gap<0?'阿翔，恭喜晒！睇返段片，你哋兩架一前一後咁出彎，難怪我哋追唔返。':
+      gap===0?'阿翔，打和呀！你哋兩架黐得咁實，仲以為今次輸梗添。':
+      '阿翔，今次我哋贏。見你哋兩架黐得咁實，我頭先都捏咗把汗呀。'):
     gap<0?'阿翔，恭喜晒。張成績表我影低咗喇，下次到我哋追你。':
     gap===0?'阿翔，兩隊嘅時間一毫秒都唔差！你話係咪要再跑過？':
     '阿翔，今次我哋贏。下次都係你同阿婷呀，唔准拆夥㗎。'};

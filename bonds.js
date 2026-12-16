@@ -5,7 +5,11 @@ const BondRoom45 = (() => {
  const link='<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="8" cy="13" r="6"/><circle cx="24" cy="13" r="6"/><path d="M8 13h16"/></svg>';
  const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M12 14v4"/></svg>';
  const left='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>';
- const entry=()=>'<button data-a="bonds" class="kinEntry45">'+link+'人物羈絆</button>';
+ function entry(where='',list=[]){
+  if(where!=='home')return '<button data-a="bonds" class="kinEntry45 '+where+'46">'+link+'人物羈絆</button>';
+  const album=list.flatMap(p=>p.art);
+  return '<button data-a="bonds" class="bondHome46" aria-label="人物羈絆，查看角色及相簿"><span><img src="./assets/xiang0.webp" alt=""><img src="./assets/ting0.webp" alt=""></span><b>人物羈絆<small>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'</small></b><i>›</i></button>'
+ }
  const face=p=>p.met?'<img alt="" draggable="false" class="face45 '+p.id+'" src="'+p.portrait+'">':lock;
  const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
  const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
@@ -14,15 +18,18 @@ const BondRoom45 = (() => {
  const main=()=>people.find(p=>p.id==='xiang');
  const roster=()=>people.filter(p=>p.season===page&&p.id!=='xiang');
  const openCount=p=>p.art.filter(a=>a.open).length;
- function open(el,list,unlocked,exit,fx){
+ function open(el,list,unlocked,exit,fx,start=1,person=""){
   root=el;people=list;gates=unlocked;leave=exit;click=fx;
   root.addEventListener('click',action);
   root.addEventListener('keydown',arrows);
-  select(1)
+  collection=null;focus46=null;hidden=false;
+  const actor=list.find(p=>p.id===person&&p.met&&gates[p.season-1]);
+  if(actor){page=actor.season;chosen=actor;draw()}
+  else select(gates[start-1]?start:1)
  }
  function select(n){
   if(!gates[n-1])return;
-  page=n;chosen=roster().find(p=>p.met)||main();draw()
+  page=n;chosen=roster().find(p=>p.met)||(n===1?main():roster()[0]);draw()
  }
  function node(p,x,y){
   const center=p.id==='xiang',is=p===chosen;
@@ -116,10 +123,43 @@ const BondRoom45 = (() => {
     '<div class="kinCopy45">'+(p.met?'<p>'+p.bio+'</p><q>'+p.quote+'</q>':'<h3>尚未結識</h3><p>'+p.next+'</p>')+'</div>'+
     '<div class="kinPhotos45"><header>相簿　<span>'+openCount(p)+' / '+p.art.length+'</span><small>'+(p.met?(p.level===4?'已收齊':'下一階　'+p.target+' 點'):'結識後開放')+'</small></header><div>'+cards+'</div></div></article>'
  }
+ // One collection, independent of which relationship is selected.
+ // All three seasons share the same gated entries as the portraits.
+ let collection=null,shelfPage=0,filter46='all',focus46=null;
+ function allPhotos(){
+  return people.flatMap(p=>p.art.map((a,i)=>({a,p,i}))).filter(row=>row.a.open)
+ }
+ function shelf(list,at=0){
+  const unlocked=allPhotos();
+  if(!list){
+   filter46='all';focus46=chosen;
+   list=unlocked
+  }
+  if(!list.length)return;
+  collection=list;
+  const pages=Math.ceil(list.length/8);
+  shelfPage=(at+pages)%pages;
+  const floor=shelfPage*8,privateCount=unlocked.filter(q=>q.a.level===4).length;
+  mode='shelf';
+  const button=(kind,title)=>'<button data-group="'+kind+'" aria-pressed="'+(kind===filter46)+'"'+(kind==='IV'&&!privateCount?' disabled':'')+'>'+title+'</button>';
+  const cards=list.slice(floor,floor+8).map(({p,a},j)=>
+    '<button class="pic46" data-pic="'+(floor+j)+'"><img alt="" draggable="false" src="'+a.src+'"><small>'+stages[a.level]+'</small><b>'+p.name+'　<span>'+a.title+'</span></b></button>').join('');
+  const hint=privateCount?'點相片放大　·　左右翻閱':'羈絆到 Ⅳ 階可收藏珍藏相片';
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'羈絆</button><h1>相片圖鑑</h1><span>'+unlocked.length+' / '+people.reduce((n,p)=>n+p.art.length,0)+'</span>'+
+   '<nav class="filters46">'+button('all','已收藏')+button('IV','珍藏　'+privateCount)+'</nav></header>'+
+   '<section class="pins46">'+cards+(unlocked.length===1&&list[0].p.id==='xiang'?'<aside><b>第一張相，係阿翔。</b><p>從第一季 00《兩格空白》開始，跟阿婷重返三年前的飛鵝山。遇見新車友，相簿就會多一張相。</p></aside>':'')+'</section>'+
+   '<footer class="pages46"><span>'+hint+'</span><button data-turn="-1" aria-label="上一頁" '+(pages<2?'disabled':'')+'>'+left+'</button><b>'+(shelfPage+1)+' / '+pages+'</b><button data-turn="1" aria-label="下一頁" '+(pages<2?'disabled':'')+'>'+left+'</button></footer>'
+ }
+ function showPic(n){
+  const item=collection[n];
+  if(!item)return;
+  chosen=item.p;hidden=false;photo(item.i)
+ }
+ const currentPic=()=>collection?.findIndex(q=>q.p===chosen&&q.i===index)??-1;
  function draw(){
   mode='map';
   const album=people.flatMap(p=>p.art);
-  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span><span>圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'</span></header>'+map()+profile()
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span><button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
  function trail(){
   const p=chosen;
@@ -128,38 +168,49 @@ const BondRoom45 = (() => {
   root.querySelector('.bondDetail45').innerHTML='<div class="kinTrail45"><header><button data-return>'+left+p.name+'</button><b>羈絆足跡</b></header>'+
    '<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
    '<p>'+(p.next?'下一步　'+p.next:'相簿已集齊　・　'+p.rank)+'</p><ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
-   '</ol><small>同一件事只計一次，羈絆上限 100。</small></div>'
+   '</ol><small>'+(p.id==='ting'?'第 07 章起步前　Ⅱ 直路帶風　Ⅲ 加入報彎':'同一件事只計一次，羈絆上限 100。')+'</small></div>'
  }
  function photo(n){
   const a=chosen.art[n];
   if(!a?.open)return;
   index=n;mode='art';
+  const count=collection?.length||openCount(chosen);
+  const active=collection?currentPic():chosen.art.slice(0,n+1).filter(a=>a.open).length-1;
   root.querySelector('.kinView45')?.remove();
   root.insertAdjacentHTML('beforeend','<section class="kinView45" role="dialog" aria-label="'+a.title+'"><button data-hide aria-label="切換相片說明"><img src="'+a.src+'" alt="'+a.title+'"></button><div class="kinCaption45"><h2>'+a.title+'</h2><p>'+chosen.name+'　「'+a.caption+'」</p></div><button data-return>'+left+'相簿</button>'+
-   (openCount(chosen)>1?'<button data-step="-1" aria-label="上一張">'+left+'</button><button data-step="1" aria-label="下一張">'+left+'</button>':'')+
-   '<span>'+(index+1)+' / '+openCount(chosen)+'</span></section>');
+   (count>1?'<button data-step="-1" aria-label="上一張">'+left+'</button><button data-step="1" aria-label="下一張">'+left+'</button>':'')+
+   '<span>'+(active+1)+' / '+count+'</span></section>');
   for(const el of root.children)el.inert=!el.classList.contains('kinView45');
   root.querySelector('.kinView45').classList.toggle('uncaptioned',hidden);
   root.querySelector('.kinView45 [data-hide]').focus({preventScroll:true})
  }
  function step(d){
+  if(collection)return showPic((currentPic()+d+collection.length)%collection.length);
   const indices=chosen.art.map((a,i)=>a.open?i:-1).filter(i=>i>=0);
   if(indices.length>1)photo(indices[(indices.indexOf(index)+d+indices.length)%indices.length])
  }
  function arrows(e){
+  if(mode==='shelf'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shelf(collection,shelfPage+(e.key==='ArrowLeft'?-1:1));return}
   if(mode==='duet'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();perform(Math.max(0,index+(e.key==='ArrowRight'?1:-1)));return}
   if(mode!=='art'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
  }
  function back(){
-  if(mode==='duet'){
+  if(mode==='shelf'){
+   chosen=focus46;collection=focus46=null;draw();
+   root.querySelector('[data-shelf]').focus({preventScroll:true})
+  }else if(mode==='duet'){
    root.querySelector('.kinDuet45')?.remove();
    for(const el of root.children)el.inert=false;
    mode='map';root.querySelector('[data-duet]').focus({preventScroll:true})
   }else if(mode==='art'){
    root.querySelector('.kinView45')?.remove();
    for(const el of root.children)el.inert=false;
-   mode='map';root.querySelector('[data-art="'+index+'"]')?.focus({preventScroll:true})
+   if(collection){
+    const pos=currentPic();
+    shelf(collection,Math.floor(pos/8));
+    root.querySelector('[data-pic="'+pos+'"]')?.focus({preventScroll:true})
+   }else{mode='map';root.querySelector('[data-art="'+index+'"]')?.focus({preventScroll:true})}
   }else if(mode==='trail')draw();else{root=null;leave()}
  }
  function action(e){
@@ -167,6 +218,10 @@ const BondRoom45 = (() => {
   click();
   const d=btn.dataset;
   if('return' in d)back();
+  else if('shelf' in d)shelf(null);
+  else if('pic' in d)showPic(+d.pic);
+  else if('turn' in d)shelf(collection,shelfPage+Number(d.turn));
+  else if('group' in d){filter46=d.group;shelf(allPhotos().filter(q=>filter46==='all'||q.a.level===4))}
   else if(d.chapter)select(+d.chapter);
   else if(d.person){chosen=people.find(p=>p.id===d.person);draw()}
   else if('duet' in d)perform();
@@ -177,7 +232,7 @@ const BondRoom45 = (() => {
   else if('step' in d)step(+d.step);
   else if('hide' in d){hidden=!hidden;root.querySelector('.kinView45').classList.toggle('uncaptioned',hidden)}
  }
- // No input interception, no timers on the film. The card belongs to its
+ // Only the race results card is interactive. The film notice belongs to its
  // current scene, so skipping or leaving immediately disposes of the cue.
  function cue(changes,kind){
   const app=document.getElementById('app');
@@ -185,14 +240,20 @@ const BondRoom45 = (() => {
   const first=changes.find(c=>c.id!=='xiang')||changes[0];
   const rest=changes.filter(c=>c!==first&&c.id!=='xiang');
   const level=first.level>first.from;
-  const flash=document.createElement('aside');
+  const race=kind==='race';
+  const flash=document.createElement(race?'button':'aside');
   flash.className='kinCue45 for45-'+kind+(level?' up45':'');flash.setAttribute('role','status');
   flash.innerHTML='<div>'+face(first)+'</div><section><strong>'+first.name+' <i>+'+first.delta+'</i>　'+
    (level?(first.from?stages[first.from]+' → ':'')+stages[first.level]+' '+first.rank:'羈絆 '+first.points)+
    (level&&first.level===2&&first.id!=='xiang'?'　<span>新片段</span>':first.newArt.length?'　<span>新相片</span>':'')+'</strong><p>'+first.reason+'</p>'+
    (rest.length?'<small>'+rest.map(p=>p.name+' +'+p.delta).join('　')+'</small>':'')+'</section>';
   app.querySelector('.kinCue45')?.remove();
-  app.appendChild(flash);setTimeout(()=>flash.remove(),3950)
+  if(race){
+   flash.dataset.a='bonds';flash.dataset.person46=first.id;
+   flash.removeAttribute('role');flash.insertAdjacentHTML('beforeend','<b>羈絆　›</b>')
+  }
+  app.appendChild(flash);
+  if(!race)setTimeout(()=>flash.remove(),3950)
  }
  return {open,entry,back,cue}
 })();
