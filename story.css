@@ -168,7 +168,10 @@
  .actor29{left:29%}.actor29.right29{left:71%}
  .narrative29.words29 #subtitle{left:9%;right:9%}
 }
-@media(prefers-reduced-motion:reduce){.narrative29 *{animation-duration:0s!important}}
+@media(prefers-reduced-motion:reduce){
+ .narrative29 *{animation-duration:0s!important}
+ .narrative29 .answers .answer{animation:none!important}
+}
 
 .narrative29 #stock{isolation:isolate}
 .stage29.single29 .plate29{background-position:center 55%;filter:blur(.43rem) brightness(.84)}
@@ -191,3 +194,75 @@
 #log29 [data-film=say30]{background:#193238;color:#c8ebef;font-size:1.96rem;margin-left:auto;margin-right:2rem;border:1px solid #92bac369}
 #log29 [data-film=say30][aria-pressed=true]{background:#86e6d0;color:#0f2633}
 #log29 [hidden]{display:none}
+
+/* Prologue: frame the shop sign, car numbers and actors inside the rotated
+   game viewport. Movement belongs to the shot and stops with the player. */
+.prologue34 {--paper:#f4e9cf;--type:#2b312f}
+.prologue34 .still29 {background:#080b0e}
+.prologue34 .still29 .plate29 {animation:dolly34 9s ease-out both}
+.prologue34 .still29[data-shot=street] .plate29 {background-position:72% 48%;transform-origin:75% 52%}
+.prologue34 .still29[data-shot=print] .plate29 {background-position:51% 34%;animation:wide34 7s ease-out both}
+.prologue34 .still29[data-shot=grid] .plate29 {background-position:54% 52%;animation:wide34 9s ease-out both}
+.prologue34 .still29[data-shot=ring] .plate29 {animation:none;filter:brightness(.68)}
+.prologue34 .still29[data-shot=silence] .plate29 {animation:fade34 1.6s ease-in both}
+.prologue34 .still29[data-shot=closed] .plate29 {animation:wide34 8s ease-out both}
+.prologue34.paused * {animation-play-state:paused!important}
+@keyframes dolly34{from{transform:scale(1)}to{transform:scale(1.064)}}
+@keyframes wide34{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes fade34{0%,43%{opacity:1}to{opacity:.04}}
+@keyframes settle34{from{opacity:.25;transform:translate(-50%,-40%) rotate(-6deg)}}
+@keyframes intro34{from{opacity:0;transform:translateX(-1.6rem)}}
+.prologue34 .place34 {position:absolute;top:30%;left:7%;color:#fff9ee;letter-spacing:.24em;
+ text-shadow:0 .15rem .65rem #080e15,0 .25rem 2rem #080e15;
+ animation:intro34 .68s ease-out both}
+.place34 small,.place34 b{display:block}
+.place34 small{font-size:2rem;letter-spacing:.38em;font-weight:700;color:#ffd898}
+.place34 small:before{content:'';display:inline-block;height:.22rem;width:3.4rem;background:currentColor;vertical-align:middle;margin-right:1.2rem}
+.place34 b{font-size:4rem;letter-spacing:.16em;margin-top:.5rem;font-weight:780}
+.prologue34 [data-shot=grid] .place34{left:auto;right:6.25%;top:16%;text-align:right}
+.prologue34 [data-shot=grid] .place34 b{font-size:2.6rem;letter-spacing:.08em}
+.prologue34.voice34 .filmShade{background:linear-gradient(180deg,#060b16ab,transparent 20%,transparent 55%,#01050b33 68%,#060911e8 92%,#060911)}
+.prologue34.voice34.words29 #subtitle{
+ color:#fffaf0;min-height:0;padding:1rem 1.5rem 1rem 0;bottom:10.4%;left:7%;right:7%;
+ background:none;box-shadow:none;border:none;text-align:center;
+ text-shadow:0 .16rem .28rem #03060b,0 0 1.1rem #000,0 0 2.5rem #020303}
+.prologue34.voice34.words29 #subtitle strong {font-size:2.43rem;line-height:1.44;letter-spacing:.04em;text-wrap:balance}
+.prologue34.voice34.words29 #subtitle .persona,.prologue34.voice34.words29 #subtitle:after{display:none}
+.prologue34.voice34.words29 #subtitle:before{right:-.6rem;bottom:2.2rem;border-color:var(--warm)}
+.prologue34 [data-shot=envelope] .plate29,.prologue34 [data-shot=result] .plate29{animation:none;filter:brightness(.55) blur(.22rem)}
+.packet34,.sheet34{
+ position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-2deg);
+ width:min(66cqw,88cqh);padding:2.1rem 3rem;
+ color:var(--type);background:linear-gradient(91deg,#c5a77424,transparent 48%,#6d533523 49.9%,#fff9 50%,transparent 51%,#b0996f27),
+ repeating-linear-gradient(0deg,#9e7c4d0a 0 1px,transparent 1px 3px),var(--paper);
+ box-shadow:0 1.4rem 4rem #070204aa,inset 1rem 0 4rem #b0925e44;
+ animation:settle34 .4s ease-out both}
+.packet34{width:min(59cqw,75cqh);padding:4rem 3.6rem 3.6rem;transform:translate(-50%,-50%) rotate(3deg);
+ background:linear-gradient(#72513018,transparent 70%),#d7b784;letter-spacing:.25em}
+.packet34:after{content:'';position:absolute;inset:1rem;border:1px solid #7b452586}
+.packet34 b{display:block;font-size:3.45rem;margin:.6rem 0 1rem}
+.packet34 small{font-size:1.65rem;letter-spacing:.12em}
+.packet34 span{font-size:1.95rem;letter-spacing:.34em;color:#733620;font-weight:750}
+.sheet34>div{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:.9rem;gap:1rem}
+.sheet34>div b{font-size:2.61rem;letter-spacing:.07em}
+.sheet34>div small{font-size:1.47rem;font-weight:700;letter-spacing:.03em}
+.sheet34 table{width:100%;border-collapse:collapse;text-align:center;border-block:.2rem solid #343332}
+.sheet34 th,.sheet34 td{font-size:1.96rem;line-height:1.35;padding:.55rem .25rem;border:.1rem solid #30281969}
+.sheet34 th{font-size:1.57rem;letter-spacing:.1em;background:#43372114}
+.sheet34 td:last-child{width:36%;font-family:monospace;font-weight:700}
+.sheet34 tr:nth-child(2),.sheet34 tr:nth-child(3){background:#edb13c38;font-weight:750}
+.sheet34 td[aria-label]{border-inline:.18rem solid #a6432f}
+.sheet34 tr:nth-child(2) td[aria-label]{border-top:.18rem solid #a6432f}
+.sheet34 tr:nth-child(3) td[aria-label]{border-bottom:.18rem solid #a6432f}
+.prologue34 .objectCue{transform:translate(-50%,-50%);animation:none}
+@container(max-aspect-ratio:1.65){
+ .prologue34 .still29:is([data-shot=print],[data-shot=grid]) .plate29{
+   inset:0;background-size:100% auto;background-repeat:no-repeat;background-position:center 40%;animation:none}
+ .prologue34 [data-shot=grid] .place34{top:14%;right:5%}
+ .prologue34 [data-shot=grid] .place34 b{font-size:2.25rem}
+ .prologue34 .place34{left:5%;top:22%}
+ .prologue34 .place34 b{font-size:3.15rem}
+ .prologue34.voice34.words29 #subtitle strong{font-size:2.75rem}
+ .prologue34 .sheet34{width:78cqw}
+ .prologue34 .sheet34 th,.prologue34 .sheet34 td{font-size:2.3rem}
+}

@@ -84,7 +84,7 @@ const NightStory=(()=>{
  39:['','s3 X6D0 X0D1 X5T1 !s8 !s8 X3T0 !s10 - s1:X5D1 X6D0 X1D1 !s11']
  };
  const gallery=[['s0','p4','p6','i4','p1','i3','s3'],['s4','p0','p1','s7','s6','p4','p2'],['s15','p4','s12','s1','s13','s14','s7']];
- const art=k=>k?'./assets/'+({s:'set',p:'pass',i:'ins',f:'frame'}[k[0]]||'')+k.slice(1)+'.webp':'';
+ const art=k=>k?'./assets/'+({s:'set',p:'pass',i:'ins',f:'frame',g:'prologue34-'}[k[0]]||'')+k.slice(1)+'.webp':'';
  const endings=[[],['i5','i6','s5'],['s9','s10','s11']];
  function cover(season,number,ending=-1){
   return art(ending>=0?endings[season-1][ending]:gallery[season-1][number]||'s0')
@@ -95,10 +95,10 @@ const NightStory=(()=>{
  const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21b5 22a2 23a7 23b4 24a1 24b4 25a3 26a4 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31b4 32a4 33b6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
  const isRadio=d=>!d.signal&&d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
  function plan(A,part,lines,choice={},outcome=0,won30=false){
-  const key=index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
+  const key=A===NightPrologue.reel?9:index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
   let room=raw.shift()||'s0';
   return lines.map((d,j)=>{
-   let step=raw[j]||'-';
+   let step=key===9?d.cue:raw[j]||'-';
    // Story inserts are tied to a particular line, choice and race result.
    if(part==='post'&&key===11&&j===2&&outcome===0&&choice.bet!==1)step='!i13';
    if(part==='post'&&key===16&&j===2&&outcome!==1&&d.words?.duo30===2&&
@@ -134,7 +134,7 @@ const NightStory=(()=>{
    const [both,after]=step.split('~');
    let poses=both.match(/[A-Z]\d+/g);
    const [left,right]=poses;
-   return {key,plate:art(place),place,other:art(alt),left,right,after,radio:isRadio(d),phone:!!alt,single:singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
+   return {key,plate:art(place),place,other:art(alt),left,right,after,radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
   });
  }
 
@@ -159,6 +159,12 @@ const NightStory=(()=>{
  const modeKey='np.reading.29';
  function mount(film,A,part,lines,watch,choices,outcome,audible=()=>false,won30=false){
   NightScript.revise(lines);
+  const prologue=A===NightPrologue.reel;
+  if(prologue){
+   film.classList.add('prologue34');
+   film.querySelector('.reelNum').textContent='序章';
+   film.querySelector('[data-film=skip]').setAttribute('aria-label','略過序章');
+  }
   let script=plan(A,part,lines,choices,outcome,won30);
   const history=new Map(),q=film.querySelector('#subtitle');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -228,6 +234,7 @@ const NightStory=(()=>{
    const s=script[n];
    if(!s)return '';
    if(s.insert){
+    if(prologue)return '<div class="still29" data-shot="'+d.style+'">'+plate(s)+NightPrologue.dressing(d)+'</div>';
     if(d.s2Card?.includes('class="print27"'))return '<div class="still29 table29">'+plate({plate:art(s.key<37?'p7':'s15')})+'</div>';
     if(s.still==='s9'||s.still==='s10'||s.still==='s11')return '<div class="still29 full29">'+plate(s)+'<img src="'+s.plate+'" alt="德記畢業相"></div>';
     return '<div class="still29" data-shot="'+s.still+'">'+plate(s)+'</div>'
@@ -283,6 +290,7 @@ const NightStory=(()=>{
    film.classList.toggle('tape29',!!d.signal);
    film.dataset.frame=n;
    film.dataset.scene=String(s?.key||'');
+   if(prologue)film.classList.toggle('voice34',d.who==='阿翔・旁白');
    for(const k of history.keys())if(k>=j)history.delete(k);
    if(inScene){
     const notes=film.querySelector('#cineNote');

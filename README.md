@@ -1,6 +1,37 @@
-# 港山夜行　｜　NIGHT PASS　·　R33
+# 港山夜行　｜　NIGHT PASS　·　R34
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=33.0)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=33.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=33.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=33.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=33.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=34.0)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=34.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=34.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=34.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=34.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=34.0&hub=dyno)
+
+## R34　序章《兩格空白》
+
+「細個填手冊，屋企電話嗰欄，我填咗德記個號碼。」
+
+三年前，荃灣。阿翔和阿婷準備代表德記參加飛鵝山的雙人計時賽。兩架車都驗好，兩人連比賽後去哪裏也約好。到了公布賽果那一刻，成績表上卻有兩格空白。
+
+- 首次開始第一季，會先播放這段 23 鏡的互動序章。選擇會在第一章和第七章的賽後對話中再出現，賽果與解鎖條件不變。
+- 可在序章逐句續玩、回看或略過。已有第一季進度可按「重溫序章」獨立播放，重溫期間的選擇不寫入主線。
+- 本作的車會、車房與封路賽事均屬虛構。美術以香港為背景，屬戲劇創作。
+- 劇本與分鏡測試可在專案根目錄執行 `node tests/story-script.test.cjs` 及 `node tests/prologue.test.cjs`。
+
+<a id="art34"></a>
+<details>
+<summary>序章原創鏡頭與製作提示</summary>
+
+三張靜態劇照以 ImageGen 製作並轉為 WebP。遊戲以獨立圖層呈現角色、字幕、選項及成績表。
+
+**[荃灣的黃昏](assets/prologue34-0.webp)**　文字生成
+
+Photoreal wide cinematic 2.15:1 HK film still for a fictional racing drama's prologue. A wistful working-class Hong Kong street at dusk, Tsuen Wan old industrial neighbourhood. Street-level wide shot along narrow road: on the RIGHT a worn, open, one-bay corner auto workshop with a prominent short amber backlit yellowed cream sign with exactly these four deep red traditional Chinese characters '德記車房' in a single horizontal row reading left to right. Sign must be accurate, in the middle-right of the image, not near top. Inside a RED 1990s curvy Japanese sports coupe (rear wing, four round tail lights, yellow rear plate) is being repaired, angle from rear. Warm tungsten pool of light, car lift and tools. Worn concrete and metal shutter, old projecting air conditioners and external conduits above. LEFT looking down the street: one classic Hong Kong red taxi in the middle distance, silhouette of dense high-rise housing, a forested mountain ridge, apricot twilight sky, dark foreground. Locals as small silhouettes. Night-blue shade, light on the shop, reflections on slightly wet asphalt. Quiet lifelike moment on 35mm anamorphic film, lush, subtle film grain. Frame for 2.15:1 wide, no bars or titles, no other readable text or logos, no overlays. Genuine muted HK film colour, no cyberpunk, no cartoon.
+
+**[二十五號](assets/prologue34-1.webp)**　參照遊戲人物及車房圖生成
+
+Make a new original cinematic memory for the prologue of this fictional Hong Kong racing game. Photoreal, very wide 2.15:1 landscape, full bleed. Reference 1 defines the faces, distinctive hair and clothes of the two Chinese young adult protagonists in their mid twenties. Reference 2 defines the face and blue mechanic coveralls of their older mentor, the authentic cramped repair shop, red coupe and colours. One new spontaneous candid photo, a lovely believable moment: in their cluttered old family garage at golden hour in Tsuen Wan. The young adult woman on the RIGHT, ponytail with red band, red racing jacket with white stripes, is grinning proudly as she holds up a white square racing number sticker with bold black '25' against the black car's door. On the LEFT the messy-haired young man leans on the open car door with grease on his cheek and is genuinely laughing, looking at her. In soft focus behind them, the recognisable older man, relaxed, watching them with a little affectionate smile. A partial view of a red 1990s sports coupe in background. The 25 on one piece of paper is the ONLY writing. Warm sun cutting through the garage door, deep blue shadows and beautiful tungsten practicals, distinctive Hong Kong 35mm film still, dust in light, real imperfections. Medium-wide waist-up framing. Keep faces in middle-height band of picture and leave some headroom. No other characters or text. No captions, no borders, no watermarks. Beautiful specific personality, not a poster, not posed.
+
+**[飛鵝山驗車區](assets/prologue34-2.webp)**　文字生成
+
+Photoreal very wide 2.15:1 cinematic still from a Hong Kong motorsport drama. Deep blue hour, tiny grassroots car club time trial staging paddock in an asphalt turnout beside a lush hillside of Fei Ngo Shan in Hong Kong, cloud and Kowloon city lights very far below. Looking from road level, foreground sharply detailed: on left and center a curvy red Japanese 1990s sports coupe with big rear spoiler and 4 round tail lights, yellow Hong Kong rear plate, white race number panel '24' on its door, just beyond on right its teammate's glossy black Japanese sports coupe with small white number panel '25' on the front door. Both seen from rear three quarter, parked facing away in the SAME direction toward the right in a little scrutineering queue. The feeling of a lived-in local club, folding red marquee overlooking mountains, few dim work lamps, a couple Hong Kong Chinese adult volunteer marshals in yellow vests with clipboards chatting, one orange cone, white metal guardrail. No sponsor logos, no text other than car numbers, no headline, no watermark. Rich detailed darks, soft mist background, 35mm film, naturalistic, intimate, quiet, amber practical lights against indigo sky, no sci-fi, no city in foreground, no exaggerated supercars, no motion blur. Balanced and emotionally evocative. Wide landscape edge to edge, no letterbox.
+
+</details>
 
 ## R33　故事劇本重修
 
