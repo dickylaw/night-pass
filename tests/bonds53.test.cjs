@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const ui = fs.readFileSync(path.join(root, 'bonds.js'), 'utf8');
@@ -21,13 +22,29 @@ test('Ting interlude reads both the Stonecutters choice and final result', () =>
 
 test('branch presentation remains a read-only projection of existing saves', () => {
   assert.doesNotMatch(ui, /localStorage|setItem|NightSaves/);
-  assert.doesNotMatch(data, /R52\.1|duoEcho53|雨停之前|你冇問過我/);
+  assert.doesNotMatch(data, /duoEcho53|雨停之前|你冇問過我/);
   assert.match(readme, /沒有新增存檔欄位/);
 });
 
-test('R52.1 deploy boundary is complete', () => {
-  assert.match(index, /羈絆分支 · R52\.1/);
-  assert.ok((index.match(/v=52\.1/g) || []).length >= 10);
-  assert.doesNotMatch(index, /v=52\.0/);
-  assert.match(readme, /^# 港山夜行.*R52\.1/m);
+test('an existing stage IV save receives the new limited photo without a new save field', () => {
+  const B = vm.runInNewContext(data + '\nNightBonds');
+  const oldSave = {end:true,choices:{promise34:0,hello:0,bet:0,rain:1,meal:0},
+    clears:Array.from({length:7},()=>({geo10Time:154,won:true}))};
+  const ting = B.list(oldSave).find(p => p.id === 'ting');
+  assert.equal(ting.art.length, 5);
+  assert.equal(ting.art.at(-1).open, true);
+  assert.equal(ting.art.at(-1).limited, true);
+  assert.match(ting.art.at(-1).src, /ting53\.webp$/);
+  const image = fs.readFileSync(path.join(root, 'assets', 'ting53.webp'));
+  assert.equal(image.subarray(0,4).toString(), 'RIFF');
+  assert.equal(image.subarray(8,12).toString(), 'WEBP');
+  assert(image.length > 200000);
+});
+
+test('R53.0 deploy boundary is complete', () => {
+  assert.match(index, /川龍限定 · R53\.0/);
+  assert.ok((index.match(/v=53\.0/g) || []).length >= 10);
+  assert.doesNotMatch(index, /v=(?:52\.0|52\.1)/);
+  assert.match(readme, /^# 港山夜行.*R53\.0/m);
+  assert.match(readme, /圖鑑由 46 格擴充至 47 格/);
 });

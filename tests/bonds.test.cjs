@@ -125,7 +125,7 @@ const scene=vm.runInNewContext(ui.replace('return {open,entry,back,cue}', 'retur
 const cast=new Set();
 for(const lane of [cup(1,4),cup(2,5)]){
  const rows=B.list(first(),lane,lane);
- assert.equal(rows.reduce((n,p)=>n+p.art.length,0),46);
+ assert.equal(rows.reduce((n,p)=>n+p.art.length,0),47);
  for(const p of rows){
   const v=scene(p);
   if(!p.met||p.id==='xiang'){assert.equal(v,null);continue}
@@ -151,4 +151,7 @@ assert.match(explainCut.echo,/選擇 · 解釋當年/);
 assert.match(fearCut.echo,/選擇 · 講出害怕.*賽果 · 德記勝出/);
 assert.match(fearLostCut.echo,/賽果 · 一起完賽/);
 assert.notEqual(fearCut.script.at(-1),fearLostCut.script.at(-1));
-console.log('PASS: 13 interludes, 46 album entries and alternate conversations');
+const tingLimited=take(B.list(first()),'ting').art.at(-1);
+assert(tingLimited.open&&tingLimited.limited&&tingLimited.src.endsWith('ting53.webp'));
+assert.equal(take(B.list(),'ting').art.at(-1).open,false);
+console.log('PASS: 13 interludes, 47 album entries, one limited photo and alternate conversations');

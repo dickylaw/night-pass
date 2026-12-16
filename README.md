@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R52.1
+# 港山夜行　｜　NIGHT PASS　·　R53.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=52.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=52.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=52.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=52.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=52.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=52.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=52.1&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=53.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=53.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=53.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=53.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=53.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=53.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=53.0&hub=seat)
+
+## R53.0　川龍限定收藏
+
+[直接打開人物羈絆](https://dickylaw.github.io/night-pass/?v=53.0&hub=bonds)
+
+阿婷羈絆達到 IV 階後新增真人風格限定相片《雨後頭啖茶》：雨後清晨的川龍茶樓、窗外濕地與山霧、紅色座駕及兩人約好的窗邊位置，形成獨立於石澳黃昏和車房對話的新構圖。角色沿用既有臉型、紅髮帶與衣著色系，圖鑑與人物頁會以「限定」標籤辨識。
+
+圖鑑由 46 格擴充至 47 格；沒有取代原圖，也沒有新增存檔欄位。已有阿婷 IV 階的舊存檔會直接補上新收藏，其餘進度、羈絆點數、相片門檻、章節、賽果和私人好友資料全部不變。
 
 ## R52.1　阿婷羈絆分支
 
@@ -101,7 +109,7 @@ AI 現在會讀取前車煞車狀態，在同線追車時提早建立安全距�
 「我影完你哋，即刻企返埋嚟。」
 「咁我數到二就撳㗎喇。」
 
-在「故事模式」右上角打開「人物羈絆」，點選連在阿翔身邊的人。三季共有 14 位人物和 46 個圖鑑欄位。尚未遇到的人物可查看相遇提示。打開「羈絆足跡」可查每次加分的原因和下一步。賽果有影響，落敗也可以留下回憶。
+在「故事模式」右上角打開「人物羈絆」，點選連在阿翔身邊的人。三季共有 14 位人物和 47 個圖鑑欄位。尚未遇到的人物可查看相遇提示。打開「羈絆足跡」可查每次加分的原因和下一步。賽果有影響，落敗也可以留下回憶。
 
 - **角色片段**　Ⅰ、Ⅱ、Ⅲ、Ⅳ 階分別要 1、30、60、90 點。除阿翔本人外，每位角色到第二階都有一段可以重溫的雙人短劇。阿婷會記住你在序章的約定，阿健會記住決賽的較量。第四階短劇尾接一張珍藏圖。全螢幕看相時輕觸照片可收起或顯示文字。
 - **相簿**　五張新番外照分別是阿婷在石澳、嘉雯收工後、小喬買宵夜、家琪坐渡輪及晴姐相約看戲。以原有成年虛構角色造型為參考生成，隨各自的第四階開放。未解鎖照片不在圖鑑載入。圖鑑的進度限制在遊戲端執行，公開靜態網站沒有伺服器端素材存取限制。

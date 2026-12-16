@@ -73,6 +73,7 @@
 .kinPhotos45 button:disabled{opacity:1;color:#95a4b5;cursor:default}
 .kinPhotos45 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 23%;z-index:-1}
 .kinPhotos45 button:enabled b{position:absolute;bottom:0;width:100%;padding:1.6rem 0 .29rem;font-size:1.42rem;background:linear-gradient(transparent,#030b15ed)}
+.kinPhotos45 em.limited53{position:absolute;top:.38rem;left:.38rem;padding:.16rem .42rem;border:1px solid #ffdaa1;border-radius:.22rem;background:#7d391de8;color:#fff0ce;font:800 1.05rem/1.15 system-ui;font-style:normal;letter-spacing:.06em}
 .kinTrail45{padding:4.4% 6%;height:100%;display:flex;flex-direction:column}
 .kinTrail45 header{gap:1.7rem;font-size:2.15rem;margin-bottom:1.6rem}
 .kinTrail45 .kinBar45{flex-shrink:0}
@@ -196,6 +197,7 @@
 .pic46 b{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;text-shadow:0 1px .4rem #000;padding:4rem 1.2rem 1rem;gap:.8rem;background:linear-gradient(transparent,#060c15f7);color:#ffdd9d;font-size:1.78rem}
 .pic46 b span{color:#fff;font-weight:550;font-size:1.62rem}
 .pic46 small{position:absolute;top:.76rem;left:.85rem;border-radius:.34rem;color:#ffe8be;background:#0c1624c9;min-width:3.1rem;border:1px solid #f7cd828c;font-size:1.5rem;padding:.23rem .45rem}
+.pic46 small.limited53{background:#8e421ee8;border-color:#ffd494;color:#fff0cf}
 .pins46 aside{grid-area:1 / 3 / 3 / 5;align-self:center;padding:0 6%;font-size:1.95rem;color:#f3f6f8;line-height:1.7}
 .pins46 aside b{display:block;font-size:2.45rem;color:#ffda96;margin-bottom:1rem}
 .pins46>.pic46:has(+aside){grid-area:1 / 1 / 3 / 3}

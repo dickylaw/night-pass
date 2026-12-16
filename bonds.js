@@ -125,7 +125,7 @@ const BondRoom45 = (() => {
    (p.met?'<p>'+p.relation+'</p>':'')+'</div>';
   const status='<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' <em>/ 100</em></span></div>'+points(p);
   const intro=p.met?'<button class="kinLevel45" data-trail>'+status+'<small>羈絆足跡　›</small></button>':'';
-  const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:'第 '+a.level+' 階解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?'<img alt="" draggable="false" src="'+a.src+'"><b>'+a.title+'</b>':lock+'<b>'+stages[a.level]+'</b>')+'</button>').join('');
+  const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:'第 '+a.level+' 階解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?'<img alt="" draggable="false" src="'+a.src+'">'+(a.limited?'<em class="limited53">限定</em>':'')+'<b>'+a.title+'</b>':lock+'<b>'+stages[a.level]+'</b>')+'</button>').join('');
   return '<article class="bondDetail45 '+(p.met?'known':'secret')+'"><div class="kinScene45" style="background-image:url(./assets/set'+scenes[page]+'.webp)">'+
     (p.met?face(p):'<span>'+lock+'</span>')+'</div>'+who+intro+
     (p.met&&p.id!=='xiang'?'<button class="kinPlay45" data-duet '+(p.level<2?'disabled':'')+'>'+(p.level<2?lock+'Ⅱ 階片段':'▶　羈絆片段')+'</button>':'')+
@@ -152,7 +152,7 @@ const BondRoom45 = (() => {
   mode='shelf';
   const button=(kind,title)=>'<button data-group="'+kind+'" aria-pressed="'+(kind===filter46)+'"'+(kind==='IV'&&!privateCount?' disabled':'')+'>'+title+'</button>';
   const cards=list.slice(floor,floor+8).map(({p,a},j)=>
-    '<button class="pic46" data-pic="'+(floor+j)+'"><img alt="" draggable="false" src="'+a.src+'"><small>'+stages[a.level]+'</small><b>'+p.name+'　<span>'+a.title+'</span></b></button>').join('');
+    '<button class="pic46" data-pic="'+(floor+j)+'"><img alt="" draggable="false" src="'+a.src+'"><small class="'+(a.limited?'limited53':'')+'">'+(a.limited?'限定':stages[a.level])+'</small><b>'+p.name+'　<span>'+a.title+'</span></b></button>').join('');
   const hint=privateCount?'點相片放大　·　左右翻閱':'羈絆到 Ⅳ 階可收藏珍藏相片';
   root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'羈絆</button><h1>相片圖鑑</h1><span>'+unlocked.length+' / '+people.reduce((n,p)=>n+p.art.length,0)+'</span>'+
    '<nav class="filters46">'+button('all','已收藏')+button('IV','珍藏　'+privateCount)+'</nav></header>'+

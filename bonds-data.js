@@ -14,7 +14,8 @@ const NightBonds = (() => {
    [[1,'ting8','廿五號','跑快一秒，好唔好？我哋一人半秒。'],
     [2,'meeting43','山腳見','嚟到又唔出聲。頭先喺對講機咁多嘢講嘅？'],
     [3,'ins1','副駕那邊','條毛巾借多陣。聽日攞返嚟，有藉口再見你吖嘛。'],
-    [4,'ting45','石澳的黃昏','架車泊喺度啦。今次我想同你行慢啲。']]],
+    [4,'ting45','石澳的黃昏','架車泊喺度啦。今次我想同你行慢啲。'],
+    [4,'ting53','雨後頭啖茶','你真係嚟咗。窗邊張枱，我留咗你個位。']]],
   ['de',1,'德叔','德記車房 · 師傅','看着你長大的長輩','一家人','de0',
    '和阿翔爸爸合夥開了德記。教人時嘴硬，一轉身卻早已把你需要的工具放在手邊。',
    '嚟到就好。洗咗手先，開飯喇。',
@@ -297,7 +298,7 @@ const NightBonds = (() => {
      title=['年刊封面','彩色跨頁','冰室相牆'][cover];
      caption=['今次影齊人喇。嚟，睇吓你企咗喺邊。','左邊係以前，右邊係今日。終於影埋揸機嗰個喇。','呢幅牆，等我哋下次食早餐慢慢睇。'][cover]
     }
-    return {level:need,open,src:open?src(file):'',title:open?title:'',caption:open?caption:''}
+    return {level:need,open,limited:file==='ting53',src:open?src(file):'',title:open?title:'',caption:open?caption:''}
    });
    return {id,name,season,role:show(role),relation:show(relation),bio:show(bio),
     quote:show(quote),portrait:show(src(photo)),met,level,rank,points,max:100,
