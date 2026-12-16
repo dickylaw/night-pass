@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R51.1
+# 港山夜行　｜　NIGHT PASS　·　R51.2
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.1&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.1&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.1&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.2&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.2&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.2&hub=dyno)
+
+## R51.2　煞車燈反應
+
+AI 現在會讀取前車煞車狀態，在同線追車時提早建立安全距離；只影響前車明確煞車而且仍在碰撞路徑上的情況，不會把一般並排攻防改成無故收油。
+
+以正式物理進行 48 組緊急煞停對照：舊版在乾／濕地、70–90 km/h 前車及 90–110 km/h 後車的組合中有 31 次接觸；修正後降至 12 次，剩餘個案全部是僅餘 12–16 m、同時有 20–40 km/h 速度差的物理不可避免距離。另跑 384 場六路線、雙方向、乾雨及四級節奏，全部完賽，原有 1 次由後方玩家追撞的接觸及 8 次玩家撞欄沒有增加，AI 撞欄仍為零。
+
+沒有更改存檔鍵、故事進度、羈絆、相片、車庫、賽事成績或私人好友邀請資料。
 
 ## R51.1　夜鏡曝光
 

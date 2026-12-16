@@ -53,6 +53,21 @@ function pairLine39(ai,car,player,road,time,line){
  car.tactic=alongside?"hold":behind?"pass":"yield";
  return k4(line,target,strength);
 }
+// React to a braking car ahead before the closing-speed gap has already collapsed.
+function rh(A,e,t){
+ const gap=t.s-e.s,closing=e.v-t.v,positive=Math.max(0,closing);
+ const leadBrake=S0(t.brake||0),emergency=leadBrake*(5+e.v*.6);
+ const warning=9+positive*.55+positive*positive/(1.43*e.spec.brakes)+emergency;
+ if(gap<4.49||closing<-.43||gap>warning)return 0;
+ const side=A.side,separation=(e.x-t.x)*side;
+ const projected=separation+(e.lateral-t.lateral)*side*.146;
+ const duel=A.duel,centred=T0(t.x)<.51;
+ const centreRoom=duel.tight22-(centred?3.52:3.25)-t.x*side;
+ if(!(centred&&centreRoom<0&&!duel.zone22)&&
+    separation>(centred?2.32:2.17)&&projected>(centred?2.21:2.1))return 0;
+ const safe=6.25+positive*.42+positive*positive/(1.46*e.spec.brakes)+emergency;
+ return S0((safe-gap)*.59+closing*.072+leadBrake*.18);
+}
 function z6(A,e,t,i,o,a){let{pace:s,speeds:r,lines:n}=A,{v:l,s:g,x:B}=e,h=t?t.s-g:1/0,c=CA(dt(r,g+1.8+l*.11),dt(r,g)),Q=dt(n,g+l*.32+1)+v9(g*.023)*.12,w=t?iA(17,(l-t.v)*2+10):0;if(A.duel?.team39&&t&&!a)Q=pairLine39(A,e,t,i,o,Q);else if(A.duel&&t&&!a)Lh(A,e,t,i,o),[c,Q]=bh(A,e,t,i,c,Q,o),Q=sh(A,e,t,i,Q,o),A.duel.cover&&!A.duel.overlap&&(c*=1-.031*S0(Math.abs(i.k)*74)),A.duel.take&&h>4.6&&!A.duel.overlap&&A.duel.style.braking<.01&&(c*=1.03);else if(A.room&&t)Q=Oh(A,e,t,Q);else if(h>w||h<-12)A.side=0;else{(!A.side||h>6&&t.x*A.side>1.2)&&(A.side=T0(t.x)>.6?-Z2(t.x):Z2(B-t.x)||1),T0(h)<4.6&&T0(B-t.x)>1.65&&(A.side=Z2(B-t.x));let J=1-EA((T0(h)-6)/((h>0?w:12)-6)),O=A.side*iA(1.93,t.x*A.side+2.38);Q=k4(Q,O,J)}let C=A.duel&&!a?1.29+.34*S0(Math.abs(i.k)*85)+.12*S0(Math.abs(e.lateral)*.42)+(e.spec.model===5?.115:0):A.room?e.spec.model===5?1.79:1.495:1.57;Q=x0(Q,C-i.w,i.w-C),A.duel&&!a&&(c*=A.tempo22||1);let E=Q-B,D=i.k*l*l/e.spec.grip,f=A.duel&&!a?x0(D+E*.52-e.lateral*.093,-1,1):x0(D+E*.51-e.lateral*.055,-1,1),R=c-l,x=x0(.64+R*.7,0,1)*s.power,M=x0(-R*.57,0,1);if(A.duel&&t&&!a){if(A.duel.team39&&e.tactic==="follow"&&h>0&&Math.abs(t.x-B)<2.22){
  const dv=l-t.v, space=6.6+Math.min(3,l*.13);
  if(dv>0&&h<space+dv*.65+dv*dv/(1.55*e.spec.brakes)){

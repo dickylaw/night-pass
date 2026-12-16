@@ -77,10 +77,10 @@ test('AI steering and straight-line throttle release keep their prior behaviour'
   assert.equal(car.slip, 0);
 });
 
-test('R51 handling survives the R51.1 mirror cache release', () => {
-  assert.match(index, /夜鏡曝光 · R51\.1/);
-  assert.ok((index.match(/v=51\.1/g) || []).length >= 10);
-  assert.doesNotMatch(index, /v=51\.0/);
+test('R51 handling survives the R51.2 AI cache release', () => {
+  assert.match(index, /煞車燈反應 · R51\.2/);
+  assert.ok((index.match(/v=51\.2/g) || []).length >= 10);
+  assert.doesNotMatch(index, /v=51\.1/);
   assert.match(readme, /## R51　高速定舵/);
   assert.match(readme, /AI 保留原有反應和走線/);
   assert.match(readme, /未更改任何存檔鍵名/);
