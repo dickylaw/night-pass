@@ -23,10 +23,10 @@ test('the white twin wings retain their central opening and layered facade', () 
   assert.doesNotMatch(js, /repulseLandmark49[^}]+D\(16,\.5,0,10\.2,28\.2/);
 });
 
-test('R49 landmark links survive the R50 cache release', () => {
-  assert.match(html, /紅磚校門 · R50/);
-  assert.ok((html.match(/v=50\.0/g) || []).length >= 10);
-  assert.doesNotMatch(html, /v=49\.0/);
+test('R49 landmark links survive the R51 cache release', () => {
+  assert.match(html, /高速定舵 · R51/);
+  assert.ok((html.match(/v=51\.0/g) || []).length >= 10);
+  assert.doesNotMatch(html, /v=50\.0/);
   assert.match(readme, /## R49　灣岸白樓/);
   assert.match(readme, /drive=repulse&ride=4/);
   assert.match(readme, /drive=repulse&ride=2[^\n]+reverse=1/);

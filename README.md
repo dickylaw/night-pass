@@ -1,6 +1,15 @@
-# 港山夜行　｜　NIGHT PASS　·　R50
+# 港山夜行　｜　NIGHT PASS　·　R51
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=50.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=50.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=50.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=50.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=50.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=50.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=50.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.0&hub=dyno)
+
+## R51　高速定舵
+
+[大帽山上段日間駕駛席](https://dickylaw.github.io/night-pass/?v=51.0&drive=upper&race=1&time=day)　·　[大帽山雨夜駕駛席](https://dickylaw.github.io/night-pass/?v=51.0&drive=summit&race=1&time=night&wet=1)
+
+- **手機高速轉向**　觸控左右鍵原本在 50、80、120 及 160 km/h 都以同一速度升到滿舵，120 km/h 只點約 80 ms，半秒後已橫移約 0.38 米。現在只減慢高速時的入舵速度：同一測試降至約 0.29 米；50 km/h 低速反應不變，長按仍可到完整舵角。
+- **回正及其他車手**　放手後仍沿用原有較快回正速度，AI 保留原有反應和走線，沒有暗中降低難度。油門、煞車、手掣、碰撞、輪胎模型與改裝數值不變。
+- **第一身與香港路景核對**　以 640×360、720×336 及 844×390 橫屏，檢查大帽山上段日間、大帽山雨夜及反向路段。右軚駕駛席、實體側鏡、雨撥、觸控區和建築路景均沒有裁切或 WebGL 錯誤；這是瀏覽器模擬結果，不當作實機幀率。
+- **進度邊界**　未更改任何存檔鍵名、故事章節、羈絆、相片、賽果或好友邀請資料。R47–R50 功能及舊進度保持相容。
 
 ## R50　紅磚校門
 
