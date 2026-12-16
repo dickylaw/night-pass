@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R53.0
+# 港山夜行　｜　NIGHT PASS　·　R54.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=53.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=53.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=53.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=53.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=53.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=53.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=53.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=54.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=54.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=54.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=54.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=54.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=54.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=54.0&hub=seat)
+
+## R54.0　終段重播
+
+賽後結果頁的「終段重播」現在是玩家主動選看的較完整版本：記錄上限由約 186 幀提高至 360 幀，最多回看衝線前 4.8 秒，播放時間由 4 秒延長至 6.2 秒。最後攻防、切線和兩車衝線不再只剩約兩秒；雙車接近時仍保留原有高角度鏡頭及兩副引擎的相對聲浪。
+
+每場完賽自動播放的結算鏡頭維持原來 4 秒及最多 2.27 秒行車歷史，避免拖慢故事和重試節奏。延長版只在玩家按「終段重播」時啟用；它仍是即時記憶內的演出，不寫入存檔，也不會再次計分、派獎或改動章節及羈絆。
 
 ## R53.0　川龍限定收藏
 

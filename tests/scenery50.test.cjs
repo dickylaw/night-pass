@@ -6,11 +6,11 @@ const night = fs.readFileSync('night.js', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
-test('R50 scenery survives the R52 cache release', () => {
-  assert.match(index, /川龍限定 · R53\.0/);
-  assert.match(index, /night\.js\?v=53\.0/);
-  assert.match(index, /NIGHT PASS　\/　R53\.0/);
-  assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1)/);
+test('R50 scenery survives the R54 cache release', () => {
+  assert.match(index, /終段重播 · R54\.0/);
+  assert.match(index, /night\.js\?v=54\.0/);
+  assert.match(index, /NIGHT PASS　\/　R54\.0/);
+  assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1|53\.0)/);
 });
 
 test('Clear Water Bay college has distinct flanking blocks', () => {
@@ -28,7 +28,7 @@ test('low-memory renderer keeps the campus frontage', () => {
 });
 
 test('release notes state the geometry and save boundaries', () => {
-  assert.match(readme, /^# 港山夜行.*R53/m);
+  assert.match(readme, /^# 港山夜行.*R54/m);
   assert.match(readme, /## R50　紅磚校門/);
   assert.match(readme, /古物古蹟辦事處：香港三育書院/);
   assert.match(readme, /存檔鍵名、序章及羈絆資料均未改動/);

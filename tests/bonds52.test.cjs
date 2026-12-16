@@ -34,9 +34,9 @@ test('four milestones show exact thresholds without changing relationship data',
   assert.match(css, /grid-template-columns:repeat\(4,1fr\)/);
 });
 
-test('R52.1 survives the R53 cache release and documents old-save preservation', () => {
-  assert.match(index, /川龍限定 · R53\.0/);
-  assert.ok((index.match(/v=53\.0/g) || []).length >= 10);
+test('R52.1 survives the R54 cache release and documents old-save preservation', () => {
+  assert.match(index, /終段重播 · R54\.0/);
+  assert.ok((index.match(/v=54\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1)/);
   assert.match(readme, /## R52\.1　阿婷羈絆分支/);
   assert.match(readme, /## R52\.0　羈絆里程/);
