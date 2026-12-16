@@ -7,9 +7,9 @@ const index = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
 test('R50 scenery survives the R54 cache release', () => {
-  assert.match(index, /隨身車庫 · R55\.0/);
-  assert.match(index, /night\.js\?v=55\.0/);
-  assert.match(index, /NIGHT PASS　\/　R55\.0/);
+  assert.match(index, /隨身車庫 · R55\.1/);
+  assert.match(index, /night\.js\?v=55\.1/);
+  assert.match(index, /NIGHT PASS　\/　R55\.1/);
   assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1|53\.0|54\.0)/);
 });
 

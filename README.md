@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R55.0
+# 港山夜行　｜　NIGHT PASS　·　R55.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=55.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=55.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=55.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=55.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=55.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=55.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=55.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=55.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=55.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=55.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=55.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=55.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=55.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=55.1&hub=seat)
+
+## R55.1　離線首屏
+
+修正安裝版首次完整載入後斷網冷啟動時，首頁遊戲標誌、阿翔及阿婷頭像仍嘗試連線而留白的問題。三項首屏素材合共約 252 KB，現在跟必要程式一同保留；沒有把全套約 38 MB 圖像強制預載，賽道和相簿仍按玩家實際使用逐項快取。
+
+720×336 觸控橫屏以獨立瀏覽器資料重新測試：斷網冷啟動約 150 ms 完成，00 開始故事、本機進度和私人邀請邊界不變，首屏沒有缺圖或遊戲來源的載入錯誤。這是 Chromium／SwiftShader 模擬，不當作 Samsung Fold 7 實機結果。
 
 ## R55.0　隨身車庫
 
