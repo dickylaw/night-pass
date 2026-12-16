@@ -37,6 +37,9 @@ assert.ok(reactions>=40&&ting>=15&&closeups>=15);
 const run=win=>({win,hits:0,clean:true,time:100});
 const data=new Map();
 scope.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+// The production seasonal writer now shares one verified persistence controller.
+scope.Ne=null;scope.j={};
+scope.safe47=vm.runInNewContext(read('saves.js')+'\nNightSave47.create({keys:["main","club","np.night-pass.wednesday.v1","np.night-pass.photo.v1"],validate:v=>v,base:()=>W1})',scope);
 scope.O1={car:8,drama:'P04'};scope.z1={p:{hit:0},time:95,won:true};
 let photo=z(true);
 Object.assign(photo.store,{phase:'race',path:[0,1,3],runs:[run(true),run(true)]});

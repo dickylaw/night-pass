@@ -1,0 +1,84 @@
+/* Save recovery is outside the scene so a screen transition cannot hide it. */
+#rescue47,#confirmed47{
+ position:fixed;z-index:22000;left:max(2.7vw,env(safe-area-inset-left));top:max(14.6vh,46px,env(safe-area-inset-top));
+ display:flex;align-items:center;gap:4px;padding:4px;max-width:94vw;box-sizing:border-box;color:#fff6e0;
+ background:linear-gradient(110deg,#30201afa,#0f1621f7);border:1px solid #ffba77aa;
+ box-shadow:0 3px 15px #02040c85;border-radius:6px;letter-spacing:0;line-height:1.2;
+ font:600 clamp(12px,1.7vw,15px)/1.25 system-ui,sans-serif;
+}
+#rescue47 button{border:0;background:#ffffff19;padding:0 .7em;min-height:clamp(34px,6.8vh,44px);font:inherit;letter-spacing:0;border-radius:4px;color:inherit;white-space:nowrap;display:flex;gap:6px;align-items:center;justify-content:center;touch-action:manipulation}
+#rescue47 button:focus-visible{outline:2px solid #fece91}
+#rescue47 button:first-child{background:none;padding:0 .35em;white-space:normal;text-align:left}
+#rescue47 button i{font:bold 15px/18px system-ui;min-width:18px;text-align:center;background:#f4af71;color:#1a1821;border-radius:50%}
+#rescue47 button:last-child{background:#f8cc94;color:#211713}
+#rescue47.compact button:not(:first-child){display:none}
+#confirmed47{background:#0d2124ee;pointer-events:none;color:#a5f5e1;border-color:#7fe8d388;padding:.7em 1.15em}
+.npVault .op{flex-wrap:wrap;height:auto}
+.npVault .op button{min-height:4.8rem;flex:1 0 auto}
+.npVault .checkpoint47{font-size:1.8rem;color:#a6ede2;line-height:1.3;margin:.55rem 0}
+/* One primary story ticket. Keep the six mode tiles and the garage visible. */
+#game .startScreen47 .mark{top:5.7%;width:32rem}
+#game .resumeNav47.clubNav{top:39%;bottom:5%;gap:.78rem 1.15rem;grid-template-rows:1.29fr repeat(3,1fr);width:min(48rem,45%);grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .resumeNav47.clubNav button,#game .resumeNav47.clubNav button:first-child{width:100%;height:100%;min-height:0}
+#game .resumeNav47.clubNav .next47{
+ grid-column:1/-1;position:relative;isolation:isolate;justify-content:flex-start;
+ gap:2rem;padding:0 2rem 0 0;overflow:hidden;border-radius:.43rem;
+ background:linear-gradient(118deg,#ff4641 15%,#e21822 67%,#ab0915);
+ box-shadow:inset 0 .15rem #ffffff69,0 .4rem 2rem #8f020555;
+}
+#game .resumeNav47 .next47:before{content:"";position:absolute;inset:0 14% 0 auto;width:13%;background:repeating-linear-gradient(90deg,#fff2 0 14%,transparent 14% 33.3%);transform:skew(-13deg)}
+#game .resumeNav47 .next47:after{display:none}
+#game .next47 .ticket47{
+ margin:0;display:flex;align-items:center;justify-content:center;align-self:stretch;
+ transform:none;width:10.3rem;gap:.6rem;font-size:4.55rem;line-height:1;
+ background:linear-gradient(120deg,#fff,#ffefdf);color:#19202d;letter-spacing:-.02em;
+}
+#game .next47 .ticket47 small{font-size:1.55rem;color:#d62b31;letter-spacing:.06em}
+#game .next47 .title47{display:grid;text-align:left;gap:.14rem;line-height:1.14;transform:skew(9deg)}
+#game .next47 .title47 b{font-size:2.76rem;font-weight:900;letter-spacing:.07em}
+#game .next47 .title47 small{font-size:1.78rem;color:#fff6ea;font-weight:600;letter-spacing:.07em}
+#game .next47 .go47{margin-left:auto;transform:skew(9deg);display:flex;align-items:center}
+#game .next47 .go47 svg{width:3rem;height:3rem;stroke-width:2.1}
+@media(max-aspect-ratio:16/10) and (orientation:landscape),(min-aspect-ratio:10/16) and (orientation:portrait){
+ #game .resumeNav47.clubNav{width:42rem;grid-template-rows:1.2fr repeat(3,1fr);gap:1.1rem;top:39%;bottom:5%;height:auto;max-height:37rem}
+ #game .startScreen47 .mark{top:8%;width:35rem}
+}
+@media(max-aspect-ratio:13/10) and (orientation:landscape),(min-aspect-ratio:10/13) and (orientation:portrait){
+ #game .resumeNav47.clubNav{width:46rem;top:36%;max-height:39rem;gap:1.25rem}
+ #game .startScreen47 .mark{top:10%;width:40rem}
+}
+/* Story 01 practice shares the actual steering buttons and sliding pedal. */
+.schoolEntry47{display:grid;grid-template-columns:40% 1fr;gap:.95rem;align-items:stretch;margin-top:.38rem}
+.schoolEntry47 .primary,.schoolEntry47 .flat{margin:0;padding:0 1rem;white-space:nowrap;font-size:2rem;letter-spacing:.015em}
+.schoolEntry47 .flat{background:#17232cc7;border:1px solid #f1d095a8;color:#ffe2ac}
+.coach47{background:linear-gradient(#040d1ae0,transparent 28%,transparent 68%,#060e1b99);--gold47:#ffcf88}
+.coach47 header{position:absolute;top:5%;left:3.55%;right:3.55%;height:5.8rem;display:flex;align-items:stretch;justify-content:space-between}
+.coach47 header .smallBtn{height:auto;min-width:14rem;gap:.6rem;padding:0 1.35rem;background:#0a1324bc;border-color:#deedff80}
+.steps47,.cue47{position:absolute;left:50%;transform:translateX(-50%);display:flex;overflow:hidden;background:#07101fee;border-radius:.8rem;border:1px solid #e7ecf450;box-shadow:0 .5rem 2rem #060c183b}
+.steps47{height:100%;align-items:stretch}
+.steps47 b{position:relative;display:flex;align-items:center;justify-content:center;font-size:1.84rem;width:11rem;color:#ccd5de;font-weight:600}
+.steps47 i{font:1.82rem Race,sans-serif;letter-spacing:.04em;margin-right:.7rem;color:#97a7b6}
+.steps47 .active,.steps47 .active i{color:var(--gold47)}
+.steps47 .active{background:#a8743633;box-shadow:inset 0 -.32rem var(--gold47)}
+.steps47 .ok i{color:#8ee4c1;font-size:0}
+.steps47 .ok i:before{content:'✓';font:bold 1.82rem sans-serif}
+.coach47 .hand{display:none}
+.coach47 .wheel button,.coach47 #pedal{background-color:#040c19a1}
+.coach47[data-skill="0"] #pedal b:first-child,.coach47[data-skill="4"] #pedal b:first-child,.coach47[data-skill="1"] #pedal b:last-child,.coach47[data-skill="2"] #left{color:var(--gold47);text-shadow:0 0 .55rem #603b11}
+.coach47 #pedal b{width:100%}
+.coach47[data-skill="0"] #pedal,.coach47[data-skill="4"] #pedal,.coach47[data-skill="1"] #pedal,.coach47[data-skill="2"] #left{border-color:var(--gold47);box-shadow:0 0 0 .19rem var(--gold47),0 0 2rem #ffc87470}
+.cue47{left:53%;bottom:5.45%;height:10.75rem;width:min(43%,48rem);align-items:center;justify-content:space-between;padding:0 1.75rem;pointer-events:none}
+.cue47 strong,.cue47 span{display:block;white-space:nowrap}
+.cue47 strong{font-weight:700;font-size:2.24rem}
+.cue47 span{font-size:1.66rem;color:#d1dfee;margin-top:.8rem}
+.cue47 aside{font:1.55rem Race,sans-serif;letter-spacing:.08em;text-align:right;color:#c3d0de}
+.cue47 aside b{font:4rem/.95 Race,sans-serif;color:var(--gold47);display:block}
+.cue47 i{position:absolute;left:0;bottom:0;width:100%;height:.47rem;background:var(--gold47);transform:scaleX(0);transform-origin:left}
+.coach47[data-skill="5"]>:not(.end47),.coach47[data-skill="6"]>:not(.end47){visibility:hidden}
+.end47:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;background:#0309127d}
+.end47 section{background:linear-gradient(135deg,#192634f5,#080f19f5);box-shadow:0 1rem 6rem #0007;border:1px solid #ebf6ff5e;border-radius:1.24rem;width:50rem;text-align:center;padding:3.15rem}
+.end47 small{font-size:1.72rem;color:var(--gold47);letter-spacing:.08em}
+.end47 h2{font-size:4rem;margin:1.1rem 0}
+.end47 p{font-size:2rem;line-height:1.65;color:#d8e2ed;margin:0 0 2.1rem}
+.end47 section div{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem}
+.end47 button{padding:0 .9rem}

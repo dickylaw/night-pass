@@ -1,6 +1,19 @@
-# 港山夜行　｜　NIGHT PASS　·　R46
+# 港山夜行　｜　NIGHT PASS　·　R47
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=46.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=46.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=46.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=46.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=46.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=46.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=46.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=47.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=47.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=47.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=47.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=47.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=47.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=47.0&hub=dyno)
+
+## R47　回到路上
+
+[開始或繼續故事](https://dickylaw.github.io/night-pass/?v=47.0)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=47.0&hub=bonds)　·　[車手存檔](https://dickylaw.github.io/night-pass/?v=47.0&hub=save)　·　[荃灣山腳下山](https://dickylaw.github.io/night-pass/?v=47.0&drive=mo&ride=10&tour=1&view=bonnet&at=7874)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=47.0&drive=mo&ride=1&tour=1&view=bonnet&at=263&reverse=1&time=night&wet=1)
+
+- **一按續玩**　首頁紅色按鈕可由 00 開始，或按進度接續故事、起點、回程、選路及結局。兩個後續賽季都留有未完成進度時優先第三季。三季全破後可進入重溫。原有「故事模式」保留選季及選章功能。
+- **駕駛練習**　第一季第 01 章「出發前」可選日間封閉練習，跟畫面提示踩油、下拉煞車、入彎和超車。使用獨立的 T24 手動油門練習車。可重練或直接返回，不計入正式成績、損耗或獎勵，不改變油門設定。
+- **進度未儲存**　三季故事與車隊生涯寫入後會重新讀取核對。如有警告，請保留該分頁，先按「匯出進度」下載含未寫入選擇的 JSON，儲存空間恢復後按「重試」。如另一分頁已有新進度，本頁不會強行覆寫。兩邊選擇有別時，請先各自匯出再選擇要保留的版本。讀寫權限被完全封鎖時，無法取回瀏覽器拒絕讀取的舊資料。
+- **自動備份**　儲存空間許可時，切換故事場景、選項或賽果會額外保留一份先前的本機進度。由「存檔 → 自動備份」核對後再還原。會一併還原備份中的車房、紀錄、三季故事和生涯，可用「撤銷匯入」返回。換機、清理網站資料或換瀏覽器前，請另行匯出檔案。
+- **下載中斷**　必要的程式或樣式未能載入時可按「重新載入」。慢連線停頓 14 秒也會顯示按鈕。保留當前網址，包括私人邀請。
+- **荃灣山腳**　芙蓉山路口補上綠瓦、紅簷、石基和雙語箭嘴路牌。簡化畫面修正上山時樓角穿入車道的黑影。參考[康文署芙蓉山路照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)，支路細節集中到路口供行車時辨認，原有賽道距離及走線不變。
+
+自動測試可在專案目錄以 `node --test tests/*.test.cjs` 執行。
 
 ## R46　同行默契
 
