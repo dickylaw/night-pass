@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const html=read('index.html'),manifest=JSON.parse(read('manifest.webmanifest')),sw=read('sw.js'),pwa=read('pwa.js');
+
+assert.match(html,/rel="manifest" href="\.\/manifest\.webmanifest"/);
+assert.match(html,/apple-touch-icon/);
+assert.match(html,/R55\.0/);
+assert.equal(manifest.start_url,'./?source=pwa');
+assert.equal(manifest.scope,'./');
+assert.equal(manifest.display,'standalone');
+assert.equal(manifest.orientation,'landscape');
+assert(manifest.icons.some(icon=>icon.sizes==='192x192'&&icon.purpose==='any'));
+assert(manifest.icons.some(icon=>icon.sizes==='512x512'&&icon.purpose==='maskable'));
+for(const icon of manifest.icons)assert(fs.existsSync(path.join(root,icon.src)));
+assert.match(sw,/request\.mode==='navigate'/);
+assert.match(sw,/caches\.match\('\.\/index\.html'\)/);
+assert.match(sw,/url\.origin!==location\.origin/);
+assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
+assert.match(pwa,/updateViaCache:'none'/);
+assert.doesNotMatch(pwa,/location\.reload/);
+console.log('PASS: install manifest, safe update, landscape icons and offline shell');

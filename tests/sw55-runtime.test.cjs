@@ -1,0 +1,81 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+
+const handlers={};
+const stores=new Map();
+const base='https://dickylaw.github.io/night-pass/sw.js';
+const keyOf=value=>new URL(typeof value==='string'?value:value.url,base).href;
+const response=(body,status=200)=>({ok:status>=200&&status<300,status,type:'basic',body,clone(){return response(body,status)}});
+function cache(name){
+ if(!stores.has(name))stores.set(name,new Map());
+ const data=stores.get(name);
+ return {
+  async addAll(urls){for(const url of urls)data.set(keyOf(url),response(keyOf(url)))},
+  async put(key,value){data.set(keyOf(key),value)},
+  async match(key){return data.get(keyOf(key))}
+ }
+}
+const caches={
+ open:async name=>cache(name),
+ keys:async()=>[...stores.keys()],
+ delete:async name=>stores.delete(name),
+ async match(key){for(const data of stores.values()){const hit=data.get(keyOf(key));if(hit)return hit}}
+};
+let online=true,partial=false,claimed=false,skipped=false;
+const self={
+ addEventListener:(type,fn)=>handlers[type]=fn,
+ skipWaiting:async()=>{skipped=true},
+ clients:{claim:async()=>{claimed=true}}
+};
+const context={
+ self,caches,location:{origin:'https://dickylaw.github.io'},URL,
+ fetch:async request=>{
+  if(!online)throw Error('offline');
+  return response(keyOf(request),partial?206:200)
+ },Promise,console
+};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8'),context,{filename:'sw.js'});
+
+async function lifecycle(type,event={}){
+ let work;
+ handlers[type]({...event,waitUntil:value=>work=value});
+ await work
+}
+async function routed(request){
+ let result,called=false;
+ handlers.fetch({request,respondWith(value){called=true;result=value}});
+ return {called,value:called?await result:null}
+}
+
+(async()=>{
+ await lifecycle('install');
+ assert(skipped);
+ assert(stores.has('night-pass-55.0'));
+ const shell=stores.get('night-pass-55.0');
+ for(const core of ['./index.html','./night.js?v=55.0','./pwa.js?v=55.0','./assets/hero.webp'])assert(shell.has(keyOf(core)),core);
+
+ stores.set('night-pass-54.1',new Map());
+ stores.set('unrelated-cache',new Map());
+ await lifecycle('activate');
+ assert(claimed);
+ assert(!stores.has('night-pass-54.1'));
+ assert(stores.has('unrelated-cache'));
+
+ online=false;
+ const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
+ assert(navigation.called);
+ assert.equal(navigation.value.body,keyOf('./index.html'));
+ const core=await routed({method:'GET',mode:'same-origin',url:keyOf('./night.js?v=55.0')});
+ assert(core.called);
+ assert.equal(core.value.body,keyOf('./night.js?v=55.0'));
+ const outside=await routed({method:'GET',mode:'cors',url:'https://stun.example.test/private-room'});
+ assert.equal(outside.called,false);
+ online=true;partial=true;
+ const videoURL=keyOf('./assets/opening48.mp4');
+ const video=await routed({method:'GET',mode:'same-origin',url:videoURL});
+ assert.equal(video.value.status,206);
+ assert.equal(await caches.match(videoURL),undefined);
+ console.log('PASS: service-worker install, upgrade cleanup, offline navigation and same-origin boundary')
+})().catch(error=>{console.error(error);process.exitCode=1});

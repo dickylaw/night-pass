@@ -10,6 +10,7 @@ const src=html.match(/id="bundle47"[^>]*href="([^"]+)"/)[1];
 assert.match(src,/night\.js\?v=/);
 assert(!files.includes('night.js'));
 assert(files.includes('boot.js')&&files.includes('start.js'));
+assert(files.includes('pwa.js'));
 function boot(failure){
  const original='https://example.test/game/?hub=story#invite=fixture';
  let ready,crash,script,hidden=false,reloads=0;
@@ -49,5 +50,7 @@ function boot(failure){
   assert.equal(reloads,1)
  }
 }
-for(const problem of ['',...files,'night.js','broken-css','empty-css','empty-js','crash'])boot(problem);
+// Install support is intentionally optional; a blocked service-worker helper
+// must never prevent the offline-capable game itself from starting.
+for(const problem of ['',...files.filter(file=>file!=='pwa.js'),'night.js','broken-css','empty-css','empty-js','crash'])boot(problem);
 console.log('PASS startup, missing dependencies, interrupted styles, retry and private URL preservation');

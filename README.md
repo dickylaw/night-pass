@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R54.1
+# 港山夜行　｜　NIGHT PASS　·　R55.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=54.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=54.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=54.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=54.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=54.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=54.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=54.1&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=55.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=55.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=55.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=55.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=55.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=55.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=55.0&hub=seat)
+
+## R55.0　隨身車庫
+
+遊戲現在是可安裝網頁版：Android Chrome、Samsung Internet 及支援的桌面瀏覽器可由瀏覽器選單加到主畫面，以獨立橫屏視窗啟動；iPhone／iPad 可用 Safari 的「加至主畫面」。新增 192、512 像素及安全裁切圖示、iOS 圖示、香港繁中名稱與深色啟動畫面，不製作 APK。
+
+首次完整載入後，必要程式、介面、字型及首頁背景會保留在裝置，短暫斷網仍可冷啟動並讀取原有本機進度。賽道、人物圖與片頭等較大素材會在實際使用後逐項保留，避免第一次進入就下載全遊戲。每版使用獨立快取；偵測新版本時不會在比賽途中強制重新載入，下次開啟即接新版本。
+
+離線快取只接管同來源的靜態 GET 檔案，不攔截外站、STUN 或寫入請求。存檔、羈絆、相片及私人邀請仍只留在玩家瀏覽器；沒有加入公開配對、排行榜、伺服器或分析追蹤。
 
 ## R54.1　決勝聲場
 
