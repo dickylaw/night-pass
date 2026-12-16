@@ -144,6 +144,7 @@
 .duoTitle45 span{font-size:1.78rem;display:flex;justify-content:center;align-items:center;color:#ffdfa1;font-weight:700}
 .duoTitle45 svg{width:3rem;animation:kinGrow45 .61s ease-out both}
 .duoTitle45 strong{display:block;font-size:2.42rem;margin-bottom:.4rem;letter-spacing:.16em}
+.duoEcho53{display:table;margin:0 auto .42rem;padding:.18rem .72rem;border:1px solid #f2c77c87;border-radius:2rem;background:#0a121fbd;color:#ffe1a5;font-size:1.2rem;font-weight:760;letter-spacing:.035em}
 .kinDuet45 [data-return],.kinDuet45 [data-prev]{position:absolute;z-index:2;top:4%;left:3%;height:4.7rem;background:#0a131edb;border:1px solid #fbf8f468;border-radius:.48rem;padding:0 1.35rem 0 .8rem;gap:.2rem}
 .kinDuet45 [data-prev]{right:3%;left:auto}
 .kinDuet45 [data-prev]:disabled{visibility:hidden}

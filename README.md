@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R52.0
+# 港山夜行　｜　NIGHT PASS　·　R52.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=52.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=52.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=52.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=52.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=52.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=52.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=52.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=52.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=52.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=52.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=52.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=52.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=52.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=52.1&hub=seat)
+
+## R52.1　阿婷羈絆分支
+
+[直接打開人物羈絆](https://dickylaw.github.io/night-pass/?v=52.1&hub=bonds)
+
+阿婷的「羈絆片段」不再只沿用序章約定。完成石澳雨戰後，她會記得玩家當時是解釋三年前的決定，還是坦白說出害怕；第一季雙人決賽勝出或一起完賽，也會改變阿翔在片段最後的回答。片段頂部以「選擇／賽果」回聲標籤說明分支來源，讓關係變化不只停留在加分數字。
+
+分支由既有故事選項及賽果即時計算，沒有新增存檔欄位，也沒有改動羈絆點數、相片門檻、章節解鎖、比賽結果或私人好友資料；舊存檔會直接看到相符片段。
 
 ## R52.0　羈絆里程
 

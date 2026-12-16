@@ -137,7 +137,18 @@ for(const lane of [cup(1,4),cup(2,5)]){
  }
 }
 assert.equal(cast.size,13);
-const tea=first();tea.choices.promise34=1;
-assert.notEqual(scene(take(B.list(tea),'ting')).title,scene(take(B.list(first()),'ting')).title);
+const family=first(true,false,3),tea=first(true,false,3);tea.choices.promise34=1;
+assert.notEqual(scene(take(B.list(tea),'ting')).title,scene(take(B.list(family),'ting')).title);
 assert.notEqual(scene(take(B.list(first(false)),'ken')).title,scene(take(B.list(first()),'ken')).title);
+const explain=first(),fear=first(),fearLost=first(false);
+explain.choices.rain=0;fear.choices.rain=1;fearLost.choices.rain=1;
+const explainCut=scene(take(B.list(explain),'ting'));
+const fearCut=scene(take(B.list(fear),'ting'));
+const fearLostCut=scene(take(B.list(fearLost),'ting'));
+assert.equal(explainCut.title,'你冇問過我');
+assert.equal(fearCut.title,'雨停之前');
+assert.match(explainCut.echo,/選擇 · 解釋當年/);
+assert.match(fearCut.echo,/選擇 · 講出害怕.*賽果 · 德記勝出/);
+assert.match(fearLostCut.echo,/賽果 · 一起完賽/);
+assert.notEqual(fearCut.script.at(-1),fearLostCut.script.at(-1));
 console.log('PASS: 13 interludes, 46 album entries and alternate conversations');

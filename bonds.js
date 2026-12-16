@@ -51,11 +51,18 @@ const BondRoom45 = (() => {
  function vignette(p){
   if(!p.met||p.level<2||p.id==='xiang')return null;
   const event=id=>p.events.find(e=>e.id===id),close=p.level===4;
-  const promise=event('promise34')?.points;
+  const promise=event('promise34')?.points,rain=event('rain')?.points,final=event('final')?.points;
+  const tingResult=final===15?'賽果 · 德記勝出':final===10?'賽果 · 一起完賽':'';
+  const tingRain=rain===13?['雨停之前','set4',
+   '土地灣嗰晚，你話驚我又一次唔喺度。','講完先知，原來我一直記住。',
+   '下次驚就講。唔好又替我揀。',final===15?'咁下場由你揀路，我跟住你。':'咁今晚你行頭。我唔再一個人慢慢返。']:
+   rain===7?['你冇問過我','set4',
+   '你仲記唔記得，土地灣嗰晚你講咗乜？','我話當年架車未整好，唔想你落場。',
+   '我知你想保護我。但你冇問過我。',final===15?'今次我問。下一程，你想行頭定跟車？':'而家問返。下一程，一齊跑唔跑？']:null;
   const lines={
-   ting:promise===5?['留個位','set0','你又走去揸機？','我影完你哋，即刻企返埋嚟。','咁我數到二就撳㗎喇。','喂，等埋我呀！']:
+   ting:tingRain||(promise===5?['留個位','set0','你又走去揸機？','我影完你哋，即刻企返埋嚟。','咁我數到二就撳㗎喇。','喂，等埋我呀！']:
     promise===6?['窗邊張枱','set1','咦，你件蝦餃點解仲喺度嘅？','留畀你㗎。你話鍾意食。','我話鍾意嚟呢度咋，幾時話鍾意食蝦餃？','咁……下個禮拜，仲嚟唔嚟？']:
-    ['紅燈','pass4','頭先停燈，你做乜搖低隻窗？','想問你肚唔肚餓。','隔住條馬路，邊聽到㗎。','咁而家問。食唔食宵夜？'],
+    ['紅燈','pass4','頭先停燈，你做乜搖低隻窗？','想問你肚唔肚餓。','隔住條馬路，邊聽到㗎。','咁而家問。食唔食宵夜？']),
    de:['兩餸飯','set0','你個飯盒喺枱底呀。','今日冇叫飯喎。','我知。買兩盒平三蚊。','德叔，今日我洗碗。'],
    wen:['試咪','pass4','廿四號，聽唔聽到？','收到。仲有咩要補簽？','冇。問你杯茶走唔走甜咋。','少甜。你嗰杯我請。'],
    ken:event('duel')?.points===38?['慢鏡','pass4','你條尾燈，我尋晚睇咗成廿次。','想知我喺邊度過你呀？','想知你幾時開始咁快。','下次跟貼啲，睇清楚。']:
@@ -71,12 +78,14 @@ const BondRoom45 = (() => {
    pei:['茶位','set1','你細個飲茶，次次要坐門口。','我阿爸話我鍾意睇車。','睇車？佢一泊好架車，你就衝出去喇。','原來我係等緊佢。']
   };
   const [title,place,...script]=lines[p.id];
-  return {title,place,script,close}
+  const echo=p.id==='ting'?[rain===13?'選擇 · 講出害怕':rain===7?'選擇 · 解釋當年':promise===5?'選擇 · 全家福':promise===6?'選擇 · 川龍飲茶':'故事 · 紅燈',tingResult].filter(Boolean).join('　／　'):
+   p.id==='ken'?(event('duel')?.points===38?'賽果 · 反超東峰':event('duel')?'賽果 · 跑完約戰':'故事 · 起步紙'):'故事 · 羈絆片段';
+  return {title,place,script,close,echo}
  }
  function perform(frame=0){
   const cut=vignette(chosen);
   if(!cut)return;
-  const {script,title,place}=cut;
+  const {script,title,place,echo}=cut;
   if(frame>=script.length){
    back();
    if(cut.close){hidden=false;photo(chosen.art.length-1)}
@@ -94,7 +103,7 @@ const BondRoom45 = (() => {
    scene.className='kinDuet45';scene.setAttribute('role','dialog');
    scene.innerHTML='<div class="duoBackdrop45" style="background-image:url(./assets/'+place+'.webp)"></div>'+
     '<div class="duoPair45"><img class="player45" alt="阿翔"><img alt="'+actor+'" class="other45 '+id+'"></div>'+
-    '<div class="duoTitle45"><strong>'+title+'</strong><span>'+me+'　'+link+'　'+actor+'　·　'+stages[chosen.level]+' '+chosen.rank+'</span></div>'+
+    '<div class="duoTitle45"><strong>'+title+'</strong><small class="duoEcho53">'+echo+'</small><span>'+me+'　'+link+'　'+actor+'　·　'+stages[chosen.level]+' '+chosen.rank+'</span></div>'+
     '<button data-return>'+left+'人物羈絆</button><button class="duoAdvance45" data-advance aria-label="下一句"></button>'+
     '<div class="duoDialogue45" aria-live="polite"></div><button data-prev>'+left+'上一句</button>';
    root.appendChild(scene);
