@@ -1,6 +1,15 @@
-# 港山夜行　｜　NIGHT PASS　·　R47
+# 港山夜行　｜　NIGHT PASS　·　R48
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=47.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=47.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=47.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=47.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=47.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=47.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=47.0&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=48.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=48.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=48.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=48.0&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=48.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=48.0&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=48.0&hub=dyno)
+
+## R48　半秒
+
+[播放片頭](https://dickylaw.github.io/night-pass/?v=48.0&hub=opening)　·　[川龍茶樓夜景](https://dickylaw.github.io/night-pass/?v=48.0&drive=mo&ride=6&tour=1&view=bonnet&at=3676&time=night)　·　[雨夜反向試乘](https://dickylaw.github.io/night-pass/?v=48.0&drive=mo&ride=6&tour=1&view=bonnet&at=4482&reverse=1&wet=1&time=night)
+
+- **片頭《半秒》**　德記錄音帶上的 24、25，正好對應序章成績表的兩格空白。新進度從首頁「開始故事」進入，片頭播完或略過都會接回 00。序章的選擇及 01 解鎖條件不變。已玩到一半可直接續玩，想重播可按首頁標誌旁的「片頭」。
+- **聲音與流量**　16 秒片頭配原創樂曲，首次播放約 3 MB，進入首頁不會預載。開啟減少動態效果或瀏覽器提供的省流量模式，會直接進入故事。片頭沿用音效開關及背景音樂音量，片內調整只影響本次播放。切換分頁會暫停。載入失敗時仍能開始故事。
+- **選單**　統一返回鍵及主要操作的樣式。窄橫屏設定改成兩欄，調整摺機比例下的對決標題、車隊卡和頁籤距離。
+- **川龍**　參考[香港旅遊發展局彩龍茶樓照片](https://www.discoverhongkong.cn/content/dam/dhk/data/poi/media/c/choi-lung-restaurant/choi-lung-teahouse-01.jpg)，補上紅布篷、白磚簷口與九盞燈籠，按光線調整夜景。遊戲路線為實景改編，片尾俯瞰鏡頭為原創城市景觀。
 
 ## R47　回到路上
 

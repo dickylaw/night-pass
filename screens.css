@@ -1,0 +1,218 @@
+/* R48 · Menu details. Keep the home, story player, cutscenes and driving HUD independent. */
+#game{
+ --np48-paper:#fff5e7;
+ --np48-ink:#101620;
+ --np48-rule:#d9e5f04d;
+ --np48-cut:polygon(.6rem 0,100% 0,calc(100% - .6rem) 100%,0 100%);
+ --np48-start:linear-gradient(113deg,transparent 67%,#fff2 67% 69%,transparent 69% 71%,#fff2 71% 73%,transparent 73% 75%,#fff2 75% 77%,transparent 77%),linear-gradient(115deg,#f63e30,#db1821 61%,#ae1117);
+ --np48-switch:linear-gradient(114deg,#ef302a 0 .72rem,#fff6e9 calc(.72rem + 1px),#eee9e0);
+}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .back,
+#story29 .book29Head .back,
+#app .shopHeader [data-a=back]{
+ background:none;--np48-bg:var(--np48-paper);color:var(--np48-ink);
+ border:0;border-radius:0;box-shadow:none;font-weight:850;
+}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .back,
+#story29 .book29Head .back{
+ min-width:9.8rem;font-size:1.84rem;padding:0 1.65rem 0 1.1rem;gap:.45rem;
+}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .back svg,
+#story29 .book29Head .back svg,
+#app .shopHeader [data-a=back] svg{stroke-width:3;color:#c1191c}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .topName,
+#story29 .book29Head h1{letter-spacing:.055em;text-shadow:0 .2rem .8rem #0009;font-weight:880}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .topName:before,
+#story29 .book29Head h1:before{
+ content:"";display:inline-block;vertical-align:-.02em;width:.18em;height:.83em;
+ background:#ff3a30;box-shadow:.29em 0 #ff3a30;margin-right:.7em;transform:skew(-18deg);
+}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .topName .en,
+#story29 .book29Head .en{letter-spacing:.145em;color:#bfccd6;font-weight:400}
+#app :is(.chBtns,.leagueFoot,.n17entry,.setup) button.primary,
+#app .n17 .c26meet article .primary:enabled,
+#app .shopHeader .commitCar,
+#over .npVault button.primary{
+ background:none;--np48-bg:var(--np48-start);border-radius:0;color:#fff;
+ text-shadow:0 .12rem .25rem #83170780;box-shadow:none;
+}
+/* Cut the paint only. The full rectangle remains available to pointer and keyboard users. */
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .back,
+#app .book29Head .back,
+#app :is(.chBtns,.leagueFoot,.n17entry,.setup) button.primary,
+#app .n17 .c26meet article .primary:enabled,
+#app .n17tabs button.on,
+#app .shopHeader :is([data-a=back],.commitCar,.benches button.picked),
+#app .shop .trycar,
+#over .npVault button.primary{position:relative;isolation:isolate}
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top .back:before,
+#app .book29Head .back:before,
+#app :is(.chBtns,.leagueFoot,.n17entry,.setup) button.primary:before,
+#app .n17 .c26meet article .primary:enabled:before,
+#app .n17tabs button.on:before,
+#app .shopHeader :is([data-a=back],.commitCar,.benches button.picked):before,
+#app .shop .trycar:before,
+#over .npVault button.primary:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:var(--np48-bg);clip-path:var(--np48-cut);
+ box-shadow:inset 0 1px #ffffff38,inset 0 -1px #8205085e;
+}
+/* Season covers. */
+#story29{background:radial-gradient(ellipse at 5% -40%,#3f4655,transparent 62%),linear-gradient(112deg,#121928,#050910 76%,#210e15)}
+#story29:before{opacity:.62;background:linear-gradient(112deg,transparent 4%,#fff1 4% 4.4%,transparent 4.4% 4.9%,#fff1 4.9% 5.3%,transparent 5.3% 77%,#ff46301c 77% 78%,transparent 78% 79%,#ff46301c 79% 80%,transparent 80% 81%,#ff46301c 81% 82%,transparent 82%)}
+#story29 .book29Chip{
+ gap:.9rem;padding:0 1.55rem 0 0;clip-path:var(--np48-cut);
+ background:#060911db;border:0;color:white;font-size:1.82rem;
+}
+#story29 .book29Chip .en{padding:.57rem 1.24rem;clip-path:var(--np48-cut);color:#151b27;background:var(--np48-paper);font-size:2.3rem;font-style:italic}
+#story29 .book29Card.front .book29Chip .en{color:white;background:#e62526}
+#story29 .book29Card.front{border-color:#fc6d57}
+#story29 .book29Card.front .book29Name>span{color:var(--np48-paper);font-weight:720}
+#story29 .book29Card.front .book29Action{background:var(--np48-start);font-size:2.08rem;border-top:0;letter-spacing:.045em}
+#story29 .book29Card.locked .book29Action{font-size:1.8rem;background:#101824;color:#d6dee5}
+#app .chTail .chIdx button:not(.on){background-color:#0a101ccc;border-color:#a5b1c378;color:#e2e7f0}
+#app .chTail .chIdx button.on{background:linear-gradient(115deg,#fa372d,#c4161a)}
+/* Team contracts. Three individual colourways, shared typography. */
+#app .n17 .n17team{margin-bottom:6.5%}
+#app .n17crews button{
+ --crew:#f13a31;--beam:#b32228;--tint:#30151c;
+ border-radius:0;border:1px solid var(--np48-rule);isolation:isolate;box-shadow:0 .6rem 1rem #0003;
+ background:linear-gradient(0deg,#0a101a 0%,#0b121d 30%,transparent 64%),
+ linear-gradient(114deg,#0000 50%,#fff1 50% 52%,#0000 52% 54%,#fff1 54% 56%,#0000 56% 58%,#fff1 58% 60%,#0000 60%),
+ linear-gradient(125deg,#0e1522 0%,var(--tint) 52%,var(--beam) 116%);
+}
+#app .n17crews button:nth-child(2){--crew:#79c9ef;--beam:#419bcd;--tint:#142e40}
+#app .n17crews button:nth-child(3){--crew:#ffa04a;--beam:#f77f27;--tint:#44251c}
+#app .n17crews button.on{border-color:var(--crew);box-shadow:inset 0 .4rem var(--crew)}
+ #app .n17crews button:before{
+  content:"";position:absolute;inset:0 0 38% 0;z-index:-1;pointer-events:none;
+  background:var(--photo) center top/cover no-repeat;opacity:.72;
+  -webkit-mask-image:linear-gradient(to bottom,#000 10%,#000a 53%,transparent 87%);
+  mask-image:linear-gradient(to bottom,#000 10%,#000a 53%,transparent 87%);
+ }
+ #app .n17crews button:first-child{--photo:url(./assets/set5.webp)}
+ #app .n17crews button:nth-child(2){--photo:url(./assets/set4.webp)}
+ #app .n17crews button:nth-child(3){--photo:url(./assets/set7.webp)}
+#app .n17crews label{
+ display:inline-block;background:var(--crew);color:#0e1825;clip-path:var(--np48-cut);
+ font:italic 2.08rem/1 Race;letter-spacing:.1em;padding:.58rem 1.4rem;margin-left:-.36rem;
+ pointer-events:none;
+}
+#app .n17crews button:first-child label{color:white;background:#db2024}
+#app .n17crews img{transform:scale(1.06);pointer-events:none}
+#app .n17crews b{font-size:2.64rem;letter-spacing:.06em}
+#app .n17crews em{font-size:1.78rem;color:var(--np48-paper);margin:.33rem 0 .6rem}
+#app .n17crews span{font-size:1.73rem;color:#d3dfe8}
+#app .n17crews button:after{
+ content:"";position:absolute;right:8%;bottom:9rem;width:1.13rem;height:1.13rem;
+ border-right:.26rem solid var(--np48-paper);border-top:.26rem solid var(--np48-paper);transform:rotate(45deg);
+}
+#app .n17 .n17head small{color:#f1d6b0;letter-spacing:.06em}
+#app .n17 .n17tabs button,#app .n17 .n17stages button{border-radius:0}
+#app .n17 .n17tabs button.on,#app .n17 .n17stages button.on,
+#app .shop .divisions button.picked,#app .lineup .divisions button.picked{background:linear-gradient(112deg,#fa392e,#cb171b);color:white;border-color:#fa5f4e}
+#app .n17 .n17tabs button.on{background:none;--np48-bg:linear-gradient(112deg,#fa392e,#cb171b)}
+#app .n17 .n17entry{background:linear-gradient(123deg,#293341,#0c141f 75%);border-radius:0}
+#app .n17 .n17poster{border-radius:0}
+/* Route configuration, tier tabs and garage. */
+#app:has(>.setup,>.lineup,>.chTail,>.n17)>header.top{white-space:nowrap}
+#app:has(>.setup)>header.top .row{gap:1rem}
+#app:has(>.setup)>header.top .smallBtn{padding-inline:1.22rem}
+#app .setup .optionList{position:relative;isolation:isolate;align-self:center}
+#app .setup .optionList:before{
+ content:"";position:absolute;inset:-1.4rem -1.65rem;z-index:-1;pointer-events:none;
+ background:linear-gradient(112deg,#131d2ae6,#080d15c7);border-block:1px solid #f1f5ff26;
+}
+#app .setup .optionList .buttonrow>span{font-size:1.8rem;letter-spacing:.03em;color:#f5f7fa}
+#app .setup .optionList .buttons button,
+#over .panel:has([data-a=quality0]) .buttons button{
+ font-size:1.8rem;font-weight:720;border-radius:.13rem;border-color:var(--np48-rule);
+}
+#app .setup .optionList .buttons button.on,
+#app .setup .legToggle button.on,
+#app .shop .picks button.picked,
+#over .panel:has([data-a=quality0]) .buttons button.on{
+ background:var(--np48-switch) border-box no-repeat;color:#0b1320;border-color:transparent;font-weight:850;
+}
+#app .setup .npR19switch .smallBtn{font-size:1.92rem}
+#app .setup .npR19switch .smallBtn svg{width:2.2rem;height:2.2rem}
+#app .setup .mapCredits{font-size:1.32rem;color:#e2e7f0}
+#app .shopHeader [data-a=back]{height:4.8rem;min-width:4.8rem}
+#app .shopHeader{background:linear-gradient(114deg,#101926,#080d14eb);border-color:#d9e2f142}
+#app .shopHeader .benches button.picked{background:none;--np48-bg:linear-gradient(0deg,#fc332969,#ff312116);color:white}
+#app .shopHeader .benches button.picked:after{background:#ff483c}
+#app .shop .catalogue button.picked,#app .lineup button.focus,
+#app .shop .trycar{background:var(--np48-paper);color:#111822}
+#app .shop .catalogue button.picked,#app .lineup button.focus{border-left-color:#f23b2f}
+#app .shop .trycar{background:none;--np48-bg:var(--np48-paper)}
+/* Tall and wide displays can fit two banks of settings with larger touch controls. */
+#over .panel:is(.npVault,:has([data-a=quality0])){
+ background:linear-gradient(117deg,#1e2a39,#0a1019 76%);border-radius:.35rem;
+ border:1px solid var(--np48-rule);box-shadow:0 1.5rem 6rem #0009,inset 0 .28rem #ef3329;
+}
+#over .panel:is(.npVault,:has([data-a=quality0])) h2{letter-spacing:.06em}
+#over .panel:has([data-a=quality0]){
+ width:95rem;max-width:93%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ column-gap:2.8rem;row-gap:1rem;padding:2rem 2.6rem 2.1rem;
+}
+#over .panel:has([data-a=quality0]) :is(h2,.npOptions,.tiny){grid-column:1/-1}
+#over .panel:has([data-a=quality0]) .buttonrow{margin:0;gap:0}
+#over .panel:has([data-a=quality0]) .buttonrow>span{min-width:9.7rem;font-size:1.75rem;letter-spacing:.025em}
+#over .panel:has([data-a=quality0]) .buttons button{height:5.2rem}
+#over .panel:has([data-a=quality0]) .npOptions{gap:2.8rem;margin-top:.2rem}
+#over .panel:has([data-a=quality0]) .npOption{height:4.7rem;font-size:1.8rem;border-radius:0}
+#over .panel:has([data-a=quality0]) .npOption b{font-size:1.7rem}
+#over .panel:has([data-a=quality0]) .tiny{margin-top:0;font-size:1.59rem;line-height:1.5;color:#c5d1df}
+@media (max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
+ #app:has(>.setup)>header.top .topName .en{display:block;margin:0 0 0 1.8rem}
+ #app:has(>.setup)>header.top .row{gap:.85rem}
+ #app:has(>.setup)>header.top .smallBtn{padding-inline:1.1rem}
+ #app .n17 .n17team:only-of-type .n17head{height:14%;margin-bottom:2.5rem}
+ #app .n17 .n17team{margin-bottom:7%}
+ #app .n17crews b{font-size:3rem}
+ #app .n17crews em{margin-block:1rem}
+ #app .n17crews label{font-size:2.52rem}
+ #app .n17crews button{padding:2rem}
+ #app .n17crews img{transform:scale(1.11);object-position:50% 67%}
+ #app .n17crews button:after{bottom:11rem}
+ #app .n17crews button:before{inset:0 0 28%}
+ #app .n17crews span{white-space:normal}
+ #over .panel:has([data-a=quality0]){width:91rem;padding:3rem;row-gap:1.6rem}
+ #over .panel:has([data-a=quality0]) .buttons button{height:5.9rem}
+}
+@media (min-aspect-ratio:16/10),(max-aspect-ratio:10/16){
+ #app .n17 .n17head{height:17%;margin-bottom:.8rem}
+ #app .n17crews button:before{opacity:.45;inset:0 0 30%}
+ #app .n17 .n17tabs ~ .n17team .n17crews label{position:absolute;top:1.1rem;left:1.5rem;font-size:1.88rem}
+ #app .n17 .n17tabs ~ .n17team .n17crews img{object-position:50% 100%;margin-top:1.58rem;margin-bottom:.36rem}
+ #app .n17 .n17team{margin-bottom:3.4rem;margin-top:.8rem}
+ #app:has(>.n17)>header.top{top:4.15%}
+ #app .n17{top:15%}
+ #app .n17 .n17tabs{flex-shrink:0}
+ #app .n17 .n17cal{margin-block:1.17% 1%;height:61.8%}
+}
+@media (hover:hover){
+ #app .n17crews button:hover{border-color:var(--crew);filter:brightness(1.15)}
+}
+
+/* Film controls are separate from the story, including skip and mute. */
+#game .mark .play48{pointer-events:auto;position:absolute;top:84%;left:75%;transform:rotate(4deg) skew(-8deg);padding:0 1.25rem;min-width:62px;height:clamp(30px,5.3rem,46px);display:flex;align-items:center;justify-content:center;gap:.8rem;white-space:nowrap;font:800 clamp(12px,2.15rem,19px)/1 system-ui,sans-serif;letter-spacing:.08em;border:1px solid #fff9;color:#fff7ee;background:#0a101dd1;box-shadow:inset 0 0 1.3rem #92bcea14}
+#game .mark .play48 span{color:#ff5344;font-size:.87em}
+#game .mark .play48:is(:active,:focus-visible,:hover){background:#962019;border-color:#fff}
+#game .mark .play48:is(:active,:focus-visible,:hover) span{color:white}
+#opening48{position:fixed;inset:0;z-index:99999;background:#010204;color:white;font:700 clamp(13px,2.3vmin,18px)/1.25 system-ui,sans-serif;display:grid;place-items:center;isolation:isolate}
+#opening48 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#opening48 button{font:inherit;letter-spacing:.07em;border:1px solid #fffc;border-radius:3px;color:white;background:#050912a3;min-width:44px;min-height:40px;padding:0 12px;touch-action:manipulation}
+#opening48 button:is(:hover,:focus-visible,:active){background:#c62120;outline:2px solid #fff;outline-offset:1px}
+#opening48 .opExit{position:absolute;top:max(env(safe-area-inset-top),4%);right:max(3%,env(safe-area-inset-right));transition:opacity .2s}
+#opening48 .opBar{position:absolute;left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-right));bottom:max(3%,env(safe-area-inset-bottom));display:flex;align-items:center;gap:2vw;transition:opacity .25s}
+#opening48 .opBar input{appearance:auto;flex:1;min-width:50px;height:32px;accent-color:#f34334;cursor:pointer}
+#opening48.quiet .opBar:not(:focus-within){opacity:0;pointer-events:none}
+#opening48.quiet .opExit:not(:focus-visible){opacity:.57}
+#opening48 .opPoster{display:none}
+#opening48.cover48 .opPoster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#030a1666,#03081050 55%,#030810e0),url(./assets/hero.webp) center/cover;gap:3vmin}
+#opening48 .opPoster img{height:clamp(68px,32vmin,205px);max-width:75vw;object-fit:contain;filter:drop-shadow(0 3px 14px #020309)}
+#opening48 .opPoster span{letter-spacing:.24em;text-shadow:0 2px 4px #000}
+#opening48 .opStart{transform:skew(-7deg);min-height:44px;padding:0 5vmin;border:none;background:linear-gradient(110deg,#fc4331,#b10818);font-size:1.1em;box-shadow:0 7px 28px #15040366}
+#opening48 [role=status]{position:absolute;bottom:11%;text-shadow:0 2px 4px #000}
+#opening48.cover48 .opBar{display:none}
