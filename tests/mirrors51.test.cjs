@@ -29,10 +29,10 @@ test('right mirror uses a separate restrained shadow lift', () => {
   assert.equal(1 + .22 * (1 - smoothstep(.14, .44, .5)), 1);
 });
 
-test('R51.1 mirrors survive the R51.2 cache release', () => {
-  assert.match(index, /煞車燈反應 · R51\.2/);
-  assert.ok((index.match(/v=51\.2/g) || []).length >= 10);
-  assert.doesNotMatch(index, /v=51\.1/);
+test('R51.1 mirrors survive the R52 cache release', () => {
+  assert.match(index, /羈絆里程 · R52\.0/);
+  assert.ok((index.match(/v=52\.0/g) || []).length >= 10);
+  assert.doesNotMatch(index, /v=51\.2/);
   assert.match(readme, /## R51\.1　夜鏡曝光/);
   assert.match(readme, /AI、操控、碰撞、賽事時間、改裝數值、故事、00 解鎖/);
 });

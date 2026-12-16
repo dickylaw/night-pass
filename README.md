@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R51.2
+# 港山夜行　｜　NIGHT PASS　·　R52.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=51.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=51.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=51.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=51.2&hub=story)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=51.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=51.2&hub=seat)　·　[動力房](https://dickylaw.github.io/night-pass/?v=51.2&hub=dyno)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=52.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=52.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=52.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=52.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=52.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=52.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=52.0&hub=seat)
+
+## R52.0　羈絆里程
+
+[直接打開人物羈絆](https://dickylaw.github.io/night-pass/?v=52.0&hub=bonds)
+
+「羈絆足跡」加入 I–IV 四階里程碑：1 點結識、30 點解鎖片段、60 點進入信任、90 點開放珍藏；阿翔使用對應的啟程、重返、並肩與旅程名稱。每筆紀錄現在標示「選擇／賽果／相遇／故事」，能直接理解廣東話對白選項、比賽結果與同行事件怎樣影響關係，並保留下一步解鎖提示。
+
+沒有改寫羈絆點數、門檻、相片條件、故事選擇、賽果、存檔鍵或已取得內容；舊存檔會用原有資料即時重建同一進度。
 
 ## R51.2　煞車燈反應
 

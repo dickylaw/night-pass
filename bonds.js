@@ -161,14 +161,25 @@ const BondRoom45 = (() => {
   const album=people.flatMap(p=>p.art);
   root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span><button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
+ function eventKind52(e){
+  if(/^(promise34|hello|bet|rain|meal|reply\d|face\d)$/.test(e.id))return '選擇';
+  if(/^(mo|duel|rainRace|pair|final|keys|tape|fei|home|practice|return|result|ready|dawn|wednesday|grad)$/.test(e.id)||/\d+(run|clean|end)$/.test(e.id))return '賽果';
+  if(/(start|meet|reunion)$/.test(e.id))return '相遇';
+  return '故事'
+ }
+ function milestones52(p){
+  const labels=p.id==='xiang'?['啟程','重返','並肩','旅程']:['相識','片段','信任','珍藏'];
+  return '<div class="kinMilestones52" aria-label="羈絆里程碑">'+[1,30,60,90].map((need,i)=>
+   '<div class="'+(p.points>=need?'done52':'')+(p.level===i+1?' current52':'')+'"><i>'+stages[i+1]+'</i><b>'+need+'</b><span>'+labels[i]+'</span></div>').join('')+'</div>'
+ }
  function trail(){
   const p=chosen;
   if(!p.met)return;
   mode='trail';
   root.querySelector('.bondDetail45').innerHTML='<div class="kinTrail45"><header><button data-return>'+left+p.name+'</button><b>羈絆足跡</b></header>'+
    '<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
-   '<p>'+(p.next?'下一步　'+p.next:'相簿已集齊　・　'+p.rank)+'</p><ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
-   '</ol><small>'+(p.id==='ting'?'第 07 章起步前　Ⅱ 直路帶風　Ⅲ 加入報彎':'同一件事只計一次，羈絆上限 100。')+'</small></div>'
+   milestones52(p)+'<p class="kinNext52"><b>'+(p.next?'下一步':'里程完成')+'</b><span>'+(p.next?p.next:'相簿已集齊　・　'+p.rank)+'</span></p><ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><em>'+eventKind52(e)+'</em><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
+   '</ol><small>'+(p.id==='ting'?'賽事成績與故事選擇分開記錄；同一件事只計一次。':'同一件事只計一次，羈絆上限 100。')+'</small></div>'
  }
  function photo(n){
   const a=chosen.art[n];
