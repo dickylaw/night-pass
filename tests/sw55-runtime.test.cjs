@@ -52,9 +52,9 @@ async function routed(request){
 (async()=>{
  await lifecycle('install');
  assert(skipped);
- assert(stores.has('night-pass-55.1'));
- const shell=stores.get('night-pass-55.1');
- for(const core of ['./index.html','./night.js?v=55.1','./pwa.js?v=55.1','./assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
+ assert(stores.has('night-pass-56.0'));
+ const shell=stores.get('night-pass-56.0');
+ for(const core of ['./index.html','./night.js?v=56.0','./pwa.js?v=56.0','./assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set('night-pass-54.1',new Map());
  stores.set('unrelated-cache',new Map());
@@ -67,9 +67,9 @@ async function routed(request){
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
  assert.equal(navigation.value.body,keyOf('./index.html'));
- const core=await routed({method:'GET',mode:'same-origin',url:keyOf('./night.js?v=55.1')});
+ const core=await routed({method:'GET',mode:'same-origin',url:keyOf('./night.js?v=56.0')});
  assert(core.called);
- assert.equal(core.value.body,keyOf('./night.js?v=55.1'));
+ assert.equal(core.value.body,keyOf('./night.js?v=56.0'));
  const outside=await routed({method:'GET',mode:'cors',url:'https://stun.example.test/private-room'});
  assert.equal(outside.called,false);
  online=true;partial=true;

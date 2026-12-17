@@ -160,7 +160,12 @@ const NightStory=(()=>{
   let entry=pending.get(url);
   if(entry){pending.delete(url);pending.set(url,entry);if(!low)entry.image.fetchPriority='high';return entry.ready}
   const image=new Image();image.decoding='async';image.fetchPriority=low?'low':'high';image.src=url;
-  const ready=image.decode().catch(()=>{pending.delete(url)});
+  const ready=image.decode().catch(()=>{
+   // Preloads and a visible shot can share a failed request. Only evict
+   // this image, so a late rejection cannot invalidate a newer retry.
+   if(pending.get(url)?.image===image)pending.delete(url);
+   return false
+  });
   pending.set(url,{image,ready});
   if(pending.size>20)pending.delete(pending.keys().next().value);
   return ready
@@ -278,10 +283,35 @@ const NightStory=(()=>{
     '<div class="vignette29"></div>'+actor(s.left,true)+actor(s.right,false)+
     (b?'<span class="channel29"><i></i>'+(s.radio?'無線電　02':'通話中')+'</span>':'')+'</div>'
   }
-  function prepare(n){
-   const a=Promise.all(needs(script[n]).map(u=>load(u)));
+  async function prepare(n){
+   const assets=needs(script[n]),fetchShot=()=>Promise.all(assets.map(u=>load(u)));
+   const ready=fetchShot();
    [...new Set(script.slice(n+1,n+3).flatMap(needs))].forEach(u=>load(u,true));
-   return a
+   // Wait for the actual shot. Cached art works even when offline, and
+   // a failed speculative preload must never block the current frame.
+   if(!(await ready).includes(false)||!prologue||!film.isConnected)return;
+   const gate=document.createElement('section');
+   gate.className='missing56';
+   gate.setAttribute('role','alertdialog');
+   gate.setAttribute('aria-modal','true');
+   gate.setAttribute('aria-labelledby','missingTitle56');
+   gate.innerHTML='<small>CH. 00　／　兩格空白</small><strong id="missingTitle56">序章影像未能載入</strong>'+
+    '<p role="status"></p><div><button type="button" data-film="back">返回章節</button>'+
+    '<button type="button" class="retry56">重新載入</button></div>';
+   const status=gate.querySelector('p'),retry=gate.querySelector('.retry56');
+   const controls=film.querySelectorAll('#handles,#transport,#log29');
+   controls.forEach(node=>node.inert=true);
+   film.append(gate);
+   do{
+    status.textContent='請檢查網絡連線，再由第 '+(n+1)+' 鏡繼續。';
+    retry.disabled=false;
+    retry.focus({preventScroll:true});
+    await new Promise(resolve=>retry.onclick=resolve);
+    retry.disabled=true;
+    status.textContent='正在重新載入…';
+   }while((await fetchShot()).includes(false)&&film.isConnected);
+   gate.remove();
+   controls.forEach(node=>node.inert=false)
   }
   function paint(all=false){
    if(!printing)return;

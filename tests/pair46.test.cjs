@@ -6,18 +6,19 @@ function part(a,b){
  assert(i>=0&&j>i,a);
  return src.slice(i,j)
 }
-const setup=new Function('O1','level','game','on',part('let chooseTow46=false;', 'function V2(){')+`
+const setup=new Function('O1','level','game','on','spot',part('let chooseTow46=true', 'function V2(){')+`
  const y0=6,c0=game,readBonds45=()=>[{id:"ting",level}],Io=()=>"tip";
- chooseTow46=on;
+ if(on!==undefined)chooseTow46=on;
+ if(spot!==undefined)chooseSpot56=spot;
  return buttonTow46()
 `);
-for(const level of [1,2,3,4])for(const on of [true,false]){
+for(const level of [1,2,3,4])for(const on of [true,false,undefined])for(const spot of [true,false,undefined]){
  const cfg={team39:true};
- const text=setup(cfg,level,'story',on);
+ const text=setup(cfg,level,'story',on,spot);
  assert.equal(text.includes('pairTow'),level>=2);
  assert.equal(text.includes('報彎'),level>=3);
- assert.equal(Boolean(cfg.tow46),level>=2&&on);
- assert.equal(Boolean(cfg.spot46),level>=3&&on);
+ assert.equal(Boolean(cfg.tow46),level>=2&&on!==false);
+ assert.equal(Boolean(cfg.spot46),level>=3&&spot!==false);
  assert.equal(setup({},level,'story',on),'tip');
  assert.equal(setup({team39:true},level,'duel',on),'tip')
 }
@@ -54,6 +55,11 @@ call(state,turn,()=>box,{passes:[]});assert.match(box.innerHTML,/急右/);
 state.time+=3;call(state,turn,()=>box,{passes:[]});assert.doesNotMatch(box.innerHTML,/急右/);
 state.time+=16;state.bot.s=101;state.bot.x=-1;
 call(state,turn,()=>box,{passes:[]});assert.match(box.innerHTML,/左邊/);
+const notesOnly=s.fo(track,{team39:true,ai:3,tow46:false,spot46:true});
+assert(!notesOnly.duo46&&notesOnly.notes56.spot);
+const noteBox={};
+call({...state,time:22,bot:{s:132},duo46:null,notes56:notesOnly.notes56},turn,()=>noteBox,{passes:[]});
+assert.match(noteBox.innerHTML,/急右/);
 console.log('PASS CH.07 slipstream, effective seconds',old.effective.toFixed(2),'->',now.effective.toFixed(2),'and pace notes');
 
 // Check both dialogue variants without changing the source reel, choices or

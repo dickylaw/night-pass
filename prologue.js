@@ -12,7 +12,7 @@ const NightPrologue = (() => {
   line('s0:T6D0~T1',D,'阿婷，你記唔記得？第二朝我一開舖，就見你揹住個書包企喺門口。'),
   line('T10D1',T,'你話學識換呔，就帶我跟隊上山㗎嘛。',{close:true}),
   line('T8D1~T0',D,'係呀，帶咗你幾年，連我個車手位都畀你坐埋！'),
-  cut('!f0',2.15,'keys',{style:'keys'}),
+  line('!f0',D,'阿翔，接住條匙。阿婷喺山腳等緊你試車呀。',{fx:'keys',style:'keys',warm56:true}),
   line('!s4',V,'一到山路賽嗰晚，成條街啲車房都提早落閘。',{fx:'shutter',style:'lane'}),
   line('!g2',V,'車會封咗段山路做賽道。平時嚟借工具嗰班人，今晚個個都想贏你。',
        {caption:['飛鵝山','車會夜賽・驗車區'],style:'grid',fx:'crowd'}),

@@ -140,6 +140,19 @@
 .narrative29 .answers .answer:active{background:#a63124}
 #log29{pointer-events:auto;position:absolute;inset:0;z-index:6;background:#050917eb;color:#faf6ea;padding:3% 9%;display:flex;flex-direction:column;gap:1.5rem}
 #log29[hidden]{display:none}
+.prologue34 .missing56{
+ position:absolute;inset:0;z-index:7;pointer-events:auto;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:1.7rem;text-align:center;color:#fffaf5;
+ background:linear-gradient(120deg,#07111b,#09182b)}
+.missing56 small{font-weight:700;font-size:max(1.7rem,12px);color:#ffbd76;letter-spacing:.12em;
+ padding-left:1.2rem;border-left:.47rem solid #ffbd76}
+.missing56 strong{font-size:max(3.2rem,18px);letter-spacing:.04em}
+.missing56 p{font-size:max(2.2rem,14px);color:#cfdae5;margin:0 0 1rem}
+.missing56 div{display:flex;gap:2rem}
+.missing56 button{min-height:max(6rem,44px);padding:0 3rem;border-radius:.5rem;
+ border:1px solid #bbc7d677;font-size:max(2rem,14px);font-weight:700;background:#172638}
+.missing56 .retry56{background:#ffbd76;color:#111923;border-color:transparent}
+.missing56 .retry56:disabled{opacity:.6}
 #log29 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.24rem;border-bottom:1px solid #ffffff42;font-size:2.75rem;font-weight:750}
 #log29 button{background:#e8c694;color:#142035;padding:1.12rem 2.8rem;font-size:2rem;border-radius:.26rem}
 .lines29{display:block;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;font-size:2.32rem;line-height:1.6}

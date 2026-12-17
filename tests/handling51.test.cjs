@@ -78,8 +78,8 @@ test('AI steering and straight-line throttle release keep their prior behaviour'
 });
 
 test('R51 handling survives the R52 cache release', () => {
-  assert.match(index, /隨身車庫 · R55\.1/);
-  assert.ok((index.match(/v=55\.1/g) || []).length >= 10);
+  assert.match(index, /跟住尾燈 · R56\.0/);
+  assert.ok((index.match(/v=56\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R51　高速定舵/);
   assert.match(readme, /AI 保留原有反應和走線/);

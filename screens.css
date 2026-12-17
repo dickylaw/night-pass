@@ -216,3 +216,26 @@
 #opening48 .opStart{transform:skew(-7deg);min-height:44px;padding:0 5vmin;border:none;background:linear-gradient(110deg,#fc4331,#b10818);font-size:1.1em;box-shadow:0 7px 28px #15040366}
 #opening48 [role=status]{position:absolute;bottom:11%;text-shadow:0 2px 4px #000}
 #opening48.cover48 .opBar{display:none}
+
+/* R56 · Touch controls. vmax follows the long edge even when the game is rotated. */
+@media (pointer:coarse) and (max-height:460px), (pointer:coarse) and (max-width:460px){
+ #game .startScreen47{--home-tap:min(44px,7vmax)}
+ #game .startScreen47 .mark{max-width:34vmax}
+ #game .startScreen47 .homeTop{gap:.8rem}
+ #game .startScreen47 .homeTop button{min-height:var(--home-tap)}
+ #game .startScreen47 .homeTop .round{min-width:var(--home-tap)}
+ #game .startScreen47 .homeTop :is(.round,.vault21){border-radius:1.6rem}
+ #game .startScreen47 .homeTop .round svg{width:max(2.2rem,17px);height:max(2.2rem,17px)}
+ #game .startScreen47 .garageLinks button{min-height:min(42px,13vmin)}
+
+ /* Reserve the entire transport row for taps, including on the choice screens. */
+ #game{--film-tap:min(44px,14vmin)}
+ .narrative29 #transport button[data-film]{min-height:var(--film-tap)}
+ .narrative29 #transport button[data-film]:not(.end35){min-width:var(--film-tap)}
+ .narrative29 #transport .filmFoot button,.narrative29 #transport [data-film=back]{border-radius:1rem}
+ .narrative29 #transport button svg{min-height:18px;min-width:18px}
+ .narrative29 #transport .filmTop button[data-film]{font-size:max(12px,1.67rem)}
+ #film.narrative29 ~ .kinCue45{top:max(14%,calc(var(--film-tap) + 2%))}
+ #film.narrative29.words29 #subtitle{bottom:max(10%,calc(var(--film-tap) + .6rem))}
+ .narrative29 .answerZone{bottom:max(11.8%,calc(var(--film-tap) + .6rem))}
+}

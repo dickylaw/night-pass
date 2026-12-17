@@ -59,3 +59,11 @@
 #lens31 button:focus-visible{outline:2px solid white;outline-offset:2px}
 #tour.browsing30 #mirror{visibility:hidden}
 @media(max-aspect-ratio:1.48){#lens31 button{height:6.6rem;padding:0 2rem;font-size:2.16rem}#lens31 #lensNote31{font-size:2.1rem}}
+
+/* CH.07 — matching the launch and calling bends are independent. */
+.teamPlan56{display:flex;gap:.7rem;margin-top:.6rem}
+.teamSwitch56{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:max(4.8rem,36px);border-radius:.6rem;padding:0 .9rem;color:#bed0da;background:#16212d;border:1px solid #9eb5c64a;font:inherit;font-size:1.76rem;letter-spacing:0}
+.teamSwitch56 b{font-size:1.6rem;white-space:nowrap}
+.teamSwitch56[aria-pressed=true]{border-color:#d3b674aa;color:#fff3d7;background:linear-gradient(115deg,#604222d9,#392b1de6)}
+.teamSwitch56[aria-pressed=true] b{color:#ffdc92}
+#pedal.gas b:first-child{font-variant-numeric:tabular-nums;letter-spacing:0}

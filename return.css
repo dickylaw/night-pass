@@ -82,3 +82,8 @@
 .end47 p{font-size:2rem;line-height:1.65;color:#d8e2ed;margin:0 0 2.1rem}
 .end47 section div{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem}
 .end47 button{padding:0 .9rem}
+
+/* Practice is a selectable memory, not a new mandatory save position. */
+#handles .driveKey56{position:absolute;top:41%;right:7%;padding:0 2.2rem;min-height:max(44px,6.3rem);border:1px solid #ffe6a9;border-radius:.6rem;color:#20160a;background:linear-gradient(120deg,#ffeab6,#e7aa5c);font:700 2.08rem system-ui;box-shadow:0 .45rem 1.6rem #0d070882}
+.memory56 .steps47 b{width:auto;padding:0 2.4rem;color:#ffe2a4;letter-spacing:.08em}
+.memory56 .cue47{width:min(43%,45rem)}

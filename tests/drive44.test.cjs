@@ -17,6 +17,7 @@ for(const id of ['left','right','hand','pedal','game']){
  button.closest=()=>button;
  button.parentElement=button;
 }
+controls.pedal.firstElementChild={lastChild:{nodeValue:'油門'}};
 const build=new Function('document','s0',`
 let innerWidth=840,innerHeight=390,Pi,I5=false,$A,yA,Oa={},k0=null,tt=null,i3=null;
 const O0=(n,a,b)=>Math.max(a,Math.min(n,b)),Sound={unlock(){}};
@@ -27,7 +28,7 @@ part('let at=[],bi=null,X7=null;', 'const m2=')+
 part('function U9(', 'function gm(')+
 part('var l8=A=>', 'document.addEventListener("contextmenu",A=>A.preventDefault())')+
 part('for(const A of["pointerdown","pointermove","pointerup","pointercancel","lostpointercapture","keydown","keyup"])', 'addEventListener("blur",()=>{ie(),Ke()}')+`
-return {read:()=>U9(false),reset:ie,keys:D4,prefs:W1,events:at,
+return {read:()=>U9(false),paint:()=>U9(),reset:ie,keys:D4,prefs:W1,events:at,
  rotate:(w,h,t)=>{innerWidth=w;innerHeight=h;Z7({type:"resize",timeStamp:t})}};
 `);
 const input=build(document,key=>controls[key]);
@@ -41,6 +42,15 @@ function touch(type,id,y=50,key='pedal'){
 }
 function check(gas,brake,steer=0,hand=false){
  assert.deepEqual(input.read(),{throttle:gas,brake,steer,hand});
+}
+// On a 720×336 first-person screen the label centre is about 33% down.
+for(const depth of [25,33,35]){
+ touch('pointerdown',7,depth);check(1,0);input.paint();
+ assert.equal(controls.pedal.firstElementChild.lastChild.nodeValue,'100%');
+ touch('pointermove',7,39);input.paint();
+ assert.equal(controls.pedal.firstElementChild.lastChild.nodeValue,'76%');
+ touch('pointerup',7);input.paint();
+ assert.equal(controls.pedal.firstElementChild.lastChild.nodeValue,'油門')
 }
 for(const end of ['pointerup','pointercancel','lostpointercapture']){
  for(const reverse of [false,true]){
