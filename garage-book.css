@@ -1,0 +1,95 @@
+/* De Kee logbook. Keep all primary controls within the rotated game frame. */
+#game .garageLinks .openShop{padding:0 1.4rem}
+#game .garageLinks .bkHome,#game .shopHeader .bkShop,#app .bkResult,#game .n17tabs [data-a=clbook603]{background:linear-gradient(108deg,#3f2b19f5,#1e1816f5);color:#ffda9f;border:.13rem solid #eab47799}
+#game .garageLinks .bkHome{align-self:stretch;font-weight:bold;padding:0 1.35rem;font-size:2rem;transform:skew(-7deg);height:auto}
+#game .shopHeader .bkShop{padding:0 1rem;height:76%;font-weight:750;font-size:1.84rem;white-space:nowrap}
+#app .bkResult{font-weight:750;letter-spacing:.04em}
+#app .bkResult.earned{color:#241300;background:linear-gradient(105deg,#ffebc3,#ffb762);border-color:#ffd389}
+#game .n17 .n17tabs button{padding:0 1.25rem}
+#over .dek603{position:absolute;isolation:isolate;inset:0;color:#fff;background:#0b1017;overflow:hidden;text-align:left;--gold:#ffcd8c;font-weight:600}
+#over .dek603:before{content:"";position:absolute;inset:0 40% 0 0;z-index:-2;background:linear-gradient(90deg,#060c1491 0,transparent 40%,#0b1017 88%),linear-gradient(0deg,#080d15 19%,#0a11192e 56%,#090f1acf 94%),url("./assets/workshop.webp") 54% center/cover}
+.dek603:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 32% 32% at 25% 42%,#ff94362b,transparent),linear-gradient(0deg,#090d17 0,transparent 44%)}
+.dek603 header,.dek603 nav,.dek603 footer,.bkCar,.bkId,.bkOwners,.bkNumbers,.dek603 aside,.bkPage{display:flex;align-items:center}
+.dek603 header{position:absolute;inset:3.5% 4.5% auto 4.5%;height:10.7%;gap:1.65rem}
+.dek603 header>strong{font-size:2.74rem;font-weight:950;letter-spacing:.083em;transform:skew(-7deg);text-shadow:0 .24rem .5rem #070d15}
+.dek603 header>strong:before{content:"//";color:#ff4b2a;margin-right:.8rem;letter-spacing:-.12em}
+.dek603 header>span{font:800 1.55rem/1.1 "Arial Narrow",sans-serif;letter-spacing:.13em;color:#a4b5c9}
+.dek603 header .bkContext{font-weight:750;line-height:1.3;color:var(--gold);margin-left:auto;font-size:1.9rem}
+#over .dek603 .bkBack{font-size:1.85rem;font-weight:800;height:100%;gap:.4rem;padding:0 1.85rem;background:#fff9eb;color:#101926;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.bkBack svg,.bkPage svg{width:1.6rem}
+.bkOwners{margin-left:auto;gap:.2rem;height:100%;border:.1rem solid #8897ad57;transform:skew(-6deg)}
+.bkOwners button{height:100%;background:#131e2a;color:#afbed0;font-size:1.85rem;padding:0 1.95rem;letter-spacing:.06em;font-weight:750}
+.bkOwners button[aria-pressed=true]{background:#ffdb9f;color:#281c11}
+.bkHero{position:absolute;inset:18.1% 54.2% 27% 4.65%;display:grid;grid-template-rows:27% 48% 25%}
+.bkId{grid-row:1;align-items:center;justify-content:space-between;z-index:1;pointer-events:none;text-shadow:0 .18rem .6rem #05090d}
+.bkId>div:last-child{text-align:right;margin-top:.3rem}
+.dek603 small{display:block;color:#c1cedc;font-size:1.64rem;line-height:1.3;font-weight:550;letter-spacing:.025em}
+.bkId small{color:#f9d19c;letter-spacing:.068em;font-weight:700}
+.bkId h1{font:italic 1000 4.37rem/.94 sans-serif;letter-spacing:.018em;margin:.45rem 0 0}
+.bkId .bkPlate{display:inline-block;transform:skew(-6deg);color:#120f0c;font:950 2.18rem/1 sans-serif;letter-spacing:.065em;background:#ffd05e;border-radius:.34rem;padding:.4rem .9rem;text-shadow:none;box-shadow:0 .22rem 1.2rem #03060b8c}
+.dek603 .bkPlate+small{margin-top:.4rem;font-size:1.34rem;color:#d4d8e2}
+.bkCar{grid-row:2;justify-content:center;position:relative;min-height:0}
+.bkCar img{width:86%;height:120%;object-fit:contain;filter:drop-shadow(.1rem 1rem .6rem #000b);pointer-events:none}
+#over .bkArrow{position:absolute;height:64%;width:11.5%;left:-4%;padding:0;border:.11rem solid #ffffff57;background:#06111dcc;transform:skew(-5deg);z-index:1}
+#over .bkArrow:last-child{left:auto;right:-4%}
+.bkArrow svg{width:2.2rem}
+.bkNumbers{align-self:end;justify-content:space-between;background:linear-gradient(90deg,#0a111ebd,#161e2999);padding:1rem 1.15rem;border-top:.1rem solid #ffffff44;line-height:1.08}
+.bkNumbers b,.bkItem strong{font:italic 900 2.63rem/1 sans-serif;font-variant-numeric:tabular-nums}
+.bkNumbers small{font-size:1.55rem;margin-top:.21rem}
+.bkNumbers div:first-child b{color:var(--gold)}
+.dek603 aside{position:absolute;inset:76% 53.5% 4.8% 4.6%;gap:1rem}
+.dek603 aside img{align-self:end;height:126%;width:19%;object-fit:cover;object-position:50% top;mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}
+.dek603 aside b{font-size:1.75rem;color:var(--gold);letter-spacing:.11em}
+.dek603 aside p{font-size:1.74rem;font-weight:550;line-height:1.43;margin:.28rem 0 0}
+.dek603 main{position:absolute;inset:18.6% 4.55% 5.2% 49.7%;display:grid;grid-template-rows:16% 63% 17%;row-gap:2%}
+.dek603 nav{height:100%;border-bottom:.1rem solid #fff3}
+.dek603 nav button{height:100%;flex:1;background:#151e29;color:#aabbcb;font-size:1.92rem;letter-spacing:.05em;font-weight:800;gap:.45rem;border-bottom:.35rem solid transparent}
+.dek603 nav button:first-child{flex:1.2}
+.dek603 nav em{font-size:1.52rem;font-style:normal;opacity:.83}
+.dek603 nav button[aria-pressed=true]{color:white;background:linear-gradient(0deg,#653026,#221f22);border-color:#ff4836}
+.bkLines{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:.46rem;min-height:0}
+.bkItem,#over .bkJob{display:flex;min-width:0;align-items:center;justify-content:flex-start;width:100%;margin:0;border:.1rem solid #a1bbd01c;border-left:.38rem solid #a5c6e24d;background:#121b27;gap:1.14rem;padding:0 1.1rem;text-align:left;white-space:nowrap}
+#over .bkJob.done{border-left-color:#f4c583}
+#over .bkJob[aria-pressed=true]{border-color:#edbe7e;background:linear-gradient(106deg,#483123,#211f20);border-left-color:#ffcc84}
+.bkItem i,.bkJob i{font:italic 950 2.15rem/1 sans-serif;color:#95a3b5}
+.bkJob[aria-pressed=true] i,.bkJob.done i{color:var(--gold)}
+.bkItem>div,.bkJob>div{min-width:0}
+.bkItem b,.bkJob b{font-size:1.99rem;color:#f3f5fa;letter-spacing:.025em}
+.bkItem div:last-child,.bkJob div:last-child{margin-left:auto;text-align:right;flex-shrink:0}
+.bkItem strong{font-size:2.16rem;letter-spacing:.013em;color:#ffe0aa}
+.bkJob strong{font-size:1.79rem;color:#e8ebef;font-weight:800}
+.bkJob em{display:inline-block;width:1.6rem;height:1.29rem;border:.13rem solid #fff8;background:var(--ink);margin-right:.63rem;transform:skew(-12deg)}
+.bkJob small,.bkItem small{font-size:1.54rem;margin-top:.32rem;letter-spacing:0}
+.bkBest small{margin:0 0 .31rem}
+.bkBest strong+small{margin:.31rem 0 0}
+.bkEmpty{grid-row:1/4;align-content:center;padding-left:2.45rem;background:linear-gradient(95deg,#1c2736,#0f1620);border-left:.4rem solid #f5c683}
+.bkEmpty strong{font-size:2.47rem;font-weight:850;color:#ffe0ae}
+.bkEmpty p{font-size:1.83rem;line-height:1.66;margin:1rem 0;color:#d8e3f3}
+.dek603 footer{justify-content:space-between;gap:1rem}
+.dek603 footer>span{font-size:1.59rem;color:#c5cfdb;line-height:1.42}
+#over .dek603 footer .primary{height:100%;padding:0 1.7rem;min-width:14.6rem;font-size:1.89rem;letter-spacing:.035em;white-space:nowrap;gap:.88rem;flex-shrink:0}
+.bkPage{gap:1rem;font-size:1.85rem;height:100%;white-space:nowrap}
+.bkPage button{color:white;background:#1d2a3b;border:1px solid #ffffff33;width:5.4rem;height:100%}
+@media(max-aspect-ratio:16/10)and (orientation:landscape),(min-aspect-ratio:10/16)and (orientation:portrait){
+ #game .n17 .n17tabs button{padding:0 1.02rem}
+ #game .shopHeader .bkShop{padding:0 .67rem}
+ .bkCar img{height:92%}
+ .bkId h1{font-size:5.34rem}
+ .bkNumbers{padding:1.48rem 1.34rem}
+ .bkNumbers b{font-size:2.97rem}
+ .dek603 aside p,.bkItem small,.bkJob small{font-size:1.63rem}
+}
+#over .dek603 button.bkItem{text-align:left;font-weight:700}
+#over .dek603 button.bkItem:after{content:"›";color:var(--gold);font-size:2.5rem;font-weight:500}
+.bkParts{grid-row:1/4;background:linear-gradient(110deg,#1d2838ef,#111925e8);padding:1.18rem 1.42rem;border-top:.19rem solid #ecc188}
+.bkParts>strong{display:flex;align-items:center;justify-content:space-between;font-size:1.98rem;color:#ffd494;height:16%;margin-bottom:.32rem}
+.bkParts>div{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:.4rem .8rem;height:81%}
+.bkParts>div>div{align-content:center;line-height:1.19;border-top:.1rem solid #ffffff1c}
+.bkParts small{font-size:1.4rem}
+.bkParts b{font-size:1.67rem}
+.bkItem>div:first-of-type small{overflow:hidden;text-overflow:ellipsis}
+.bkItem>div:first-of-type b{display:block;overflow:hidden;text-overflow:ellipsis}
+@media(max-aspect-ratio:16/10)and (orientation:landscape),(min-aspect-ratio:10/16)and (orientation:portrait){
+ .bkJob>div:first-of-type small{white-space:normal;max-width:15em}
+ .dek603 .bkJob,.dek603 .bkItem{gap:.8rem}
+}

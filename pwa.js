@@ -2,7 +2,7 @@
 // private invite payloads stay in the browser and are never sent by this code.
 const pwaNavigator=typeof navigator==='undefined'?{}:navigator;
 const pwa55=window.NightPWA55={
- version:'60.2',
+ version:'60.3',
  supported:'serviceWorker' in pwaNavigator,
  registration:null
 };
@@ -12,7 +12,7 @@ const pwa55=window.NightPWA55={
  if(location.protocol!=='https:'&&!local)return;
  addEventListener('load',async()=>{
   try{
-   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=60.2',{
+   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=60.3',{
     scope:'./',updateViaCache:'none'
    });
    pwa55.registration=registration;
