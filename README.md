@@ -1,6 +1,33 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.0
+# 港山夜行　｜　NIGHT PASS　·　R60.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.1&hub=seat)
+
+## R60.1　山路驟雨　｜　開發計劃 R58
+
+[大帽山全段對決](https://dickylaw.github.io/night-pass/?v=60.1&hub=shower)　·　[上段 1.98 km 計時](https://dickylaw.github.io/night-pass/?v=60.1&hub=shower&route=5&mode=clock)　·　[夜間上山對決](https://dickylaw.github.io/night-pass/?v=60.1&hub=shower&reverse=1&time=night)
+
+在「山路對決」或「計時挑戰」的天氣欄選 **驟雨**。建議先用半熱熔胎跑大帽山上段，記住第一個重煞彎的位置。再換雨胎重跑，看看雨停後還能把煞車點推遲多少。三款胎都可借用，重試沿用原配搭，回到車房仍是自己的設定。
+
+- **看天，也看路**。起步 4 秒後開始落雨，約 14 秒達到最大雨勢，路面到第 22 秒才完全濕透。上段約第 37 秒雨停，全段約第 153 秒雨停。雨刷停下來後仍可能有積水。留意左上方的路濕百分比和橙色積水提示。
+- **選胎**。街胎兼顧乾濕，半熱熔胎在乾路抓地較強，雨胎在濕地有制動優勢。高速駛過積水會進一步減低抓地。擬真模式同時模擬四輪胎溫和磨耗。對手按自己的位置、速度、輪胎和前方積水調節入彎速度。
+- **同場比較**。12 條山路和大帽山上段均支援兩個方向及夜間、清晨、日間。為方便比較不同輪胎，同一路線每次都用相同的比賽時間表，暫停時雨勢也會停在當刻。水窪位置由遊戲模擬，兩個方向共用同一地點。濕地里程按路濕達五成計算，當中經過的積水距離另列於賽果。
+- **紀錄**。驟雨的個人最佳、分段及對手讀線紀錄分開保存。乾地和固定雨天原有的衝刺、試乘、分段練習、獎牌和雙回合仍可從原來的天氣選項進入。故事、生涯、雙車默契賽和私人邀請沿用各自的天氣和規則。
+
+### 開發計劃與發佈記錄
+
+以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，例如網頁 R60.1 對應計劃 R58 的驟雨賽。
+
+| 計劃 | 工作 | 目前進度 |
+| --- | --- | --- |
+| R56 | 新手、離線缺圖、介面及羈絆 | 已推出。三季缺圖復原及第 07 章帶風繼續列入回歸。 |
+| R57 | 雙車默契賽、與自己組隊 | 已推出「川龍拍檔」。 |
+| R58 | 動態天氣、輪胎及路面變化 | 本版在山路對決和計時挑戰推出。 |
+| R59 | 宿敵 AI、人物記憶及主動約戰 | 已有讀線、虛招及短期再戰記憶。下一步為跨場人物記憶及主動約戰。 |
+| R60 | 德記車房、車輛歷史及生涯整合 | 待整合車歷和生涯事件。 |
+| R61 | 羈絆深化及角色個人支線 | 待擴充。 |
+| R62 | 香港街景、車輛、人物及電影演出精修 | 持續核對路景，整體精修待驗收。 |
+| R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
+| R64 | 封閉測試及商業發行評估 | 未開始。 |
 
 ## R60.0　再戰川龍
 

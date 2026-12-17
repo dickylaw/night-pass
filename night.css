@@ -192,3 +192,29 @@
 #game .read58 .time60 button{min-width:9rem}
 .time60 input{display:block;flex:1;min-width:0;width:0;appearance:none;touch-action:none;margin:0;padding:0;height:5.8rem;cursor:pointer;accent-color:#70f8d6;border:none;background:linear-gradient(90deg,#76efd7 var(--progress),#385164 var(--progress)) center/100% .65rem no-repeat}
 .time60 input::-webkit-slider-thumb{appearance:none;background:#eeffff;border:solid .45rem #69ddca;box-shadow:0 0 1rem #59dbbf80;border-radius:50%;width:2.7rem;height:2.7rem}
+
+/* Free race shower forecast and live road water indicator */
+#game .shower58 .optionList{gap:.74rem}
+#game .shower58 .buttonrow button{height:4.42rem}
+#game .shower58 .primary{height:5.85rem;margin-top:.46rem}
+#game .skyFoot58{border-top:.16rem solid #83c7df77;padding-top:.64rem;gap:.4rem;line-height:1.4;white-space:nowrap}
+.forecast58{font-size:1.56rem;font-weight:700}
+.forecast58 b,.summary58 b{color:#8de8ff}
+.forecast58 span{font-size:1.52rem;font-weight:500;color:#dde7ed}
+.bestWet58{font-size:1.48rem;text-align:right;color:#cddce9}
+.bestWet58 b{font-size:2rem;display:block;color:#fff}
+.summary58{margin:.6rem 0 1rem;font-size:1.74rem}
+#sky58{position:absolute;top:19%;left:16%;font-size:1.6rem;color:#fff;background:linear-gradient(110deg,#040d19f5,#081724bf);pointer-events:none;line-height:1.55;padding:.31rem .86rem .46rem;white-space:nowrap;font-variant-numeric:tabular-nums;border-left:.35rem solid #7fe6ff;box-shadow:0 .15rem .45rem #0002}
+#sky58 span{color:#9ee8ff;margin-left:1.15rem}
+#sky58 i{display:block;position:absolute;left:0;bottom:0;right:0;height:.29rem;transform-origin:left;background:#7fe6ff}
+#sky58.pool58{border-color:#ffb251;background:#39200be6}
+#sky58.pool58 b{color:#ffcf80}
+#game .setup.shower58{inset-block:19% 5%}
+@media(max-aspect-ratio:17/10){
+ #game .shower58 .optionList{gap:1.15rem}
+ #game .shower58 .buttonrow button{height:5.25rem}
+ #game .setup.shower58{inset-block:20% 5%}
+}
+@media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
+ .driversEye #sky58{left:19.3%;top:21.5%}
+}
