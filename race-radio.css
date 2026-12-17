@@ -70,3 +70,21 @@
 @media(max-aspect-ratio:3/2){
  #game .race .air606{left:52%;width:min(41%,62rem)}
 }
+/* Keep the central instrument cluster and both touch zones clear. */
+#game .race.driversEye .air606{
+ left:var(--hudEdge);bottom:calc(4.6% + 10.95rem);transform:none;
+ width:min(33%,39rem)
+}
+#game .driversEye .air606 .transmission606{--head:clamp(42px,8.45rem,96px)}
+#game .driversEye .air606 .transmission606:is([data-mood=wink],[data-mood=pout]){--head:clamp(44px,9.25rem,104px)}
+#game .driversEye .voice606{padding:.65rem 1.94rem .75rem .5rem}
+#game .driversEye .name606{gap:.7rem;margin-bottom:.25rem}
+#game .driversEye .line606{font-size:max(12px,2rem);line-height:1.24}
+@media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
+ #game .race.driversEye .air606{bottom:calc(5.7% + 12.25rem);width:34%}
+}
+#game .driversEye .name606 b{white-space:nowrap}
+@media(max-width:619px) and (orientation:landscape),(max-height:619px) and (orientation:portrait){
+ #game .driversEye .name606 i{display:none}
+ #game .driversEye .name606{gap:.5rem}
+}

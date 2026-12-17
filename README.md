@@ -1,6 +1,15 @@
-# 港山夜行　｜　NIGHT PASS　·　R61.2
+# 港山夜行　｜　NIGHT PASS　·　R61.3
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.2&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.2&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.3)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.3&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.3&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.3&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.3&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.3&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.3&hub=seat)
+
+## R61.3　彎道光影
+
+[山頂廣場的士站](https://dickylaw.github.io/night-pass/?v=61.3&drive=victoria&ride=1&tour=1&view=bonnet&time=day&at=24)　·　[飛鵝山道住宅](https://dickylaw.github.io/night-pass/?v=61.3&drive=fei&ride=5&tour=1&at=3274&reverse=0&view=bonnet&time=day)　·　[飛鵝山雨夜回程](https://dickylaw.github.io/night-pass/?v=61.3&drive=fei&ride=2&tour=1&at=476&reverse=1&view=bonnet&time=night&wet=1)　·　[影灣園拱廊](https://dickylaw.github.io/night-pass/?v=61.3&drive=repulse&ride=4&tour=1&view=bonnet&at=3480&time=day)　·　[淺水灣雨夜回程](https://dickylaw.github.io/night-pass/?v=61.3&drive=repulse&ride=2&tour=1&reverse=1&at=2116&wet=1&time=night)
+
+- **第一身**　對講機頭像移到方向鍵上方，保留中央轉數錶視線。超車區距離與分段時間分行顯示。檔位旁三盞燈按車款、波箱齒比和當前檔位逐步亮起，提示即將自動升檔。收油、煞車或升至五檔時熄滅。轉數條按各車引擎上限顯示。
+- **車身**　修正 15 款車沒有跟隨天空反射及後車頭燈變化的問題，原廠和改裝車均適用。保留煞車燈、車身包膜和雨天效果。
+- **街景**　山頂廣場的士站清走穿入站台的山坡和樹叢，補上兩部紅銀的士。飛鵝山道補回簡化畫面缺少的七組住宅，立體場景加上門廊、格柵和露台植栽。淺水灣道補回簡化畫面的影灣園，立體場景細化拱廊、綠白簷篷、花槽和夜間櫥窗。
+- **取景**　參考[山頂廣場停車場照片](https://commons.wikimedia.org/wiki/File:HK_Peak_Galleria_%E5%B1%B1%E9%A0%82%E5%BB%A3%E5%A0%B4_Car_park_floor_TOYOTA_V6.JPG)、[飛鵝山道住宅](https://www.house730.com/en-us/new-property-73/3-Fei-Ngo-Shan-Road/)和[影灣園商場](https://www.therepulsebay.com/en/the-arcade)。建築按賽道視距重構，位置及數量經遊戲化調整。沿用原有路線、操控、對手設定、故事進度及私人邀請。
 
 ## R61.2　山城入鏡
 
