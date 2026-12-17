@@ -381,3 +381,15 @@
  .album44{inset:14% 7% 5%;max-height:none;gap:1.5rem;grid-template-columns:1fr;grid-template-rows:1fr 1fr auto}
  .album44 p{grid-column:auto}
 }
+
+/* In a story dialogue the same image recovery prompt as 00 also offers text. */
+.narrative29:not(.prologue34) .missing56{
+ position:absolute;inset:0;z-index:7;pointer-events:auto;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:1.7rem;text-align:center;color:#fffaf5;
+ background:linear-gradient(120deg,#07111b,#09182b)}
+.missing56 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.missing56 .text60{border-color:#96d6c9;color:#c2f1e3}
+.readOnly60{background:radial-gradient(ellipse at 34% 45%,#344254,#0a1220 72%)}
+.readOnly60 .plate29{opacity:.66}
+.readOnly60 span{position:absolute;left:6.4%;top:20%;padding-left:1.25rem;border-left:.4rem solid #ffbe77;
+ color:#ffcf9c;letter-spacing:.1em;font-weight:700;font-size:max(1.8rem,12px);text-shadow:0 1px 3px #000}

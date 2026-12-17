@@ -1,6 +1,18 @@
-# 港山夜行　｜　NIGHT PASS　·　R59.0
+# 港山夜行　｜　NIGHT PASS　·　R60.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=59.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=59.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=59.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=59.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=59.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=59.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=59.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.0&hub=seat)
+
+## R60.0　再戰川龍
+
+[川龍對卓仔](https://dickylaw.github.io/night-pass/?v=60.0&hub=feint)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.0&hub=story)
+
+**試試連跑兩局**　點「試招」，倒數時按住油門。起步輕按右，等卓仔守右，從左邊過車。入急左彎前記得減速。成功後點「再戰卓仔」，再向右探位。若他提早守左，便沿右線過車，順着右彎補一下方向。阿婷則會等多一拍才守，別急着轉線。你也可以試試從另一邊探位。
+
+- **十位車手的反應**　對手會在闊直路觀察你從哪邊靠近。上次成功的招式可能被識破。對手若猜錯，你沿原線乾淨超越亦可得分。仍須在 45 秒內零碰撞勝出。賽果「先到未得分」代表你先過終點，但未完成指定動作。
+- **慢鏡拆招**　在「虛招超車」賽果點左下角，以半速回看起步八秒的雙車位置示意。滑動時間軸，或點探位、守線、過車等關鍵時刻看車手反應。車距較遠時畫面會壓縮前後距離。
+- **重賽記憶**　每位車手只在本次開啟網頁期間，記住最多兩次在不同位置或不同方向成功的超車。指定車手的山路對決按賽道、方向和乾濕地分開，與川龍試招的記憶獨立。重開網頁即清除這份短期記憶。既有的讀線記錄、故事進度、羈絆與相片均保留。私人邀請及第 07 章隊友賽沿用原有規則。
+- **劇情載入**　三季遇上演員或背景缺圖，可原鏡重試、返回章節或選擇以文字繼續本段。影像可用時會恢復。新玩家仍要先完成 00。
+- **荃灣山腳**　簡化畫面補回芙蓉山路支路的綠瓦牆、紅檐、石欄及草帶，修正坡面遮擋 85 號小巴車輪，加入車頭細節及車底陰影。[康文署路景參考](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)
 
 ## R59.0　虛招超車
 

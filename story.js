@@ -254,9 +254,31 @@ const NightStory=(()=>{
   function plate(s,alternate=false){
    return '<div class="plate29'+(alternate?' secondary29':'')+'" style="background-image:url('+(alternate?s.other:s.plate)+')"></div>'
   }
+  // Opt in for this reel only. As soon as a shot loads it plays normally,
+  // including when we return to a previously unavailable frame.
+  let allowText=false,textFrame=-1;
+  function visibleArt(n){
+   const s=script[n],d=lines[n];
+   if(!s)return [];
+   if(s.single){
+    const who=d.options?'阿翔':d.who;
+    const actor=who===name(s.left)?s.left:s.right;
+    return [s.plate,url(actor),s.after?.[0]===actor[0]&&url(s.after)].filter(Boolean)
+   }
+   if(s.insert&&d.s2Card?.includes('class="print27"'))return [art(s.key<37?'p7':'s15')];
+   const assets=needs(s);
+   if(s.radio&&!s.other)assets.push(art('p3'));
+   return assets
+  }
   function layers(n,d){
    const s=script[n];
    if(!s)return '';
+   if(n===textFrame){
+    const note=d.promise44?(d.action==='snapshot44'?'三年前的約定　／　全家福':'三年前的約定　／　第一籠蝦餃'):
+     ['s9','s10','s11'].includes(s.still)?'德記畢業相':'文字播放';
+    const background=!s.insert&&pending.get(s.plate)?.image.naturalWidth?plate(s):'';
+    return '<div class="still29 readOnly60">'+background+'<span>'+note+'</span></div>'
+   }
    if(s.insert){
     if(d.promise44){
      const photo=d.action==='snapshot44';
@@ -285,29 +307,42 @@ const NightStory=(()=>{
     (b?'<span class="channel29"><i></i>'+(s.radio?'無線電　02':'通話中')+'</span>':'')+'</div>'
   }
   async function prepare(n){
-   const assets=needs(script[n]),fetchShot=()=>Promise.all(assets.map(u=>load(u)));
+   textFrame=-1;
+   const assets=visibleArt(n),fetchShot=()=>Promise.all(assets.map(u=>load(u)));
    const ready=fetchShot();
    [...new Set(script.slice(n+1,n+3).flatMap(needs))].forEach(u=>load(u,true));
    // Wait for the actual shot. Cached art works even when offline, and
    // a failed speculative preload must never block the current frame.
-   if(!(await ready).includes(false)||!prologue||!film.isConnected)return;
+   if(!(await ready).includes(false)||!film.isConnected)return;
+   if(allowText){textFrame=n;return}
    const gate=document.createElement('section');
    gate.className='missing56';
    gate.setAttribute('role','alertdialog');
    gate.setAttribute('aria-modal','true');
    gate.setAttribute('aria-labelledby','missingTitle56');
-   gate.innerHTML='<small>CH. 00　／　兩格空白</small><strong id="missingTitle56">序章影像未能載入</strong>'+
+   gate.innerHTML='<small></small><strong id="missingTitle56">'+(prologue?'序章影像':'畫面')+'未能載入</strong>'+
     '<p role="status"></p><div><button type="button" data-film="back">返回章節</button>'+
+    (prologue?'':'<button type="button" class="text60">以文字繼續</button>')+
     '<button type="button" class="retry56">重新載入</button></div>';
-   const status=gate.querySelector('p'),retry=gate.querySelector('.retry56');
+   gate.querySelector('small').textContent=prologue?'CH. 00　／　兩格空白':A.title;
+   const status=gate.querySelector('p'),retry=gate.querySelector('.retry56'),read=!prologue&&gate.querySelector('.text60');
    const controls=film.querySelectorAll('#handles,#transport,#log29');
    controls.forEach(node=>node.inert=true);
    film.append(gate);
    do{
-    status.textContent='請檢查網絡連線，再由第 '+(n+1)+' 鏡繼續。';
+    status.textContent='第 '+(n+1)+' 鏡　／　網絡恢復後可重新載入。';
     retry.disabled=false;
+    if(read)read.disabled=false;
     retry.focus({preventScroll:true});
-    await new Promise(resolve=>retry.onclick=resolve);
+    const textOnly=await new Promise(resolve=>{
+     // A click bubbling to the film after this promise settles would also
+     // advance the shot, losing the first restored line in manual mode.
+     const choose=value=>event=>{event?.stopPropagation();resolve(value)};
+     retry.onclick=choose(false);
+     if(read)read.onclick=choose(true)
+    });
+    if(textOnly){allowText=true;textFrame=n;break}
+    if(read)read.disabled=true;
     retry.disabled=true;
     status.textContent='正在重新載入…';
    }while((await fetchShot()).includes(false)&&film.isConnected);

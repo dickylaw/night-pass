@@ -80,26 +80,72 @@ function pilotLine58(ai,car,player,natural,aim,move){
  const fade=EA((gap-8-closing*1.35)/7);
  return k4(aim,k4(natural,player.x,.67),move.trail*fade)
 }
-// A defender can read the pursuing car's position, never the player's input.
-// One early move on a wide straight. Don't chase the second move across the road.
+// A scout has just two recent overtakes, not a history of steering inputs.
+// Keep practice and named duels separate. A restart or a DNF teaches nothing.
+function remember60(race,series){
+ const m=race.read59,t=m?.trick;
+ if(!t||race.passDrill||!race.done||!race.won||race.p.hit||race.bot.hit||
+    !series||series.story||!series.duel60&&!race.trial58?.bluff||
+    race.trial58&&race.time>45)return;
+ const prior=series.reads60||[];
+ const move={name:race.rival58,probe:t.probe,exit:-t.side,s:t.start,at:t.at,answer:t.reply};
+ series.reads60=[move, ...prior.filter(x=>x.probe!==move.probe||Math.abs(x.s-move.s)>60)].slice(0,2);
+ m.learned=move
+}
+function recall60(d,book,side,pos){
+ const s=d.style.series58;
+ if(!s?.reads60||(!book.exercise&&!s.duel60))return;
+ return s.reads60.find(x=>x.name===book.name&&side===x.probe&&Math.abs(pos-x.s)<=60)
+}
+// One commitment in a passing zone. The defender sees the pursuer's
+// position and lateral speed. A blocked path is never chased at overlap.
 function readMove59(ai,car,player,now,aim){
  const d=ai.duel,book=d.style.read59;
  const lead=car.s-player.s,closing=player.v-car.v;
  const safe=d.zone22&&d.tight22>3.8&&Math.abs(d.sweep22)<.010;
  if(car.impact||player.impact||d.overlap||!safe||lead<8||lead>36||
     player.brake>.2||player.v<12){
-  book.mark=book.arm=book.hold=0;return aim
+  book.mark=book.arm=book.hold=book.waiting=book.leave=0;return aim
  }
- if(!book.hold&&now>=book.next&&lead>Math.max(15,6+closing*1.22)&&
-    closing>.45&&d.zone22[1]-car.s>car.v*2&&Math.abs(car.x)<1.35&&!d.cover){
+ const room=lead>Math.max(15,6+closing*1.22)&&closing>.45&&
+  d.zone22[1]-car.s>car.v*2&&!d.cover;
+ const response=book.reply;
+ if(response&&!response.ended&&(book.waiting||book.hold&&response.kind==="cover")){
+  const side=response.probe;
+  // The attacker has already started cutting back. Leave the gap early
+  // if there's enough time, otherwise stay out of a second lane change.
+  if(side*player.lateral<-(book.waiting?.75:1.58)||side*player.x<.28){
+   response.ended=now;
+   if(lead>Math.max(13,6+closing*1.25)&&Math.abs(car.x)<1.55){
+    d.cover=0;book.leave=ai.side=side;book.until=d.lockedUntil=now+1.95;d.blocked=0
+   }
+   book.waiting=book.hold=0;book.shown=null;book.next=now+6
+  }else if(book.waiting&&room&&now<book.waiting)return 0;
+  else book.waiting=0
+ }
+ if(book.leave&&now<book.until&&lead>12){ai.side=book.leave;d.cover=0;return book.leave*1.62}
+ if(!book.hold&&now>=book.next&&room&&Math.abs(car.x)<1.35){
   const side=Math.sign(player.x);
   if(Math.abs(player.x)<.42)book.arm=now+.96;
-  if(book.arm>now&&Math.abs(player.x)>.56&&side*player.lateral>-.6){
+  if((book.arm>now||book.reply?.kind==="wait"&&now-book.reply.at<.9&&!book.reply.ended)&&Math.abs(player.x)>.56&&side*player.lateral>-.6){
    if(book.mark!==side){book.mark=side;book.at=now}
    if(now-book.at>=book.delay){
-    book.hold=side;book.until=now+1.95;book.next=now+6;
-    book.shown={side,at:now,s:player.s};book.switched=book.along=false;book.counter=0;
-    ai.side=side;d.lockedUntil=book.until;d.blocked=0
+    const last=recall60(d,book,side,player.s);
+    if(last&&(!book.reply||now-book.reply.at>6)){
+     const kind=last.exit===side?"normal":book.patient&&last.answer!=="wait"?"wait":"cover";
+     book.reply={kind,probe:side,at:now,previous:last};
+     if(kind==="wait"){
+      book.waiting=now+(.69-book.delay*.66);
+      if(book.exercise)book.waiting=Math.min(1.19,book.waiting);
+      return 0
+     }
+    }
+    const reply=book.reply&&now-book.reply.at<1?book.reply.kind:"normal";
+    const guard=reply==="cover"?-side:side;
+    book.hold=guard;book.until=now+1.95;book.next=now+6;
+    book.decision=book.shown={side:guard,probe:side,at:now,s:player.s,reply};
+    book.switched=book.along=false;book.counter=0;
+    ai.side=guard;d.lockedUntil=book.until;d.blocked=0
    }
   }else book.mark=0
  }else book.mark=0
@@ -107,19 +153,22 @@ function readMove59(ai,car,player,now,aim){
  if(now>=book.until||lead<Math.max(9,5+closing*.94)){
   book.hold=0;return aim
  }
+ if(response&&now-response.at<3){ai.side=book.hold;d.cover=0}
  car.tactic="defend";car.laneSide=book.hold;
  return book.hold*1.62
 }
 function book59(name){
- const delay=({guard:.11,charge:.15,switch:.21,read:.24,steady:.39,exit:.33,wet:.28,esses:.22,sprint:.17,surge:.30})[Hh[name].habit];
- return {delay,next:0,lead:0,passes:0,draft:0,peak:0}
+ const habit=Hh[name].habit;
+ const delay=({guard:.11,charge:.15,switch:.21,read:.24,steady:.39,exit:.33,wet:.28,esses:.22,sprint:.17,surge:.30})[habit];
+ return {name,delay,patient:["steady","surge","wet","switch","exit"].includes(habit),
+  next:0,lead:0,passes:0,draft:0,peak:0}
 }
 // Keep this on the physics clock so that a brief side change is recorded
 // even when a mobile frame spans multiple simulation steps.
 function logMove59(book,p,b,time,dt,contact,steer){
  const gap=p.s-b.s,leader=gap>5.5?1:gap< -5.5?-1:0;
  if(contact||p.impact||b.impact){
-  book.shown=null;book.hold=book.arm=book.mark=book.lead=book.draft=0;return
+  book.shown=null;book.waiting=book.leave=0;book.hold=book.arm=book.mark=book.lead=book.draft=0;return
  }
  if(p.tow22>.25)book.draft+=dt;
  else book.draft=0;
@@ -129,10 +178,14 @@ function logMove59(book,p,b,time,dt,contact,steer){
   // A bend can shift the car across the centre without a change of
   // intent. Require a deliberate counter-input for credit only.
   if(steer*signal.side<-.15)book.counter+=dt;
-  if(book.counter>=.06&&gap< -4.6&&signal.side*p.x<-.52&&signal.side*b.x>.6)book.switched=true;
+  const keep=signal.reply==="cover";
+  if((keep||book.counter>=.06)&&gap< -4.6&&signal.side*p.x<-.52&&signal.side*b.x>.6){
+   if(!book.switched)signal.openAt=time;
+   book.switched=true
+  }
   if(book.switched&&gap<4.6&&gap> -4.6&&(b.x-p.x)*signal.side>1.84)book.along=true;
   if(book.along&&gap>5.5&&book.lead<0){
-   book.trick={side:signal.side,at:time,s:p.s}
+   book.trick={...signal,start:signal.s,at:time,s:p.s}
   }
  }
  if(leader){
@@ -276,7 +329,7 @@ let Q=A.v/l.top,w=jh(A,c,i)*Ch(A),C=(A.w14?.power??1)*l.power*c*(A.shift>0?.56:1
   if(g.tow22>.25)Q.duo46.xiang+=S;
   if(h.tow22>.25)Q.duo46.ting+=S
  }
- f8(h,_,d,S,o,!1,!0),f8(g,J,U,S,o,a,!1);let P=$h(g,h,U,d);if(Q.read59&&!Q.passDrill)logMove59(Q.read59,g,h,Q.time+S,S,P,J.steer);c.room&&C(U,d,S,P),Y4(h,S),h.s>=A.length&&(h.finishTime=f(Q.time,S,H,h.s),h.s=A.length,h.tactic="",h.laneSide=0,Q.openSide=0)}else g.tow22=0,f8(g,J,U,S,o,a,!1);Y4(g,S),g.s>=A.length?(g.finishTime=f(Q.time,S,p,g.s),g.s=A.length,Q.done=!0,Q.won=!h||h.finishTime===null||g.finishTime<=h.finishTime,E=Q.time+S,h&&h.finishTime>g.finishTime&&(D=h.finishTime,h.finishTime=null),Q.time=g.finishTime,vh(c,Q)):Q.time+=S}}return Q}// A reproducible attack / defence drill. Use the same 400 m stretch,
+ f8(h,_,d,S,o,!1,!0),f8(g,J,U,S,o,a,!1);let P=$h(g,h,U,d);if(Q.read59&&!Q.passDrill)logMove59(Q.read59,g,h,Q.time+S,S,P,J.steer);c.room&&C(U,d,S,P),Y4(h,S),h.s>=A.length&&(h.finishTime=f(Q.time,S,H,h.s),h.s=A.length,h.tactic="",h.laneSide=0,Q.openSide=0)}else g.tow22=0,f8(g,J,U,S,o,a,!1);Y4(g,S),g.s>=A.length?(g.finishTime=f(Q.time,S,p,g.s),g.s=A.length,Q.done=!0,Q.won=!h||h.finishTime===null||g.finishTime<=h.finishTime,E=Q.time+S,h&&h.finishTime>g.finishTime&&(D=h.finishTime,h.finishTime=null),Q.time=g.finishTime,vh(c,Q),remember60(Q,tactics58)):Q.time+=S;if(Q.trial58?.bluff)trace59(Q)}}return Q}// A reproducible attack / defence drill. Use the same 400 m stretch,
 // chassis and conditions for every driver. Only the active page keeps notes.
 // Sample by distance at the front car. Once either one crosses the line
 // there is no further measured racing gap. Do not graph a stopped rival.
@@ -312,7 +365,7 @@ function fight58(road,driver,lead,session,assist,bluff=false){
   car.shift=0
  }
  race.read59.exercise=bluff;
- race.trial58={name:driver,lead,bluff,marks:[],trace:[],previous:{s:3842,gap:race.p.s-race.bot.s},start:race.p.s,finish:course.length,lines:bluff?[[0,0]]:null,first:null,
+ race.trial58={name:driver,lead,bluff,marks:[],trace:[],previous:{s:3842,gap:race.p.s-race.bot.s},start:race.p.s,finish:course.length,lines:bluff?[[0,0,3842,3873,0,0,0]]:null,first:null,
   last:null,change:null,defence:null,contact:null,pass:null,leadNow:lead,swapCount:0};
  return {race,opt}
 }
@@ -320,8 +373,9 @@ function fight58(road,driver,lead,session,assist,bluff=false){
 // from steering controls, and no recording in the player's profile.
 function trace59(race){
  const r=race.trial58;
- if(!r.bluff||r.lines.length>=81||race.time<r.lines.length*.1)return;
- r.lines.push([race.p.x,race.bot.x])
+ if(!r.bluff||r.lines.length>=81||race.time+1e-7<r.lines.length*.1)return;
+ const {p,bot:b}=race;
+ r.lines.push([p.x,b.x,p.s,b.s,race.time,p.yaw,b.yaw])
 }
 function observe58(race){
  const {p,bot:b,time,trial58:r}=race;
@@ -338,7 +392,7 @@ function observe58(race){
    r.leadNow=!r.leadNow;r.swapCount++;r.pass={s,time,player:r.leadNow}
   }
  }
- sampleGap58(r,p,b);trace59(race)
+ sampleGap58(r,p,b)
 }
 function tQ(A,e={},t=0){let i=A.passes?.[t]??A.passes?.[0];if(!i)throw new RangeError("No passing stretch on this route");let o=fo(A,{...e,ai:e.ai||2}),{p:a,bot:s}=o,r=i[0]-(It[A.route]?10:30),n=It[A.route]?11.6:i[1]-i[0]>=290?18:14,l=24;for(let B=0;B<=76;B+=Ve){let{k:h}=X2(A,r+B),c=u3((h>.015?.69:.92)*a.spec.grip/iA(1e-4,T0(h))+11*iA(0,B-15));l=CA(l,c)}e.rain&&!It[A.route]&&(l*=.91);function g(B,h,c,Q){let w=X2(A,h);B.s=h,B.x=c,B.v=Q,B.steer=x0(w.k*Q*Q/B.spec.grip,-1,1),B.gear=Q>22?3:Q>12?2:1;for(let C=0;C<16;C++)Y4(B,1/60);B.shift=0}return o.passDrill=!0,g(a,r,It[A.route]?.45:.06,l),g(s,r+n,-1.82,iA(7.6,l-(It[A.route]?8.21:7.45)-(s.spec.model===6?1.75*EA((l-20)/4):0))),o}function Z6(A,{car:e=0,tune:t=0,rain:i=!1,rival:o=5}={},a=0){let s=w8(-CA(1.3,X2(A,a).w*.36),O3(e,t,i)),r=w8(.42,O3(o,0,i)),n=j6(A,s,2,i),l=j6(A,r,2,i),g=n.speeds,B=CA(s.spec.grip,r.spec.grip)*.635;for(let C=g.length-1;C>=0;C--){let E=u3(B/iA(T0(A.points[C].k),1e-4)),D=u3((g[C+1]??31)**2+2*Ve*(i?5.53:6.6));g[C]=CA(i?29.5:32.2,E,D)}l.speeds=g;let h=(C,E)=>{C.s=E,C.v=CA(Ct?10.4:22,dt(g,E+2)*.89),C.gear=C.v*3.6>68?3:2;for(let D=0;D<15;D++)Y4(C,1/60)};h(s,a),h(r,a+13.8);let c={p:s,bot:r,time:0,done:!1,step:w};function Q(C,E,D,f){let R=X2(A,C.s),x=z6(E,C,null,R,c.time+1),M=CA(Ct?10.4:1/0,dt(g,C.s+2+C.v*.1)),J=C===s?r.v+.84*(r.s-C.s-10.6):1/0,O=CA(M*1.065,M+D,J)-C.v;x.throttle=x0(.56+O*.63,0,1),x.brake=S0(-O*.52),f8(C,x,R,f,i,!1,!0),Y4(C,f)}function w(C){if(!(C>0)||c.done)return;let E=Math.ceil(C*120),D=C/E;for(let f=0;f<E;f++){let R=r.s-s.s,x=R-13.8,M=x0(x*.63,-8,2);if(Q(r,l,x0(-x*.45,-9,1.6),D),Q(s,n,M,D),c.time+=D,s.s>=A.length){c.done=!0;break}}}return c}var p0=[["T24","\u7DCB\u7D05","\u5168\u80FD\u8DD1\u8ECA",14942473,"NP 0024","\u5E73\u8861\u51FA\u5F4E\u52A0\u901F\u8207\u9AD8\u901F\u7A69\u5B9A\u6027\u3002"],["T24 S","\u66DC\u9ED1","\u8F15\u91CF\u8DD1\u8ECA",2568002,"NP 0025","\u8F49\u5411\u76F4\u63A5\uFF0C\u9069\u5408\u9023\u7E8C\u5F4E\u3002"],["R32","\u6708\u767D","\u9AD8\u901F\u96D9\u9580",15724524,"NP 0032","\u4E2D\u5F8C\u6BB5\u6709\u529B\uFF0C\u9069\u5408\u9577\u76F4\u8DEF\u3002"],["K16","\u7425\u73C0","\u77ED\u8EF8\u6380\u80CC",15907109,"NP 0016","\u8ECA\u8EAB\u8F15\u5DE7\uFF0C\u6700\u64C5\u9577\u7A84\u5F4E\u3002"],["S30","\u6DF1\u85CD","\u9577\u9014 GT",2119621,"NP 0030","\u9577\u76F4\u8DEF\u5C3E\u901F\u9AD8\uFF0C\u5165\u5F4E\u8981\u65E9\u715E\u8ECA\u3002"],["H16","\u6696\u74F7\u767D","\u8DF3\u71C8\u659C\u80CC",16117211,"NP 0085","\u5F4E\u4E2D\u88DC\u6CB9\uFF0C\u8ECA\u5C3E\u6703\u9010\u6B65\u5E36\u51FA\u3002"],["V13","\u70C8\u6A59","\u96D9\u8F49\u5B50\u8DD1\u8ECA",16738334,"NP 0013","\u96D9\u6E26\u8F2A\u5206\u6BB5\u767C\u529B\uFF0C\u64C5\u9577\u9AD8\u901F\u8DEF\u6BB5\u3002"],["X20","\u9237\u85CD","\u56DB\u9A45\u623F\u8ECA",2510779,"NP 0207","\u8D77\u6B65\u5FEB\uFF0C\u6FD5\u5730\u51FA\u5F4E\u6642\u5C24\u5176\u7A69\u5B9A\u3002"],["M20","\u78A7\u7DA0","\u4E2D\u7F6E\u96D9\u5EA7",432011,"NP 0020","\u8F49\u5411\u53CD\u61C9\u5FEB\uFF0C\u5165\u5F4E\u8F15\u9EDE\u65B9\u5411\u3002"],["F18","\u9752\u6AB8","\u9AD8\u8F49\u6380\u80CC",10143282,"NP 0018","\u9AD8\u8F49\u6709\u529B\uFF0C\u51FA\u5F4E\u592A\u65E9\u8E29\u76E1\u6703\u63A8\u982D\u3002"]],V3=[["FR","3.0 L \u76F4\u516D"],["FR","3.0 L \u76F4\u516D"],["AWD","2.6 L \u76F4\u516D"],["FF","1.6 L \u76F4\u56DB"],["FR","3.0 L \u516D\u7F38"],["FR","1.6 L \u76F4\u56DB"],["FR","1.3 L \u96D9\u8F49\u5B50"],["AWD","2.0 L \u6E26\u8F2A"],["MR","2.0 L \u76F4\u56DB"],["FF","1.8 L \u76F4\u56DB"]],X6=A=>XA[A-10]?.turbo??[0,2,6,7].includes(A),_A=[{name:"\u963F\u6D1B",alias:"\u534A\u5C71\u901F\u905E",quote:"\u300C\u4F60\u67B6\u8ECA\u5FEB\u904E\u6211\u3002\u53EF\u60DC\u5462\u5EA6\u5187\u4E5C\u76F4\u8DEF\u3002\u300D",route:3,reverse:!1,day:!1,rain:!1,ai:1,rival:3,limit:177,rivalLook:{paint:16757530,wrap:4,wing:1,kit:1,rims:3,plate:"LOK 16"}},{name:"\u6674\u59D0",alias:"\u77F3\u6FB3\u96E8\u71D5",quote:"\u300C\u5481\u5927\u96E8\uFF0C\u4F60\u4EF2\u7528\u55F0\u5957\u80CE\u5440\uFF1F\u300D",route:1,reverse:!0,day:!1,rain:!0,ai:2,rival:1,limit:158,rivalLook:{paint:1293231,wrap:5,kit:1,wing:2,rims:2,plate:"RAIN 25"}},{name:"\u5353\u4ED4",alias:"\u6668\u5149\u8ECA\u6703",quote:"\u300C\u7B49\u9663\u904E\u5497\u500B\u9AEE\u593E\u5F4E\uFF0C\u4E00\u9F4A\u7747\u65E5\u51FA\u5416\u3002\u300D",route:2,reverse:!1,day:!0,rain:!1,ai:3,rival:2,limit:178,rivalLook:{paint:5387449,wrap:6,kit:1,wing:2,rims:1,plate:"DAWN 32"}},{name:"\u68EE\u54E5",alias:"\u6771\u5CB8\u5FEB\u7DDA",quote:"\u300C\u898B\u5230\u500B\u6D77\uFF0C\u671B\u4E0B\u5012\u5F8C\u93E1\u3002\u5230\u6642\u6211\u5C31\u904E\u4F60\u3002\u300D",route:4,reverse:!1,day:!0,rain:!1,ai:3,rival:4,limit:140,rivalLook:{paint:16733206,wrap:7,kit:1,rims:3,wing:1,plate:"EAST 30"}},{name:"\u963F\u5A77",alias:"\u5FB7\u8A18\u8ECA\u623F",quote:"\u300C\u67B6\u8ECA\u6539\u5230\u5481\uFF0C\u4EF2\u4F7F\u5514\u4F7F\u6211\u8B93\u4F60\u4E09\u79D2\uFF1F\u300D",route:0,reverse:!0,day:!1,rain:!0,ai:4,rival:0,limit:366,rivalLook:{paint:10423586,wrap:8,wing:2,rims:1,kit:1,plate:"TING 24"}},{name:"\u57F9\u53D4",alias:"\u8001\u53CB\u8A18",quote:"\u300C\u7576\u5E74\u6211\u63F8\u5462\u67B6\u8ECA\uFF0C\u4EF2\u672A\u6709\u4F60\u5440\u3002\u300D",route:0,reverse:!1,day:!0,rain:!1,ai:2,rival:5,limit:344,rivalLook:{paint:12067887,wrap:9,wing:0,rims:1,kit:1,plate:"PUI 85"}},{name:"\u963F\u7199",alias:"\u6771\u5CB8\u8F49\u5B50",quote:"\u300C\u6211\u4E00\u64BB\u8ECA\uFF0C\u6210\u689D\u8857\u90FD\u77E5\u6211\u51FA\u5497\u9580\u3002\u300D",route:4,reverse:!0,day:!1,rain:!1,ai:3,rival:6,limit:142,rivalLook:{paint:1385812,wrap:10,wing:2,rims:1,kit:1,plate:"HEI 13"}},{name:"\u5BB6\u742A",alias:"\u96E8\u591C\u5FEB\u8ECA",quote:"\u300C\u807D\u671D\u5148\u505C\u96E8\u558E\u3002\u4E0D\u5982\u4F9D\u5BB6\u8DD1\uFF1F\u300D",route:2,reverse:!0,day:!1,rain:!0,ai:3,rival:7,limit:196,rivalLook:{paint:15198181,wrap:11,wing:0,rims:2,kit:1,plate:"KAY 20"}},{name:"\u963F\u8B19",alias:"\u5C71\u9802\u591C\u66F4",quote:"\u300C\u982D\u5148\u55F0\u500B\u5F4E\uFF0C\u4F60\u65E9\u5497\u5C11\u5C11\u626D\u8EDA\u3002\u300D",route:3,reverse:!0,day:!1,rain:!1,ai:4,rival:8,limit:153,rivalLook:{paint:7022203,wrap:12,wing:0,rims:3,kit:1,plate:"HIM 2"}},{name:"\u5C0F\u55AC",alias:"\u5357\u5340\u9AD8\u8F49",quote:"\u300C\u4F60\u807D\u5230\u6211\u8F49\u6CE2\uFF0C\u5C31\u77E5\u6211\u8FFD\u5230\u569F\u5587\u3002\u300D",route:1,reverse:!1,day:!0,rain:!1,ai:4,rival:9,limit:132,rivalLook:{paint:11193638,wrap:13,wing:2,rims:3,kit:1,plate:"KIU 18"}}],tn=["\u539F\u5EE0","\u8CFD\u8ECA\u7D05","\u73CA\u745A\u6A59","\u7425\u73C0\u9EC3","\u677E\u8449\u7DA0","\u6E56\u6C34\u7DA0","\u51B0\u5DDD\u85CD","\u8CFD\u9053\u85CD","\u7D2B\u7F85\u862D","\u6AFB\u82B1\u7C89","\u73CD\u73E0\u767D","\u9226\u9280","\u66DC\u9ED1"],_6=[null,15536406,16404753,16235796,946753,771754,6472951,1527772,8010708,16014999,15725291,8752535,1646124],Ai=[["engine","\u5F15\u64CE",["\u539F\u88DD","\u9AD8\u8F49 NA","\u6E26\u8F2A"],["\u7DDA\u6027\u8F38\u51FA\uFF0C\u5BB9\u6613\u638C\u63E1\u6CB9\u9580\u3002","\u6CB9\u9580\u53CD\u61C9\u76F4\u63A5\uFF0C\u8D77\u6B65\u8F03\u5FEB\u3002","\u4E2D\u9AD8\u901F\u63A8\u529B\u5F37\uFF0C\u4F4E\u8F49\u6642\u6709\u9072\u6EEF\u3002"]],["tyres","\u8F2A\u80CE",["\u8857\u80CE","\u534A\u71B1\u7194","\u96E8\u80CE"],["\u517C\u9867\u4E7E\u5730\u53CA\u6FD5\u5730\u3002","\u4E7E\u5730\u54AC\u5730\u66F4\u597D\uFF0C\u96E8\u5730\u5BB9\u6613\u6253\u6ED1\u3002","\u96E8\u5730\u6293\u5730\u63D0\u5347\uFF0C\u4E7E\u5730\u7A0D\u5F31\u3002"]],["gears","\u9F52\u6BD4",["\u539F\u88DD","\u5BC6\u9F52","\u758F\u9F52"],["\u517C\u9867\u52A0\u901F\u8207\u5C3E\u901F\u3002","\u51FA\u5F4E\u52A0\u901F\u66F4\u5FEB\uFF0C\u72A7\u7272\u5C3E\u901F\u3002","\u76F4\u8DEF\u6975\u901F\u8F03\u9AD8\uFF0C\u8D77\u6B65\u8F03\u6162\u3002"]],["brakes","\u715E\u8ECA",["\u539F\u88DD","\u904B\u52D5","\u7AF6\u8CFD"],["\u539F\u88DD\u715E\u8ECA\u529B\u5EA6\u3002","\u4E7E\u6FD5\u5730\u8868\u73FE\u5747\u8861\uFF0C\u96E8\u5730\u5236\u52D5\u6700\u5F37\u3002","\u4E7E\u5730\u5236\u52D5\u6700\u5F37\uFF0C\u96E8\u5730\u5B9C\u9078\u904B\u52D5\u3002"]]],iQ=[["wrap","\u62C9\u82B1",["\u6DE8\u8272","\u96D9\u7DDA","\u78B3\u7E96","\u659C\u7D0B"]],["rims","\u8F2A\u5708",["\u539F\u88DD","\u9285\u516D\u5E45","\u767D\u5BC6\u5E45","\u9ED1\u6DF1\u5507"]],["wing","\u5C3E\u7FFC",["\u539F\u88DD","\u7121\u7FFC","GT \u7FFC"]],["kit","\u5305\u570D",["\u539F\u88DD","\u4E0B\u64FE\u6D41\u5957\u4EF6"]]],j3=A=>"#"+(A>>>0).toString(16).padStart(6,"0"),je=(A,e=2)=>Number.isInteger(A)&&A>0&&A<=e?A:0,q6=A=>typeof A=="string"?A.toUpperCase().replace(/[^A-Z0-9 ]/g,"").replace(/  +/g," ").trimStart().slice(0,8):"";for(const[A,e]of XA.entries()){const t=A+10,{id:i,colour:o,name:a,paint:s,plate:r,hint:n,engine:l,base:g,top:B,power:h,grip:c,agility:Q}=e;p0.push([i,o,a,s,r,n]),V3.push([V3[g][0],l]),Q8.push({top:B,power:h,grip:c,agility:Q}),vA["model"+t]="./assets/model"+t+".webp"}function g3(A={}){return{...Object.fromEntries(Ai.map(([e])=>[e,je(A?.[e])])),...wh(A),...hh(A)}}function ei(A){if(typeof A=="number")return je(A);let e=g3(A),t=Ai.map(([o])=>e[o]).join(""),i=e.geo15?.slice(0,5).join("");return e.p25?"T"+t+(i&&i!=="22222"?"G"+i:"")+"P"+e.p25.join(""):t==="0000"&&(!i||i==="22222")?0:"T"+t+(i&&i!=="22222"?"G"+i:"")}function oQ(A,e){let t=ei(A);return typeof t=="number"?["STOCK","GRIP","POWER"][t]:(X6(e)?["BOOST","SPORT","BOOST+"]:["STREET","NA","TURBO"])[A.engine||0]+" \xB7 "+["ROAD","DRY","WET"][A.tyres||0]}function U3(A={}){let e=A?.paint;return{...je(A?.cab23,149)?{cab23:A.cab23}:{},...Number.isInteger(e)&&e>=0&&e<16777216?{paint:e}:{},...je(A?.trim,ho.length-1)?{trim:A.trim}:{},wrap:je(A?.wrap,21),rims:je(A?.rims,3),wing:je(A?.wing),kit:je(A?.kit,1),plate:q6(A?.plate)}}function z3(A){let e=je(A.car,p0.length-1),t={},i={};for(let o=0;o<p0.length;o++)i[o]=je(A.slots?.[o],1),t[o]=[0,1].map(a=>{let s=A.bank?.[o]?.[a]||(o===e&&a===i[o]?A:{});return{tune:typeof s.tune=="number"?je(s.tune):g3(s.tune),look:U3(s.look)}});return{bank:t,slots:i,car:e,tab:0,rain:!1,focus:"engine"}}var N2=A=>A.bank[A.car][A.slots[A.car]];function Mo(A,e){for(let i of Object.values(e.bank))for(let o of i)o.look.plate=o.look.plate.trim();let t=N2(e);Object.assign(A,{car:e.car,bank:e.bank,slots:e.slots,tune:t.tune,look:t.look})}var ft=A=>p0[A.car][0]+"  /  "+(A.slots?.[A.car]===1?"B":"A"),on=A=>[1,2,4].map(e=>'<i class="'+(e&A?"lit":"")+'">\u2605</i>').join(""),G4=(A,e)=>je(A.badges?.[e],7),an=A=>(A&1)+(A>>1&1)+(A>>2&1),ti=A=>("0"+A).slice(-2),y2=(A,e,t=!1,i="",o="")=>'<button type="button" data-a="'+A+'" class="'+(t?"picked":"")+'" aria-pressed="'+!!t+'" '+(i?'aria-label="'+i+'" ':"")+o+">"+e+"</button>";function $6(A,e,t){return A==="wrap"?'<div class="picks cuts30">'+e.map((i,o)=>y2(A+o,i,o===t)).join("")+y2("wrap20","\u7DAD\u6E2F",t===20,"\u7DAD\u6E2F\u3000\u6D77\u65C1\u9713\u8679")+y2("wrap21","\u5C71\u810A",t===21,"\u5C71\u810A\u3000\u6668\u5149\u526A\u5F71")+"</div>":'<div class="picks">'+e.map((i,o)=>y2(A+o,i,o===t)).join("")+"</div>"}function sn(A,e,t,i){return'<div class="partRow"><b>'+e+"</b>"+$6(A,t,i)+"</div>"}function aQ(A,e){return'<div class="divisions">'+["\u8857\u8DD1\u8ECA\u7CFB","\u5C71\u8DEF\u7D93\u5178"].map((t,i)=>y2(e+i,"<span>"+t+"</span><b>"+(i?"06\u201310":"01\u201305")+"</b>",A===i)).join("")+"</div>"}function sQ(A){let e=Math.floor(A.car/5);return'<div class="fleet">'+('<div class="divisions np16series">'+Bh.map((t,i)=>y2("fleet"+i,"<span>"+t+"</span><b>"+ti(i*5+1)+"\u2013"+ti(i*5+5)+"</b>",e===i,"\u9078\u64C7"+t)).join("")+"</div>")+'<div class="catalogue">'+p0.map(([t,i,o],a)=>{if(Math.floor(a/5)!==e)return"";let s=A.bank[a][A.slots[a]],r=a===A.car;return y2("car"+a,"<em>"+ti(a+1)+'</em><img src="'+vA["model"+a]+'" alt=""><span><strong>'+t+" <sup>"+V3[a][0]+"</sup></strong><small>"+o+'</small></span><i style="--tone:'+j3(s.look.paint??p0[a][3])+'"></i>',r,t+" "+o)}).join("")+"</div></div>"}function rQ(A){let e=N2(A),t=typeof e.tune=="number"&&e.tune>0,i=Ai.find(([o])=>o===A.focus)||Ai[0];return'<div class="tuneBox">'+Ai.map(([o,a,s])=>sn(o,a,o==="engine"&&X6(A.car)?["\u539F\u88DD","\u9748\u654F","\u9AD8\u589E\u58D3"]:s,t?-1:g3(e.tune)[o])).join("")+'<div class="tipBand"><i></i>'+(t?"\u6CBF\u7528\u820A\u7248"+(e.tune===1?"\u6293\u5730":"\u52D5\u529B")+"\u5957\u88DD\u3002\u9078\u96F6\u4EF6\u5F8C\u6539\u70BA\u7368\u7ACB\u8A2D\u5B9A\u3002":i[3][g3(e.tune)[i[0]]])+'</div><div class="presets"><b>\u5FEB\u9078</b>'+["\u5C71\u8DEF","\u96E8\u6230","\u9AD8\u901F"].map((o,a)=>y2("preset"+a,o)).join("")+"</div></div>"}var nQ=[{engine:1,tyres:1,gears:1,brakes:2},{engine:1,tyres:2,gears:0,brakes:1},{engine:2,tyres:1,gears:2,brakes:2}];function lQ(A,e){let{look:t}=N2(A),i=t.paint,o=i===void 0?0:_6.indexOf(i),a=j3(i??p0[A.car][3]),s=_A.findIndex(n=>n.rival===G2(A.car)),r=G4(e,s)&1;return'<div class="looks"><div class="paintcap"><b>\u8ECA\u6F06\u3000<span>'+(tn[o]||a.toUpperCase())+"</span></b>"+Wp(t)+(r?y2("team",(t.wrap===s+4?"\u2713 ":"\u5957\u7528")+_A[s].name+"\u6B3E\u5F0F",t.wrap===s+4):"<span>\u8D0F"+_A[s].name+"\u89E3\u9396\u8ECA\u968A\u6B3E\u5F0F</span>")+'</div><div class="palette">'+_6.map((n,l)=>y2("paint"+l,'<i style="--tone:'+j3(n??p0[A.car][3])+'">'+(l===0?"\u539F":"")+"</i>",o===l,tn[l])).join("")+'<label class="paintMix" aria-label="\u81EA\u8A02\u984F\u8272"><input type="color" value="'+a+'" id="mixPaint" aria-label="\u81EA\u8A02\u984F\u8272"><b>\uFF0B</b></label></div>'+iQ.map(([n,l,g])=>sn(n,l,n==="wing"&&XA[A.car-10]?.wing===1?["\u539F\u88DD","\u8857\u9053\u7FFC","GT \u7FFC"]:n==="wing"&&XA[A.car-10]?.wing===2?["\u539F\u88DD","\u7121\u7FFC","\u8857\u9053\u7FFC"]:g,t[n])).join("")+"</div>"}function gQ(A,e){e?A.paint=_6[e]:delete A.paint}function BQ(A){let{look:e}=N2(A);return'<div class="plateBox"><div class="plateTop"><div class="tagPlate">'+(e.plate||p0[A.car][4])+"</div><em>"+e.plate.length+' / 8</em></div><div class="typePad">'+Array.from("1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ").map(t=>y2("letter"+t,t)).join("")+y2("plateSpace","\u7A7A\u683C")+y2("eraseplate","\u6E05\u7A7A")+y2("eraseOne","\u232B",!1,"\u522A\u9664\u4E00\u500B\u5B57\u5143")+"</div></div>"}function cQ(A){let e=N2(A),t=L9(A.car,e.tune,A.rain),i=L9(A.car,0,A.rain);return'<div class="meters">'+[["top","\u6975\u901F",225],["power","\u52A0\u901F",8],["grip","\u6293\u5730",14],["brakes","\u5236\u52D5",16]].map(([o,a,s])=>{let r=t[o],n=r-i[o],l=o==="top"?0:2;return'<div><div class="meterTop"><span>'+a+"</span><b>"+r.toFixed(l)+"</b><small>"+(o==="top"?"km/h":"m/s\xB2")+'</small><em class="'+(n>.001?"more":n<-.001?"less":"")+'">'+(Math.abs(n)<.001?"\u2014":(n>0?"+":"")+n.toFixed(l))+'</em></div><div class="meterLine"><i style="width:'+Math.min(100,100*r/s)+'%"></i><s style="left:'+Math.min(99.3,100*i[o]/s)+'%"></s></div></div>'}).join("")+"</div>"}function hQ(A,e,t){let i=p0[A.car],o=A.slots[A.car];return'<div class="shop"><header class="shopHeader"><button data-a="back" class="round" aria-label="\u53D6\u6D88\u4E26\u8FD4\u56DE">'+t.left+'</button><strong>\u5FB7\u8A18\u8ECA\u623F</strong><div class="benches">'+["\u63C0\u8ECA","\u6027\u80FD","\u5916\u89C0","\u8ECA\u724C","\u8ABF\u6821"].map((a,s)=>y2("tab"+s,a,A.tab===s)).join("")+'</div><button class="resetCar" data-a="factory">'+t.replay+' \u539F\u88DD</button><button class="commitCar" data-a="equip">'+t.check+' \u5132\u5B58\u4E26\u4F7F\u7528</button></header><div class="bench">'+[sQ,rQ,lQ,BQ,dh][A.tab](A,e)+'</div><div class="shopModel"><span class="en">'+i[0]+"</span><div><strong>"+i[2]+"<em>"+V3[A.car][0]+"</em><small>"+V3[A.car][1]+"</small></strong><span>"+i[5]+'</span></div></div><div class="slotBox"><span>\u65B9\u6848</span>'+$6("slot",["A","B"],o)+'</div><div id="spin" aria-label="\u62D6\u52D5\u8ECA\u8F1B\u65CB\u8F49"></div><div class="inspect">'+y2("rotateL",t.left,!1,"\u5411\u5DE6\u8F49")+"<span>\u62D6\u52D5\u65CB\u8F49</span>"+y2("rotateR",t.right,!1,"\u5411\u53F3\u8F49")+'</div><button class="inspectBtn" data-a="inspect">'+t.inspect+' \u8CDE\u8ECA</button><button data-a="revSound" class="listen" aria-label="\u8A66\u807D\u5F15\u64CE\u8072">'+(e.muted?t.muted:t.sound)+'<span>\u8A66\u807D</span><i></i><i></i><i></i><i></i></button><div class="shopBottom"><div class="weatherBench"><div>\u5C0D\u6BD4\u539F\u88DD</div>'+$6("surface",["\u4E7E\u5730","\u96E8\u5730"],+A.rain)+"</div>"+cQ(A)+'<button data-a="test" class="trycar">'+t.duel+" \u8A66\u8ECA</button></div></div>"}var As,{min:QQ,max:rn,cos:nn,sin:ln,exp:EQ,PI:es}=Math,M8=A=>rn(0,QQ(1,A)),D8=A=>A*A*(3-2*A);function ts(){if(As)return As;let A=2048,e=512,t=e/2,i=document.createElement("canvas");i.width=A,i.height=e;let o=i.getContext("2d"),a=o.createImageData(A,t),s=a.data,r=389537,n=new Float32Array(65536);for(let c=0;c<n.length;c++)n[c]=(r=Math.imul(r,1664525)+1013904223>>>0)/4294967296;function l(c,Q){let w=Math.floor(c),C=Math.floor(Q),E=D8(c-w),D=D8(Q-C),f=w&255,R=w+1&255,x=(C&255)<<8,M=(C+1&255)<<8;return(n[x+f]*(1-E)+n[x+R]*E)*(1-D)+(n[M+f]*(1-E)+n[M+R]*E)*D}let g=new Float32Array(A*t),B=new Float32Array(A),h=new Float32Array(A);for(let c=0;c<A;c++)B[c]=ln(c*2*es/A),h[c]=nn(c*2*es/A);for(let c=0;c<t-5;c++){let Q=(t-c)*es/e,w=2.18*nn(Q)/(.09+ln(Q));for(let C=0;C<A;C++){let E=B[C]*w+39,D=h[C]*w+26,f=0;for(let R=0,x=.476;R<7;R++,x*=.532){f+=x*l(E,D);let M=1.64*E+1.23*D;D=1.64*D-1.23*E,E=M}g[c*A+C]=f}}for(let c=0;c<t;c++){let Q=M8((t-c-5)/(t-5)),w=1-EQ(-3.93*Q),C=D8(M8(Q*9))*D8(M8((1-Q)*2.1));for(let E=0;E<A;E++){let D=c*A+E,f=D*4,R=g[D],x=.5+.5*(.825*B[E]-.565*h[E]),M=x*x*x*x*x*w,J=C*D8(M8((R-.37)*3.1))*.23,O=C*D8(M8((R-.488)*6.75))*.89+J*.38,S=M8(.3+1.1*(R-.56)+2*(g[rn(0,c-4)*A+(E+6&2047)]-R)),I=1-O;s[f]=(197-139*w+M*36)*I+O*(255-54*S),s[f+1]=(217-97*w+M*27)*I+O*(255-39*S),s[f+2]=(229-46*w+M*13)*I+O*(251-23*S),s[f+3]=255}}return o.putImageData(a,0,0),o.fillStyle="#c5d9e5",o.fillRect(0,t,A,t),As=i}/**
 * @license
@@ -5721,7 +5775,10 @@ if(S===3 && v===-1 && l1>=-6 && l1<=114){
 if(W&&v<0&&l1>=7842&&l1<=8010){
  const delta44=l1-7898;
  if(Math.abs(delta44)<=4){
-  O(F,K,x1,N1,x1+Y*H1*21,N1-2.2*H1,F+Y*T*21,K-2.2*T,B?"#18222d":"#626263");
+  // The parked minibus stands on a level apron. Start the slope behind it.
+  const tarmac60=B?"#18222d":"#626263";
+  O(F,K,x1,N1,x1+Y*H1*10,N1-.12*H1,F+Y*T*10,K-.12*T,tarmac60);
+  O(F+Y*T*10,K-.12*T,x1+Y*H1*10,N1-.12*H1,x1+Y*H1*21,N1-1.33*H1,F+Y*T*21,K-1.33*T,tarmac60);
   if(delta44===0){
    const q44=(d,z,h)=>x({x:g1.x+(Math.sin(g1.d)*z-Math.cos(g1.d)*d)*I,
      z:g1.z-(Math.sin(g1.d)*d+Math.cos(g1.d)*z)*I,y:g1.y+h+.12});
@@ -5732,9 +5789,22 @@ if(W&&v<0&&l1>=7842&&l1<=8010){
    const dir44=a*I,z44=1.32-dir44*1.02;
    const edge44=g1.w,front44=edge44+2.55;
    const ivory44=B?"#7e8288":"#e3d9b7",jade44=B?"#164b47":"#148363",base44=B?"#070f19":"#202b37";
-   pane44(edge44+19,dir44*3.45,edge44+.45,dir44*3.45,0,1.85,ivory44);
-   pane44(edge44+19,dir44*3.45,edge44+.45,dir44*3.45,1.59,1.72,"#8d5845");
-   pane44(edge44+19,dir44*3.45,edge44+.45,dir44*3.45,1.72,1.99,jade44);
+   // Return the tiled Fu Yung Shan wall along the rising side road.
+   // Use the same 2 m strips and cached texture as the main approach.
+   const z60=dir44*3.45,top60=m=>1.99+.11*Math.max(0,m-10);
+   for(let m=0;m<18;m+=2){
+    const d=edge44+.45+m;
+    const a60=q44(d,z60,top60(m)),b60=q44(d+2,z60,top60(m+2));
+    if(Math.min(a60.z,b60.z)<=.15)continue;
+    const h0=a60.k*2.10,h1=b60.k*2.10;
+    O(a60.x,a60.y,b60.x,b60.y,b60.x,b60.y+h1,a60.x,a60.y+h0,B?"#293039":"#bdb39a");
+    fuPanel47(n,B,m,1,a60.x,a60.y,h0,b60.x,b60.y,h1)
+   }
+   // A contact shadow keeps the van grounded when viewed across the junction.
+   const a60=q44(front44-.18,.17,0),b60=q44(front44+6.58,.17,0);
+   const c60=q44(front44+6.58,2.45,0),d60=q44(front44-.18,2.45,0);
+   if(Math.min(a60.z,b60.z,c60.z,d60.z)>.15)
+    O(a60.x,a60.y,b60.x,b60.y,c60.x,c60.y,d60.x,d60.y,"#03091392");
    const side44=(x1,x2,y1,y2,col)=>pane44(front44+x1,z44,front44+x2,z44,y1,y2,col);
    side44(0,6.47,.22,2.5,ivory44);side44(0,6.47,2.19,2.59,jade44);
    side44(0,6.47,.86,1.01,jade44);
@@ -5749,6 +5819,12 @@ if(W&&v<0&&l1>=7842&&l1<=8010){
    }
    const face44=(z1,z2,y1,y2,col)=>pane44(front44,1.32+z1,front44,1.32+z2,y1,y2,col);
    face44(-1,1,.22,1.15,ivory44);face44(-1,1,1.08,2.15,base44);face44(-1,1,2.15,2.59,jade44);
+   // Match the horizontal grille, trim and bumper of the 3D minibus.
+   face44(-1,1,.22,.4,"#313c43");face44(-1,1,.86,.98,jade44);
+   face44(-.48,.52,.63,.82,"#101920");face44(-.32,.32,.43,.58,B?"#989897":"#f5f3dc");
+   face44(-.98,.98,1.12,1.21,"#121920");
+   face44(-.96,.96,1.89,2.12,B?"#162733":"#3d4c56");
+   face44(-.028,.028,1.11,2.14,"#151f2b");
    for(let j of [-1,1])face44(j*.48,j*.94,.59,.86,"#fff1c5");
    const tag44=q44(front44+1.05,z44,2.33);
    if(tag44.z>1&&tag44.k>12){
@@ -8413,6 +8489,132 @@ function ghostPaint57(L){const _1=L.rival;if(_1?.traverse&&!_1.userData.g20holo)
 
 // The free duel keeps car and driver independent. Leaving a drill restores
 // the original menu, without awarding a league badge or writing story saves.
+// The review uses track-relative positions, never an inferred steering path.
+// Both cars share the same moving origin. Scale down when a car falls behind.
+function car60(id,color){
+ return `<g id="${id}" fill="${color}">
+  <ellipse cx="0" cy="4" rx="12.5" ry="24" fill="#020612" opacity=".7"/>
+  <path d="M-9 -14 L-9 17 M9 -14 L9 17" stroke="#07101a" stroke-width="4.8" stroke-dasharray="7 18"/>
+  <path d="M-9 -19 Q-7 -23 0 -23 T9 -19 L10 17 Q10 22 7 22 H-7 Q-10 22 -10 17Z" stroke="#ffffffbf" stroke-width=".9"/>
+  <path d="M-8 -9 Q0 -12 8 -9 L8 12 Q0 16 -8 12Z" fill="#102330"/>
+  <path d="M-7 -7 L6 -9 L3 -4 H-6 M-5 9 L5 8 L7 11 L-5 12" fill="#48667a"/>
+  <path d="M-6 -3 Q0 -5 6 -3 L6 8 H-6Z"/>
+  <path d="M-6 -17 H6 L5 -12 H-5Z" fill="#041321" opacity=".2"/>
+  <path d="M-8 -19 L-4 -20 M4 -20 L8 -19" stroke="#fff" stroke-width="2.8"/>
+  <path d="M-9 19 H-4 M4 19 H9" stroke="#ff3543" stroke-width="3.4"/>
+  <path d="M-10 16 H10" stroke="#091a26" stroke-width="2.6"/>
+ </g>`
+}
+function roadReview60(){
+ return `<svg class="strip60" viewBox="0 0 200 300" aria-hidden="true">
+ <defs><linearGradient id="camber60"><stop stop-color="#131e29"/><stop offset=".5" stop-color="#2b3843"/><stop offset="1" stop-color="#152331"/></linearGradient></defs>
+ <rect x="28" width="144" height="300" fill="url(#camber60)"/>
+ <path d="M29 0V300 M33 0V300 M167 0V300 M171 0V300" stroke="#e4b970" stroke-width="1.8"/>
+ <path d="M22 0V300 M178 0V300" stroke="#718fa3" stroke-width="2"/>
+ <path id="stripe60" d="M100 0V300" stroke="#deeaf1" stroke-width="2.1" stroke-dasharray="18 20"/>
+ <path id="rail60" d="M14 0V300 M186 0V300" stroke="#618296" stroke-width="6" stroke-dasharray="18 20"/>
+ <g opacity=".22" stroke-width="1"><path d="M0 75H200M0 225H200" stroke="#b2dce9"/><path d="M0 150H200" stroke="#f8fdff" stroke-dasharray="3 3"/></g>
+ <path id="tailP60" stroke="#6ffadd" fill="none"/><path id="tailB60" stroke="#ffc87d" fill="none"/>
+ ${car60('opp60','#ffba62')}${car60('self60','#5aead5')}
+ </svg>`
+}
+function rewind60(lines,at){
+ let n=Math.min(lines.length-2,Math.max(0,Math.floor(10*at)));
+ while(n>0&&lines[n][4]>at)n--;
+ while(n<lines.length-2&&lines[n+1][4]<at)n++;
+ const a=lines[n],b=lines[n+1],f=Math.min(1,Math.max(0,(at-a[4])/(b[4]-a[4])));
+ return a.map((v,j)=>v+(b[j]-v)*f)
+}
+function review60(r){
+ const panel=s0("app").querySelector(".read58"),result=panel.querySelector(".readResult58");
+ const portrait=["luo","qing","zhuo","sen","ting","pei","xi","jia","qian","qiao"][reading58.index];
+ const poses=portrait==="ting"?[6,11,1]:portrait==="zhuo"||portrait==="qing"?[0,2,1]:[0,0,1];
+ const layer=document.createElement("div"),end=r.lines.at(-1)[4];
+ layer.className="review60";
+ layer.innerHTML=`<div class="track60">${roadReview60()}
+   <div class="labels60"><b>你</b><b>${r.name}</b></div>
+   <b class="gap60"></b></div>
+  <div class="board60">
+   <div class="tools60">${i0("readClose",M0("left")+"賽果","back")}<b>慢鏡拆招</b>${i0("readGo","再戰"+r.name+GA,"primary")}</div>
+   <div class="face60"><img alt="" src="./assets/${portrait}${poses[0]}.webp"><div>
+   <small>川龍　／　${r.name}</small><p></p></div></div>
+   <div class="jumps60">${r.scenes.map((e,i)=>i0("readCue"+i,e.title+"<small>"+e.t.toFixed(2)+" s</small>","neutral")).join("")}</div>
+   <div class="time60">${i0("readPause","▶ ½×","neutral")}
+    <input aria-label="回看起步八秒" type="range" min="0" max="${Math.round(end*100)}" step="1" value="0"><output></output></div>
+  </div>`;
+ result.style.display="none";panel.append(layer);
+ const get=sel=>layer.querySelector(sel),slider=get("input"),toggle=get('[data-a="readPause"]');
+ const cars=[get("#self60"),get("#opp60")],tails=[get("#tailP60"),get("#tailB60")];
+ const cueButtons=[...layer.querySelectorAll(".jumps60 button")],actor=get("img");
+ const showCar=()=>{actor.hidden=true;get(".face60").classList.add("silent60")};
+ actor.onerror=showCar;if(actor.complete&&!actor.naturalWidth)showCar();
+ // Keep the current portrait while an optional reaction loads, even offline.
+ const reactions=poses.map(n=>{
+  const img=new Image();img.src="./assets/"+portrait+n+".webp";return img
+ });
+ function pose(){
+  const cue=r.scenes[focus],ending=cue?.title==="過車"&&!r.contact;
+  const img=reactions[ending?2:focus>0?1:0];
+  if(img?.naturalWidth&&actor.src!==img.src){
+   actor.hidden=false;get(".face60").classList.remove("silent60");actor.src=img.src
+  }
+ }
+ let at=0,focus=-1,playing=false,id=0,prev=0;
+ for(const img of reactions)img.onload=pose;
+ function draw(t){
+  at=Math.max(0,Math.min(end,t));
+  const v=rewind60(r.lines,at),mid=(v[2]+v[3])/2,gap=v[2]-v[3],scale=Math.min(14,177/Math.max(1,Math.abs(gap)));
+  for(let j=0;j<2;j++){
+   const x=100+16*v[j],y=150+(mid-v[j+2])*scale;
+   cars[j].setAttribute("transform","translate("+x+" "+y+") rotate("+(57.296*v[5+j])+") scale(1 "+Math.max(.5,scale/10)+")");
+   let line="M"+x+" "+y;
+   for(let k=1;k<=10&&at>=k*.05;k++){
+    const p=rewind60(r.lines,at-k*.05);
+    line+=" L"+(100+16*p[j])+" "+(150+(mid-p[2+j])*scale)
+   }
+   tails[j].setAttribute("d",line)
+  }
+  for(const sel of ["#stripe60","#rail60"])get(sel).setAttribute("stroke-dashoffset",-mid*7%38);
+  get(".gap60").textContent=Math.abs(gap)<.05?"並排":(gap>0?"領先 ":"落後 ")+Math.abs(gap).toFixed(1)+" m";
+  slider.value=Math.round(at*100);slider.style.setProperty("--progress",100*at/end+"%");
+  get("output").textContent=at.toFixed(2)+" s";
+  const active=r.scenes.reduce((n,s,i)=>s.t<=at+.001?i:n,-1);
+  if(active!==focus||!at){
+   focus=active;pose();
+   cueButtons.forEach((b,i)=>b.setAttribute("aria-pressed",i===focus));
+   get(".face60 p").textContent=r.scenes[focus]?.line||"睇住我架車。你郁嗰陣，我有冇即刻跟？"
+  }
+ }
+ function frame(now){
+  if(!layer.isConnected||!playing)return;
+  draw(at+Math.min(100,Math.max(0,now-prev))*.0005);prev=now;
+  if(at>=end)play(false);else id=requestAnimationFrame(frame)
+ }
+ function play(on){
+  cancelAnimationFrame(id);playing=on;
+  if(on){
+   if(at>=end)draw(0);
+   prev=performance.now();id=requestAnimationFrame(frame)
+  }
+  toggle.textContent=on?"Ⅱ ½×":"▶ ½×";
+  toggle.setAttribute("aria-label",on?"暫停":"半速播放")
+ }
+ slider.oninput=()=>{play(false);draw(slider.valueAsNumber/100)};
+ slider.onpointerdown=()=>play(false);
+ slider.onkeydown=event=>{if(event.code!=="Escape")event.stopPropagation()};
+ reading58.film={
+  act(a){
+   if(a==="readPause")play(!playing);
+   const match=/^readCue([0-2])$/.exec(a);
+   if(match&&r.scenes[match[1]]){play(false);draw(r.scenes[match[1]].t)}
+  },
+  close(){play(false);layer.remove();result.style.display="";result.querySelector(".watch60").focus({preventScroll:true})}
+ };
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ draw(still?r.scenes[0].t:0);play(!still)
+}
+function close60(){reading58.film?.close();reading58.film=null}
+
 function lines59(r){
  const points=j=>r.lines.map((p,i)=>i*3+','+(41+p[j]*9).toFixed(2)).join(' ');
  return '<div class="moves59"><div><b>你</b><b>'+r.name+'</b><span>起步 8 s</span></div>'+
@@ -8420,20 +8622,79 @@ function lines59(r){
  '<path d="M23 41H264 M83 0V82 M143 0V82 M203 0V82"/><text x="0" y="17">左</text><text x="0" y="77">右</text>'+
  '<g transform="translate(23 0)"><polyline points="'+points(1)+'"/><polyline points="'+points(0)+'"/></g></svg></div>'
 }
+const lane60=side=>side>0?"右":"左";
 function bluffHint59(m,r){
  const name=r.name;
- if(m.trick)return '虛招成功　穩住過彎';
- if(m.switched)return '保持走線　拉開距離';
- if(m.hold)return name+'守'+(m.hold>0?'右　轉攻左線':'左　轉攻右線');
- return '先向一邊探位'
+ if(m.trick)return (m.trick.reply==="cover"?"反制成功":"虛招成功")+"　穩住過彎";
+ if(m.waiting)return name+"未郁　等佢守線";
+ if(m.reply?.ended)return "佢睇穿咗　留意車距";
+ if(m.shown?.reply==="cover")return name+"守"+lane60(m.shown.side)+(m.shown.side<0?"　順彎輕按右":"　穩住左線");
+ if(m.switched)return "保持走線　拉開距離";
+ if(m.hold)return name+"守"+lane60(m.hold)+"　轉攻"+lane60(-m.hold)+"線";
+ return "先向一邊探位"
 }
 function bluffNote59(m,r,win){
- if(m.trick)return '你扮攻'+(m.trick.side>0?'右':'左')+'，喺 '+Math.round(m.trick.s-r.start)+' 米從'+(m.trick.side>0?'左':'右')+'邊過咗'+r.name+'。'+(win?'守到尾！':'下次留意尾段反擊。');
- if(!r.defence)return '對手未跟你郁。一起步就稍為靠左或靠右，見到佢守位先轉線。';
- if(!m.switched)return r.name+'守咗'+(r.defence.side>0?'右':'左')+'線。等佢靠埋去，即刻轉去另一邊。';
- return '轉線啱喇。再早少少畀油，喺闊路拉開一架車位。'
+ const t=m.trick,n=r.name;
+ if(t){
+  const at=Math.round(t.s-r.start),exit=lane60(-t.side);
+  if(t.reply==="cover")return n+"估你會轉"+lane60(t.side)+"，你照行"+exit+"線，喺 "+at+" 米過咗佢。"+(win?"":"尾段畀佢追返。");
+  if(t.reply==="wait")return n+"今次遲咗守線。你等到佢郁先轉"+exit+"，喺 "+at+" 米過咗佢。"+(win?"":"尾段畀佢追返。");
+  return "你扮攻"+lane60(t.probe)+"，喺 "+at+" 米從"+exit+"邊過咗"+n+"。"+(win?"再戰佢會記住呢招。":"下次留意尾段反擊。")
+ }
+ if(m.reply?.ended){
+  const side=lane60(m.reply.probe);
+  return m.reply.kind==="wait"?n+"今次等你先郁。等佢守"+side+"，你先轉去另一邊。":
+   n+"估到你會轉"+lane60(-m.reply.probe)+"。見佢守嗰邊，照行"+side+"線就得。"
+ }
+ if(m.decision?.reply==="cover")return n+"守住你上次過車嗰邊。見位就沿"+lane60(m.decision.probe)+"線過，唔使轉線。";
+ if(!r.defence)return "對手未跟你郁。一起步就稍為靠左或靠右，見到佢守位先轉線。";
+ if(!m.switched)return n+"守咗"+lane60(r.defence.side)+"線。等佢靠埋去，即刻轉去另一邊。";
+ return "轉線啱喇。再早少少畀油，喺闊路拉開一架車位。"
 }
-var reading58={bluff:false,index:1,selected:-1,lead:true,origin:"home",sessions:new Map(),result:null};
+function lesson60(a,book){
+ const last=book.reads60?.[0];
+ if(!last)return "落後 31 米。先向一邊探位，等對手守線，再從另一邊超車。";
+ return a.name+"記得你上次探"+lane60(last.probe)+"、走"+lane60(last.exit)+"。睇佢守邊邊，再揀位過車。"
+}
+// Each cue points into the sampled run, including a missed feint. Keep
+// the actual crossing separate from the earlier decision to change lanes.
+function storyBoard60(r,m){
+ const {reply,decision:d,trick}=m,scene=[],last=r.lines.at(-1)[4];
+ const add=(at,title,line)=>{
+  if(at>=0&&at<=last+.001&&scene.length<3)scene.push({t:Math.min(at,last),title,line})
+ };
+ const mark=reply||d;
+ if(mark){
+  const side=lane60(mark.probe),other=lane60(-mark.probe);
+  add(mark.at,"探"+side,reply?"上次你靠"+side+"，最後喺"+lane60(reply.previous.exit)+"邊過我。今次我有留意。":"你一靠"+side+"，我以為你想喺嗰邊過。");
+  if(reply?.ended&&reply.kind==="wait")add(reply.ended,"識破","我架車都未郁，你就轉咗去"+other+"邊。下次等多陣吖。");
+  else if(reply?.ended)add(reply.ended,"識破","我守住"+other+"邊，你果然轉返過嚟。你照行"+side+"邊，我就估錯喇。");
+  else if(d){
+   if(d.reply==="cover")add(d.openAt||d.at+.35,"守"+other,"我守住"+other+"邊等你切返嚟，"+side+"邊就吉咗。");
+   else if(d.reply==="wait")add(d.at,"守"+side,"今次我等多咗一拍，見你仲喺"+side+"邊，我先至埋去。");
+   else if(d.openAt)add(d.openAt,"轉"+other,"我一守"+side+"，你就轉去"+other+"邊。嗰陣我已經返唔切。");
+   else add(d.at+.32,"守"+side,"我向"+side+"邊靠，另一邊有位，你要趁早行。")
+  }
+ }
+ if(r.contact&&r.contact.time<=last)add(r.contact.time,"碰撞","呢度撞咗。等兩架車前後分開，先至好切返入嚟。");
+ else if(trick)add(trick.at,"過車",trick.reply==="cover"?"我以為你會轉線，點知你一路直過。今次到我估錯。":quotes60[r.name]);
+ else if(r.pass?.player)add(r.pass.time,"過車","你過到我，但我冇跟你個假動作走。");
+ if(!scene.length)add(0,"起步","我喺前面三十一米。你一追近，就試吓畀我見到你個車頭。");
+ return scene.sort((a,b)=>a.t-b.t)
+}
+const quotes60={
+ "卓仔":"畀你呃到喇。我仲望緊塊鏡，你個車尾已經喺我前面。",
+ "阿洛":"我淨係掛住諗下一隻彎，呢個位就畀咗你。",
+ "晴姐":"呢招平時我用嚟呃人㗎。今日輪到我中招。",
+ "森哥":"過咗我喇？睇埋尾段先好笑。",
+ "阿婷":"我見到你個車頭嗰陣就知衰喇。下次我唔會咁快郁㗎。",
+ "培叔":"過得乾淨。你望準先轉，呢下幾好。",
+ "阿熙":"哎，早知我唔搶住封嗰邊喇。",
+ "家琪":"我留咗條罅畀你，你真係攝到入嚟喎。",
+ "阿謙":"你今次喺邊度轉線，我記住咗。再嚟？",
+ "小喬":"過到我都要留力。睇住左彎嗰下呀。"
+};
+var reading58={bluff:false,index:1,selected:-1,lead:true,origin:"home",sessions:new Map(),duels:new Map(),result:null};
 function bout58(){
  const {lead,index,sessions}=reading58,key=index*3+(reading58.bluff?2:Number(lead));
  if(!sessions.has(key))sessions.set(key,{practice:true,wins:0,attempts:0,best:null,memo:null});
@@ -8444,7 +8705,9 @@ function driver58(options,league){
  const who=_A[reading58.selected];
  if(who){
   options.driver30=who.name;
-  options.tactics58={key:".driver58."+reading58.selected}
+  const id=[reading58.selected,options.route,+!!options.reverse,+!!options.rain].join(".");
+  if(!reading58.duels.has(id))reading58.duels.set(id,{key:".driver58."+reading58.selected,duel60:true});
+  options.tactics58=reading58.duels.get(id)
  }
 }
 function rivalButton58(){
@@ -8489,11 +8752,12 @@ function drawRead58(){
   '<div class="readMenu58"><nav>'+drivers+'</nav>'+
   '<div class="trialTitle58"><b>川龍試招</b><small>400 m　／　T24 對 T24 S</small></div>'+
   '<div class="readSides58">'+choice("Lead","守位")+choice("Chase","追擊")+choice("Bluff","虛招超車")+'</div>'+
-  '<p>'+(reading58.bluff?'落後 31 米。先向一邊探位，等對手守線，再從另一邊超車。':(lead?'領先 18 米。':'落後 14 米。')+hints58[index][+lead])+'</p><div class="readStart58"><small>'+
+  '<p>'+(reading58.bluff?lesson60(a,book):(lead?'領先 18 米。':'落後 14 米。')+hints58[index][+lead])+'</p><div class="readStart58"><small>'+
   (book.attempts?'本次 '+book.wins+' / '+book.attempts+' 勝'+(book.best==null?'':'　最佳 '+book.best.toFixed(2)+' s'):reading58.bluff?'虛招超車　·　零碰撞勝出':'零碰撞勝出　／　不計入主賽')+'</small>'+
-  i0("readGo","試招"+GA,"primary")+'</div></div></div>'
+  i0("readGo",(book.reads60?"再戰":"試招")+GA,"primary")+'</div></div></div>'
 }
 function leaveRead58(){
+ if(reading58.film){close60();return}
  if(reading58.result){openRead58();return}
  const where=reading58.origin;
  if(where==="league")Y5();
@@ -8507,6 +8771,13 @@ function act58(a){
  if(c0!=="read58")return false;
  if(e0==="pause"&&a==="retry"){startTrial58();return true}
  if(e0!=="read58")return false;
+ if(reading58.film){
+  if(a==="readClose"||a==="readBack")close60();
+  else if(a==="readGo"){close60();startTrial58()}
+  else reading58.film.act(a);
+  return true
+ }
+ if(a==="readPlay"&&reading58.result?.bluff){review60(reading58.result);return true}
  const m=/^readPick([0-9])$/.exec(a);
  if(m){reading58.index=+m[1];drawRead58()}
  else if(a==="readBack")leaveRead58();
@@ -8552,16 +8823,17 @@ function note58(r,won,timeout){
 }
 function endTrial58(timeout){
  const r=z1.trial58,win=!timeout&&z1.won&&!z1.p.hit&&(!r.bluff||!!z1.read59.trick),book=bout58();
+ if(r.bluff)r.scenes=storyBoard60(r,z1.read59);
  const delta=timeout?null:z1.otherTime()-z1.time;
  book.attempts++;
  if(win){book.wins++;book.best=Math.min(book.best??Infinity,z1.time)}
- const title=timeout?"時間到":z1.p.hit?"碰撞失分":win?(r.bluff?"虛招得手":r.lead?"守位成功":"追擊成功"):r.bluff&&z1.won?"未騙到佢":"對手先到";
+ const title=timeout?"時間到":z1.p.hit?"碰撞失分":win?(r.bluff?(z1.read59.trick.reply==="cover"?"將計就計":z1.read59.trick.reply==="wait"?"等到機會":"虛招得手"):r.lead?"守位成功":"追擊成功"):r.bluff&&z1.won?"先到未得分":"對手先到";
  const split=(name,num,unit)=>'<div class="'+(num<0?'lost58':'')+'"><small>' +name+'</small><b>'+(num==null?"—":Math.abs(num)<(unit==="s"?.005:.05)?(unit==="s"?"同時間":"並排"):(num>0?"領先 ":"落後 ")+Math.abs(num).toFixed(unit==="s"?2:1)+" "+unit)+'</b></div>';
  const html='<section class="read58 enter"><div class="readResult58">'+
-  '<article><small>CHUEN LUNG　／　'+(r.bluff?"虛招超車":r.lead?"守位":"追擊")+'</small><h1>'+title+'</h1>'+(r.bluff?lines59(r):'<img alt="" src="'+vA["rival"+reading58.index]+'">')+'<p>對手　'+r.name+'　／　'+Hh[r.name].name+'</p></article>'+
+  '<article><small>CHUEN LUNG　／　'+(r.bluff?"虛招超車":r.lead?"守位":"追擊")+'</small><h1>'+title+'</h1>'+(r.bluff?lines59(r):'<img alt="" src="'+vA["rival"+reading58.index]+'">')+(r.bluff?i0('readPlay','<b>▶</b> 慢鏡拆招　·　'+r.name,'watch60'):'<p>對手　'+r.name+'　／　'+Hh[r.name].name+'</p>')+'</article>'+
   '<div><div class="trialTitle58"><b>攻防回顧</b><small>'+z1.time.toFixed(2)+' s　碰撞 '+z1.p.hit+' 次</small></div>'+chart58(r)+
   '<div class="readSplits58">'+split("闊路",r.marks[0],"m")+split("左彎前",r.marks[1],"m")+split("終點",delta,"s")+'</div>'+
-  '<p>'+note58(r,win,timeout)+'</p><footer>'+i0("readBack","選車手","neutral")+i0("readAgain",r.lead?"換我追":"換我守","neutral")+i0("readGo","再試一次","primary")+'</footer></div></div></section>';
+  '<p>'+note58(r,win,timeout)+'</p><footer>'+i0("readBack","選車手","neutral")+i0("readAgain",r.lead?"換我追":"換我守","neutral")+i0("readGo",r.bluff&&book.reads60?"再戰"+r.name:"再試一次","primary")+'</footer></div></div></section>';
  reading58.result=r;Sound.scene("finish");Sound.fx(win?"win":"loss");
  oe("read58",html);s8();z1=B0=null
 }
@@ -9110,12 +9382,18 @@ if(z1.rival58&&o2>0&&$0<0&&!r&&t.finishTime==null&&Math.abs(t.s-e.s)<25){
   g=t.laneSide;l="near";n=name+"守"+(g>0?"右線":"左線")
  }
 }
+if(!z1.trial58&&z1.read59?.reply&&o2>0&&!r&&t.finishTime==null&&t.s-e.s>9&&!e.impact&&!t.impact){
+ const m=z1.read59;
+ if(m.hold&&m.reply.kind==="cover"&&i-m.reply.at<2){n=z1.rival58+"記得上次　守"+lane60(m.hold);g=m.hold;l="near"}
+}
 if(z1.trial58?.bluff&&o2>0&&!r&&t.finishTime==null&&!e.impact&&!t.impact){
  const m=z1.read59;
- if(m.trick&&i-m.trick.at<1.8){
+ if(!m.trick&&m.reply?.ended&&i-m.reply.ended<1.25&&t.s-e.s>7){
+  n=bluffHint59(m,z1.trial58);g=0;l="near"
+ }else if(m.trick&&i-m.trick.at<1.8){
   n=bluffHint59(m,z1.trial58);g=0;l="clear"
  }else if(!m.trick&&t.s-e.s>7&&(m.hold||!m.shown&&i<1.36)){
-  n=bluffHint59(m,z1.trial58);g=m.switched?0:-m.hold||0;l="open"
+  n=bluffHint59(m,z1.trial58);g=m.waiting||m.switched&&m.shown?.reply!=="cover"?0:-m.hold||0;l="open"
  }
 }
 let B=l+n;A._hint!==B&&(A._hint=B,A.className=l,A.innerHTML=(g<0?M0("left"):"")+(l==="clear"?M0("check"):"")+n+(g>0?M0("right"):""))}function U6(A=!1){if(c0==="tandem57")return hudTandem57(A);let{p:e,bot:t,time:i}=z1;if(onRoad43()||(s0("timer").textContent=WA(i)),s0("speed").textContent=Math.round(e.speed),s0("gear").textContent="D"+e.gear,s0("rpm").style.width=O0(e.rpm/80,0,100)+"%",onRoad43()||(s0("loc").textContent=z1.trial58?z1.trial58.name+"　"+(z1.trial58.bluff?"虛招":z1.trial58.lead?"守位":"追擊")+"　"+Math.ceil(4242-e.s)+" m":$0>=0?"\u8D85\u8ECA\u7DF4\u7FD2\u3000"+eA($0+1)+" / "+eA(B0.passes.length):n2?"600 \u7C73\u885D\u523A\u3000"+Math.ceil(B0.length-e.s)+" m":I2(O1)+"\u3000"+((B0.length-e.s)/1e3).toFixed(2)+" km"),cm(),s0("progress").style.width=(z1.trial58?(e.s-3842)/4:n2?100-(B0.length-e.s)/6:100*e.s/B0.length)+"%",s0("hit").style.opacity=O0(e.impact*3,0,1),s0("mirror").className=f5()?"mirror":"",s0("mirror").parentElement.classList.toggle("driversEye",Pe()===3),t){let a=e.s-t.s;gt()||(Math.abs(a)<.5&&(a=0),s0("rank").innerHTML=(a>=0?1:2)+"<i> / 2</i><label>"+(a>0?"+":"")+a.toFixed(0)+" m</label>")}let o=Math.ceil(-o2);for(o!==M6&&(M6=o,s0("count").innerHTML=o>3||o<0||$0>=0&&o===0?"":"<span>"+(o||"GO")+"</span>",!A&&o>=0&&o<=3&&Sound.fx(o?"tick":"start"));!z1.trial58&&!onRoad43()&&!kA&&!gA&&!n2&&$0<0&&e.s>=B0.length*($t+1)/3&&$t<2;){let a=B0.length*($t+1)/3,s=d6+(i-d6)*O0((a-I6)/Math.max(1e-5,e.s-I6),0,1),r=W1.sectors[x5(O1)]?.[$t],n=r==null?null:s-r;oo.push(s),$t++,!gt()&&(Za=i+2.5,f6="\u7B2C "+$t+" \u6BB5\u3000"+WA(s)+(n==null?"":"\u3000"+(n>0?"+":"")+n.toFixed(2)+" s"),s0("split").style.color=n==null?"white":n<=0?"#7effd6":"#ffd491")}gt()&&rU(),d6=i,I6=e.s,Za>i?s0("split").textContent=f6:s0("split").textContent=d9>i?["\u8FFD\u8ECA\u8996\u89D2","\u8ECA\u982D\u8996\u89D2","\u9060\u666F\u8996\u89D2","\u53F3\u8EDA\u99D5\u99DB\u5E2D"][Pe()]:i>1.15&&i<7.4&&e.speed<4?"\u6309\u4F4F\u53F3\u4E0B\u65B9\u6CB9\u9580\u8D77\u6B65\u3000\uFF0F\u3000\u2191":"",gm(),Bm(),NU(),MU(),onRoad43()&&hudRoad43(e,i)}function hm(){if(onRoad43())return leaveRoad43(true);if(kA&&z1.ns22){eU();return}if(NB(z1,O1,B0),c0==="career"){Xp();return}const before45=(c0==="drama"||c0==="story")?readBonds45():null;let A=z1.p,e=z1.bot,t=z1.time;if(c0==="drama"&&Ne.record(),gt()&&nU(),w5=z1.won?0:1,D6=Wa==null||t<Wa,c0==="test"){let n=fB(O1,z0.slots[O1.car]);trial43(n,t)}if(D6&&c0!=="test"&&(W1.times[x5(O1)]=t,W1.sectors[x5(O1)]=oo.slice()),c0!=="test"&&(W1.plays++,e&&z1.won&&W1.wins++),c0==="league"){let n=(z1.won?1:0)|(t<=O1.limit?2:0)|(A.hit===0?4:0),l=G4(W1,O2);ja=n&~l,W1.badges[O2]=l|n}if(c0==="story"){let n=W1.clears[y0],l=M4(O1)?"geo10Time":"geo9Time";W1.clears[y0]={...n,[l]:Math.min(t,n?.[l]??1/0),won:z1.won,move59:moment59(z1),won45:!!(z1.won||n?.won===true||n?.won45===true)},W1.ch=O0(Math.max(W1.ch,y0+1),0,6),!o3()&&(!n||J3()?.index===y0||y0===6)&&(W1.mark30=y0===0&&(!n||J3()?.part==="return43")?{index:0,part:"return43",frame:0,car:O1.car,own:!!Va}:{index:y0,part:"post",frame:0})}K2(),ie(),e0="finish";queueMicrotask(()=>report45(before45,"race"));let i=(n,l)=>"<span>"+n+"<b>"+l+"</b></span>",o=wo(O1).findIndex(n=>t<=n),a=c0==="story"&&y0===6,s=c0==="drama"?Ne.title():c0==="test"?"\u8A66\u8ECA\u5B8C\u6210":c0==="league"?z1.won?"\u64CA\u6557"+O1.name:"\u6311\u6230\u672A\u6210":a?z1.teamDelta30===0?"\u4E26\u5217\u7B2C\u4E00":z1.won?"\u5FB7\u8A18\u596A\u51A0":"\u5FB7\u8A18\u4E9E\u8ECD":e?z1.won?"\u7387\u5148\u885D\u7DDA":"\u7B2C\u4E8C\u540D":c0==="clock"&&o>=0?_B[o]+"\u724C\u9054\u6210":"\u5B8C\u6210\u8CFD\u6BB5",r=c0==="test"?i0("exit","\u8FD4\u56DE\u8ECA\u623F"+GA,"primary"):c0==="league"?i0("exit","\u8ECA\u624B\u6311\u6230"+GA,"primary"):c0==="story"?(y0===0?i0("homeRun","經川龍落山"+GA,"primary"):i0("post","繼續劇情"+GA,"primary")):c0==="drama"?i0(Ne.third?"s3Result":"s2Result","\u7E7C\u7E8C\u5287\u60C5"+GA,"primary"):i0("exit","\u9078\u64C7\u8CFD\u9053"+GA,"primary");YA.innerHTML='<div class="veil menuBg"></div>'+v3("\u8CFD\u4E8B\u7D50\u679C","RESULTS",c0==="test"?"":(F4.length>1?i0("flagWatch",M0("play")+"\u7D42\u6BB5\u91CD\u64AD","smallBtn"):"")+i2("home","home","\u4E3B\u9078\u55AE"))+'<section class="summary enter"><div>'+h2(a?"TEAM\u3000 /\u3000 \u5FB7\u8A18\u5408\u8A08"+teamFinish39(z1):c0==="test"?"TEST DRIVE":c0==="league"?"RIVALS\u3000/\u3000"+(O2+1):D6?"PERSONAL BEST":"FINISH")+"<h1>"+s+'</h1><div class="num">'+(a?Y2(z1.team30.xiang+z1.team30.ting):WA(t))+"</div>"+(a?lU(z1.team30,z1.duo46):c0==="clock"?qB(O1,t):c0==="league"?'<div class="resultsStars">'+on(G4(W1,O2))+" <span>"+(ja&1?"\u5DF2\u89E3\u9396 "+p0[O1.rival][0]+" \u8ECA\u968A\u6B3E\u5F0F":ja?"\u65B0\u589E "+an(ja)+" \u661F":"\u7D2F\u7A4D\u9032\u5EA6")+"</span></div>":c0==="test"?'<div class="practiceNote">本機試車最佳　'+MB(O1)+"</div>":"")+'<div class="op">'+(c0==="test"?i0("retry","\u91CD\u8A66","flat")+i0("swapTrial","\u8A66\u8DD1 "+(z0.slots[O1.car]?"A":"B"),"flat"):i0("retry","\u518D\u8DD1\u4E00\u6B21","flat"))+r+'</div></div><div class="stats"><h3>'+I2(O1)+"</h3>"+(a?i("\u963F\u7FD4"+(D6?"\u3000\u500B\u4EBA\u6700\u4F73":""),Y2(z1.team30.xiang))+i("\u963F\u5A77",Y2(z1.team30.ting))+i("\u6771\u5CF0\u5408\u8A08",Y2(z1.team30.goal))+i("\u5FB7\u8A18\u6BD4\u6771\u5CF0",VB(z1.teamDelta30)):i("\u5EA7\u99D5",p0[O1.car][0])+(c0==="test"?i("\u65B9\u6848",ft(z0)):i("\u5148\u524D\u6700\u4F73",WA(Wa)))+(e?i("\u5C0D\u624B\u6642\u9593",WA(z1.otherTime())):""))+(a?i("\u6700\u9AD8\u8ECA\u901F\u3000\uFF0F\u3000\u78B0\u649E",Math.round(d5)+" km/h\u3000\uFF0F\u3000"+A.hit):i("\u6700\u9AD8\u8ECA\u901F",Math.round(d5)+" km/h")+i("\u78B0\u649E\u6B21\u6578",A.hit))+"</div></section>",h6(s)}function m6(A,e){if(qA.clearRect(0,0,$A,yA),!e&&e0!=="home")return;let t=e?z1.p.speed:0;if(!(e&&!O1.rain)&&!(e&&Pe()===3)){qA.strokeStyle=e?"rgba(192,225,255,.28)":"rgba(175,211,255,.15)",qA.lineWidth=Math.max(.65,Pi*.075),qA.beginPath();for(let i=0;i<(e?156:90);i++){let o=i*.48747%1,a=i*.614087%1,s=(a+A*(45e-5+o*45e-5))%1,r=(i*.72743+(1-s)*.077)%1,n=yA*(.006+o*.022);qA.moveTo(r*$A,s*yA),qA.lineTo(r*$A-n*.15+(r-.5)*t*.11,s*yA+n+(s-.43)*t*.094)}qA.stroke()}}function Rc(A){requestAnimationFrame(Rc);let e=Math.max(1e-4,Math.min(.095,(A-d3)*.001));if(d3=A,e0==="cinema"){SU(A,e);return}if(e0==="replay"){$U(e);return}if(e0==="ride"){lm(e);return}if(e0==="home"){q0||m6(A,!1);return}if(e0==="dialogue"){C5?.tick(e,A);return}if(e0==="garage"){(tt!==SA||oA===5&&(Qc||Sound.previewRpm()))&&Ec();return}if(e0==="coach47")return tickSchool47(e);if(e0!=="race")return;if(c0==="tandem57")return tickTandem57(A,e);KB.update(e);let t=U9();o2<0?o2=Math.min(0,(A-ao)*.001):(o2+=e,Qp(A,z1.trial58?e:m2.stepTime(A,e),t));
