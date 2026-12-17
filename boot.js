@@ -32,7 +32,7 @@
   if(typeof NightScript==='undefined'||typeof NightPrologue==='undefined'||
      typeof NightHomecoming==='undefined'||typeof NightStory==='undefined'||
      typeof NightBonds==='undefined'||typeof BondRoom45==='undefined'||
-     typeof NightSide604==='undefined'||typeof NightGarage603==='undefined'||typeof NightSave47==='undefined'||typeof NightTandem57==='undefined'||
+     typeof NightSide604==='undefined'||typeof NightRadio606==='undefined'||typeof NightGarage603==='undefined'||typeof NightSave47==='undefined'||typeof NightTandem57==='undefined'||
      typeof NightStart47==='undefined')return fail();
   const main=document.createElement('script');
   main.src=document.getElementById('bundle47').href;

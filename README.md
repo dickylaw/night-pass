@@ -1,19 +1,19 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.5
+# 港山夜行　｜　NIGHT PASS　·　R60.6
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.5)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.5&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.5&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.5&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.5&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.5&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.6)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.6&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.6&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.6&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.6&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.6&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.6&hub=seat)
 
-## R60.5　山路光影　｜　開發計劃 R62
+## R60.6　賽道對講機
 
-[荃灣山腳](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=10&tour=1&view=bonnet&at=7842&time=day)　·　[川龍站](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=6&tour=1&view=bonnet&at=3646&time=day)　·　[車房輪圈](https://dickylaw.github.io/night-pass/?v=60.5&car=T24&view=3)　·　[序章](https://dickylaw.github.io/night-pass/?v=60.5&prologue=1)
+[川龍對阿婷](https://dickylaw.github.io/night-pass/?v=60.6&hub=radio)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.6&hub=story)　·　[宿敵約戰](https://dickylaw.github.io/night-pass/?v=60.6&hub=rivals)
 
-- **荃灣**　駛近芙蓉山路時，留意綠瓦紅柱的門亭、石階和燈籠。WebGL 與簡化畫面共用同一組屋簷曲線。參考康文署[芙蓉山路口照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)，把門亭移近遊戲內的路口，支路只供觀賞。
-- **簡化畫面**　參考康文署[川龍站照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)，在兩側站亭前加上巴士站路面字樣。候車的行山客有不同裝束，下雨時站外有人撐傘。大帽山修正每兩米重複的草紋，飛鵝山修正斜坡切走樹冠的三角缺口。
-- **車房**　輪圈特寫按配置顯示 ROAD、TRACK 或 RAIN 胎壁、胎紋、氣嘴、煞車碟和卡鉗。賽事車模、抓地和賽道走線維持原有設定。
-- **故事**　三季部分對話加入正反打，按一下顯示整句也能等到角色反應。00 的笑位、04 雨夜兩個回答和 07 出發前的約定都有各自的表情。沿用原有斷點、季別解鎖、羈絆和相片。
+- 川龍選「追擊」或「守位」開始 400 米練習。超車、被過、甩開距離和再次追近時，對手會用廣東話回應。並排、碰撞和倒數期間不會反覆報超車。大幅拉開距離並維持一段時間，會有特別表情。頭像與車房相簿分開，不會提早展示未解鎖的收藏。
+- 三季故事跟實際出場人物和劇情走。01 回程沿用逐段通訊和原有斷點。07 與阿婷同隊時，她會同你交棒、報彎、帶風。兩車相距幾多米，跟德記對東峰的總時間分開計算。
+- 賽中暫停按「對講機紀錄」可重看最近 16 句或暫時關閉行車對白。重新整理網頁後恢復顯示。01 回程的故事對白仍會播放，紀錄按路段排列。私人好友連線不會代其他玩家發言。
+- 12 張賽道特寫以遊戲原創人物立繪為參考，由 ImageGen 製作。阿婷有四個表情，晴姐、小喬、家琪及嘉雯各兩個。其他反應沿用角色立繪。沒有更改物理、賽果、羈絆點數或相片解鎖條件。
 
 ### 開發計劃與發佈記錄
 
-以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，例如網頁 R60.5 對應計劃 R62 的山路光影。
+以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，網頁 R60.6 是 R62 之後的賽中演出更新，R63 實機驗收仍待進行。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -26,6 +26,15 @@
 | R62 | 香港街景、車輛、人物及電影演出精修 | 網頁 R60.5 已推出山路光影、車房輪胎細節與對話正反打。 |
 | R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
 | R64 | 封閉測試及商業發行評估 | 未開始。 |
+
+## R60.5　山路光影　｜　開發計劃 R62
+
+[荃灣山腳](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=10&tour=1&view=bonnet&at=7842&time=day)　·　[川龍站](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=6&tour=1&view=bonnet&at=3646&time=day)　·　[車房輪圈](https://dickylaw.github.io/night-pass/?v=60.5&car=T24&view=3)　·　[序章](https://dickylaw.github.io/night-pass/?v=60.5&prologue=1)
+
+- **荃灣**　駛近芙蓉山路時，留意綠瓦紅柱的門亭、石階和燈籠。WebGL 與簡化畫面共用同一組屋簷曲線。參考康文署[芙蓉山路口照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)，把門亭移近遊戲內的路口，支路只供觀賞。
+- **簡化畫面**　參考康文署[川龍站照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)，在兩側站亭前加上巴士站路面字樣。候車的行山客有不同裝束，下雨時站外有人撐傘。大帽山修正每兩米重複的草紋，飛鵝山修正斜坡切走樹冠的三角缺口。
+- **車房**　輪圈特寫按配置顯示 ROAD、TRACK 或 RAIN 胎壁、胎紋、氣嘴、煞車碟和卡鉗。賽事車模、抓地和賽道走線維持原有設定。
+- **故事**　三季部分對話加入正反打，按一下顯示整句也能等到角色反應。00 的笑位、04 雨夜兩個回答和 07 出發前的約定都有各自的表情。沿用原有斷點、季別解鎖、羈絆和相片。
 
 ## R60.4　人物支線　｜　開發計劃 R61
 

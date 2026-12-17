@@ -1,0 +1,72 @@
+/* Live radio captions. Reserve both steering and pedal zones. */
+#game .race .air606{
+ position:absolute;z-index:3;left:50%;bottom:3.1%;transform:translateX(-50%);
+ width:min(46%,62rem);pointer-events:none;user-select:none;
+ filter:drop-shadow(0 .4rem .58rem #03061290)
+}
+#game .air606[hidden],#game .race #overtake.voiced606{display:none}
+#game .air606 *{pointer-events:none}
+#game .transmission606{
+ --signal:#ffb570;--tint:#4c2421;
+ --head:clamp(52px,10.25rem,112px);
+ position:relative;display:flex;align-items:center;isolation:isolate;
+ min-height:var(--head);color:#fafafa;text-shadow:0 1px 2px #000;
+ font-family:'Noto Sans CJK HK','PingFang HK','Microsoft JhengHei',sans-serif
+}
+#game .transmission606:is([data-kind=pair],[data-kind=side],[data-kind=home]){--signal:#7af7e4;--tint:#0c3b45}
+#game .transmission606:is([data-kind=desk],[data-kind=crew]){--signal:#9ddcff;--tint:#132d4b}
+#game .transmission606:is([data-mood=wink],[data-mood=pout]){
+ --signal:#ffb5cc;--tint:#582738;--head:clamp(58px,11.7rem,124px)
+}
+#game .transmission606:before{
+ content:'';position:absolute;z-index:-1;inset:3% 0 3% 4%;
+ border-block:1px solid #edf9ff49;border-bottom-color:var(--signal);
+ background:linear-gradient(110deg,var(--tint) 3%,#0a1220fa 53%,#0a111ef0);
+ clip-path:polygon(0 0,100% 0,calc(100% - 1.65rem) 100%,0 100%)
+}
+#game .face606{
+ position:relative;display:grid;place-items:center;flex:none;overflow:hidden;
+ width:var(--head);height:var(--head);color:#fff;font-weight:900;font-size:3.6rem;
+ background:radial-gradient(circle at 45% 42%,#506476,#172535 74%);
+ isolation:isolate
+}
+#game .face606 img{
+ display:block;position:absolute;width:142%;height:142%;max-width:none;max-height:none;
+ left:-21%;top:-4%;object-fit:cover;object-position:50% 0;transform:scale(1.007);transform-origin:center
+}
+#game .transmission606 .face606{
+ margin-right:-.12rem;clip-path:polygon(13% 0,100% 0,87% 100%,0 100%)
+}
+#game .transmission606 .face606:after{
+ content:'';position:absolute;inset:0;border-block:2px solid var(--signal);
+ background:linear-gradient(98deg,transparent 86%,var(--signal) 86.8% 89%,transparent 89.5%)
+}
+#game .voice606{flex:1;min-width:0;padding:.94rem 2.6rem .96rem .9rem;text-align:left}
+#game .name606{display:flex;align-items:center;gap:1.12rem;color:var(--signal);line-height:1.22;margin-bottom:.43rem}
+#game .name606 b{font-size:max(12px,2.06rem);letter-spacing:.046em;font-weight:900}
+#game .name606 small{font-size:max(10px,1.35rem);color:#dce6f4;letter-spacing:.04em;font-weight:600;white-space:nowrap}
+#game .line606{display:block;font-size:max(13px,2.16rem);font-weight:700;line-height:1.33;line-break:strict;text-wrap:pretty}
+#game .name606 i{display:flex;gap:max(1px,.22rem);align-items:center;margin-left:auto;height:1.83rem}
+#game .name606 em{height:36%;width:max(2px,.34rem);background:currentColor}
+#game .name606 em:nth-child(2){height:89%;animation-delay:-.5s}
+#game .name606 em:nth-child(3){height:56%;animation-delay:-.1s}
+#game .name606 em:nth-child(4){height:100%;animation-delay:-.34s}
+#game .name606 em:last-child{height:48%;animation-delay:-.2s}
+#game #roadLog44.log606 h2{gap:1.15rem;white-space:nowrap}
+#game #roadLog44.log606 h2 .smallBtn{margin-left:0;font-size:max(11px,1.56rem);letter-spacing:0}
+#game #roadLog44.log606 h2 .smallBtn:first-of-type{margin-left:auto;color:#87f9dc}
+#game .log606 article{display:flex;align-items:center;gap:1.55rem;padding:1rem 0;border-top:1px solid #ffffff25;font-weight:650;line-height:1.5}
+#game .log606 article .face606{--head:max(45px,7.4rem);border-radius:.32rem}
+#game .log606 article b{color:#87f9dc}
+#game .log606 article small{font-size:max(10px,1.42rem);color:#afc0d7;margin-left:1.35rem}
+#game .log606 article:is([data-mood=wink],[data-mood=pout]) b{color:#ffb5cc}
+@media(prefers-reduced-motion:no-preference){
+ #game .transmission606{animation:signal606 .2s ease-out both}
+ #game .name606 em{animation-name:wave606;animation-iteration-count:infinite;animation-duration:.52s;animation-direction:alternate}
+ @keyframes signal606{from{opacity:0;transform:translate(-1rem,.4rem)}}
+ @keyframes wave606{from{transform:scaleY(.23)}to{transform:scaleY(1.06)}}
+}
+/* Keep the extra space when the HUD switches to its wider steering buttons. */
+@media(max-aspect-ratio:3/2){
+ #game .race .air606{left:52%;width:min(41%,62rem)}
+}
