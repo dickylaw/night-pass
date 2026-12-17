@@ -218,3 +218,64 @@
 @media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
  .driversEye #sky58{left:19.3%;top:21.5%}
 }
+
+/* A call stays next to the two-car event. The story resume card remains
+   the first action on the main menu. */
+#game .rvEntry602{position:absolute;right:4.8%;bottom:43.45%;display:flex;gap:1rem;min-height:max(6.1rem,min(42px,12vmin));padding:0 1.45rem 0 0;overflow:hidden;transform:skew(-7deg);border:.12rem solid #c1deed8c;border-left:.46rem solid #54e3ec;color:#fff;background:linear-gradient(112deg,#123445e8,#091521ef);box-shadow:0 .4rem 2rem #03060960}
+.rvEntry602 span{position:relative;width:5rem;align-self:stretch;background:linear-gradient(118deg,#2c9ba7,#0c334a)}
+.rvEntry602 img{position:absolute;left:-45%;top:0;width:185%;transform:skew(7deg);mask-image:linear-gradient(90deg,#000 65%,transparent 82%)}
+.rvEntry602 b{font-size:2.18rem;letter-spacing:.06em;position:relative}
+.rvEntry602 small{font-size:1.61rem;font-weight:700;color:#90f8ff}
+.rvEntry602 i{font:3.35rem/1 sans-serif;color:#9ce6f9}
+#game .rvPost602{width:100%;height:5rem;margin-top:.65rem;font-size:1.88rem;letter-spacing:.07em;background:linear-gradient(110deg,#133c50,#0f2534);border:.13rem solid #7de1f193;border-left:.48rem solid #85eeff;color:#b0f6ff;gap:1rem;white-space:nowrap}
+#game .rvPost602 svg{width:1.8rem}
+#game .rv602{position:absolute;inset:0;isolation:isolate;overflow:hidden;display:block;background:linear-gradient(90deg,#050c1a36,#07101b75 27%,#060e18ed 49%,#050c16fa),linear-gradient(0deg,#02070e 13%,transparent 49%,#0c1426bc);color:white}
+.rv602:before,.rv602:after{position:absolute;content:"";pointer-events:none}
+.rv602:before{inset:7% 42% 12% 0;z-index:-1;background:radial-gradient(ellipse at 40% 50%,#ed45266b 0%,#f7492326 46%,transparent 70%)}
+.rv602:after{left:-10%;width:53%;top:47%;height:6.5%;z-index:-1;background:linear-gradient(90deg,#a41806cf,#f3371a6e,transparent);transform:rotate(-17deg)}
+.rv602 header,.rv602 footer,.rv602 header div,.rv602 nav,.rv602 aside,.rv602 h2,.rv602 article div{display:flex;align-items:center}
+.rv602 header{position:absolute;top:4%;left:4.8%;right:4.8%;height:10.5%;z-index:2;gap:1.7rem;text-shadow:0 .18rem .55rem #030814;white-space:nowrap}
+.rv602 header strong{font-size:2.58rem;letter-spacing:.096em;font-style:italic}
+.rv602 header strong:before{content:"//";color:#ff472b;margin-right:.65rem;letter-spacing:-.1em}
+.rv602 header small,.rv602 aside{font-size:1.55rem;letter-spacing:.14em;font-weight:700;color:#b8c9d9}
+.rv602 header div{margin-left:auto;font-size:1.7rem;color:#becfdc}
+.rv602 header div b{color:white;letter-spacing:.09em;background:#1a2936;border:1px solid #93b3d344;padding:.7rem 1.6rem;font-size:2rem;transform:skew(-5deg)}
+#game .rvBack602{font-size:1.8rem;font-weight:bold;padding:0 1.8rem;gap:.5rem;min-height:4.9rem;color:#101724;background:#f7f3eb;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.rv602 .rvBack602 svg{color:#b82918;width:1.5rem}
+.rv602 article{position:absolute;inset:12% 54% 27% 0;pointer-events:none}
+.rv602 article>img{position:absolute;inset:0;width:100%;height:122%;object-fit:contain;object-position:58% top;mask-image:linear-gradient(#000 49%,transparent 87%);filter:drop-shadow(.7rem .8rem 2rem #0207169e)}
+.rv602 article div{position:absolute;bottom:0;left:11%;flex-direction:column;align-items:flex-start;text-shadow:0 .12rem .65rem #050a13,0 .14rem 1rem #000;line-height:1.22}
+.rv602 article small{color:#ffdbc4;font-size:1.66rem;letter-spacing:.13em;font-weight:800}
+.rv602 h1{font-weight:1000;font-size:5.55rem;letter-spacing:.15em;line-height:1.14;margin:.34rem 0;transform:skew(-9deg)}
+.rv602 article p{margin:0;font-size:1.68rem;letter-spacing:.034em;font-weight:700}
+.rv602 main{position:absolute;display:flex;flex-direction:column;justify-content:center;inset:16.8% 4.85% 26% 44.5%;margin:0;gap:.92rem}
+.rvSub602{color:#91eefa;font-size:1.72rem;font-weight:800;letter-spacing:.07em}
+.rv602 h2{font-size:3.38rem;line-height:1.18;letter-spacing:.07em;font-weight:900;margin:0;gap:1.38rem;white-space:nowrap}
+.rv602 h2 span{display:inline-block;font-size:1.65rem;letter-spacing:.045em;font-weight:750;color:#ffce99;padding:.47rem .9rem;transform:skew(-5deg);border:1px solid #feab627d;background:#fc642915}
+.rv602 blockquote{font-size:2.04rem;line-height:1.44;margin:.32rem 0 0;padding:0 0 0 1.37rem;border-left:.37rem solid #ff4b31;color:#fdfbf7;min-height:5.87rem;text-wrap:pretty}
+.rvMemo602{color:#adc5d4;font-size:1.66rem;line-height:1.34}
+.rv602 footer{justify-content:space-between;gap:1.25rem;margin-top:.56rem}
+.rv602 footer>div{line-height:1.46;font-size:1.82rem;letter-spacing:.04em;white-space:nowrap}
+.rv602 footer small{display:block;color:#bfd2df;font-size:1.56rem}
+#game .rv602 footer button{height:5.9rem;padding:0 1.95rem;white-space:nowrap;letter-spacing:.045em;gap:.82rem;font-size:2.12rem;margin:0;min-width:46%}
+#game .rv602 footer button svg{width:2.32rem}
+#game .rv602 footer .rvLater602{background:#182936;border:.13rem solid #a1bace73;color:#fff;min-width:37%;font-size:1.88rem}
+.rv602 aside{position:absolute;top:75.6%;left:4.9%;right:4.9%;height:4.3%;gap:1.2rem}
+.rv602 aside i{flex:1;height:1px;background:linear-gradient(90deg,#ff8363,#778ea434)}
+.rv602 aside span{letter-spacing:.035em;font-size:1.51rem}
+.rv602 nav{position:absolute;top:81.6%;bottom:3.1%;left:4.7%;right:4.7%;gap:.55rem}
+#game .rv602 nav button{position:relative;padding:0;flex:1;overflow:hidden;height:100%;transform:skew(-5deg);background:linear-gradient(140deg,#30465b,#172431);border:.12rem solid #9aaec459;color:white}
+.rv602 nav img{position:absolute;top:0;left:-3%;width:106%;transform:skew(5deg);opacity:.78}
+.rv602 nav b{position:absolute;inset:auto 0 0;font-size:1.58rem;line-height:1.56;padding-top:1.36rem;background:linear-gradient(transparent,#030811e0 54%);letter-spacing:.12em}
+#game .rv602 nav button[aria-pressed=true]{border-color:#ff7851;box-shadow:0 0 1.1rem #ff391739;transform:translateY(-.28rem) skew(-5deg);background:#813520}
+#game .rv602 nav button[aria-pressed=true] b{background:linear-gradient(transparent,#d82712 62%)}
+.rv602 nav button[aria-pressed=true] img{opacity:1}
+.rv602 nav em,.rv602 nav i{position:absolute;top:4%;right:4%;font-style:normal;background:#9fedff;color:#052032;padding:.19rem .4rem;font-weight:900;font-size:1.25rem;border-radius:.28rem;line-height:1.25}
+.rv602 nav i{padding:0;border-radius:50%;width:1rem;height:1rem;box-shadow:0 0 .95rem #2ae9ff}
+@media(max-aspect-ratio:3/2)and (orientation:landscape),(min-aspect-ratio:2/3)and (orientation:portrait){
+ #game .rvEntry602{bottom:42%}
+ .rv602 main{gap:1.46rem}
+ .rv602 header{top:6%}
+ .rv602 nav img{width:145%;left:-22%}
+ .rv602 article>img{height:98%;object-position:center center}
+}
