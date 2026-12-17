@@ -1,6 +1,31 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.4
+# 港山夜行　｜　NIGHT PASS　·　R60.5
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.4)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.4&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.4&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.4&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.4&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.4&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.5)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.5&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.5&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.5&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.5&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.5&hub=seat)
+
+## R60.5　山路光影　｜　開發計劃 R62
+
+[荃灣山腳](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=10&tour=1&view=bonnet&at=7842&time=day)　·　[川龍站](https://dickylaw.github.io/night-pass/?v=60.5&drive=mo&ride=6&tour=1&view=bonnet&at=3646&time=day)　·　[車房輪圈](https://dickylaw.github.io/night-pass/?v=60.5&car=T24&view=3)　·　[序章](https://dickylaw.github.io/night-pass/?v=60.5&prologue=1)
+
+- **荃灣**　駛近芙蓉山路時，留意綠瓦紅柱的門亭、石階和燈籠。WebGL 與簡化畫面共用同一組屋簷曲線。參考康文署[芙蓉山路口照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)，把門亭移近遊戲內的路口，支路只供觀賞。
+- **簡化畫面**　參考康文署[川龍站照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)，在兩側站亭前加上巴士站路面字樣。候車的行山客有不同裝束，下雨時站外有人撐傘。大帽山修正每兩米重複的草紋，飛鵝山修正斜坡切走樹冠的三角缺口。
+- **車房**　輪圈特寫按配置顯示 ROAD、TRACK 或 RAIN 胎壁、胎紋、氣嘴、煞車碟和卡鉗。賽事車模、抓地和賽道走線維持原有設定。
+- **故事**　三季部分對話加入正反打，按一下顯示整句也能等到角色反應。00 的笑位、04 雨夜兩個回答和 07 出發前的約定都有各自的表情。沿用原有斷點、季別解鎖、羈絆和相片。
+
+### 開發計劃與發佈記錄
+
+以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，例如網頁 R60.5 對應計劃 R62 的山路光影。
+
+| 計劃 | 工作 | 目前進度 |
+| --- | --- | --- |
+| R56 | 新手、離線缺圖、介面及羈絆 | 已推出。三季缺圖復原及第 07 章帶風繼續列入回歸。 |
+| R57 | 雙車默契賽、與自己組隊 | 已推出「川龍拍檔」。 |
+| R58 | 動態天氣、輪胎及路面變化 | 網頁 R60.1 已在山路對決和計時挑戰推出。 |
+| R59 | 宿敵 AI、人物記憶及主動約戰 | 網頁 R60.2 已推出十位車手的跨場記憶與三局兩勝約戰。 |
+| R60 | 德記車房、車輛歷史及生涯整合 | 網頁 R60.3 已推出自由與車隊分帳、賽後工單及紀念配色。 |
+| R61 | 羈絆深化及角色個人支線 | 網頁 R60.4 已推出六人支線、賽果分支和同行手記。 |
+| R62 | 香港街景、車輛、人物及電影演出精修 | 網頁 R60.5 已推出山路光影、車房輪胎細節與對話正反打。 |
+| R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
+| R64 | 封閉測試及商業發行評估 | 未開始。 |
 
 ## R60.4　人物支線　｜　開發計劃 R61
 
@@ -12,22 +37,6 @@
 - 兩個選擇各有達標和未達標的結尾。每項初次完賽留下「同行手記」及 3 點羈絆，達標共 6 點，最多每人加 12 點，羈絆上限仍為 100。重跑只保留較好的成績。原來的 47 張相片和羈絆片段繼續保留。
 - 支線在台詞、起跑前與賽後各有斷點。途中離場可由起跑前重新出發。返回支線頁按「續看」「待出發」或「賽後」繼續。支線隨原有存檔一起匯出、匯入和回復，獨立於主線章節、車房工單、宿敵比分及車隊收支。
 - 第 07 章重跑後，阿婷和阿健的片段會分辨最新一次的雙人賽勝負與平手，同時保留曾經取得的點數和相片。家琪的羈絆介紹、片段和相簿統一為替阿翔保管工具箱，與大潭主線一致。
-
-### 開發計劃與發佈記錄
-
-以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，例如網頁 R60.4 對應計劃 R61 的人物支線。
-
-| 計劃 | 工作 | 目前進度 |
-| --- | --- | --- |
-| R56 | 新手、離線缺圖、介面及羈絆 | 已推出。三季缺圖復原及第 07 章帶風繼續列入回歸。 |
-| R57 | 雙車默契賽、與自己組隊 | 已推出「川龍拍檔」。 |
-| R58 | 動態天氣、輪胎及路面變化 | 網頁 R60.1 已在山路對決和計時挑戰推出。 |
-| R59 | 宿敵 AI、人物記憶及主動約戰 | 網頁 R60.2 已推出十位車手的跨場記憶與三局兩勝約戰。 |
-| R60 | 德記車房、車輛歷史及生涯整合 | 網頁 R60.3 已推出自由與車隊分帳、賽後工單及紀念配色。 |
-| R61 | 羈絆深化及角色個人支線 | 網頁 R60.4 已推出六人支線、賽果分支和同行手記。 |
-| R62 | 香港街景、車輛、人物及電影演出精修 | 下一階段按路景、車輛和鏡頭逐項精修。 |
-| R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
-| R64 | 封閉測試及商業發行評估 | 未開始。 |
 
 ## R60.3　德記車歷　｜　開發計劃 R60
 

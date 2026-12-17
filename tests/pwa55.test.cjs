@@ -7,9 +7,9 @@ const html=read('index.html'),manifest=JSON.parse(read('manifest.webmanifest')),
 
 assert.match(html,/rel="manifest" href="\.\/manifest\.webmanifest"/);
 assert.match(html,/apple-touch-icon/);
-assert.match(html,/R60\.4/);
-assert.match(html,/src="\.\/tandem\.js\?v=60\.4" defer><\/script>\s*<script src="\.\/start\.js\?v=60\.4"/);
-assert.match(html,/href="\.\/screens\.css\?v=60\.4" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=60\.4" data-core>/);
+assert.match(html,/R60\.5/);
+assert.match(html,/src="\.\/tandem\.js\?v=60\.5" defer><\/script>\s*<script src="\.\/start\.js\?v=60\.5"/);
+assert.match(html,/href="\.\/screens\.css\?v=60\.5" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=60\.5" data-core>/);
 assert.equal(manifest.start_url,'./?source=pwa');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
@@ -23,7 +23,7 @@ assert.match(sw,/caches\.match\('\.\/index\.html'\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'60\.4'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=60\.4'/);
+assert.match(pwa,/version:'60\.5'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=60\.5'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

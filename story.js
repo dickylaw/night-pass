@@ -24,7 +24,7 @@ const NightStory=(()=>{
  'p6 !f12 X2D0 !f21 !f20 !f22 X10D0~X2 X4D2 X2D0 !f20'],
  13:[
  'p1 - X6T2 X2T3 X11T3~T4 X4T11 !i0 -',
- 'p1 X0T3 X4T2 X2T11 X4T3~X2 X2T4 X4T4~T2 X4T2 !i2 X2T11~X5'],
+ 'p1 X0T3 X4T2 X2T11 X4T4~T3 X2T4 X4T4~T2 X4T2 !i2 X2T11~X5'],
  14:[
  'p1 !i14 X0T11 X1T2~T1 X4T6 X5T4 !f23 X2W2 -',
  's4 X2T3 X6T2 !i1 X4T5~X6 X6T6 X5T11~T1 !i4'],
@@ -32,10 +32,10 @@ const NightStory=(()=>{
  'p2 !p2 X6D1 X1T0 X11D0 X0D1~X6 -',
  'p5 !i8 !f21 !i9 X10D1 X4D2 !i10 X2D0 X10D1~X5 !i3'],
  16:[
- 'p2 !f9 !p2 X0T6 X6T6 X5T1 X0T11 X1T0 -',
- 's3 X0T1 X1T6 X5T11 !s6 s1:X6D0 X0D2 X4D1~X1 !i7 s0:X4T6 !f13 X2T6~X5 X6D0 X5D0 !f31'],
+ 'p2 !f9 !p2 X0T6 X6T6 X5T1 X0T11 X1T8 -',
+ 's3 X0T1 X1T6 X5T11 !s6 s1:X6D0 X0D2 X4D1~X1 !i7 s0:X4T6 !f13 X2T6~T5 X6D0 X5D0 !f31'],
  20:[
- 's4 - !p3 - !f31 s4|p5:X7T12~T14 X12T12 X7T14 X14T13~X13 !p5 p5:X6T6~T2 X4T1~X5 X2W0 X6W0~X0 p4:X0Z1 X3Z0~Z2 -',
+ 's4 - !p3 - !f31 s4|p5:X7T12~T14 X12T12 X7T14 X14T13~X13 !p5 p5:X6T6~T2 X4T11~T6 X2W0 X6W0~X0 p4:X0Z1 X3Z0~Z2 -',
  'p4 !p4 X6Z1 X11Z0~Z2 X2Z2~X4 X0T11 X5T10'],
  21:[
  'p0 !p0 X6T11 X0L0 X3L0~L1 - !f23 -',
@@ -95,6 +95,13 @@ const NightStory=(()=>{
  const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21a1 22a2 23a3 23b4 24a1 24b4 25a1 26a3 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31a5 32a4 33a6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
  // On these beats the camera cuts to the listener once the line lands.
  const listenerCuts=new Set('22b5 23a7 24a4 26a4 26b4 27b10 30a10 31b3 33b6 34b5 35b6 36b4 37b0 38b2 39b9'.split(' '));
+ // Matched angles, keyed by the same beats as saved frames. Keep the
+ // eye-line while cutting between the two sides of a conversation.
+ const reverses=new Set((
+  '9a12 9a13 9a18 10b2 12b5 13b1 13b2 13b5 14a2 15a3 16a3 16b5 16b8 '+
+  '20a10 21b3 22a3 23a6 24b2 25b2 26a2 27b7 28b7 29b9 '+
+  '30a7 30b6 31a2 32b4 33b2 34a2 35b3 36a2 37b3 38b3 39b2'
+ ).split(' '));
  const isRadio=d=>!d.signal&&d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
  function plan(A,part,lines,choice={},outcome=0,won30=false){
   const key=A===NightPrologue.reel?9:index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
@@ -127,17 +134,17 @@ const NightStory=(()=>{
     if(j===4)step='X6D0~X1';
     if(j===5)step='X1D0~D1';
     if(j===6)step='X5D1';
-    if(j===8)step='X4T0~T2';
+    if(j===8)step='X4T4~T2';
     if(j===11)step='X6D0~X4';
    }
-   if(choice.hello===1&&cue==='16b10')step='X5T1~X1';
+   if(choice.hello===1&&cue==='16b10')step='X5T6~T1';
    if(choice.bet===1&&cue==='11a4')step='X5T10';
    if(choice.bet===1&&cue==='11a5')step='X11T1';
-   if(choice.rain===1&&cue==='13b5')step='X4T2';
-   if(d.trust46&&cue==='16a2')step=d.trust46>=3&&choice.rain===1?'X4T4~T6':'X0T11~X6';
-   if(d.trust46&&cue==='16a3')step='X6T0~T6';
+   if(choice.rain===1&&cue==='13b5')step='X4T2~T4';
+   if(d.trust46&&cue==='16a2')step=d.trust46>=3&&choice.rain===1?'X4T4~T2':'X0T11~X6';
+   if(d.trust46&&cue==='16a3')step=d.trust46>=3?'X6T2~T6':'X6T11~T6';
    if(d.trust46&&cue==='16a4')step='X5T6~T1';
-   if(choice.meal===1&&cue==='16a6')step='X5T3';
+   if(choice.meal===1&&cue==='16a6')step='X5T3~T6';
    if(outcome===1&&cue==='16b0')step='X4T1';
    if(outcome===1&&cue==='16b1')step='X4T6';
    if(cue==='26b3'&&typeof d.words==='string'&&d.words.includes('卓仔攞咗'))step='X6T4';
@@ -151,7 +158,10 @@ const NightStory=(()=>{
    let poses=both.match(/[A-Z]\d+/g);
    const [left,right]=poses;
    const closing44=key===16&&part==='post'&&j>=4&&lines[7]?.promise44;
-   return {key,plate:closing44?'./assets/garage44.webp':art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio:isRadio(d),phone:!!alt,single:!!d.close||singles.has(cue)&&!!d.who&&!alt&&!isRadio(d)}
+   const radio=isRadio(d),single=!!d.close||singles.has(cue)&&!!d.who&&!alt&&!radio;
+   const reverse=!single&&!alt&&!radio&&!d.options&&reverses.has(cue)&&
+    (d.who===name(left)?'left':d.who===name(right)?'right':null);
+   return {key,reverse,plate:closing44?'./assets/garage44.webp':art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio,phone:!!alt,single}
   });
  }
 
@@ -302,7 +312,8 @@ const NightStory=(()=>{
    const b=s.other||s.radio;
    const right=b?{...s,other:s.other||art('p3')}:s;
    const composition=s.phone?' phone29':s.radio?' radio29':'';
-   return '<div class="stage29'+composition+'" data-place="'+s.place+'">'+plate(s)+(b?plate(right,true):'')+
+   const axis=s.reverse?' data-focus="'+s.reverse+'"':'';
+   return '<div class="stage29'+composition+'" data-place="'+s.place+'"'+axis+'>'+plate(s)+(b?plate(right,true):'')+
     '<div class="vignette29"></div>'+actor(s.left,true)+actor(s.right,false)+
     (b?'<span class="channel29"><i></i>'+(s.radio?'無線電　02':'通話中')+'</span>':'')+'</div>'
   }
@@ -426,7 +437,11 @@ const NightStory=(()=>{
       current.style.visibility='hidden';
       actor.classList.remove('later29');
       const shot=script[j];
-      if((shot.key>=20||shot.key===16&&part==='post')&&!actor.classList.contains('active29')){
+      if(!actor.classList.contains('active29')){
+       // Keep a reaction readable even when the player reveals a whole
+       // sentence with a tap. Only change focus after the new pose loaded.
+       if(shot.reverse)actor.parentElement.dataset.focus=actor.classList.contains('left29')?'left':'right';
+       else if(shot.key<20&&!(shot.key===16&&part==='post'))return;
        actor.classList.add('listening38');
        if(shot.cut&&!shot.radio&&!shot.phone&&!shot.single&&!reduced){
         actor.parentElement.classList.add('single29','reaction38')
@@ -468,7 +483,7 @@ const NightStory=(()=>{
   }
   return {layers,prepare,begin,respond,tick,command,stop30,pause30,seed30(k,speaker,line){if(line)history.set(k,{speaker,line:NightScript.spoken(lines[k],line)})},open:()=>transcript,
    keep:()=>dialogue||interactive||!auto,hold:()=>dialogue&&!auto||!!speaking&&elapsed<voiceLimit,
-   reveal:()=>{if(!printing)return false;paint(true);if(script[j]?.key>=20||script[j]?.key===16&&part==='post')react();return true}}
+   reveal:()=>{if(!printing)return false;paint(true);react();return true}}
  }
  // Apply callbacks to the freshly built season, before NightScript revises
  // and the player seeds its transcript. Never infer a past car from today's garage.
