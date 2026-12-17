@@ -1,8 +1,8 @@
-const VERSION='58.0';
+const VERSION='59.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
- './','./index.html','./manifest.webmanifest','./np.svg',
+ './manifest.webmanifest','./np.svg',
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
  './icons/apple-touch-icon.png','./assets/hero.webp','./assets/logo.webp',
@@ -14,9 +14,20 @@ const CORE=[
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
-self.addEventListener('install',event=>{
- event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))
-});
+async function installShell(){
+ // A fresh worker can still see the previous release in the HTTP cache.
+ // Never replace the working offline copy with HTML for a different bundle.
+ const page=await fetch(`./index.html?v=${VERSION}`,{cache:'reload'});
+ if(!page.ok||!(await page.clone().text()).includes(`"./night.js?v=${VERSION}"`)){
+  throw Error('Offline page and game version differ')
+ }
+ const cache=await caches.open(SHELL);
+ await cache.addAll(CORE);
+ await cache.put('./index.html',page.clone());
+ await cache.put('./',page);
+ await self.skipWaiting()
+}
+self.addEventListener('install',event=>event.waitUntil(installShell()));
 
 self.addEventListener('activate',event=>{
  event.waitUntil(Promise.all([

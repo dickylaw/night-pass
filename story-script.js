@@ -381,7 +381,7 @@ const NightScript = (() => {
  // spoken transition from the podium to the closing garage scene.
  function spoken(frame,line){
   if(frame?.words?.duo30==null || typeof line!=='string')return line;
-  return line
+  return (frame.pair59||'')+line
    .replace('阿翔，睇真啲，兩隊個時間……','阿翔，睇清楚車隊個時間……')
    .replace('你淨係睇我哋兩個？睇埋下面嗰行先啦。','阿翔，睇下面嗰行！我哋車隊個時間！')
    .replace('爭咁少……德叔個盃冇咗喇。','爭咁少……本來想捧個盃返德記。')

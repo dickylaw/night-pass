@@ -141,3 +141,24 @@
 .readSplits58 .lost58{background:#633a2f55;border-color:#ba674d}
 .readResult58 .readSplits58{margin-top:.8rem}
 .readResult58>div>p{margin:1.35rem 0 1.65rem}
+
+/* Keep the route shortcut beside Back and the camera controls clear of the mirror. */
+#tour .rideHeader{gap:1rem}
+#tour .rideHeader .row{flex:1;gap:1rem}
+#tour .rideHeader [data-a=rideCruise]{margin-left:auto}
+
+/* R59 · lateral positions share an eight-second scale. */
+#game .readSides58 button{padding-inline:.6rem}
+#game .readSides58 button:last-child{flex:1.32}
+#game .readSides58 [data-a=readBluff]:not(.chosen){color:#ffdb9b;border-color:#987b54}
+.moves59{width:100%;margin:2.25rem 0 1.5rem;text-align:left}
+.moves59 div{display:flex;align-items:center;gap:1.8rem;color:#9daabc;font-size:1.83rem}
+.moves59 b{color:#81f3de}
+.moves59 b+b{color:#ffcb83}
+.moves59 b:before{content:"";display:inline-block;width:1.5rem;border-top:.35rem solid;vertical-align:middle;margin-right:.7rem}
+.moves59 span{margin-left:auto}
+.moves59 svg{width:100%;height:auto;stroke:none;display:block;background:#0f1c2b;margin-top:.9rem}
+.moves59 path{stroke:#a8b2c263;stroke-dasharray:3 3;fill:none}
+.moves59 polyline{stroke:#ffcb83;stroke-width:2.4;stroke-linejoin:round;fill:none}
+.moves59 polyline:last-child{stroke:#81f3de}
+.moves59 text{fill:#e1e9ef;font:600 12px sans-serif}

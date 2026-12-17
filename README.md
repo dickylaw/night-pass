@@ -1,6 +1,18 @@
-# 港山夜行　｜　NIGHT PASS　·　R58.0
+# 港山夜行　｜　NIGHT PASS　·　R59.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=58.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=58.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=58.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=58.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=58.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=58.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=58.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=59.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=59.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=59.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=59.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=59.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=59.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=59.0&hub=seat)
+
+## R59.0　虛招超車
+
+[川龍對卓仔](https://dickylaw.github.io/night-pass/?v=59.0&hub=feint)　·　[讀懂對手](https://dickylaw.github.io/night-pass/?v=59.0&hub=tactics)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=59.0&hub=story)
+
+**川龍 400 米**　從「車手挑戰」或「山路對決」進入「讀懂對手」，可向十位車手挑戰「虛招超車」。你在對手後方 31 米以較高車速起步。倒數時按定油門，起步後輕按右，見到「卓仔守右」就按左約半秒，待車身拉開再回線。亦可調轉方向。記得在急左彎前減速。
+
+- **完成條件**　先讓對手看到你從一邊追上，引他守線，再轉到另一邊並排、完整超越。要在 45 秒內零碰撞勝出。跟着路彎自然偏移、直接過車或只擺方向都不算。賽後可比對頭八秒兩車走線和全段車距。三種試招分開記錄，只保留在當前頁面。
+- **對手反應**　直路有足夠空間才會提早守線，快慢視乎車手。原本落後 14 米的追擊亦會看起步時的橫移，兩車並排時保留行車空間。貼車後才切入對手已選的線，仍然可能碰撞。
+- **故事**　第一季的單挑和第二、三季賽事沿用車手戰術。阿婷等人會按實際超車、互換位置、尾流、碰撞或接近的衝線時間作出反應。第 07 章仍是隊友賽，按誰帶風回應，沿用車隊成績、飯局選擇和約定。每場只在原本的賽果內保留一個事件代號，沒有逐幀存檔。第二、三季重試沿用保留的較佳賽果。舊檔沒有代號時沿用原有對白，鏡頭編號不變。
+- **試乘**　「沿途景點」移近返回鍵，橫屏時避開後鏡。好友仍只限私人邀請。
+- **離線更新**　安裝時核對首頁與遊戲版本。若首頁仍指向上一版，會保留原有離線版本，下次連線再試。
 
 ## R58.0　讀懂對手
 

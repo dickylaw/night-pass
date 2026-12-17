@@ -146,6 +146,7 @@ const NightStory=(()=>{
    if(choice.reply===1&&cue==='30a16')step='X3T3';
    if(choice.face===1&&cue==='36a6')step='X1D0~D1';
    if((cue==='37b6'||cue==='38b6'||cue==='39b5')&&d.who==='阿婷')step='X0T0~X1';
+   if(d.pose59)step=d.pose59;
    const [both,after]=step.split('~');
    let poses=both.match(/[A-Z]\d+/g);
    const [left,right]=poses;
@@ -466,5 +467,120 @@ const NightStory=(()=>{
    (final.win?'第一晚我贏，今次你贏。下個星期三，教埋我班細路點入嗰隻彎吖。':
      '我兩個徒弟見我贏咗，第一句竟然係問你幾時嚟教佢哋。')
  }
- return {plan,mount,warm,art,cover,photo38,cup38};
+ // A run keeps one observed event. Rebuild its dialogue on a fresh copy so
+ // the original choices, replay, log, voice reader and checkpoint IDs agree.
+ function after59(ch,run){
+  const scene=index[ch.title],m=run?.move59,win=run?.win??run?.won;
+  if(typeof win!=='boolean'||!['left','right','hit','swap','pass','lost','draft','clean','close','together','led','followed'].includes(m))return ch;
+  const post=ch.post.slice();
+  const put=(n,words,pose59)=>{
+   post[n]={...post[n],words,pose59}
+  };
+  const fake=m==='left'||m==='right',feint=m==='left'?'左':'右',side=m==='left'?'右':'左';
+  const passed=m==='pass',lost=m==='lost',hit=m==='hit',swap=m==='swap',close=m==='close',draft=m==='draft';
+  switch(scene){
+   case 11:{
+    const lines=fake?['我一守'+feint+'邊，你就喺'+side+'邊過咗去。邊個教你㗎？','你囉。以前你成日咁呃我。']:
+     hit?['啱啱撞嗰下，我嗌咗你一聲。','我冇開對講機喎。','我知呀。嗌完先記得。']:
+     swap?['一陣你喺前，一陣我喺前。你數唔數到換咗幾次位？','邊得閒數呀，我掛住笑。']:
+     passed?['頭先畀你過咗，我先睇到你車尾。','做咩？又有燈燒咗呀？','冇。兩盞都着。今次睇得好清楚。']:
+     lost?['我過你嗰陣，你喺車入面講咗句咩呀？','「又嚟。」你以前一過我，就會喺對講機度笑。']:
+     draft?['頭先望倒後鏡，見到你對頭燈，我差啲講咗句嘢。','「跟住我，唔好跟甩。」係咪？','……你仲記得嘅。']:
+     close?['啱啱邊個先過線呀？','唔知。我淨係顧住望你。']:
+     win?['三年冇同我跑。一落車，第一句唔係問時間嘅？','我想問你，仲跑唔跑多轉。']:
+     ['你一落車就望住地下。搵嘢呀？','諗緊點開口，叫你陪我再跑一轉。'];
+    put(0,lines[0],hit?'X4T4~X2':win?'X6T11~X5':'X2T2~X6');
+    put(1,lines[1],hit?'X2T2~T4':'X5T6~T1');
+    if(lines[2])put(2,lines[2],'X6T6~X5');
+    break
+   }
+   case 13:
+    if(hit)put(0,'撞嗰下有冇事？……張表擺低先。你仲係驚好似三年前咁？','X4T4~X2');
+    else if(fake||swap||close||passed||lost)put(0,'頭先爭個位，我哋兩個都唔肯讓。點解一講到張報名表，你就唔出聲？','X2T3~X4');
+    else if(draft)put(0,'頭先你肯跟住我跑。咁聽朝呢？張表我帶咗嚟。','X2T2~X4');
+    break;
+   case 14:
+    put(0,hit?'頭先撞嗰下有冇事？……仲掛住等我答你呀？':
+     fake?'頭先你扮攻'+feint+'邊。我想知，起步前問我嗰句，係咪又呃我㗎？':
+     swap?'頭先我哋爭嚟爭去，我仲以為你嬲咗我唔即刻答你。':
+     draft?'睇住你對頭燈跟喺後面，我一路諗，應該點答你。':
+     close?'差咁少咋。你落咗車都唔睇時間，望住我做咩？':
+     passed?'畀你過咗嗰陣，我諗緊你起步前問我嗰句。':
+     lost?'我過你嗰陣，差啲喺對講機度答咗你。':
+     win?'你一過線就走嚟搵我。咁心急想知答案呀？':
+     '我喺終點等你嗰陣，諗好點答你喇。你仲想唔想聽？',
+     hit?'X4T4~X6':fake?'X2T3~X4':'X6T2~X5');
+    put(1,hit?'我冇事。阿婷，聽朝同我一隊，好唔好？':
+     fake?'嗰句真㗎。聽朝我想同你一隊。':
+     !win&&m==='clean'?'想。聽朝同我一隊，好唔好？':'阿婷，聽朝同我一隊，好唔好？','X0T6~T5');
+    break;
+   case 16:{
+    const cue={led:'跟住你對尾燈，真係好似返咗去以前咁。',followed:'頭先一望倒後鏡，你仲跟住我。',together:'你帶我一段，我又帶返你一段。'}[m];
+    if(cue)post[0]={...post[0],pair59:cue,pose59:win?'X0T6~X5':'X4T5~X6'};
+    break
+   }
+   case 20:
+    put(1,fake?'畀你呃咗去守'+feint+'邊。我兩個徒弟睇到實笑死我。':
+     hit?'架車撞成點呀？我兩個徒弟想過嚟幫手睇吓。':
+     swap||close?'頭先我兩個徒弟嗌到拆天，話仲緊張過自己落場。':
+     passed?'你過我嗰下，我兩個徒弟喺終點睇到，問我幾時教。':
+     lost?'頭先過到你，我仲開心過攞第一分。兩個徒弟都睇住㗎！':
+     win?'第一分畀你攞咗。我兩個徒弟問，下星期仲有冇得追。':
+     '第一分我攞喇。兩個徒弟喺終點舉住張紙，寫住「星期三」。');
+    break;
+   case 21:
+    if(hit||swap||passed)put(1,(hit?'撞嗰下有冇整親？':swap?'我哋爭咁耐，差啲唔記得畀你。':'你過我嗰下夠爽快。')+'嗱，箱工具交畀你。');
+    break;
+   case 22:
+    if(fake||hit||close||swap)put(1,hit?'我個女見你撞咗，問係咪落雨跣呔。你可唔可以教吓佢點睇？':fake?'我個女話，媽咪你守錯邊喇。佢想當面問你點做到。':'我個女連把遮都掉低埋，走去睇我哋邊個先到。佢話有嘢問你。');
+    break;
+   case 23:
+    put(1,hit?'頭先我撞咗。個學生問我錯喺邊，我答咗句「小心啲」。講完自己都覺得廢。':
+     fake||passed?'我過到森哥，但你叫我教個新手點揀嗰個位，我真係唔識講。':
+     lost?'森哥過我嗰陣，我淨係識得追。教人唔可以咁樣教。':
+     '有個學生問我幾時煞車，我答佢「到時你就知」。佢望住我，唔敢再問。');
+    break;
+   case 24:
+    put(1,hit?'撞嗰下，我仲望緊塊鏡，想睇阿謙喺邊。':
+     fake?'我扮攻'+feint+'邊，阿謙真係跟住郁。我自己都差啲轉唔切。':
+     swap?'我同阿謙換咗幾次位。淨係顧住鬥，差啲唔記得自己想點入彎。':
+     passed?'我過咗阿謙之後，仲望咗幾次鏡。點解我咁驚佢追返上嚟？':
+     lost?'阿謙一過我，我即刻想追返轉頭。嗰下先至最亂。':
+     '頭先我掛住諗阿謙會點跑，反而唔記得自己練咗啲乜。');
+    break;
+   case 25:
+    if(swap||close||fake||hit)put(1,hit?'頭先你撞咗都跑埋落嚟。下次我收工再陪你練，好唔好？':'跑到咁緊張，我連聽朝要返早更都唔記得咗。多謝你等我收工。');
+    break;
+   case 30:
+    put(1,(hit?'你撞嗰下，德叔即刻放低部相機。':fake?'你引我去'+feint+'邊嗰下，德叔影低咗呀！':
+     close||swap?'頭先爭得咁緊，睇德叔張相先知邊個贏。':
+     passed?'你過我嗰下，德叔話影到我擰晒頭。':
+     win?'算你快。德叔淨係顧住影你，我行埋去佢都唔知。':'我第一次贏你呀！德叔有冇影到呀？'));
+    break;
+   case 31:
+    put(1,(hit?'車有冇事？慢慢嚟。':fake||passed?'你過我嗰下，我仲諗緊張相有冇收好。':'我擺咗佢喺雨褸入面。')+'嗱，張相畀返你，唔好整濕呀。');
+    break;
+   case 32:
+    if(close||swap||hit)put(1,hit?'我聽到嗰聲，嚇到部相機都跌咗。好彩張舊相仲喺度。':'啱啱我想影低我哋一齊過線。諗起第一次揸相機，畀你睇。');
+    break;
+   case 33:
+    if(run.car38===0&&win&&!passed&&!swap&&!fake)
+     put(1,'輸得抵。頭先聽到架 T24 把聲，我以為係你阿爸。');
+    break;
+   case 34:
+    if(fake||hit||swap)put(1,(hit?'人冇事就好。':fake?'你呃到我，呃唔到部相機㗎。':'爭嚟爭去，差啲唔記得正經嘢。')+'過嚟幫手扶一扶個腳架。');
+    break;
+   case 35:
+    if(hit||fake||passed||close)put(1,(hit?'我個女見你撞咗，一路問你有冇事。':fake?'阿女話畀我知你扮攻'+feint+'邊，可惜遲咗。':'阿女見到你架車就跑過嚟。')+'佢話你有嘢問佢喎。');
+    break;
+   case 36:
+    if(fake||hit||close||swap||draft||passed)put(1,
+     (hit?'人冇事就好。':fake?'影相嗰陣唔准又扮行'+feint+'邊喎。':draft?'今次唔使跟咁貼喇。':'頭先鬥到咁緊，影相企近啲都得啩？')+
+     (win?'你贏，你撳掣。我幫你留位。':'我贏，我撳掣。你陪德叔企定位。'),
+     hit?'X4T4~X6':'X5T1~X1');
+    break;
+  }
+  return {...ch,post}
+ }
+ return {plan,mount,warm,art,cover,photo38,cup38,after59};
 })();
