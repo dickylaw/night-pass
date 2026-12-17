@@ -1,4 +1,4 @@
-const VERSION='61.0';
+const VERSION='61.1';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[

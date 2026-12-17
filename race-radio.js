@@ -80,6 +80,19 @@ const NightRadio606=(()=>{
   return {id:who.id,text:sideLines[who.id]?.[ticket?.pick]||season[stage]||pool(who)[0]}
  }
  const pool=who=>who.kind==='pair'?partners[who.id]:who.kind==='desk'?desk:calls[who.id];
+ // One sustained overlap and a reply for quick or repeated retakes.
+ const exchanges={
+  ting:['喂，望路呀，望住我做咩？','嘩，又畀你攝返上嚟添！','話咗出彎等你㗎啦。'],
+  qing:['估吓我今次會唔會轉線？','以為你會轉軚，估錯咗添。','你望嗰邊，我行呢邊。'],
+  qiao:['如果有人影到呢一幕就好喇。','喂，又要影你車尾呀？','今次到你幫我影車尾喇。'],
+  jia:['如果打和，邊個請糖水？','差啲以為今晚有人請添。','我行先喇，諗定食咩糖水啦！'],
+  zhuo:['我守實呢邊，睇你點過。','唉，顧住守呢邊，漏咗嗰邊。','攞返個位喇。再嚟吖！'],
+  luo:['咁近，落窗就傾到偈喇。','你仲心急過收貨嗰個。','借借，呢轉我行先！'],
+  sen:['唔使急，仲有幾隻彎。','好嘢，冇畀我抖氣。','就係等呢個位。'],
+  qian:['我等緊你郁，你又等緊我？','咦？頭先你唔係咁行㗎。','我估中喇！你真係留咗個位。'],
+  xi:['兩副偈一齊嗌，正呀！','又畀你搶咗風頭添。','聽清楚未？又到我行先！'],
+  pei:['拍住行，都幾考功夫㗎。','好快手喎，後生仔。','哈，畀我追返一鋪。']
+ };
  const themes=['出發','超車','反超','拉開','追趕','接近'];
  function reply(who,opt,index,n){
   const id=who.id,team=who.kind==='pair';
@@ -101,6 +114,8 @@ const NightRadio606=(()=>{
   const team=who.kind==='pair',short=!!(r.call602||r.trial58),threshold=short?36:team?42:60;
   const end=r.call602?.end||r.trial58?.finish||opt.end;
   const start=r.call602?.start??r.trial58?.start??opt.start??0;
+  const exchange=who.kind==='duel'&&!r.trial58?exchanges[who.id]:null;
+  let alongAt=null,spokeAlong=false,lastPass=0,passAt=-Infinity;
   const log=[],counts=[0,0,0,0,0,0];
   let previousFar=0,last=-1,current=null,next=0,side=0,far=0,wide=0,since=0,settle=0,blocked=0,
       hook='',pass=null,opening=false,mid=false,late=false,closed=false;
@@ -114,6 +129,12 @@ const NightRadio606=(()=>{
   function event(i,t){
    const mood=i===3?'wink':i===4?'pout':i===1?'focus':'laugh';
    const tag=team?['起步','換位','換位','等你','跟車','會合'][i]:themes[i];
+   if(exchange&&(i===1||i===2)){
+    const answer=lastPass&&lastPass!==i&&(t-passAt<=12||counts[i]>0);
+    lastPass=i;passAt=t;
+    if(answer&&log.slice(-2).every(v=>v.text!==exchange[i]))
+     return say(who.id,exchange[i],tag,mood,t,2.9)
+   }
    const text=i===5&&previousFar>0&&who.id==='ting'&&!team?'我追返上嚟喇！估唔到呢？':reply(who,opt,i,counts[i]++);
    return say(who.id,text,tag,mood,t,i===3||i===4?3.65:2.9)
   }
@@ -129,7 +150,17 @@ const NightRadio606=(()=>{
     // Require clearance on both sides and a clean interval. Ignore the
     // millimetres of lead chatter during a side-by-side launch.
     if(p.impact>.02||b.impact>.02){
-     blocked=now+1.35;pass=null;side=0;wide=0;settle=0
+     blocked=now+1.35;pass=null;side=0;wide=0;settle=0;
+     lastPass=0;alongAt=null
+    }
+    if(exchange){
+     const paired=d<4.5&&Math.abs(p.x-b.x)>1.8&&p.v>10&&b.v>10&&now>=blocked;
+     if(paired)alongAt??=now;
+     else alongAt=null;
+     if(current?.tag==='並排'&&(d>5.5||now<blocked)){
+      current=null;
+      next=now+.35
+     }
     }
     if(d>5.5){
      if(side&&lead!==side&&now>=blocked)pass={lead,at:now};
@@ -179,6 +210,13 @@ const NightRadio606=(()=>{
     mid=true;late=fraction>=.84;
     const v=storyLine(opt,r,who,true,late);
     if(v)return say(v.id,v.text,late?'尾段':'途中',late?'laugh':'focus',now)
+   }
+   // Give story cues and confirmed passes priority. No chatter
+   // at launch, under hard braking or at the finish.
+   if(exchange&&!spokeAlong&&alongAt!=null&&now-alongAt>=1.25&&now>=next&&
+      !current&&!pass&&now>7&&fraction<.94&&p.brake<.3&&Math.abs(p.steer)<.72){
+    spokeAlong=true;
+    return say(who.id,exchange[0],'並排','focus',now,2.25)
    }
    return current
   }

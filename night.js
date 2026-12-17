@@ -408,6 +408,50 @@ function guard61(A,e,t){
  }
  return 0
 }
+// Inside line at an apex. Use the actual peaks over the next fraction
+// of a second: a smoothed racing line assumes both lanes are available.
+function apex611(ai,car,other){
+ const d=ai.duel;
+ if((!d.race608?.read&&!d.style?.series58?.call602)||car.v<12)return 0;
+ const gap=Math.abs(car.s-other.s),dx=car.x-other.x;
+ if(gap>6.8||Math.abs(dx)<1.4)return 0;
+ const side=Math.sign(dx),points=d.track.points;
+ const stop=Math.min(points.length-1,Math.floor((car.s+car.v*0.7)/Ve));
+ const v2=car.v*car.v,brake=car.spec.brakes*0.68;
+ let need=0;
+ for(let k=Math.floor(car.s/Ve)+1;k<=stop;k++){
+  const vAtTurn=v2-2*brake*Math.max(0,k*Ve-car.s-1);
+  need=Math.max(need,side*points[k].k*vAtTurn)
+ }
+ return S0((need/car.spec.grip-1.05)*4.5)*S0((6.8-gap)/2.25)*0.91
+}
+// Keep the occupied side. Estimate the other car's swept width and
+// limit the correction by the space left before the barrier.
+function share611(ai,car,other,road,steer){
+ const d=ai.duel;
+ if((!d.race608?.read&&!d.style?.series58?.call602)||car.s<12||car.v<5)return steer;
+ const gap=other.s-car.s,dx=car.x-other.x;
+ // Ease away from a taper only when there is still space on the inside.
+ const outer=Math.sign(car.x),out=outer*car.lateral;
+ if(Math.abs(car.x)>1.24&&outer*dx>2.2&&Math.abs(gap)<16&&out>-.12){
+  const roadAhead=X2(d.track,car.s+car.v*.22);
+  const free=Math.min(road.w,roadAhead.w)-Math.abs(car.x)-Math.abs(car.yaw)*2.15;
+  const pinch=S0((1.27+Math.max(0,out)*0.25-free)*3.5);
+  const space=S0((outer*(dx+(car.lateral-other.lateral)*.2)-2.25)*3);
+  steer=x0(steer-outer*pinch*space*0.3,-1,1)
+ }
+ if(gap< -5||gap>6.4||Math.abs(dx)<1.35)return steer;
+ const side=Math.sign(dx),inward=side*other.lateral,drift=side*car.lateral,closing=inward-drift;
+ if(closing<0.1||inward<-.4)return steer;
+ const yaw=1.95*Math.abs(car.yaw-other.yaw)+1.8*Math.abs(car.yaw+other.yaw);
+ const width=2.1+Math.min(1.5,yaw);
+ const risk=S0((width+closing*0.49-Math.abs(dx))*1.25);
+ if(risk<=0)return steer;
+ const ahead=X2(d.track,car.s+car.v*.24);
+ const room=Math.min(road.w,ahead.w)-side*car.x-Math.max(-0.6,drift)*.22;
+ const safe=S0((room-1.58-Math.abs(car.yaw)*.9)*1.65);
+ return x0(steer+side*0.82*risk*safe*S0((inward+.4)*2)*S0((closing-.1)*1.6),-1,1)
+}
 function z6(A,e,t,i,o,a){let{pace:s,speeds:r,lines:n}=A,{v:l,s:g,x:B}=e,h=t?t.s-g:1/0,c=CA(dt(r,g+1.8+l*.11),dt(r,g)),Q=dt(n,g+l*.32+1)+v9(g*.023)*.12,w=t?iA(17,(l-t.v)*2+10):0;if(A.duel?.team39&&t&&!a)Q=pairLine39(A,e,t,i,o,Q);else if(A.duel&&t&&!a)Lh(A,e,t,i,o),[c,Q]=bh(A,e,t,i,c,Q,o),Q=sh(A,e,t,i,Q,o),A.duel.cover&&!A.duel.overlap&&(c*=1-.031*S0(Math.abs(i.k)*74)),A.duel.take&&h>4.6&&!A.duel.overlap&&A.duel.style.braking<.01&&(c*=1.03);else if(A.room&&t)Q=Oh(A,e,t,Q);else if(h>w||h<-12)A.side=0;else{(!A.side||h>6&&t.x*A.side>1.2)&&(A.side=T0(t.x)>.6?-Z2(t.x):Z2(B-t.x)||1),T0(h)<4.6&&T0(B-t.x)>1.65&&(A.side=Z2(B-t.x));let J=1-EA((T0(h)-6)/((h>0?w:12)-6)),O=A.side*iA(1.93,t.x*A.side+2.38);Q=k4(Q,O,J)}let C=A.duel&&!a?1.29+.34*S0(Math.abs(i.k)*85)+.12*S0(Math.abs(e.lateral)*.42)+(e.spec.model===5?.115:0):A.room?e.spec.model===5?1.79:1.495:1.57;Q=x0(Q,C-i.w,i.w-C),A.duel&&!a&&(c*=A.tempo22||1);if(e.tyres58)c*=e.pace58;
 const pace=!a&&A.duel?.race608;
 let E=Q-B,D=i.k*l*l/e.spec.grip,f=A.duel&&!a?x0(D+E*.52-e.lateral*.093,-1,1):x0(D+E*.51-e.lateral*.055,-1,1),R=c-l,x=x0(.64+R*.7,0,1)*s.power,M=x0(-R*.57,0,1);
@@ -422,6 +466,12 @@ if(pace?.read){
   const risk=S0((1.85-room)*2)*S0((Math.abs(turn)-.87)*3);
   if(risk>0){x*=1-risk;M=Math.max(M,risk*.66)}
  }
+}
+
+if(A.duel&&t&&!a){
+ f=share611(A,e,t,i,f);
+ const risk=apex611(A,e,t);
+ if(risk>0){x*=1-risk;M=Math.max(M,risk)}
 }
 
 // The first straight at Fei Ngo Shan is short. When the teammate leads,
@@ -10815,7 +10865,7 @@ function gm(){if(Pe()===3)return eh(s0("map"),B0,z1);let A=s0("map").getContext(
    duo.until=z1.time+1.8;duo.nextBend=z1.time+14
   }
  }
-i.className=t?"warn":"";let o=A&&(!z1.call602||point46<z1.call602.end)?M0(A>0?"bendR":"bendL")+(t?"\u715E\u8ECA":"")+"<b>"+e+"</b>":"";i._markup!==o&&(i.innerHTML=o,i._markup=o)}function cm(){if(!z1.bot)return;let A=s0("overtake"),{p:e,bot:t,time:i,openSide:o,cleanPass:a}=z1,s=$0>=0?B0.passes[$0]:B0.passes.find(([h,c])=>c>e.s&&(!z1.call602||h<z1.call602.end)),r=Math.abs(e.s-t.s)<4.6,n="",l="",g=0;if($0>=0&&(o2<0||i<1.1&&t.s-e.s>4.6&&e.x<.83))n=o2<0?"\u8D77\u6B65\u5F8C\u5411\u53F3\u5207\u51FA":"\u5411\u53F3\u5207\u51FA",g=1,l="open";else if(o2>0&&i-a<1.55)n="\u8D85\u8ECA\u6210\u529F",l="clear";else if(o2>0&&r)g=t.x>e.x?1:-1,n=g>0?"\u53F3\u5074\u6709\u8ECA":"\u5DE6\u5074\u6709\u8ECA",l="near";else if(o2>0&&s&&s[0]-e.s<95&&e.s-t.s<2&&(!z1.call602||z1.call602.end-e.s>20)){let[h,c]=s;if(z1.call602)c=Math.min(c,z1.call602.end);o&&e.s>=h-27&&e.s<c-16?(g=o,n=g>0?"\u53F3\u5074\u6709\u4F4D":"\u5DE6\u5074\u6709\u4F4D",l="open"):e.s<h?(n="\u524D\u65B9\u95CA\u8DEF\u3000"+Math.ceil((h-e.s)/5)*5+" m",l="soon"):e.s<c&&(n="\u95CA\u8DEF\u9918\u4E0B\u3000"+(z1.call602?Math.ceil(c-e.s):Math.ceil((c-e.s)/5)*5)+" m",l="open")}if(o2>0&&$0<0&&t.finishTime==null&&t.laneSide&&(!n||l==="soon")){const h=t.laneSide>0?"\u53F3":"\u5DE6";t.tactic==="attack"&&e.s>t.s&&e.s-t.s<19?(g=t.laneSide,n=t.cutback22?"\u5C0D\u624B\u8F49\u653B"+h+"\u7DDA":h+"\u5074\u6709\u8ECA\u8FFD\u4E0A",l="near"):t.tactic==="defend"&&t.s>e.s&&t.s-e.s<21&&(g=t.laneSide,n="\u5C0D\u624B\u5B88"+h+"\u7DDA",l="near")}!n&&$0<0&&o2>0&&t.finishTime==null&&t.s>e.s&&t.s-e.s<24&&t.lift14>i&&(n="\u5C0D\u624B\u6536\u6CB9",l="open"),!n&&o2>0&&$0<0&&e.tow22>.52&&t.finishTime==null&&(n="\u8DDF\u8ECA\u3000\xB7\u3000\u98A8\u963B\u964D\u4F4E",l="open");
+i.className=t?"warn":"";let o=A&&(!z1.call602||point46<z1.call602.end)?M0(A>0?"bendR":"bendL")+(t?"\u715E\u8ECA":"")+"<b>"+e+"</b>":"";i._markup!==o&&(i.innerHTML=o,i._markup=o)}function cm(){if(!z1.bot)return;let A=s0("overtake"),{p:e,bot:t,time:i,openSide:o,cleanPass:a}=z1,s=$0>=0?B0.passes[$0]:B0.passes.find(([h,c])=>c>e.s&&(!z1.call602||h<z1.call602.end)),r=Math.abs(e.s-t.s)<4.6,n="",l="",g=0;if($0>=0&&(o2<0||i<1.1&&t.s-e.s>4.6&&e.x<.83))n=o2<0?"\u8D77\u6B65\u5F8C\u5411\u53F3\u5207\u51FA":"\u5411\u53F3\u5207\u51FA",g=1,l="open";else if(o2>0&&i-a<1.55&&($0>=0||e.s-t.s>=4.6))n="\u8D85\u8ECA\u6210\u529F",l="clear";else if(o2>0&&r&&t.finishTime==null)g=t.x>e.x?1:-1,n=g>0?"\u53F3\u5074\u6709\u8ECA":"\u5DE6\u5074\u6709\u8ECA",l="near";else if(o2>0&&s&&s[0]-e.s<95&&e.s-t.s<2&&(!z1.call602||z1.call602.end-e.s>20)){let[h,c]=s;if(z1.call602)c=Math.min(c,z1.call602.end);o&&e.s>=h-27&&e.s<c-16?(g=o,n=g>0?"\u53F3\u5074\u6709\u4F4D":"\u5DE6\u5074\u6709\u4F4D",l="open"):e.s<h?(n="\u524D\u65B9\u95CA\u8DEF\u3000"+Math.ceil((h-e.s)/5)*5+" m",l="soon"):e.s<c&&(n="\u95CA\u8DEF\u9918\u4E0B\u3000"+(z1.call602?Math.ceil(c-e.s):Math.ceil((c-e.s)/5)*5)+" m",l="open")}if(o2>0&&$0<0&&t.finishTime==null&&t.laneSide&&(!n||l==="soon")){const h=t.laneSide>0?"\u53F3":"\u5DE6";t.tactic==="attack"&&e.s>t.s&&e.s-t.s<19?(g=t.laneSide,n=t.cutback22?"\u5C0D\u624B\u8F49\u653B"+h+"\u7DDA":h+"\u5074\u6709\u8ECA\u8FFD\u4E0A",l="near"):t.tactic==="defend"&&t.s>e.s&&t.s-e.s<21&&(g=t.laneSide,n="\u5C0D\u624B\u5B88"+h+"\u7DDA",l="near")}!n&&$0<0&&o2>0&&t.finishTime==null&&t.s>e.s&&t.s-e.s<24&&t.lift14>i&&(n="\u5C0D\u624B\u6536\u6CB9",l="open"),!n&&o2>0&&$0<0&&e.tow22>.52&&t.finishTime==null&&(n="\u8DDF\u8ECA\u3000\xB7\u3000\u98A8\u963B\u964D\u4F4E",l="open");
 if(gt()&&o2>0&&t.finishTime==null){
  const notes=z1.duo46||z1.notes56;
  if(r){g=t.x>e.x?1:-1;n=g>0?"阿婷喺右邊":"阿婷喺左邊";l="near"}
@@ -10837,6 +10887,10 @@ if(gt()&&o2>0&&t.finishTime==null){
   l="soon"
  }
  else if(e.tow22>.52&&g===0&&l==="open"&&t.s>e.s){n="跟住阿婷　·　風阻降低"}
+}
+// A counter-pass may overlap the short success message.
+if(z1.rival58&&o2>0&&$0<0&&r&&t.finishTime==null&&!gt()&&l==="near"){
+ n=z1.rival58+(g>0?"喺右邊":"喺左邊")
 }
 if(z1.rival58&&o2>0&&$0<0&&!r&&t.finishTime==null&&Math.abs(t.s-e.s)<25){
  const name=z1.rival58;

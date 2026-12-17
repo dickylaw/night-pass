@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R61.0
+# 港山夜行　｜　NIGHT PASS　·　R61.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.1&hub=seat)
+
+## R61.1　並肩攻防
+
+[宿敵約戰](https://dickylaw.github.io/night-pass/?v=61.1&hub=rivals)　·　[大帽山上段・日間下山](https://dickylaw.github.io/night-pass/?v=61.1&hub=duel&route=5&level=3&time=day)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=61.1&hub=duel&route=5&level=3&reverse=1&time=night&wet=1)
+
+- 兩車並排時，對手會按車身角度、橫移速度和前方路闊調整走線。走內線遇上急彎，會預先收油或煞車。外線收窄時，確認側面有空位才回軚。
+- 超車後對手追返上嚟，左右方位提示會優先顯示。十位宿敵都有新的並排和反超對白。每場最多一次並排對話，急煞、碰撞或接近終點時暫停觸發。
+- 保留車輛性能、碰撞判定、三季進度、相片、羈絆、第七章帶風及私人邀請設定。
 
 ## R61.0　收放有度
 

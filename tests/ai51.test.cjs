@@ -67,8 +67,8 @@ test('AI leaves contact room for a braking lead car in rain', () => {
 test('R51.2 AI survives the R54 cache release', () => {
   assert.match(src, /React to a braking car ahead/);
   assert.match(src, /leadBrake=S0\(t\.brake\|\|0\)/);
-  assert.match(index, /收放有度 · R61\.0/);
-  assert.ok((index.match(/v=61\.0/g) || []).length >= 10);
+  assert.match(index, /並肩攻防 · R61\.1/);
+  assert.ok((index.match(/v=61\.1/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|53\.0|54\.0)/);
   assert.match(readme, /48 組緊急煞停對照/);
   assert.match(readme, /沒有更改存檔鍵/);
