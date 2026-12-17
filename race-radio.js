@@ -77,6 +77,11 @@ const NightRadio606=(()=>{
    return null
   }
   const ticket=r.side604?.ticket;
+  const memory=ticket?.after614&&ticket.id===who.id?NightSide604.afterRadio(ticket):'';
+  if(memory){
+   const wink=guestRows.includes(who.id)||who.id==='ting'&&ticket.after614.saved.answer===1;
+   return {id:who.id,text:memory,mood:wink?'wink':'laugh'}
+  }
   return {id:who.id,text:sideLines[who.id]?.[ticket?.pick]||season[stage]||pool(who)[0]}
  }
  const pool=who=>who.kind==='pair'?partners[who.id]:who.kind==='desk'?desk:calls[who.id];
@@ -119,7 +124,10 @@ const NightRadio606=(()=>{
   const log=[],counts=[0,0,0,0,0,0];
   let previousFar=0,last=-1,current=null,next=0,side=0,far=0,wide=0,since=0,settle=0,blocked=0,
       hook='',pass=null,opening=false,mid=false,late=false,closed=false;
-  function say(id,text,tag,mood,now,duration=3.1){
+  // A smile is also used at launch. Only a gap call expires when cars regroup.
+  let gapCall=0;
+  function say(id,text,tag,mood,now,duration=3.1,gapSide=0){
+   gapCall=gapSide;
    const kind=id===who.id?who.kind:id==='wen'?'desk':'crew';
    current={id,text,tag,mood,kind,at:now,until:now+duration};
    log.push(current);if(log.length>16)log.shift();
@@ -136,7 +144,7 @@ const NightRadio606=(()=>{
      return say(who.id,exchange[i],tag,mood,t,2.9)
    }
    const text=i===5&&previousFar>0&&who.id==='ting'&&!team?'我追返上嚟喇！估唔到呢？':reply(who,opt,i,counts[i]++);
-   return say(who.id,text,tag,mood,t,i===3||i===4?3.65:2.9)
+   return say(who.id,text,tag,mood,t,i===3||i===4?3.65:2.9,i===3?-1:i===4?1:0)
   }
   function tick(now,note=''){
    const p=r.p,b=r.bot;
@@ -172,7 +180,7 @@ const NightRadio606=(()=>{
     }else wide=0;
     if(far&&d<18){previousFar=far;far=0;closed=true;settle=now}
     if(d>25)closed=false;
-    if(current&&((current.mood==='wink'&&gap>-18)||(current.mood==='pout'&&gap<18))){
+    if(current&&gapCall&&gap*gapCall<18){
      current=null;next=now+.25
     }
    }
@@ -203,7 +211,7 @@ const NightRadio606=(()=>{
     opening=true;
     if(!log.length&&fraction<.24&&!wide){
      const v=storyLine(opt,r,who,false,false);
-     if(v)return say(v.id,v.text,'起步','focus',now,short?2.6:3.1)
+     if(v)return say(v.id,v.text,'起步',v.mood||'focus',now,short?2.6:3.1)
     }
    }
    if(now>=next&&fraction>=.46&&(!mid||!late&&fraction>=.84)){

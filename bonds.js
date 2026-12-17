@@ -189,6 +189,7 @@ const BondRoom45 = (() => {
   root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span>'+NightWardrobe607.entry+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
  function eventKind52(e){
+  if(e.id==='evening614')return '信物';
   if(e.id.startsWith('side604'))return '支線';
   if(/^(promise34|hello|bet|rain|meal|reply\d|face\d)$/.test(e.id))return '選擇';
   if(/^(mo|duel|rainRace|pair|final|keys|tape|fei|home|practice|return|result|ready|dawn|wednesday|grad)$/.test(e.id)||/\d+(run|clean|end)$/.test(e.id))return '賽果';

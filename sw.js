@@ -1,4 +1,4 @@
-const VERSION='61.3';
+const VERSION='61.4';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -9,7 +9,7 @@ const CORE=[
  // The wardrobe can be opened directly from a cold start. Include the
  // room behind it, the relationship tabs and Ting's keepsake sequence.
  ...['set0','set1','set2','set3','set4','set5','set6','set7','pass5',
-     'de1','pass2','ins3','ting11','ting8','ins1','ting45','ting53'].map(id=>'./assets/'+id+'.webp'),
+     'pass1','pass4','ins17','ins18','pei1','zhuo1','de1','pass2','ins3','ting11','ting8','ins1','ting45','ting53'].map(id=>'./assets/'+id+'.webp'),
  './assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),

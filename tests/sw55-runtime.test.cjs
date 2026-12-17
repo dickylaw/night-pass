@@ -23,7 +23,7 @@ const caches={
  delete:async name=>stores.delete(name),
  async match(key){for(const data of stores.values()){const hit=data.get(keyOf(key));if(hit)return hit}}
 };
-let online=true,partial=false,claimed=false,skipped=false,htmlVersion='61.2';
+let online=true,partial=false,claimed=false,skipped=false,htmlVersion='61.3';
 const self={
  addEventListener:(type,fn)=>handlers[type]=fn,
  skipWaiting:async()=>{skipped=true},
@@ -33,7 +33,7 @@ const context={
  self,caches,location:{origin:'https://dickylaw.github.io'},URL,
  fetch:async (request,options)=>{
   if(!online)throw Error('offline');
-  if(keyOf(request)===keyOf('./index.html?v=61.3')){
+  if(keyOf(request)===keyOf('./index.html?v=61.4')){
    assert.equal(options.cache,'reload');
    return response(`<script src="./night.js?v=${htmlVersion}"></script>`)
   }
@@ -54,17 +54,17 @@ async function routed(request){
 }
 
 (async()=>{
- stores.set('night-pass-61.2',new Map());
+ stores.set('night-pass-61.3',new Map());
  await assert.rejects(lifecycle('install'),/version differ/);
  assert(!skipped);
- assert(stores.has('night-pass-61.2'));
- assert(!stores.has('night-pass-61.3'));
- htmlVersion='61.3';
+ assert(stores.has('night-pass-61.3'));
+ assert(!stores.has('night-pass-61.4'));
+ htmlVersion='61.4';
  await lifecycle('install');
  assert(skipped);
- assert(stores.has('night-pass-61.3'));
- const shell=stores.get('night-pass-61.3');
- for(const core of ['./index.html','./assets/de0.webp','./assets/workshop.webp','./side-stories.js?v=61.3','./side-stories.css?v=61.3','./wardrobe.js?v=61.3','./wardrobe.css?v=61.3','./assets/sunday607.webp','./assets/ting-date2.webp','./assets/qiao-day1.webp','./race-radio.js?v=61.3','./race-radio.css?v=61.3','./assets/ting-radio.webp','./assets/crew-radio.webp','./garage-book.js?v=61.3','./garage-book.css?v=61.3','./night.js?v=61.3','./pwa.js?v=61.3','./tandem.js?v=61.3','./tandem.css?v=61.3',
+ assert(stores.has('night-pass-61.4'));
+ const shell=stores.get('night-pass-61.4');
+ for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/pei1.webp','./assets/zhuo1.webp','./assets/de0.webp','./assets/workshop.webp','./side-stories.js?v=61.4','./side-stories.css?v=61.4','./wardrobe.js?v=61.4','./wardrobe.css?v=61.4','./assets/sunday607.webp','./assets/ting-date2.webp','./assets/qiao-day1.webp','./race-radio.js?v=61.4','./race-radio.css?v=61.4','./assets/ting-radio.webp','./assets/crew-radio.webp','./garage-book.js?v=61.4','./garage-book.css?v=61.4','./night.js?v=61.4','./pwa.js?v=61.4','./tandem.js?v=61.4','./tandem.css?v=61.4',
   './assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set('night-pass-54.1',new Map());
@@ -88,12 +88,14 @@ async function routed(request){
  stores.set('night-pass-59.0',new Map());
  stores.set('night-pass-runtime-59.0',new Map());
  stores.set('night-pass-58.0',new Map());
+ stores.set('night-pass-61.2',new Map());
  stores.set('night-pass-61.1',new Map());
  stores.set('night-pass-61.0',new Map());
  stores.set('night-pass-60.9',new Map());
  stores.set('night-pass-60.8',new Map());
  stores.set('night-pass-60.7',new Map());
  stores.set('night-pass-60.6',new Map());
+ stores.set('night-pass-runtime-61.3',new Map());
  stores.set('night-pass-runtime-61.2',new Map());
  stores.set('night-pass-runtime-61.1',new Map());
  stores.set('night-pass-runtime-61.0',new Map());
@@ -103,8 +105,8 @@ async function routed(request){
  stores.set('night-pass-runtime-60.6',new Map());
  stores.set('night-pass-runtime-58.0',new Map());
  await lifecycle('activate');
- assert(!stores.has('night-pass-61.2'));
- assert(!stores.has('night-pass-runtime-61.2'));
+ assert(!stores.has('night-pass-61.3'));
+ assert(!stores.has('night-pass-runtime-61.3'));
  assert(!stores.has('night-pass-60.5'));
  assert(!stores.has('night-pass-runtime-60.5'));
  assert(!stores.has('night-pass-60.4'));
@@ -119,12 +121,14 @@ async function routed(request){
  assert(!stores.has('night-pass-runtime-60.0'));
  assert(!stores.has('night-pass-59.0'));
  assert(!stores.has('night-pass-runtime-59.0'));
+ assert(!stores.has('night-pass-61.2'));
  assert(!stores.has('night-pass-61.1'));
  assert(!stores.has('night-pass-61.0'));
  assert(!stores.has('night-pass-60.9'));
  assert(!stores.has('night-pass-60.8'));
  assert(!stores.has('night-pass-60.7'));
  assert(!stores.has('night-pass-60.6'));
+ assert(!stores.has('night-pass-runtime-61.2'));
  assert(!stores.has('night-pass-runtime-61.1'));
  assert(!stores.has('night-pass-runtime-61.0'));
  assert(!stores.has('night-pass-runtime-60.9'));
@@ -151,9 +155,9 @@ async function routed(request){
  }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
- assert.equal(navigation.value.body,'<script src="./night.js?v=61.3"></script>');
+ assert.equal(navigation.value.body,'<script src="./night.js?v=61.4"></script>');
  assert.equal(shell.get(keyOf('./')).body,navigation.value.body);
- for(const path of ['./night.js?v=61.3','./tandem.js?v=61.3','./tandem.css?v=61.3']){
+ for(const path of ['./night.js?v=61.4','./tandem.js?v=61.4','./tandem.css?v=61.4']){
   const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
   assert(core.called);
   assert.equal(core.value.body,keyOf(path));

@@ -162,7 +162,10 @@ function row(a,data){
  if(phase==='post'&&(!last||!best[pick]))phase='';
  const size=phase==='intro'?a.intro.length+1:phase==='reply'?choice.reply.length:
   phase==='post'?(pass(choice.goal,last)?choice.good:choice.bad).length:1;
- return {phase,frame:Math.min(size-1,frame),pick,best,last:phase==='post'?last:null}
+ const state={phase,frame:Math.min(size-1,frame),pick,best,last:phase==='post'?last:null};
+ const after=afterData(d?.after614,best);
+ if(after)state.after614=after;
+ return state
 }
 function normalise(data){
  const out={};
@@ -183,8 +186,8 @@ function merge(local,remote,base){
  const out=normalise(remote),here=normalise(local),then=normalise(base);
  for(const [id,d] of Object.entries(here)){
   if(JSON.stringify(d)===JSON.stringify(then[id]))continue;
-  d.best=d.best.map((v,i)=>better(get(id).choices[i].goal,out[id]?.best[i],v));
-  out[id]=d
+  const a=get(id);
+  out[id]=mergeSide(a,d,row(a,out),row(a,then))
  }
  return out
 }
@@ -192,11 +195,17 @@ function credit(id,events,data){
  const a=get(id);
  if(!a||!data?.[id]||!ready({id,events}))return [];
  const d=row(a,data);
- return d.best.flatMap((r,i)=>{
+ const awards=d.best.flatMap((r,i)=>{
   if(!r)return [];
   const c=a.choices[i],ok=pass(c.goal,r);
   return [{id:'side604'+i,points:ok?6:3,label:a.title+' · '+c.label+(ok?'　達成':'　同行')}]
- })
+ });
+ const saved=d.after614?.saved;
+ if(saved){
+  const e=evenings[id];
+  awards.push({id:'evening614',points:2,label:e.object+' · '+e.answers[saved.answer].label})
+ }
+ return awards
 }
 function step(d,action){
  const a=get(d.id),c=a.choices[d.pick],state={...d,frame:0};
@@ -299,13 +308,14 @@ function line604(a,d,text,save){
  return text
 }
 function mount(args){
- const {people,save,places,car,id,album,card}=args;
+ const {people,save,places,car,id,album,card,after,fromCard}=args;
  const person=a=>people.find(p=>p.id===a.id);
  const entry=a=>row(a,save.side604);
  const open=a=>ready(person(a));
  const done=a=>open(a)&&entry(a).best.some(Boolean);
  const count=arcs.reduce((n,a)=>n+(open(a)?entry(a).best.filter(Boolean).length:0),0);
  const header=(back,title,side)=>'<header>'+button('Back','‹　'+back)+'<b>'+title+'</b>'+side+'</header>';
+ if(after==='shelf')return shelf614(header,open,entry,person);
  const board=()=>{
   const n=arcs.filter(done).length;
   const tiles=arcs.map((a,i)=>{
@@ -319,8 +329,10 @@ function mount(args){
     '<i>'+(locked?'鎖定':progress||(!total?'開始　›':total+' / 2　↻'))+'</i></button>'
   }).join('');
   const action=arcs.some(open)?button('Album','同行手記　'+count+' / 12　›','gold'):button('Story','前往故事模式　›','gold');
-  return header('人物羈絆','人物支線　'+n+' / 6',action)+'<div class="arcGrid">'+tiles+'</div>'+
-   '<footer>'+(arcs.some(open)?'每段故事有兩個選擇　·　完賽留下手記，達標加深羈絆':'跟主線相識，再約角色上路。完成第一季 03 即可赴約。')+'</footer>'
+  const collected=arcs.filter(a=>open(a)&&entry(a).after614?.saved).length;
+  const evening=button('Evenings','散場之後　'+collected+' / 6','show614');
+  return header('人物羈絆','人物支線　'+n+' / 6',evening+action)+'<div class="arcGrid">'+tiles+'</div>'+
+   '<footer>'+(arcs.some(open)?'完賽留下手記　·　到「散場之後」赴約，收集信物':'跟主線相識，再約角色上路。完成第一季 03 即可赴約。')+'</footer>'
  };
  const gallery=()=>{
   const tiles=arcs.map((a,i)=>{
@@ -338,6 +350,7 @@ function mount(args){
  const a=get(id);
  if(!a||!open(a))return board();
  const d=entry(a),p=person(a),c=a.choices[card??d.pick],goal=goals[c.goal],place=places[a.venue][2];
+ if(after&&d.best[card])return evening614(a,p,d,card,header,after,fromCard);
  const post=d.phase==='post',grid=d.phase==='grid',reply=d.phase==='reply';
  const pick=d.phase==='intro'&&d.frame===a.intro.length;
  const run=card==null?d.last:d.best[card],ok=pass(c.goal,run);
@@ -350,6 +363,7 @@ function mount(args){
   return bg+header(album?'同行手記':'人物支線','同行手記',button('Replay',d.phase?'續看支線　›':'再選一次　›','gold'))+
    '<article class="arcCard">'+casual(a.id,ok?1:0,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
    '<p>'+(ok?c.keepsake:unfinished[a.id][card])+'</p><strong>'+(ok?'★ 達成':'已完賽')+'　'+gauge(c.goal,run)+'</strong><span>'+c.label+'　·　羈絆 '+(ok?'6':'3')+' 點</span></div>'+
+   button('After',d.after614?.watch[card]?'續看散場之後　›':'散場之後　›','meet614')+
    (a.id==='ting'?button('Sunday','星期日，九點　›','gold sunday607'):'')+'</article>'
  }
  const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':echo(a,save))+'</small>');
@@ -375,5 +389,441 @@ function mount(args){
  return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+casual('xiang',x??0,'arcX')+
   casual(a.id,f??0,'arcY')+'</div>'+back+talk
 }
-return {arcs,get,goals,ready,row,normalise,merge,step,settle,observe,hud,credit,pass,mount,fallback}
+
+const evenings={
+wen:{
+ title:'尾車之後',place:'川龍',object:'紅帶手錶',
+ open:[
+  '份報告簽好喇。咦，我隻錶仲計緊時。',
+  '冇報告寫，今晚可以早啲停錶喇。',
+  '你哋隔咁遠，杯茶飲完，隻錶仲行緊。',
+  '我一啖氣報晒兩個時間，你估隻錶停咗未？'
+ ],
+ lines:[
+  '尾車都返咗嚟，仲計緊邊個呀？',
+  '我囉。由尾車過線，到收咪、摺枱、鎖門。',
+  '晚晚都係我包尾。今晚有冇計快啲呀？'
+ ],
+ answers:[
+  {label:'我摺枱，你收咪。',lines:[
+    '你識唔識摺㗎？枱底有粒掣……',
+    '撳住，向入推。搞掂，鎖門啦。',
+    '停錶！嘩，原來我趕得切尾班車㗎！'
+   ],note:'第一次趕得切尾班車，仲有時間揀個窗邊位。',radio:'廿四號，留力摺枱呀！'},
+  {label:'咁我陪你包尾囉。',lines:[
+    '你唔係約咗人食宵夜咩？',
+    '係呀。嗰個人戴住隻紅色錶，仲未收工。',
+    '……等我除低隻錶先。食嘢唔好催我。'
+   ],note:'隻錶擺咗喺糖罌隔籬。嗰餐食咗幾耐，真係唔知。',radio:'今晚食咩？過線先講。'}
+ ]
+},
+zhuo:{
+ title:'師傅份功課',place:'川龍',object:'走線簿',
+ open:[
+  '嗰兩個仲畫緊你下次可以點過我呀。',
+  '你過我嗰吓，兩個徒弟畫咗兩個版本。',
+  '播到你撞嗰吓，兩個一齊嗌停。',
+  '問我驚唔驚嗰張紙，我黐咗落本簿度。'
+ ],
+ lines:[
+  '紅線、藍線……呢頁又係邊個畫㗎？',
+  '我。佢哋話師傅都要交功課，仲出埋題目。',
+  '「隔籬有架車，你仲行唔行到條紅線？」'
+ ],
+ answers:[
+  {label:'畫埋我架車落去吖。',lines:[
+    '吓？你擺架車喺度，我點行紅線呀？',
+    '你啱啱答咗佢哋喇。',
+    '係喎。成晚兩架車，我淨係畫咗自己。'
+   ],note:'翔哥畫咗個細方格，我成條紅線要畫過。',radio:'望到你個方格喇！'},
+  {label:'你揀藍線，我行紅線。',lines:[
+    '出彎嗰度兩條線會撞埋㗎喎。',
+    '咁我早啲收油，等你過咗先。',
+    '慢住，呢句你自己寫。聽日你同我一齊交。'
+   ],note:'交咗半頁功課，另外半頁有翔哥個簽名。',radio:'翔哥，今日你行邊條線？'}
+ ]
+},
+pei:{
+ title:'門口個位',place:'荃灣',object:'舊木櫈',
+ open:[
+  '頭先掛住聽車聲，而家考吓你眼力。',
+  '聽聲你就叻喇。睇吓你眼力又點。',
+  '架車花咗少少，呢張櫈仲花過佢呀。',
+  '架車冇花。張櫈就畀你刮花晒喇。'
+ ],
+ lines:[
+  '櫈底兩截膠喉中間……有個「培」字？',
+  '你老竇怕你刮親腳，搵我張櫈嚟包膠喉。',
+  '借嚟畀你坐一朝咋。幾時還畀我呀？'
+ ],
+ answers:[
+  {label:'即刻還。培叔，請坐。',lines:[
+    '咦，坐呢度望到成條街㗎喎。',
+    '你自己張櫈，你唔知咩？',
+    '嗰陣背脊向街，對住你餵粥㗎嘛。'
+   ],note:'阿翔搬埋自己張櫈過嚟，兩個一齊望街。',radio:'今日門口個位我坐㗎。'},
+  {label:'下星期再借多朝，得唔得？',lines:[
+    '得。照舊我六點半嚟幫你霸位。',
+    '下次我霸。你七點先嚟，瞓多陣。',
+    '好呀。咁多年，終於輪到有人等我飲茶。'
+   ],note:'七點先到。阿翔已經幫我洗好咗隻杯。',radio:'下次飲茶，到你霸位喇。'}
+ ]
+},
+ ting:{title:'隔籬嗰個位',place:'荃灣街市街',object:'兩張戲飛',
+  open:[
+   '上次叫你跟實我。今晚行街，得唔得呀？',
+   '揸車就跟得咁貼，行街就跟唔切我？',
+   '嗰朝你請早餐，今晚輪到我請喇。',
+   '上次我請腸粉，今次連戲飛都買埋喇。'
+  ],
+  lines:['兩張飛？廿四、廿五，咁啱嘅？','我特登揀㗎。你有冇發覺，每次一齊出車……','你望住我車尾，我望住塊鏡。幾時試過坐埋一齊？'],
+  answers:[
+   {label:'今晚坐你隔籬，部電話都熄埋。',lines:['咁散場點叫車呀？','行返去囉。行慢啲，唔使追。','好呀。咁散場行大路吖，嗰邊遠啲。'],
+    note:'行到街尾，佢問我可唔可以行多轉。',radio:'今晚行慢啲，而家跟實呀。'},
+   {label:'下次我買飛。你揀邊套？',lines:['仲有下次㗎？','你連下個星期嘅場次都圈埋喇。','……背面嗰套呀。前面嗰套我驚。'],
+    note:'下星期嗰兩張飛，我又揀咗廿四、廿五。',radio:'下場戲你買飛，記住呀。'}
+  ]},
+ qiao:{title:'數到十先笑',place:'淺水灣海旁',object:'小喬的相機',
+  open:[
+   '兩架車影唔到同一張，阿媽話佢有辦法。',
+   '阿媽話，影到兩架車都唔算合照喎。',
+   '嗰張我贏你嘅相，阿媽攞去印咗兩份。',
+   '阿媽問個高手幾時嚟。我話你今日喺度。'
+  ],
+  lines:['伯母嚟咗？','坐喺嗰邊食雪糕呀。佢叫我哋企埋啲。','我一擺低部機，雙手就唔知擺邊。點算呀？'],
+  answers:[
+   {label:'攞住我杯雪糕，唔好畀佢溶。',lines:['喂，滴咗落你隻鞋度呀！','唔好郁。三、二……','咔嚓。慘喇，我笑到對眼都冇埋。'],
+    note:'阿媽話就揀呢張。難得我笑成咁。',radio:'過線先食雪糕，今次我請！'},
+   {label:'叫埋伯母，企喺我哋中間。',lines:['阿媽！借你十秒，過嚟吖！','攬住伯母，咪唔使諗對手擺邊囉。','哎呀，十秒咁快嘅？再影張，我未攬夠。'],
+    note:'同阿媽隔咗七年，終於又有張合照。',radio:'阿媽聽緊呀，同佢打招呼啦！'}
+  ]},
+ jia:{title:'借到幾時',place:'德記車房',object:'舊士巴拿',
+  open:[
+   '嗰日你撞完車，借咗嗰把士巴拿。仲未還喎。',
+   '你張成績表包住把士巴拿，我點捨得拆呀？',
+   '上次跟唔足五秒，支刻字筆仲等緊你呀。',
+   '刻完個琪字，搵咗塊布抹咗成晚。'
+  ],
+  lines:['做乜擺晒啲工具出嚟？','舊舖聽日交鎖匙，得返呢箱未搬。','我喺新舖執咗個空櫃桶出嚟。你話寫邊個名好？'],
+  answers:[
+   {label:'寫家琪。我要用，親自嚟借。',lines:['下一次你又借成年，我點算？','你行過嚟追我還囉。','得。我而家就過嚟。唔該幫我抬埋呢箱。'],
+    note:'借條第一行，阿翔寫咗「隨傳隨到」。',radio:'跑完唔好走呀，有箱嘢搬。'},
+   {label:'寫我哋兩個。鎖匙一人一條。',lines:['咁如果我夜晚趕住交車呢？','打畀我。我過嚟幫你，唔使自己捱。','好，今晚試吓。八點，唔好食飯住。'],
+    note:'櫃桶裏面，兩條鎖匙旁邊多咗兩對筷子。',radio:'今晚八點，新舖等你開飯。'}
+  ]}
+
+};
+// R61.4. A card can have its own reading position without consuming a
+// second sprint or moving the driver's existing intro, grid or post-race save.
+function afterData(value,best){
+ if(!value||typeof value!=='object')return;
+ const saved=value.saved;
+ const last=saved&&num(saved.pick,1)&&best[saved.pick]&&num(saved.answer,1)?
+  {pick:saved.pick,answer:saved.answer,both:saved.both===true}:null;
+ const watch=best.map((r,i)=>{
+  const v=value.watch?.[i];
+  if(!r||!num(v?.at,7)||v.at>4&&!num(v.answer,1))return null;
+  return {at:v.at,answer:v.at>4?v.answer:null}
+ });
+ if(last||watch.some(Boolean))return {saved:last,watch}
+}
+function afterPick(d){
+ const pending=d.after614?.watch.findIndex(Boolean)??-1;
+ return pending>=0?pending:d.best[d.pick]?d.pick:d.best[0]?0:1
+}
+function afterStep(d,pick,action){
+ if(!num(pick,1)||!d.best[pick])return d;
+ const data=d.after614||{saved:null,watch:[null,null]},watch=data.watch.slice();
+ const prev=watch[pick];
+ let saved=data.saved;
+ if(action==='start'){
+  if(prev)return d;
+  watch[pick]={at:0,answer:null}
+ }else if(action==='change'&&saved&&saved.pick===pick&&!prev){
+  watch[pick]={at:4,answer:null}
+ }else if(!prev)return d;
+ else if(action==='prev'&&prev.at){
+  watch[pick]={at:prev.at-1,answer:prev.at>5?prev.answer:null}
+ }else if(prev.at===4){
+  if(action!=='yes'&&action!=='alt')return d;
+  watch[pick]={at:5,answer:action==='yes'?0:1}
+ }else if(action==='next'){
+  if(prev.at<7)watch[pick]={...prev,at:prev.at+1};
+  else{
+   saved={pick,answer:prev.answer,both:!!saved&&(saved.both||saved.answer!==prev.answer)};
+   watch[pick]=null
+  }
+ }else return d;
+ return {...d,after614:{saved,watch}}
+}
+function afterRadio(ticket){
+ const v=ticket?.after614?.saved;
+ if(!v||!get(ticket.id)||!ticket.best?.[v.pick]||!num(v.answer,1))return '';
+ return evenings[ticket.id].answers[v.answer].radio
+}
+// A concurrent sprint can update the best result without closing the book.
+// A reader moving just one bookmark must leave the other card untouched.
+function mergeSide(a,here,there,base){
+ const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ const {after614:l,...race}=here,{after614:r,...other}=there,{after614:b,...prior}=base;
+ const result=same(race,prior)?other:race;
+ result.best=race.best.map((v,i)=>better(a.choices[i].goal,other.best[i],v));
+ const select=(x,y,z)=>same(x,z)?y:x;
+ const saved=select(l?.saved,r?.saved,b?.saved);
+ const watch=[0,1].map(i=>select(l?.watch[i]??null,r?.watch[i]??null,b?.watch[i]??null));
+ const progress=afterData({saved,watch},result.best);
+ if(progress){
+  if(l?.saved&&r?.saved&&(l.saved.both||r.saved.both||l.saved.answer!==r.saved.answer))progress.saved.both=true;
+  result.after614=progress
+ }
+ return result
+}
+
+// Hand-drawn story inserts. Each design is self-contained for offline play.
+function prop614(id){
+ const type=['wen','ting','zhuo','qiao','jia','pei'].indexOf(id);
+ if(type<0)return '';
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ let defs='',art='';
+ function paint(k,colors,axis='x'){
+  const radial=axis==='r',tag=radial?'radialGradient':'linearGradient';
+  const dir=radial?'cx=".36" cy=".24" r=".78"':axis==='y'?'x2="0" y2="1"':axis==='d'?'x2="1" y2="1"':'';
+  defs+='<'+tag+' id="~'+k+'" '+dir+'>'+many(colors.length,i=>'<stop offset="'+(i/(colors.length-1))+'" stop-color="#'+colors[i]+'"/>')+'</'+tag+'>'
+ }
+ paint('steel',['474854','e5ceaf','fffef0','817e7e','3f4247','bbc7cc','fff9de','a39280','3a3e41'],'d');
+ paint('rim',['fff8dc','c7bcae','f7f6e9','80878b','494950','242732','e9c69c'],'y');
+ paint('ink',['464955','252831','0c121d','151822'],'y');
+ const C=(r,fill,stroke='none',w=1)=>'<circle r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const ticks=(n,r,h,color,w)=>many(n,i=>'<path transform="rotate('+(i*360/n)+')" d="M0 -'+r+'v'+h+'" stroke="'+color+'" stroke-width="'+w+'"/>');
+ const checks=(n,w)=>many(n,i=>'<path d="M'+(i*w)+' '+(i%2*w)+'h'+w+'v'+w+'h-'+w+'Z"/>');
+ if(type===0){
+  paint('red',['460f19','b72c28','ea4c37','cf342d','951922','500d19'],'y');
+  paint('dial',['474750','222834','0f1420','050912'],'r');
+  art=`<g transform="translate(180 119)">
+   <g transform="rotate(-27)">
+    <path d="M-151-29L-43-36H49L149-29Q177 4 148 36L42 43H-45L-151 35Z" fill="#020817" opacity=".5" transform="translate(1 5)"/>
+    <path d="M-145-30L-42-36H49L149-28Q173 0 149 28L42 36H-45L-145 30Z" fill="url(#~red)" stroke="#551820" stroke-width="3"/>
+    <path d="M-142-24L-56-29M65-29L147-22Q164 0 147 22L65 29M-142 24L-56 29" fill="none" stroke="#ffb78f" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <rect x="-153" y="-34" width="43" height="68" rx="8" stroke="#23202c" stroke-width="10" fill="none"/>
+    <rect x="-153" y="-35" width="43" height="68" rx="8" stroke="url(#~steel)" stroke-width="8" fill="none"/>
+    <path d="M-156 0H-130" stroke="url(#~rim)" stroke-width="7"/>
+    <rect x="-104" y="-35" width="17" height="70" rx="4" fill="url(#~red)" stroke="#521923" stroke-width="2"/>
+    ${many(4,i=>'<rect x="'+(91+i*15)+'" y="-5" width="7" height="11" rx="3" fill="#370e15" stroke="#ff8254"/>')}
+    ${[-1,1].map(d=>'<path transform="scale('+d+' 1)" d="M47-51L84-41V-32H70V32H84V41L47 51Z" stroke="#2d3034" stroke-width="2" fill="url(#~rim)"/>').join('')}
+    <g transform="rotate(90)">
+     <rect x="68" y="-11" width="15" height="22" rx="4" fill="url(#~rim)" stroke="#202127" stroke-width="2"/>
+     ${many(5,i=>'<path d="M71 '+(-7+i*3.5)+'h11" stroke="#4a4644" stroke-width="1.6"/>')}
+     ${[-27,27].map(a=>'<rect transform="rotate('+a+')" x="71" y="-8" width="10" height="16" rx="2" stroke="#221f25" fill="url(#~rim)"/>').join('')}
+    </g>
+   </g>
+   ${C(76,'#040710','url(#~steel)',6)}${C(71,'url(#~rim)')}${C(68,'url(#~dial)','#151623',2)}
+   ${ticks(60,65,3,'#bdb6af',1)}${ticks(12,65,6,'#fff3ce',2)}
+   <path d="M0-63A63 63 0 0 1 60-19" fill="none" stroke="#fc5136" stroke-width="4"/>
+   ${C(56,'url(#~dial)','#818083',1.3)}${ticks(12,53,8,'#fff1cf',3.6)}
+   ${[-26,26,0].map((x,i)=>'<g transform="translate('+x+' '+(i===2?26:0)+')">'+C(13,'#1b2027','#978d7f',1.3)+ticks(12,12,2,'#ccc4ae',.9)+'<path transform="rotate('+(75*i-20)+')" d="M0 3V-9" stroke="#ff6547" stroke-width="2"/></g>').join('')}
+   <g fill="#dd4333" transform="translate(-10 -36)">${checks(6,3)}</g>
+   <path d="M-3 3L-36-20L-30-21L3-3Z M-2-3L38-30L4 3Z" fill="#fff4d9" stroke="#9e9284" stroke-width="1"/>
+   <path d="M-5 14L18-49" stroke="#fa372d" stroke-width="2.3"/>${C(5,'url(#~steel)','#0b131c',1)}
+   <path d="M-61-4A61 61 0 0 1 40-46Q-26-36-51 30Z" fill="#fff9df" opacity=".07"/>
+  </g>`
+ }
+ if(type===1){
+  paint('paper',['fff3d4','ffdfa2','ffefbb','efb476'],'d');
+  const shape='M3 0H246V31A10 10 0 0 0 246 51V82H0V51A10 10 0 0 0 0 31V0Z';
+  art=many(2,i=>`<g transform="translate(${41+i*30} ${34+i*78}) rotate(${i?9:-9} 123 41)">
+   <path d="${shape}" fill="#070b12" opacity=".46" transform="translate(2 8)"/>
+   <path d="${shape}" fill="#a86b42" transform="translate(0 3)"/>
+   <path d="${shape}" fill="url(#~paper)" stroke="#ffe9bc"/>
+   <path d="M175 0V82" stroke="#845039" stroke-width="1.6" stroke-dasharray="4 4"/>
+   <path d="M16 7H167V75H16Z" fill="${i?'#b83f29':'#223849'}"/>
+   <circle cx="90" cy="39" r="24" fill="#ffbd64"/>
+   <path d="M17 59V45H31V38H41V47H51V32L55 26L59 32V51H66V40L72 34V25H74V42H79V47H88V34H94V43H99V28L102 19L105 28V47H116V36H120V24L128 32V47H134V42H146V51H154V43H166V60Z" fill="${i?'#55232b':'#0c1d2d'}"/>
+   <path d="M20 61H160M46 64H74M90 64H145" stroke="#ffce81" stroke-width="2"/>
+   ${many(2,j=>'<path d="M18 '+(j?71:11)+'h147" stroke="#ffe2a7" stroke-dasharray="5 4" stroke-width="4"/>')}
+   <g fill="${i?'#982721':'#193244'}">
+    <text x="206" y="52" font-size="38" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">${24+i}</text>
+    <path d="M185 13H228M185 57H228" stroke="currentColor" color="#663e31" stroke-width="1.6"/>
+    ${many(13,j=>'<rect x="'+(185+3.4*j)+'" y="61" width="'+(j%3?1.3:2.7)+'" height="10"/>')}
+   </g>
+   <path d="M4 2H244M4 80H244" stroke="#d5955f" opacity=".7"/>
+  </g>`)
+ }
+ if(type===2){
+  paint('book',['fffbee','ead7b5','fff2d1'],'d');
+  art=`<g transform="rotate(-8 173 116)">
+   <rect x="57" y="27" width="226" height="193" rx="10" fill="#060c15" opacity=".5"/>
+   <rect x="53" y="20" width="226" height="193" rx="10" fill="#163549" stroke="#487183" stroke-width="2"/>
+   <rect x="60" y="25" width="210" height="181" rx="5" fill="#b9976a"/>
+   <rect x="58" y="21" width="211" height="181" rx="5" fill="#e2c795"/>
+   <path d="M58 20H268V168L237 198H58Z" fill="url(#~book)"/>
+   <g stroke="#568590" stroke-width=".7" opacity=".34">
+    ${many(13,i=>'<path d="M78 '+(31+12*i)+'h177"/>')}
+    ${many(15,i=>'<path d="M'+(81+12*i)+' 25v155"/>')}
+   </g>
+   <path d="M92 23V195" stroke="#cd7663"/>
+   ${many(11,i=>'<g transform="translate(68 '+(33+i*15)+')">'+C(4,'#5a4431')+'<path d="M-18 3Q-21-8-1 0" stroke="#29252a" stroke-width="5" fill="none"/><path d="M-18 2Q-19-7-1-1" stroke="#fbefd1" stroke-width="2" fill="none"/></g>')}
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M115 161L136 85C150 30 234 49 208 110L190 152" stroke="#484649" stroke-width="36"/>
+    <path d="M115 161L136 85C150 30 234 49 208 110L190 152" stroke="#f2e8d8" stroke-width="32"/>
+    <path d="M130 166L149 89C159 52 211 61 194 103L175 147" stroke="#9f8771" stroke-width="3" stroke-dasharray="6 7"/>
+    <path d="M106 168L124 97Q140 38 182 54Q215 66 198 106L182 138M177 123L182 138L195 133" stroke="#176894" stroke-width="4"/>
+    <path d="M119 174L143 89Q156 49 193 72Q220 86 210 117L199 160M194 147L199 160L211 153" stroke="#d13f35" stroke-width="4"/>
+   </g>
+   <g transform="translate(207 31)" fill="#38404b">${checks(7,6)}</g>
+   <path d="M237 198L232 165L268 168Z" fill="#a07856"/><path d="M237 198L236 168H268Z" fill="#fffcea"/>
+  </g>
+  <g transform="translate(306 45) rotate(14)">
+   <rect x="-6" y="3" width="14" height="131" fill="#130a10" opacity=".4"/>
+   <path d="M-7 0H7V126L0 149L-7 126Z" fill="#f0be80"/>
+   <path d="M-7 0H7V126L0 123L-7 126Z" fill="#b52e23"/><path d="M-5 0H-2V124H-5Z" fill="#ff835b"/>
+   <path d="M-7 9H7V22H-7Z" fill="url(#~steel)"/><path d="M-3 140H3L0 149Z" fill="#302d30"/>
+  </g>`
+ }
+ if(type===3){
+  paint('lens',['51aeaa','22516a','171935','0b1328','573061'],'r');
+  paint('strap',['332443','764781','c398cf','714b8c','452450'],'d');
+  art=`<g transform="translate(5 4) scale(.97) rotate(6 180 120)">
+   <g fill="none">
+    <path d="M69 100C-24 117 22 204 66 206Q191 227 298 194C362 175 342 74 286 88" stroke="#281732" stroke-width="19"/>
+    <path d="M69 100C-24 117 22 204 66 206Q191 227 298 194C362 175 342 74 286 88" stroke="url(#~strap)" stroke-width="15"/>
+    <path d="M69 100C-24 117 22 204 66 206Q191 227 298 194C362 175 342 74 286 88" stroke="#daaadc" stroke-width="1.5" stroke-dasharray="3 3" opacity=".78"/>
+   </g>
+   <rect x="61" y="61" width="243" height="131" rx="16" fill="#080711" opacity=".63"/>
+   ${[84,140,238].map((x,i)=>'<g transform="translate('+x+' '+(i===1?46:40)+')"><rect width="'+(i===1?19:37)+'" height="19" rx="3" fill="url(#~steel)" stroke="#201d21"/>'+many(i===1?4:10,j=>'<path d="M'+(3+3*j)+' 2v12" stroke="#403e43" stroke-width="1"/>')+'</g>').join('')}
+   <rect x="59" y="54" width="242" height="131" rx="13" fill="url(#~steel)" stroke="#141321" stroke-width="3"/>
+   <rect x="57" y="55" width="244" height="37" rx="8" fill="url(#~steel)"/>
+   <path d="M62 56H297M61 90H299" stroke="#fff5d6" stroke-width="2"/>
+   <rect x="57" y="93" width="246" height="82" rx="6" fill="url(#~ink)" stroke="#0b0d19" stroke-width="2"/>
+   <rect x="76" y="63" width="36" height="20" rx="4" fill="#151824" stroke="#373437" stroke-width="3"/>
+   <rect x="82" y="67" width="24" height="11" rx="2" fill="url(#~lens)"/>
+   <path d="M259 65h24v16h-24z" fill="#22232a"/><path d="M262 68h12l-7 9h-5z" fill="#7c8e8c"/>
+   <rect x="220" y="64" width="29" height="15" rx="2" fill="#fbf0cf" stroke="#57504b" stroke-width="2"/>
+   ${many(6,i=>'<path d="M'+(224+i*4)+' 65v12" stroke="#a79f94"/>')}
+   <rect x="69" y="97" width="41" height="74" rx="9" fill="url(#~ink)" stroke="#060910" stroke-width="2"/>
+   ${many(7,i=>'<path d="M'+(75+i*5)+' 108v51" stroke="#555256" stroke-width="1.5"/>')}
+   <circle cx="261" cy="111" r="8" fill="#c33529" stroke="#ece3cc" stroke-width="2"/>
+   ${[56,304].map(x=>'<circle cx="'+x+'" cy="98" r="8" stroke="#e8b36c" stroke-width="3.5" fill="#453338"/>').join('')}
+   <g transform="translate(183 129)">
+    ${C(63,'#0f1116','url(#~steel)',7)}${C(58,'url(#~rim)','#252633',2)}
+    ${ticks(72,57,5,'#1c202b',2)}${C(51,'#111721','#e6cca0',2)}
+    ${ticks(36,47,3,'#74737a',1.5)}${C(40,'#0b0e14','url(#~steel)',2)}
+    ${C(35,'url(#~lens)','#16111e',2)}${C(25,'none','#8d93b5')}${C(19,'#090f20','#323c59',3)}
+    <path d="M-30-12A32 32 0 0 1 12-29L-8-13Z" fill="#96f3ee" opacity=".55"/>
+    <ellipse cx="-8" cy="-11" rx="8" ry="5" fill="#fff9eb" opacity=".88"/>
+    <circle cx="18" cy="16" r="5" fill="#bd71a7" opacity=".75"/>
+   </g>
+  </g>`
+ }
+ if(type===4){
+  paint('alloy',['554945','d4ccc0','fcf4df','c2bcae','7a7879','bba788','ffe6ba'],'y');
+  const shape='M-97-17L72-17Q85-18 94-33Q117-59 149-40L118-28L111-4L132 13L164 2Q158 44 115 42Q98 41 85 24L72 17H-97A32 32 0 1 1-97-17Z M-125-19L-108-10V10L-125 19L-142 10V-10Z';
+  art=`<g transform="translate(178 116) rotate(-28)">
+   <path d="${shape}" fill-rule="evenodd" fill="#070b13" opacity=".54" transform="translate(-3 12)"/>
+   <path d="${shape}" fill-rule="evenodd" fill="#55473a" stroke="#211f25" stroke-width="3" transform="translate(-2 6)"/>
+   <path d="${shape}" fill-rule="evenodd" fill="url(#~alloy)" stroke="url(#~steel)" stroke-width="3"/>
+   <path d="M-94-15H73Q86-16 96-31Q115-51 141-41M-92 13H74L87 20" fill="none" stroke="#fff6e2" stroke-width="2.4"/>
+   <path d="M-99-8H79L85 0L79 9H-99L-94 0Z" fill="#5a534b" stroke="#fff0bf" stroke-width="1.4"/>
+   <path d="M-96-5H77L81 0L77 8H-96Z" fill="url(#~steel)"/>
+   <g transform="translate(-125)">
+    ${C(26,'none','#625e58',3)}${C(24,'none','#fbf0e3',1.7)}
+    ${ticks(24,29,3,'#745e48',1.4)}
+   </g>
+   <path d="M-87-19H-5L7 19H-80Z" fill="#45261e" stroke="#352021" stroke-width="2"/>
+   ${many(7,i=>'<path transform="translate('+(-87+i*12)+' 0)" d="M0-19H11L22 19H10Z" fill="'+['#855039','#a26341','#734834'][i%3]+'" stroke="#392119" stroke-width="1.5"/><path transform="translate('+(-87+i*12)+' 0)" d="M2-13L13-12M3-9L14-8M9 12L18 13" stroke="#e4a169" opacity=".67"/>')}
+   <path d="M19 2L42-6L33 1L42 3L28 6Z M66-5L50-1L43 5H55Z" fill="#564439"/>
+   <path d="M85-19L108 16L103 13L112 31" fill="none" stroke="#6e3423" stroke-width="4"/>
+   <path d="M86-19L109 16L104 13L113 31" fill="none" stroke="#ffb445" stroke-width="2"/>
+   <path d="M95 14L107 34M113 26L127 20M48 12L58 14M-92 7L-90 13M136 28L144 21" fill="none" stroke="#fff8e3" stroke-width="1.5"/>
+  </g>`
+ }
+ if(type===5){
+  paint('lacquer',['402115','b05a2b','e5a05e','8a411f','532718','351918']);
+  paint('seat',['ffcb79','d97a3f','b45625','7c341e'],'r');
+  paint('hose',['11271f','38776b','558e7a','29584d','0d261d']);
+  const leg=(x,y,lean,sleeve)=>`<g transform="translate(${x} ${y}) rotate(${lean})">
+   <rect x="-11" y="-3" width="22" height="131" rx="4" fill="url(#~lacquer)" stroke="#44231b" stroke-width="2"/>
+   <path d="M-6 5V117M3 13L1 50L4 113" stroke="#5d2818" stroke-width="1.4" fill="none"/>
+   ${sleeve?`<rect x="-14" y="78" width="28" height="51" rx="5" fill="url(#~hose)" stroke="#0a211b" stroke-width="2"/>
+    <path d="M-13 82H13M-13 124H13" stroke="#96b09a" stroke-width="1.5"/>
+    <path d="M-14 90L14 94M-14 95L14 89M-14 97H14" stroke="#edb862" stroke-width="2.5"/>`:''}
+  </g>`;
+  art=`<ellipse cx="180" cy="194" rx="103" ry="21" fill="#030815" opacity=".34"/>
+  ${leg(150,48,3,false)}${leg(243,53,-7,false)}
+  <path d="M149 136L252 141M106 166L149 136M210 172L251 141" stroke="#46241b" stroke-width="16"/>
+  <path d="M149 133L252 138M106 163L149 133M210 169L251 138" stroke="#94441f" stroke-width="6"/>
+  ${leg(118,82,8,true)}${leg(202,91,-5,true)}
+  <path d="M110 155L203 166" stroke="#421a12" stroke-width="18"/>
+  <path d="M110 152L203 163" stroke="#bd6936" stroke-width="9"/>
+  <path d="M110 149L203 160" stroke="#ecaa67" stroke-width="2"/>
+  <path d="M94 71V111L119 118L128 107Q168 105 190 122L202 128L228 120L242 94L266 89V61Z" fill="url(#~lacquer)" stroke="#482113" stroke-width="3"/>
+  <path d="M76 54A104 34 0 0 0 284 54V73A104 35 0 0 1 76 73Z" fill="url(#~lacquer)" stroke="#431d14" stroke-width="3"/>
+  <path d="M77 64A103 35 0 0 0 283 64" stroke="#602411" stroke-width="3" fill="none"/>
+  <ellipse cx="180" cy="54" rx="104" ry="34" fill="url(#~seat)" stroke="#74361d" stroke-width="3"/>
+  <ellipse cx="180" cy="54" rx="96" ry="28" stroke="#ffd68c" stroke-width="2" fill="none"/>
+  <g fill="none" stroke="#863a1e" stroke-width="1.5" opacity=".7">
+   <path d="M100 42L237 74M124 33L264 65M93 58L189 81M167 29L265 52"/>
+   <path d="M113 49Q150 65 174 61T224 75M145 41Q162 43 182 54T248 68"/>
+   <ellipse cx="178" cy="46" rx="10" ry="3"/>
+  </g>
+  <path d="M82 49Q102 25 169 23M95 72Q116 85 172 86" fill="none" stroke="#ffe4a5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M225 45L233 35M232 47L238 41M110 62L126 65" stroke="#ffcc7b" stroke-width="2.3"/>`
+ }
+ return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" aria-hidden="true" focusable="false"><defs>'+defs+'</defs>'+art+'</svg>').replaceAll('~','np614-'+type+'-')
+}
+
+// Shot order, expression and object are determined by the saved line.
+const scenery614={wen:'pass4',ting:'set6',zhuo:'pass5',qiao:'pass1',jia:'set0',pei:'sunday607'};
+const accent614={wen:'#ffad93',ting:'#ffb9c6',zhuo:'#9adaf5',qiao:'#d4c0ff',jia:'#ffd683',pei:'#9ee6cf'};
+function shelf614(header,open,entry,person){
+ const collected=arcs.filter(a=>open(a)&&entry(a).after614?.saved).length;
+ const tiles=arcs.map((a,i)=>{
+  const p=person(a),d=entry(a),e=evenings[a.id],ready=open(a)&&d.best.some(Boolean),last=ready&&d.after614?.saved;
+  const unread=ready&&d.after614?.watch.find(Boolean);
+  const label=!open(a)?doors[a.id][0]:!ready?'先跑完一場支線':unread?'續看　'+(unread.at+1)+' / 8':last?e.object:'赴約　›';
+  const action=ready?'data-a="arcMeet'+i+'"':open(a)?'data-a="arcOpen'+i+'"':'disabled';
+  const art=last?prop614(a.id):p.met?casual(a.id,1,'arcLead'):'';
+  return '<button class="box614 '+(ready?'free':'locked')+'" style="--ink614:'+accent614[a.id]+'" '+action+'>'+
+   photo(scenery614[a.id],'arcBg')+art+'<em>0'+(i+1)+'　/　'+(p.met?p.name:'未相識')+'</em>'+
+   '<strong>'+(ready?e.title:p.met?a.title:'未解鎖')+'</strong><small>'+label+'</small></button>'
+ }).join('');
+ return header('人物支線','散場之後','<small>信物　'+collected+' / 6</small>')+
+  '<section class="arcGrid collection614">'+tiles+'</section><footer>跑完人物支線即可赴約　·　每人首次收下信物，羈絆 +2</footer>'
+}
+function evening614(a,p,d,pick,header,after,fromCard){
+ const id=a.id,e=evenings[id],at=d.after614?.watch[pick],last=d.after614?.saved;
+ const back=fromCard?'同行手記':'散場之後',title=p.name+'　／　'+e.title;
+ const object='<figure class="object614">'+prop614(id)+'<figcaption>'+e.object+'</figcaption></figure>';
+ const bg=photo(scenery614[id],'arcBg');
+ const tint=' style="--ink614:'+accent614[id]+'"';
+ const portrait=(who,n,css)=>id==='ting'?photo(who+'-date'+n,css,who+'0'):casual(who,n,css);
+ if((after==='kept'||after==='other')&&last){
+  const other=after==='other'&&last.both;
+  const reply=e.answers[other?1-last.answer:last.answer];
+  const flip=last.both?button('Flip',other?'看最新一頁':'看另一頁'):'';
+  const cue=other?'之前的回答　·　不影響下一場':'下次出車　「'+reply.radio+'」';
+  return '<section class="film614 kept614"'+tint+'>'+bg+header(back,title,flip+button('After','重溫　›'))+
+   portrait(id,1,'solo614')+'<article>'+object+'<div><small>羈絆足跡　／　'+p.rank+'　'+p.points+' / 100</small>'+
+   '<h2>'+e.object+'</h2><q>'+reply.note+'</q>'+
+   '<p>'+cue+'</p></div></article>'+
+   '<footer>'+button('Change','換個回答')+button('Back',fromCard?'返回手記　›':'返回收藏　›','gold')+'</footer></section>'
+ }
+ if(!at)return '';
+ const i=at.at,ok=pass(a.choices[pick].goal,d.best[pick]),choice=i===4;
+ const side=i===1||i===6?'left':'right';
+ const line=i===0?e.open[pick*2+Number(ok)]:i<=3?e.lines[i-1]:choice?e.lines[2]:e.answers[at.answer].lines[i-5];
+ const angle=['near','wide','insert','reverse','ask','near','wide','close'][i];
+ const mood=['zhuo','pei'].includes(id)?[0,0,1,0,0,1,0,1]:[ok?1:0,0,0,2,0,at.answer?2:0,0,1];
+ const x=[0,2,0,0,1,2,1,1][i];
+ const stage='<div class="actors614">'+portrait('xiang',x,'me614')+portrait(id,mood[i],'you614')+(i===2?object:'')+'</div>';
+ const top=header(back,title,'<small>'+e.place+'　·　0'+(i+1)+' / 08</small>');
+ const actions=choice?'<div class="options614">'+e.answers.map((v,j)=>button(j?'Alt':'Yes',v.label)).join('')+'</div>':
+  button('More',i===7?(last?'記低回答　›':'收下信物　›'):i===3?'回答　›':'下一句　›','gold');
+ const prev=i?button('Prev','‹　上一句','prev614'):'';
+ return '<section class="film614 '+side+' '+angle+'"'+tint+'>'+bg+stage+top+
+  (i===0?'<span class="tag614">'+goals[a.choices[pick].goal][1]+'　／　'+(ok?'達成':'完賽')+'</span>':'')+
+  '<div class="speech614" aria-live="polite"><b>'+(side==='right'?p.name:'阿翔')+'</b>'+
+  '<p>'+line+'</p>'+prev+actions+'<i style="width:'+((i+1)*12.5)+'%"></i></div></section>'
+}
+return {arcs,get,goals,ready,row,normalise,merge,step,settle,observe,hud,credit,pass,mount,fallback,
+ evenings,afterStep,afterRadio,afterPick}
 })();

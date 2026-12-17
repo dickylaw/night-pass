@@ -1,6 +1,15 @@
-# 港山夜行　｜　NIGHT PASS　·　R61.3
+# 港山夜行　｜　NIGHT PASS　·　R61.4
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.3)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.3&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.3&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.3&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.3&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.3&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.3&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.4)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.4&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.4&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.4&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.4&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.4&hub=seat)
+
+## R61.4　散場之後
+
+[散場之後](https://dickylaw.github.io/night-pass/?v=61.4&hub=after)　·　[人物支線](https://dickylaw.github.io/night-pass/?v=61.4&hub=side)　·　[川龍茶樓](https://dickylaw.github.io/night-pass/?v=61.4&drive=mo&tour=1&ride=6&at=4482&reverse=1&time=day&view=bonnet)
+
+- **赴約**　從「人物羈絆 → 人物支線 → 散場之後」進入。第一季 03 完賽後可先找嘉雯。跑完該角色任一場 600 米支線就能赴約，未達標也有後續。已有同行手記可直接進入。阿婷原有的《星期日，九點》仍在手記內。
+- **兩種回答**　嘉雯、阿婷、卓仔、小喬、家琪和培叔各有一段故事。開場按所選手記的目標和最佳賽果分成四種。看完收下信物，下一次跑同一角色的支線，起步對講機會回應最近一次完成的選擇。換個回答後可以翻看兩頁留言。
+- **進度**　每人首次收下信物增加 2 點羈絆，上限 100。兩張手記各自保留閱讀位置，與比賽斷點分開保存。舊檔沿用原有手記、相片及進度。補回支線離線快取缺少的四幅場景圖。好友連線維持私人邀請。
+- **川龍**　簡化畫面參考[旅發局彩龍茶樓照片](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/c/choi-lung-restaurant/choi-lung-teahouse-1200x630.jpg)重畫招牌、燈籠、窗框及階磚。日間可見蒸籠，晚間落閘。保留原有彎道和巴士站。
 
 ## R61.3　彎道光影
 

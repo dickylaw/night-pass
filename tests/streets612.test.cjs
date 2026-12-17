@@ -129,3 +129,36 @@ test('Route 85 four circular tyres rest on the spur without crossing the kerb',(
   for(const ys of rims.values())assert(ys.has('0.0000')&&ys.size>=9)
  }
 });
+
+test('Lite Choi Lung keeps the sign, lanterns, day steamers and night gates in separate bands',()=>{
+ const front=new Function(code('function fronts37(','function minibus44(')+';return fronts37')();
+ for(const night of [false,true]){
+  const labels=[],lamp=[],boxes=[];
+  const ctx={
+   fillRect(x,y,w,h){
+    assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=256&&y+h<=216);
+    boxes.push([x,y,w,h,this.fillStyle])
+   },
+   beginPath(){},fill(){},ellipse(x,y,rx,ry){lamp.push([x,y,rx,ry])},
+   fillText(str,x,y,w){labels.push([str,x,y,w,parseFloat(this.font.split(' ')[1])])},
+   createLinearGradient(){return {addColorStop(){}}},
+   createRadialGradient(){return this.createLinearGradient()}
+  };
+  front({width:256,height:216,getContext:()=>ctx},night,'tea',0);
+  assert.equal(lamp.length,9);
+  const fascia=boxes.find(([,y,w,h])=>w>240&&h>40&&h<50&&y>40);
+  assert.ok(fascia);
+  const [,top,,height]=fascia;
+  assert.equal(labels[0][0],'彩 龍 茶 樓');
+  for(const [,x,y,w,f] of labels){
+   assert(x-w/2>=0&&x+w/2<=256);
+   assert(y-f/2>=54&&y+f/2<=top+height); // between Canvas strip seams
+  }
+  for(const [x,y,rx,ry] of lamp){
+   assert(x-rx>=0&&x+rx<=256&&y-ry>top+height&&y+ry<140)
+  }
+  const stacks=boxes.filter(([,y,w,h])=>w===12&&h===6&&y>140);
+  const slats=boxes.filter(([,y,w,h])=>w>55&&w<70&&h===2&&y>=124&&y%5===4);
+  assert(night?stacks.length===0&&slats.length>30:stacks.length>30&&slats.length<5)
+ }
+});
