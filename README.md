@@ -1,6 +1,16 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.9
+# 港山夜行　｜　NIGHT PASS　·　R61.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.9)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.9&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.9&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.9&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.9&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.9&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.9&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.0&hub=seat)
+
+## R61.0　收放有度
+
+[大帽山上段・日間下山](https://dickylaw.github.io/night-pass/?v=61.0&hub=duel&route=5&level=3&time=day)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=61.0&hub=duel&route=5&level=3&reverse=1&time=night&wet=1)
+
+- 入彎前先減速，開始扭軚時逐步鬆煞車，讓前輪留住抓地力。前驅車太早踩盡油門會較易推頭，四驅和後驅車的反應也有分別。
+- 護欄按撞入的速度和角度消耗車速。輕擦時反彈較小，重撞後回軚有助恢復速度。保持接觸只計一次撞擊，油門和煞車全程可用。
+- 進階或以上的對手會預留空間避開衝向護欄的車。若前車撞欄後有機會橫移回跑線，對手會提早煞車。
+- 抓地錶會短暫顯示「推頭」「煞滑」「空轉」「擦欄」或「撞欄」。可在設定關閉抓地錶。
+- 保留第七章帶風、雙車默契賽、私人邀請及原有存檔。
 
 ## R60.9　穩住彎線
 

@@ -279,3 +279,5 @@
  .rv602 nav img{width:145%;left:-22%}
  .rv602 article>img{height:98%;object-position:center center}
 }
+
+.race #npGripCue.alert61{display:inline-block;padding:.08em .24em;border-radius:.15em;background:#ffca69;color:#121b28;font:900 max(1.65rem,10px)/1.12 system-ui,sans-serif;letter-spacing:.03em;text-shadow:none}
