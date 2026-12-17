@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.8
+# 港山夜行　｜　NIGHT PASS　·　R60.9
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.8)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.8&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.8&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.8&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.8&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.8&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.8&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.9)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.9&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.9&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.9&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.9&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.9&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.9&hub=seat)
+
+## R60.9　穩住彎線
+
+[大帽山上段・日間下山](https://dickylaw.github.io/night-pass/?v=60.9&hub=duel&route=5&level=3&time=day)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=60.9&hub=duel&route=5&level=3&reverse=1&time=night&wet=1)
+
+- 持續轉向時，輪胎會按同一彎道前後最多十米的彎勢逐步承受橫向負荷。直路和反向彎分開計算，過快入彎仍會推頭。
+- 接近抓地極限時，路邊輔助逐步減弱。高速長按轉向時限制橫移速度的突變，回軚、反打和拉手掣時逐步解除限制。
+- 保留原有路線、對手設定、碰撞判定和存檔。第七章帶風、計時、個人支線和私人邀請沿用原有規則。
 
 ## R60.8　出彎再鬥
 

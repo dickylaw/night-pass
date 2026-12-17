@@ -24,8 +24,8 @@ test('the white twin wings retain their central opening and layered facade', () 
 });
 
 test('R49 landmark links survive the R52 cache release', () => {
-  assert.match(html, /出彎再鬥 · R60\.8/);
-  assert.ok((html.match(/v=60\.8/g) || []).length >= 10);
+  assert.match(html, /穩住彎線 · R60\.9/);
+  assert.ok((html.match(/v=60\.9/g) || []).length >= 10);
   assert.doesNotMatch(html, /v=(?:50\.0|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R49　灣岸白樓/);
   assert.match(readme, /drive=repulse&ride=4/);
