@@ -1,6 +1,15 @@
-# 港山夜行　｜　NIGHT PASS　·　R61.1
+# 港山夜行　｜　NIGHT PASS　·　R61.2
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.1&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.2&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.2&hub=seat)
+
+## R61.2　山城入鏡
+
+[大帽山草坡](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&tour=1&ride=1&at=265&reverse=0&view=bonnet)　·　[川龍茶樓](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&tour=1&ride=6&at=4482&reverse=1&view=bonnet)　·　[荃灣山腳](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&tour=1&ride=10&at=7877&reverse=0&view=bonnet)　·　[川龍雨夜](https://dickylaw.github.io/night-pass/?v=61.2&drive=mo&tour=1&ride=6&at=3675&reverse=0&time=night&wet=1)
+
+- **大帽山上段**　草坡交錯分布芒草、矮叢與裸岩。簡化畫面的遠山沿地形取樣，減少一層層的色帶。上下山共用相同地貌。
+- **川龍**　茶樓正門保留九盞燈籠，轉角改用另一幅側牆。日間能看見摺閘後的竹蒸籠，夜間收舖。
+- **芙蓉山路口**　簡化畫面的隔音屏後移，露出紅磚行人路、低欄杆和屋苑基座。85 號小巴補上車廂、窗框及門縫，WebGL 車輪改為圓形輪胎和輪轂。
+- **取景**　參考[漁護署大帽山郊野公園](https://www.afcd.gov.hk/tc_chi/country/cou_vis/cou_vis_cou/cou_vis_cou_tms/cou_vis_cou_tms.html)、[旅發局彩龍茶樓照片](https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/c/choi-lung-restaurant/choi-lung-teahouse-1200x630.jpg)、[康文署芙蓉山路照片](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)及[運輸署 85 號小巴路線](https://h2-app-rr.hkemobility.gov.hk/ris_page/get_gmb_detail.php?lang=TC&route_id=2008589)。路旁建築及植被經遊戲化取捨，未作逐棟測繪。原有賽道、操控、三季進度和私人邀請設定不變。
 
 ## R61.1　並肩攻防
 
