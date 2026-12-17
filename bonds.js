@@ -10,7 +10,10 @@ const BondRoom45 = (() => {
   const album=list.flatMap(p=>p.art);
   return '<button data-a="bonds" class="bondHome46" aria-label="人物羈絆，查看角色及相簿"><span><img src="./assets/xiang0.webp" alt=""><img src="./assets/ting0.webp" alt=""></span><b>人物羈絆<small>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'</small></b><i>›</i></button>'
  }
- const face=p=>p.met?'<img alt="" draggable="false" class="face45 '+p.id+'" src="'+p.portrait+'">':lock;
+ const face=(p,personal=false)=>{
+  const src=personal&&p.met?NightWardrobe607.chosen(p,people):p.portrait;
+  return p.met?'<img alt="" draggable="false" class="face45 '+p.id+(src===p.portrait?'':' day607')+'" data-stock607="'+p.id+'" src="'+src+'">':lock
+ };
  const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
  const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
   [[17,29],[50,14],[83,29],[17,69],[50,85],[83,69]],[[22,28],[78,28],[50,83]]];
@@ -22,6 +25,7 @@ const BondRoom45 = (() => {
   side=personal;
   root=el;people=list;gates=unlocked;leave=exit;click=fx;
   root.addEventListener('click',action);
+  root.addEventListener('error',NightWardrobe607.fallback,true);
   root.addEventListener('keydown',arrows);
   collection=null;focus46=null;hidden=false;
   const actor=list.find(p=>p.id===person&&p.met&&gates[p.season-1]);
@@ -36,7 +40,7 @@ const BondRoom45 = (() => {
   const center=p.id==='xiang',is=p===chosen;
   return '<button class="kinNode45 '+(p.met?'seen':'unknown')+(center?' centre':'')+'" data-person="'+p.id+'" '+
     'style="left:'+x+'%;top:'+y+'%" aria-label="'+p.name+' '+p.rank+'" aria-pressed="'+is+'">'+
-    '<span class="kinFace45">'+face(p)+'</span><b>'+p.name+(p.met&&!center?'<i>'+stages[p.level]+'</i>':'')+'</b></button>'
+    '<span class="kinFace45">'+face(p,true)+'</span><b>'+p.name+(p.met&&!center?'<i>'+stages[p.level]+'</i>':'')+'</b></button>'
  }
  function map(){
   const crew=roster(),xy=pads[page-1];
@@ -117,8 +121,17 @@ const BondRoom45 = (() => {
   mode='duet';index=frame;
   scene.dataset.line=String(frame);
   scene.querySelector('.duoPair45').classList.toggle('speaking45',first);
-  scene.querySelector('.player45').src='./assets/'+boy+'.webp';
-  scene.querySelector('.other45').src='./assets/'+portrait+'.webp';
+  // Off-duty interludes stay in costume through both sides of a cut.
+  const casual=id!=='ting'||place!=='set4';
+  for(const [selector,k,standard,pose] of [
+   ['.player45','xiang',boy,[0,2,0,1][frame]],
+   ['.other45',id,portrait,id==='ting'?[0,2,1,1][frame]:[0,0,1,1][frame]]
+  ]){
+   const img=scene.querySelector(selector);
+   img.classList.toggle('day607',casual);
+   img.dataset.stock607=k;
+   img.src='./assets/'+(casual?NightWardrobe607.picture(k,'day',pose):standard)+'.webp'
+  }
   scene.querySelector('[data-prev]').disabled=frame===0;
   const last=frame===script.length-1,end=last?(cut.close?'珍藏相片':'返回圖鑑'):'下一句';
   scene.querySelector('[data-advance]').setAttribute('aria-label',end);
@@ -132,7 +145,7 @@ const BondRoom45 = (() => {
   const intro=p.met?'<button class="kinLevel45" data-trail>'+status+'<small>羈絆足跡　›</small></button>':'';
   const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:'第 '+a.level+' 階解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?'<img alt="" draggable="false" src="'+a.src+'">'+(a.limited?'<em class="limited53">限定</em>':'')+'<b>'+a.title+'</b>':lock+'<b>'+stages[a.level]+'</b>')+'</button>').join('');
   return '<article class="bondDetail45 '+(p.met?'known':'secret')+'"><div class="kinScene45" style="background-image:url(./assets/set'+scenes[page]+'.webp)">'+
-    (p.met?face(p):'<span>'+lock+'</span>')+'</div>'+who+intro+
+    (p.met?face(p,true):'<span>'+lock+'</span>')+'</div>'+who+intro+
     (p.met&&p.id!=='xiang'?'<button class="kinPlay45" data-duet '+(p.level<2?'disabled':'')+'>'+(p.level<2?lock+'Ⅱ 階片段':'▶　羈絆片段')+'</button>':'')+
     '<div class="kinCopy45">'+(p.met?'<p>'+p.bio+'</p><q>'+p.quote+'</q>':'<h3>尚未結識</h3><p>'+p.next+'</p>')+'</div>'+
     '<div class="kinPhotos45"><header>相簿　<span>'+openCount(p)+' / '+p.art.length+'</span><small>'+(p.met?(p.level===4?'已收齊':'下一階　'+p.target+' 點'):'結識後開放')+'</small></header><div>'+cards+'</div></div></article>'
@@ -173,7 +186,7 @@ const BondRoom45 = (() => {
  function draw(){
   mode='map';
   const album=people.flatMap(p=>p.art);
-  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span>'+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span>'+NightWardrobe607.entry+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
  function eventKind52(e){
   if(e.id.startsWith('side604'))return '支線';
@@ -244,6 +257,13 @@ const BondRoom45 = (() => {
   click();
   const d=btn.dataset;
   if('return' in d)back();
+  else if('closet' in d){
+   const known=people.filter(p=>gates[p.season-1]&&p.met);
+   NightWardrobe607.open(root,known,chosen,p=>{
+    chosen=p;page=p.id==='xiang'?page:p.season;draw();
+    root.querySelector('[data-closet]').focus({preventScroll:true})
+   })
+  }
   else if('side' in d&&side)side(chosen.id);
   else if('shelf' in d)shelf(null);
   else if('pic' in d)showPic(+d.pic);

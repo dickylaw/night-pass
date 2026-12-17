@@ -255,12 +255,15 @@ function hud(r){
 const button=(k,label,css='')=>'<button class="'+css+'" data-a="arc'+k+'">'+label+'</button>';
 const photo=(asset,css,cover='')=>'<img draggable="false" alt="" class="'+css+'" src="./assets/'+asset+'.webp" data-backup="'+cover+'">';
 const actor=(id,n,css)=>photo(id+n,css,id+'0');
+// The drive briefing keeps the uniform. The meeting, afterword and
+// keepsake have their own outfits and expressions.
+const casual=(id,n,css)=>photo(id+'-day'+n,css+' day607',id+'0');
 function fallback(e){
  const img=e.target;
  if(img.tagName!=='IMG'||!img.hasAttribute('data-backup'))return;
  const backup=img.dataset.backup;
  if(backup&&!img.src.endsWith('/'+backup+'.webp')){
-  img.dataset.backup='';img.src='./assets/'+backup+'.webp'
+  img.classList.remove('day607');img.dataset.backup='';img.src='./assets/'+backup+'.webp'
  }else img.hidden=true
 }
 function echo(a,save){
@@ -311,7 +314,7 @@ function mount(args){
    const name=p.met?p.name:'未相識';
    const line=locked?doors[a.id][0]:places[a.venue][2]+'　·　600 m';
    return '<button class="arcTile '+(locked?'locked':progress?'resume':'')+'" '+(locked?'disabled':'data-a="arcOpen'+i+'"')+'>'+
-    photo('set'+a.set,'arcBg')+(p.met?actor(a.id,a.faces[0],'arcLead'):'')+
+    photo('set'+a.set,'arcBg')+(p.met?casual(a.id,0,'arcLead'):'')+
     '<em>0'+(i+1)+'　/　'+name+'</em><strong>'+(p.met?a.title:'未解鎖')+'</strong><small>'+line+'</small>'+
     '<i>'+(locked?'鎖定':progress||(!total?'開始　›':total+' / 2　↻'))+'</i></button>'
   }).join('');
@@ -345,8 +348,9 @@ function mount(args){
  const title=p.name+'　／　'+a.title;
  if(card!=null&&run){
   return bg+header(album?'同行手記':'人物支線','同行手記',button('Replay',d.phase?'續看支線　›':'再選一次　›','gold'))+
-   '<article class="arcCard">'+actor(a.id,face,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
-   '<p>'+(ok?c.keepsake:unfinished[a.id][card])+'</p><strong>'+(ok?'★ 達成':'已完賽')+'　'+gauge(c.goal,run)+'</strong><span>'+c.label+'　·　羈絆 '+(ok?'6':'3')+' 點</span></div></article>'
+   '<article class="arcCard">'+casual(a.id,ok?1:0,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
+   '<p>'+(ok?c.keepsake:unfinished[a.id][card])+'</p><strong>'+(ok?'★ 達成':'已完賽')+'　'+gauge(c.goal,run)+'</strong><span>'+c.label+'　·　羈絆 '+(ok?'6':'3')+' 點</span></div>'+
+   (a.id==='ting'?button('Sunday','星期日，九點　›','gold sunday607'):'')+'</article>'
  }
  const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':echo(a,save))+'</small>');
  if(grid){
@@ -363,9 +367,13 @@ function mount(args){
     button('Next',post&&last?'查看手記　›':last?reply?'準備出發　›':'選擇　›':'下一句　›','gold')+'</section>';
  const [frame,insert]=inserts[a.id];
  if(!pick&&d.phase==='intro'&&d.frame===frame)return bg+photo(insert,'arcCut')+back+talk;
- const f=a.id==='ting'?(post?(ok?[8,6,1]:[3,2,0])[d.frame]:d.phase==='intro'?[2,2,4,4,11,6][d.frame]:reply?(d.pick?8:11):face):face;
- return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+actor('xiang',post?(ok?1:4):[0,2,5,3,0][d.frame%5],'arcX')+
-  actor(a.id,f,'arcY')+'</div>'+back+talk
+ const react=['ting','qiao','jia','wen'].includes(a.id);
+ const f=post?(ok?[1,0,1]:[react?2:0,0,1])[d.frame]:
+  pick?0:reply?(d.frame?1:0):a.id==='ting'?[2,0,2,0,1,1][d.frame]:
+  (react?[0,0,2,2,1,1]:[0,0,1,0,1,1])[d.frame];
+ const x=post?(ok?[0,1,1]:[2,0,1])[d.frame]:[0,2,0,2,0,1][d.frame];
+ return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+casual('xiang',x??0,'arcX')+
+  casual(a.id,f??0,'arcY')+'</div>'+back+talk
 }
 return {arcs,get,goals,ready,row,normalise,merge,step,settle,observe,hud,credit,pass,mount,fallback}
 })();

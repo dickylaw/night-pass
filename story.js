@@ -90,6 +90,8 @@ const NightStory=(()=>{
   return art(ending>=0?endings[season-1][ending]:gallery[season-1][number]||'s0')
  }
  const url=p=>p?'./assets/'+people[p[0]][1]+p.slice(1)+'.webp':'';
+ const outfit=(s,p)=>typeof NightWardrobe607==='undefined'?'':NightWardrobe607.film(s.key,s.place,p);
+ const worn=(s,p)=>{const key=outfit(s,p);return key?'./assets/'+key+'.webp':url(p)};
  const name=p=>people[p?.[0]]?.[0];
  // Switch to a close single on specific beats instead of resizing the two-shot mid-line.
  const singles=new Set(('10a8 10b6 11a4 11b6 12a2 12b7 13a3 13b3 13b6 14a3 14b3 15a4 15b7 16a4 16b10 16b12 20a11 21a1 22a2 23a3 23b4 24a1 24b4 25a1 26a3 27b9 28b8 29b10 30a8 30a11 30a13 30b4 31a5 32a4 33a6 34a4 35b7 36a4 36b3 37b11 38b11 39b10').split(' '));
@@ -181,7 +183,7 @@ const NightStory=(()=>{
   if(pending.size>20)pending.delete(pending.keys().next().value);
   return ready
  }
- const needs=shot=>!shot?[]:[shot.plate,shot.other,url(shot.left),url(shot.right),url(shot.after)].filter(Boolean);
+ const needs=shot=>!shot?[]:[shot.plate,shot.other,worn(shot,shot.left),worn(shot,shot.right),worn(shot,shot.after)].filter(Boolean);
  function warm(A){
   const shots=plan(A,'pre',A.pre);
   const j=shots.findIndex(x=>x?.left);
@@ -257,9 +259,9 @@ const NightStory=(()=>{
    film.classList.toggle('manual29',!auto)
   }
   film.classList.add('narrative29');updateMode();
-  function portrait(p,isLeft,speaking,delay=false){
+  function portrait(s,p,isLeft,speaking,delay=false){
    const id=p[0];
-   return '<img alt="'+name(p)+'" class="actor29 '+(isLeft?'left29':'right29')+(isLeft===(id!=='X')?' flip29':'')+(speaking?' active29':'')+(delay?' later29':'')+'" data-id="'+id+'" data-pose="'+p+'" src="'+url(p)+'" draggable="false">'
+   return '<img alt="'+name(p)+'" class="actor29 '+(isLeft?'left29':'right29')+(isLeft===(id!=='X')?' flip29':'')+(speaking?' active29':'')+(delay?' later29':'')+(outfit(s,p)?' day607':'')+'" data-id="'+id+'" data-pose="'+p+'" src="'+worn(s,p)+'" draggable="false">'
   }
   function plate(s,alternate=false){
    return '<div class="plate29'+(alternate?' secondary29':'')+'" style="background-image:url('+(alternate?s.other:s.plate)+')"></div>'
@@ -273,7 +275,7 @@ const NightStory=(()=>{
    if(s.single){
     const who=d.options?'阿翔':d.who;
     const actor=who===name(s.left)?s.left:s.right;
-    return [s.plate,url(actor),s.after?.[0]===actor[0]&&url(s.after)].filter(Boolean)
+    return [s.plate,worn(s,actor),s.after?.[0]===actor[0]&&worn(s,s.after)].filter(Boolean)
    }
    if(s.insert&&d.s2Card?.includes('class="print27"'))return [art(s.key<37?'p7':'s15')];
    const assets=needs(s);
@@ -304,7 +306,7 @@ const NightStory=(()=>{
     return '<div class="still29" data-shot="'+s.still+'">'+plate(s)+'</div>'
    }
    const a=d.options?'阿翔':d.who,swap=s.after;
-   const actor=(p,left)=>portrait(p,left,a===name(p))+(swap&&swap[0]===p[0]?portrait(swap,left,a===name(p),true):'');
+   const actor=(p,left)=>portrait(s,p,left,a===name(p))+(swap&&swap[0]===p[0]?portrait(s,swap,left,a===name(p),true):'');
    if(s.single){
     const left=a===name(s.left),p=left?s.left:s.right;
     return '<div class="stage29 single29" data-place="'+s.place+'">'+plate(s)+'<div class="vignette29"></div>'+actor(p,left)+'</div>'

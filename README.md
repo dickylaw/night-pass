@@ -1,19 +1,19 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.6
+# 港山夜行　｜　NIGHT PASS　·　R60.7
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.6)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.6&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.6&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.6&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.6&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.6&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.6&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.7)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.7&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.7&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.7&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.7&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.7&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.7&hub=seat)
 
-## R60.6　賽道對講機
+## R60.7　星期日，九點
 
-[川龍對阿婷](https://dickylaw.github.io/night-pass/?v=60.6&hub=radio)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.6&hub=story)　·　[宿敵約戰](https://dickylaw.github.io/night-pass/?v=60.6&hub=rivals)
+[人物衣櫥](https://dickylaw.github.io/night-pass/?v=60.7&hub=wardrobe)　·　[人物支線](https://dickylaw.github.io/night-pass/?v=60.7&hub=side)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.7&hub=story)
 
-- 川龍選「追擊」或「守位」開始 400 米練習。超車、被過、甩開距離和再次追近時，對手會用廣東話回應。並排、碰撞和倒數期間不會反覆報超車。大幅拉開距離並維持一段時間，會有特別表情。頭像與車房相簿分開，不會提早展示未解鎖的收藏。
-- 三季故事跟實際出場人物和劇情走。01 回程沿用逐段通訊和原有斷點。07 與阿婷同隊時，她會同你交棒、報彎、帶風。兩車相距幾多米，跟德記對東峰的總時間分開計算。
-- 賽中暫停按「對講機紀錄」可重看最近 16 句或暫時關閉行車對白。重新整理網頁後恢復顯示。01 回程的故事對白仍會播放，紀錄按路段排列。私人好友連線不會代其他玩家發言。
-- 12 張賽道特寫以遊戲原創人物立繪為參考，由 ImageGen 製作。阿婷有四個表情，晴姐、小喬、家琪及嘉雯各兩個。其他反應沿用角色立繪。沒有更改物理、賽果、羈絆點數或相片解鎖條件。
+- **人物羈絆 → 人物衣櫥**　14 位角色各有便服，阿婷和阿翔另有約會造型。揀已相識的人，按人物切換表情，「看全圖」收起介紹。「設為羈絆人物照」會記住這個瀏覽器的選擇。原有存檔、相簿及羈絆分數保持不變。
+- **支線後篇**　第一季 07 完賽後，在人物支線玩阿婷的《星期日得唔得閒》。完成任何一個選擇的賽事，即可從該張同行手記按「星期日，九點」赴約，也可在兩人的衣櫥重看。兩條路線分開開放，對白沿用該次選擇的最佳賽果及序章約定。已有手記的玩家毋須重跑。同一分頁會暫記後篇讀到的句子。
+- **場景換裝**　車房、雨天、賽前及對講機沿用合適的裝備。部分主線、人物支線及羈絆片段配合上堂、拍照、收工和飲茶的場合換裝。衣櫥的選擇只改人物照，保留劇情中的動作與道具。
+- 新增 40 張透明立繪及一張荃灣茶餐廳背景，使用 ImageGen 參照遊戲原創角色製作。新圖納入網頁離線快取。只更新網頁版，好友連線維持私人邀請，沒有公開配對或排行榜。
 
 ### 開發計劃與發佈記錄
 
-以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，網頁 R60.6 是 R62 之後的賽中演出更新，R63 實機驗收仍待進行。
+以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，網頁 R60.6 及 R60.7 為 R62 之後的賽中對講機及生活演出更新，R63 實機驗收仍待進行。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -26,6 +26,15 @@
 | R62 | 香港街景、車輛、人物及電影演出精修 | 網頁 R60.5 已推出山路光影、車房輪胎細節與對話正反打。 |
 | R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
 | R64 | 封閉測試及商業發行評估 | 未開始。 |
+
+## R60.6　賽道對講機
+
+[川龍對阿婷](https://dickylaw.github.io/night-pass/?v=60.6&hub=radio)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.6&hub=story)　·　[宿敵約戰](https://dickylaw.github.io/night-pass/?v=60.6&hub=rivals)
+
+- 川龍選「追擊」或「守位」開始 400 米練習。超車、被過、甩開距離和再次追近時，對手會用廣東話回應。並排、碰撞和倒數期間不會反覆報超車。大幅拉開距離並維持一段時間，會有特別表情。頭像與車房相簿分開，不會提早展示未解鎖的收藏。
+- 三季故事跟實際出場人物和劇情走。01 回程沿用逐段通訊和原有斷點。07 與阿婷同隊時，她會同你交棒、報彎、帶風。兩車相距幾多米，跟德記對東峰的總時間分開計算。
+- 賽中暫停按「對講機紀錄」可重看最近 16 句或暫時關閉行車對白。重新整理網頁後恢復顯示。01 回程的故事對白仍會播放，紀錄按路段排列。私人好友連線不會代其他玩家發言。
+- 12 張賽道特寫以遊戲原創人物立繪為參考，由 ImageGen 製作。阿婷有四個表情，晴姐、小喬、家琪及嘉雯各兩個。其他反應沿用角色立繪。沒有更改物理、賽果、羈絆點數或相片解鎖條件。
 
 ## R60.5　山路光影　｜　開發計劃 R62
 

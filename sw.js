@@ -1,4 +1,4 @@
-const VERSION='60.6';
+const VERSION='60.7';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -6,13 +6,18 @@ const CORE=[
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
  './icons/apple-touch-icon.png','./assets/hero.webp','./assets/logo.webp',
+ './assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
+ ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
+   .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
+ ...['xiang','ting','jia','qiao','qing','wen'].map(id=>'./assets/'+id+'-day2.webp'),
+ ...['xiang','ting'].flatMap(id=>[0,1,2].map(n=>'./assets/'+id+'-date'+n+'.webp')),
  './assets/ting-radio.webp','./assets/crew-radio.webp',
  ...['qing','luo','sen','xi','qian'].map(id=>`./assets/${id}0.webp`),
  './assets/meeting43.webp','./assets/model0.webp','./assets/model1.webp',
  './assets/xiang0.webp','./assets/ting0.webp','./assets/zhuo0.webp','./assets/jia0.webp','./assets/pei0.webp','./assets/qiao0.webp','./assets/wen0.webp','./assets/de0.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','race-radio','side-stories','garage-book','tandem','start','night']
+ ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','wardrobe','race-radio','side-stories','garage-book','tandem','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','bonds','return','race-radio','side-stories','garage-book','screens','tandem']
+ ...['night','story','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
