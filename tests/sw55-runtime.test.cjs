@@ -118,6 +118,13 @@ async function routed(request){
  assert(stores.has('unrelated-cache'));
 
  online=false;
+ // Opening an unseen wardrobe offline must not rely on runtime cache hits.
+ const wardrobe=['set0','set1','set2','set3','set4','set5','set6','set7','pass5','de1','pass2','ins3','ting11','ting8','ins1','ting45','ting53','sunday607'];
+ for(const name of wardrobe){
+  const url=keyOf('./assets/'+name+'.webp');
+  assert(shell.has(url),name);
+  assert.equal((await routed({method:'GET',mode:'no-cors',url})).value.body,url)
+ }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
  assert.equal(navigation.value.body,'<script src="./night.js?v=60.7"></script>');
