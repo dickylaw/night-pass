@@ -14,11 +14,12 @@ const BondRoom45 = (() => {
  const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
  const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
   [[17,29],[50,14],[83,29],[17,69],[50,85],[83,69]],[[22,28],[78,28],[50,83]]];
- let root,people,gates,leave,click,page,chosen,mode,index,hidden;
+ let root,people,gates,leave,click,page,chosen,mode,index,hidden,side;
  const main=()=>people.find(p=>p.id==='xiang');
  const roster=()=>people.filter(p=>p.season===page&&p.id!=='xiang');
  const openCount=p=>p.art.filter(a=>a.open).length;
- function open(el,list,unlocked,exit,fx,start=1,person=""){
+ function open(el,list,unlocked,exit,fx,start=1,person="",personal=null){
+  side=personal;
   root=el;people=list;gates=unlocked;leave=exit;click=fx;
   root.addEventListener('click',action);
   root.addEventListener('keydown',arrows);
@@ -52,20 +53,24 @@ const BondRoom45 = (() => {
   if(!p.met||p.level<2||p.id==='xiang')return null;
   const event=id=>p.events.find(e=>e.id===id),close=p.level===4;
   const promise=event('promise34')?.points,rain=event('rain')?.points,final=event('final')?.points;
-  const tingResult=final===15?'賽果 · 德記勝出':final===10?'賽果 · 一起完賽':'';
+  const recent=p.outcome;
+  const teamWon=recent==='win'||(!recent&&final===15);
+  const kenWon=recent==='win'||(!recent&&event('duel')?.points===38);
+  const tingResult=recent==='draw'?'賽果 · 追平東峰':recent==='loss'||recent==='unknown'?'賽果 · 一起完賽':final===15?'賽果 · 德記勝出':final===10?'賽果 · 一起完賽':'';
   const tingRain=rain===13?['雨停之前','set4',
    '土地灣嗰晚，你話驚我又一次唔喺度。','講完先知，原來我一直記住。',
-   '下次驚就講。唔好又替我揀。',final===15?'咁下場由你揀路，我跟住你。':'咁今晚你行頭。我唔再一個人慢慢返。']:
+   '下次驚就講。唔好又替我揀。',teamWon?'咁下場由你揀路，我跟住你。':'咁今晚你行頭。我唔再一個人慢慢返。']:
    rain===7?['你冇問過我','set4',
    '你仲記唔記得，土地灣嗰晚你講咗乜？','我話當年架車未整好，唔想你落場。',
-   '我知你想保護我。但你冇問過我。',final===15?'今次我問。下一程，你想行頭定跟車？':'而家問返。下一程，一齊跑唔跑？']:null;
+   '我知你想保護我。但你冇問過我。',teamWon?'今次我問。下一程，你想行頭定跟車？':'而家問返。下一程，一齊跑唔跑？']:null;
   const lines={
    ting:tingRain||(promise===5?['留個位','set0','你又走去揸機？','我影完你哋，即刻企返埋嚟。','咁我數到二就撳㗎喇。','喂，等埋我呀！']:
     promise===6?['窗邊張枱','set1','咦，你件蝦餃點解仲喺度嘅？','留畀你㗎。你話鍾意食。','我話鍾意嚟呢度咋，幾時話鍾意食蝦餃？','咁……下個禮拜，仲嚟唔嚟？']:
     ['紅燈','pass4','頭先停燈，你做乜搖低隻窗？','想問你肚唔肚餓。','隔住條馬路，邊聽到㗎。','咁而家問。食唔食宵夜？']),
    de:['兩餸飯','set0','你個飯盒喺枱底呀。','今日冇叫飯喎。','我知。買兩盒平三蚊。','德叔，今日我洗碗。'],
    wen:['試咪','pass4','廿四號，聽唔聽到？','收到。仲有咩要補簽？','冇。問你杯茶走唔走甜咋。','少甜。你嗰杯我請。'],
-   ken:event('duel')?.points===38?['慢鏡','pass4','你條尾燈，我尋晚睇咗成廿次。','想知我喺邊度過你呀？','想知你幾時開始咁快。','下次跟貼啲，睇清楚。']:
+   ken:recent==='draw'?['同一格','pass4','兩隊加埋，真係一毫秒都唔差？','嘉雯計咗三次，都係一樣。','咁張成績表放你度定我度？','影印兩張啦。一隊一張。']:
+    kenWon?['慢鏡','pass4','你哋兩段片，我尋晚睇咗成廿次。','想知德記喺邊度追返啲時間？','我想知你哋幾時開始咁夾。','下次你揾個拍檔嚟，我哋再跑。']:
     ['起步紙','pass4','呢張紙，仲有冇用？','三年前張起步紙？你仲留住？','想你自己喺個名隔籬打返個剔。','畀支筆我。阿婷嗰格，留返畀佢。'],
    zhuo:['師傅','set5','頭先嗰兩個叫你做乜？','師傅囉。做咩？','我教咗成年，佢哋仲叫緊我卓仔。','卓師傅，收唔收多個徒弟呀？'],
    luo:['車尾箱','pass0','你望住個車尾箱做咩？','想借條索帶。你有冇？','黑定白？長定短？','……借埋你返去幫手得唔得？'],
@@ -74,12 +79,12 @@ const BondRoom45 = (() => {
    qian:['半秒','pass0','你話我仲有半秒可以慳？','有，睇返第二段。','我記低先。你講慢啲。','支筆借嚟，呢個位我都成日錯。'],
    qiao:['收工未','set6','你仲喺度？唔係話唔使等咩？','我排緊隊買雞蛋仔。','間舖頭一個人都冇喎。','……咁你想食原味定朱古力？'],
    xi:['企過少少','pass1','你向左行半步。','影車咋喎，我行開啲啦。','你一行開，張相又淨係得架車。','咁你校自拍，一齊入鏡。'],
-   jia:['借兩日','set4','借你兩日，點解今晚就拎返嚟？','驚你要用。入面啲嘢我抹乾淨晒。','把扳手上面嗰個名，你睇到啦？','嗯。我細個刻㗎，個翔字仲寫錯咗。'],
+   jia:['個翔字','set4','個箱擺返喺工位未呀？','擺好喇，入面啲嘢我抹乾淨晒。','把士巴拿上面個名，仲睇唔睇到？','睇到。我細個刻㗎，個翔字仲寫錯咗。'],
    pei:['茶位','set1','你細個飲茶，次次要坐門口。','我阿爸話我鍾意睇車。','睇車？佢一泊好架車，你就衝出去喇。','原來我係等緊佢。']
   };
   const [title,place,...script]=lines[p.id];
   const echo=p.id==='ting'?[rain===13?'選擇 · 講出害怕':rain===7?'選擇 · 解釋當年':promise===5?'選擇 · 全家福':promise===6?'選擇 · 川龍飲茶':'故事 · 紅燈',tingResult].filter(Boolean).join('　／　'):
-   p.id==='ken'?(event('duel')?.points===38?'賽果 · 反超東峰':event('duel')?'賽果 · 跑完約戰':'故事 · 起步紙'):'故事 · 羈絆片段';
+   p.id==='ken'?(recent==='draw'?'賽果 · 平手':kenWon?'賽果 · 反超東峰':event('duel')?'賽果 · 跑完約戰':'故事 · 起步紙'):'故事 · 羈絆片段';
   return {title,place,script,close,echo}
  }
  function perform(frame=0){
@@ -168,9 +173,10 @@ const BondRoom45 = (() => {
  function draw(){
   mode='map';
   const album=people.flatMap(p=>p.art);
-  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span><button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span>'+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
  function eventKind52(e){
+  if(e.id.startsWith('side604'))return '支線';
   if(/^(promise34|hello|bet|rain|meal|reply\d|face\d)$/.test(e.id))return '選擇';
   if(/^(mo|duel|rainRace|pair|final|keys|tape|fei|home|practice|return|result|ready|dawn|wednesday|grad)$/.test(e.id)||/\d+(run|clean|end)$/.test(e.id))return '賽果';
   if(/(start|meet|reunion)$/.test(e.id))return '相遇';
@@ -238,6 +244,7 @@ const BondRoom45 = (() => {
   click();
   const d=btn.dataset;
   if('return' in d)back();
+  else if('side' in d&&side)side(chosen.id);
   else if('shelf' in d)shelf(null);
   else if('pic' in d)showPic(+d.pic);
   else if('turn' in d)shelf(collection,shelfPage+Number(d.turn));

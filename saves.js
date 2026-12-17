@@ -10,7 +10,7 @@ const NightSave47 = (() => {
   // A backup should take the player to a different choice or scene, not
   // just to the previous frame of the same conversation.
   return JSON.stringify(slot===0?
-   [data.ch,data.end,data.choices,data.clears,m?.index,m?.part]:
+   [data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
  function exact(store,key,raw){

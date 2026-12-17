@@ -78,10 +78,10 @@ const NightBonds = (() => {
    [[1,'xi0','鹿頸集合','你仲傾？我等到隻腳都攰喇。'],
     [3,'xi1','過線','我知喇。下次過線我要望住德叔。'],
     [4,'set7','放學後','行先啦，我喺門口等埋班同學。']]],
-  ['jia',3,'家琪','大潭 · 車手','借工具給你的朋友','風雨拍檔','jia0',
-   '幫德記執過舊舖。工具借出後不急於追討，但隔了多久、借過給誰，她都記得一清二楚。',
-   '今日唔催你還。下次見記得帶埋呀。',
-   [[1,'jia0','大潭夜雨','你個箱？借畀你嗰個係我呀。'],
+  ['jia',3,'家琪','大潭 · 車手','替你保管工具的朋友','風雨拍檔','jia0',
+   '舊舖搬遷時替阿翔收起德叔送的工具箱。哪個抽屜少了一把士巴拿，她一眼就看得出。',
+   '個箱一直喺我度，等緊你拎返去開工。',
+   [[1,'jia0','大潭夜雨','執舊舖嗰陣，你托我收好㗎。'],
     [3,'jia1','雨褸口袋','我幫你收好咗喇。啲相濕咗就救唔返㗎。'],
     [4,'jia45','放晴那班船','呢邊呀！上層窗口位，我幫你霸咗喇。']]],
   ['pei',3,'培叔','德記故交 · 車手','認識你爸爸的老朋友','忘年之交','pei0',
@@ -153,7 +153,7 @@ const NightBonds = (() => {
   [2,4,'qian','選擇山頂道試車','守住阿謙的追擊','記住被阿謙超前的一刻','帶着筆記出戰決賽'],
   [2,5,'qiao','選擇等小喬收工','過線後等小喬回來','等到小喬，也跑完整場','決賽再聚，彼此打氣'],
   [3,0,'xi','鹿頸遇上阿熙','在鹿頸搶先過線','在鹿頸跑到德叔鏡頭前','繼續找尋舊相'],
-  [3,1,'jia','選擇到大潭找家琪','贏了兩天工具箱借期','雨裏跑完大潭道','帶着舊相去找培叔'],
+  [3,1,'jia','選擇到大潭找家琪','大潭守住領先，接回舊相','雨裏跑完大潭道','帶着舊相去找培叔'],
   [3,2,'qiao','選擇找小喬談舊相','在黃泥涌峽搶先過線','抵達終點，讓小喬拍照','帶着線索找培叔'],
   [3,3,'pei','陪培叔跑一場換個故事','東涌一役勝過培叔','跟培叔一起跑到終點','為德叔安排拍照位置'],
   [3,4,'luo','選擇找阿洛試腳架','先過線，回頭幫忙','到終點幫忙裝好腳架','把腳架帶到畢業賽'],
@@ -172,6 +172,8 @@ const NightBonds = (() => {
   const won=i=>n>=i&&(clears[i-1]?.won===true||clears[i-1]?.won45===true);
   const team=first.team30;
   const tied=team&&[team.xiang,team.ting,team.goal].every(Number.isFinite)&&team.goal>0&&team.xiang+team.ting===team.goal;
+  // Archive the best score for art, but tell the latest team result.
+  const outcome=n<7?'':tied?'draw':clears[6].won===true?'win':clears[6].won===false?'loss':'unknown';
   const played=i=>n>=i;
   const heading=i=>played(i)||n===i-1&&mark?.index===n&&['pre','grid'].includes(mark.part);
   const seen=f=>heading(1)||mark?.part==='prologue'&&mark.frame>=f;
@@ -197,7 +199,7 @@ const NightBonds = (() => {
   }
   if(played(5))add(T,'pair',won(5)?12:8,won(5)?'回程搶先過線，等她回來':'回程跟她跑到終點');
   if(heading(7))choice(T,'meal',[3,'約好輸的人請食飯'],[5,'答應過線後一起回去']);
-  if(played(7))add(T,'final',won(7)?15:10,won(7)?'兩車合計追上東峰':'兩車都跑完決賽');
+  if(played(7))add(T,'final',won(7)?15:10,tied?'兩車合計追平東峰':won(7)?'兩車合計追上東峰':'兩車都跑完決賽');
   if(seen(1))add(D,'shop',12,'放學就到德記幫手');
   if(played(1))add(D,'keys',12,'用德叔保管的車重新出賽');
   if(played(3))add(D,'tape',18,'替德叔拿回錄音機');
@@ -286,6 +288,9 @@ const NightBonds = (() => {
    if(s.completed(id))add(who,key+'end',25,series===2?'車會盃後，大家有份':'一起走到畢業賽的終點');
    hint[who]=onward?'看完'+seasonNo+'結局':'跑完'+seasonNo+'下一站'
   }
+  if(first.side604){
+   for(const [id,events] of Object.entries(progress))events.push(...NightSide604.credit(id,events,first.side604))
+  }
   return cast.map(([id,season,name,role,relation,final,photo,bio,quote,prints])=>{
    const events=progress[id],points=Math.min(100,total(id)),level=stage(points);
    const met=level>0,show=v=>met?v:'';
@@ -300,7 +305,7 @@ const NightBonds = (() => {
     }
     return {level:need,open,limited:file==='ting53',src:open?src(file):'',title:open?title:'',caption:open?caption:''}
    });
-   return {id,name,season,role:show(role),relation:show(relation),bio:show(bio),
+   return {id,name,season,outcome:id===T||id===K?outcome:'',role:show(role),relation:show(relation),bio:show(bio),
     quote:show(quote),portrait:show(src(photo)),met,level,rank,points,max:100,
     next:level===4?'':hint[id],target:levels[level+1]||100,events,art}
   })

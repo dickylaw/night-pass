@@ -41,10 +41,10 @@ test('an existing stage IV save receives the new limited photo without a new sav
   assert(image.length > 200000);
 });
 
-test('R60.3 current release boundary is complete', () => {
-  assert.match(index, /德記車歷 · R60\.3/);
-  assert.ok((index.match(/v=60\.3/g) || []).length >= 10);
+test('R60.4 current release boundary is complete', () => {
+  assert.match(index, /人物支線 · R60\.4/);
+  assert.ok((index.match(/v=60\.4/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0)/);
-  assert.match(readme, /^# 港山夜行.*R60\.3/m);
+  assert.match(readme, /^# 港山夜行.*R60\.4/m);
   assert.match(readme, /圖鑑由 46 格擴充至 47 格/);
 });

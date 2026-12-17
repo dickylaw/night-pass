@@ -1,0 +1,98 @@
+/* The same virtual landscape canvas as the main film, including portrait rotation. */
+#bonds45 .kinHead45 [data-side]{background:#19404a;color:#adfff4;border-color:#8edad9aa;padding:0 1.55rem}
+#bonds45 .kinHead45:has([data-side]){gap:1.55rem}
+#arcs604{position:absolute;inset:0;isolation:isolate;overflow:hidden;color:#fff9ed;font-size:1.97rem;line-height:1.4;background:radial-gradient(ellipse at 40% -60%,#2d505f,#111f2a 65%,#070e16);--gold:#ffd190;--water:#aaf3ed;--dim:#bccee0;font-variant-numeric:tabular-nums}
+#arcs604 *{box-sizing:border-box}
+#arcs604 :is(p,h1){margin:0}
+#arcs604 img{position:absolute;user-select:none;pointer-events:none;object-fit:contain}
+#arcs604 button{display:flex;align-items:center;justify-content:center;position:relative;min-height:5.3rem;color:#fff8f0;border:1px solid #bcd5ea69;background:#0e1c29b8;font-size:1.96rem;padding:0 1.85rem;border-radius:.52rem;touch-action:manipulation;line-height:1.35;font-weight:750;white-space:nowrap}
+#arcs604 button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#arcs604 button:not(:disabled):active{filter:brightness(1.3)}
+#arcs604 button.gold{background:linear-gradient(108deg,#ffe9bb,#ffbc71);border-color:#fff5d6ab;color:#231912;font-weight:900}
+#arcs604 header{height:14%;padding:0 3.1%;position:relative;z-index:4;display:flex;align-items:center;background:linear-gradient(#06111bf5,#091624cf);border-bottom:1px solid #e4f4ff38;gap:2.2rem}
+#arcs604 header b{margin-right:auto;font-size:2.45rem;letter-spacing:.065em}
+#arcs604 header small{font-size:1.75rem;color:var(--gold)}
+#arcs604 .arcGrid{height:77%;display:grid;padding:1.9rem 3.1% .3rem;grid-template:repeat(2,1fr)/repeat(3,1fr);gap:1.3rem}
+#arcs604 .arcTile{display:block;isolation:isolate;overflow:hidden;text-align:left;background:#1a2737;padding:0;border-color:#cfdae76b;height:100%;width:100%;box-shadow:0 1rem 2rem #01061147}
+#arcs604 .arcBg{inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+#arcs604 .arcLead{height:118%;right:-7%;top:2%;z-index:-2;object-position:50% 0}
+#arcs604 .arcTile:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07111df2,transparent 76%),linear-gradient(0deg,#061222 1%,transparent 68%)}
+#arcs604 .arcTile :is(em,strong,small,i){position:absolute;left:5%}
+#arcs604 .arcTile em{top:10%;font-size:1.9rem;color:var(--gold);letter-spacing:.09em;font-style:normal}
+#arcs604 .arcTile strong{bottom:23%;line-height:1.2;font-size:2.5rem;font-weight:900;text-shadow:0 1px 5px #03090c}
+#arcs604 .arcTile small{bottom:6%;font-size:1.68rem;font-weight:650;color:#e0e7ed}
+#arcs604 .arcTile i{top:7%;right:3%;left:auto;padding:.27rem 1rem;background:#0b292ae8;border-radius:1rem;color:var(--water);font-style:normal;font-size:1.65rem}
+#arcs604 .arcTile:is(.resume,.current){border-color:#ffcc85}
+#arcs604 .arcTile.resume i{color:#17212c;background:var(--gold)}
+#arcs604 .arcTile.locked{opacity:1;border-color:#91a5bc38}
+#arcs604 .arcTile.locked img{opacity:.49;filter:grayscale(.82)}
+#arcs604 .locked :is(em,strong,i){color:#97acbd;background:none}
+#arcs604 footer{text-align:center;font-size:1.72rem;height:9%;display:grid;place-items:center;color:var(--dim)}
+.arcPair{position:absolute;inset:0 0 0;overflow:hidden;background:linear-gradient(0deg,#030a15d9,transparent 56%);z-index:-1}
+#arcs604 .arcPair img{height:96%;bottom:-12%;filter:brightness(.56) saturate(.8)}
+.arcX{left:10%}.arcY{right:9%}
+#arcs604 .left .arcX,#arcs604 .right .arcY,#arcs604 .pair img{filter:drop-shadow(0 0 2rem #0312294f);height:111%;bottom:-26%}
+#arcs604 .pair img{height:96%;bottom:-10%}
+#arcs604 .arcSpeech,#arcs604 .arcPicks{position:absolute;inset:auto 3.1% 4%;padding:1.65rem 2.6rem;border:1px solid #b5cddd59;border-left:.55rem solid var(--gold);border-radius:.5rem;background:linear-gradient(109deg,#081522fa,#0a1525eb 72%,#142939f5);box-shadow:0 2rem 5rem #02071188}
+#arcs604 .arcSpeech{padding-right:19rem;min-height:13.6rem}
+#arcs604 .arcSpeech b,#arcs604 .arcPicks>b{color:var(--gold);font-size:2.27rem}
+#arcs604 .arcSpeech small{margin-left:2.2rem;color:var(--dim);font-size:1.75rem}
+#arcs604 .arcSpeech p{margin-top:.4rem;font-size:2.45rem;line-height:1.36;font-weight:680}
+#arcs604 .arcSpeech button{position:absolute;right:2.2rem;bottom:1.65rem;width:14.2rem}
+#arcs604 .arcSpeech .reRun{top:.92rem;bottom:auto}
+#arcs604 .arcPicks div,#arcs604 .arcBrief div{display:flex;gap:1.55rem;margin-top:1rem}
+#arcs604 .arcPicks button{flex:1;flex-direction:column;align-items:flex-start;padding:1.25rem 2rem;gap:.4rem;background:linear-gradient(105deg,#194755,#143043);border-color:#8ccbc5a8}
+#arcs604 .arcPicks button:last-child{background:linear-gradient(105deg,#4f332b,#2e2023);border-color:#ecbc80bb}
+#arcs604 .arcPicks small{font-size:1.8rem;color:var(--water)}
+#arcs604 .arcPicks button:last-child small{color:var(--gold)}
+.arcResult{position:absolute;bottom:100%;left:-.55rem;background:#0a2c35f5;color:var(--water);padding:.72rem 2rem;font-size:1.85rem;border-radius:.6rem .6rem 0 0}
+#arcs604 .arcDriver,#arcs604 .arcPrint{height:108%;top:15%;right:2%}
+#arcs604 .arcBrief,#arcs604 .arcCard>div{position:absolute;left:5%;top:53%;width:51%;transform:translateY(-45%);padding:3.4rem 3.7rem;background:linear-gradient(114deg,#091420fa,#0b1c29e6);border-left:.6rem solid var(--gold);border-radius:.45rem}
+#arcs604 :is(.arcCard,.arcBrief) small{color:var(--gold);font-size:1.94rem}
+#arcs604 :is(.arcCard,.arcBrief) h1{font-weight:900;font-size:3.55rem;margin:1rem 0}
+#arcs604 :is(.arcCard,.arcBrief) p{font-size:2.45rem;margin:.6rem 0 1.85rem}
+#arcs604 :is(.arcCard,.arcBrief) span{display:block;color:var(--dim);font-size:1.76rem}
+#arcs604 .arcBrief div{margin-top:2.7rem}
+#arcs604 .arcBrief button{flex:1}
+#arcs604 .arcCard strong{display:block;font-size:2.14rem;color:var(--water);margin:0 0 .75rem}
+#arcs604 .arcShelf{display:grid;height:86%;padding:1rem 3.1% 1.65rem;grid-template-rows:repeat(6,1fr);gap:.55rem}
+#arcs604 .arcShelf article{display:grid;grid-template-columns:24% 1fr 1fr;align-items:stretch;gap:1rem;border-bottom:1px solid #d6e3f51f}
+#arcs604 .arcShelf article>*{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 1.6rem}
+#arcs604 .arcShelf b{font-size:1.87rem}
+#arcs604 .arcShelf span{font-size:1.6rem;color:var(--dim)}
+#arcs604 .arcShelf .empty{opacity:.76;font-size:1.7rem}
+#arcs604 .arcShelf .memo{background:#13343f;border-color:#62888d}
+#arcs604 .memo span{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ #arcs604 .left .arcX,#arcs604 .right .arcY{animation:arcFocus604 .37s ease-out both;transform-origin:50% 66%}
+ #arcs604 .arcSpeech p,#arcs604 .arcPicks button{animation:arcLine604 .24s ease-out}
+ #arcs604 .arcTile{transition:border-color .25s}
+ #arcs604 .arcTile:not(:disabled):hover{border-color:var(--gold)}
+}
+@keyframes arcFocus604{from{transform:scale(.95)}to{transform:scale(1)}}
+@keyframes arcLine604{from{opacity:.2;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+#arcs604{container:story604 / size}
+#arcs604 .arcTile i{top:30%;left:5%;right:auto;letter-spacing:.055em}
+#arcs604 .arcTile .arcLead{right:-5%;top:4%;height:112%}
+#arcs604 .arcSpeech .reRun{top:.65rem;min-height:4.9rem}
+#arcs604 .arcSpeech button.gold{bottom:.85rem}
+#arcs604 .arcSpeech:not(:has(.reRun)) button.gold{bottom:1.65rem}
+#arcs604 .arcCut{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}
+#arcs604 .arcPair.right .arcX,#arcs604 .arcPair.left .arcY{filter:brightness(.73) saturate(.87)}
+#arcs604 .arcCard strong+span{margin-top:.65rem}
+@container story604 (max-aspect-ratio: 17/10){
+ #arcs604 .arcPair img{max-width:51%;object-position:center bottom;bottom:9%}
+ #arcs604 .arcPair .arcX{left:-1%}
+ #arcs604 .arcPair .arcY{right:-1%}
+ #arcs604 .arcPair:not(.pair).right .arcY,#arcs604 .arcPair:not(.pair).left .arcX{max-width:56%;z-index:1}
+ #arcs604 .arcDriver,#arcs604 .arcPrint{height:86%;width:63%;top:auto;bottom:0;right:-8%;object-position:50% 100%}
+ #arcs604 .arcTile .arcLead{height:100%;right:-11%}
+}
+@container story604 (max-aspect-ratio: 13/10){
+ #arcs604 .arcPair img{bottom:15%;object-position:center bottom}
+ #arcs604 .arcTile .arcLead{top:9%;height:90%;right:-19%}
+ #arcs604 .arcTile em{top:5%;text-shadow:0 .2rem .6rem #091522}
+ #arcs604 .arcTile i{top:17%}
+ #arcs604 .arcTile strong{bottom:19%}
+ #arcs604 .arcTile:after{background:linear-gradient(0deg,#061222 2%,transparent 67%),linear-gradient(120deg,#07111dd4,transparent 45%)}
+}
