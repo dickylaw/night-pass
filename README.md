@@ -1,6 +1,17 @@
-# 港山夜行　｜　NIGHT PASS　·　R57.0
+# 港山夜行　｜　NIGHT PASS　·　R58.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=57.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=57.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=57.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=57.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=57.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=57.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=57.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=58.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=58.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=58.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=58.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=58.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=58.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=58.0&hub=seat)
+
+## R58.0　讀懂對手
+
+[十人川龍試招](https://dickylaw.github.io/night-pass/?v=58.0&hub=tactics)　·　[川龍拍檔](https://dickylaw.github.io/night-pass/?v=58.0&hub=tandem)　·　[第一季 07 選章](https://dickylaw.github.io/night-pass/?v=58.0&chapter=07)
+
+從「車手挑戰」或「山路對決」上方進入「讀懂對手」。選擇車手後，可先在川龍試招，也可以把他帶到山路對決，另選對手的車款、賽道、天氣與難度。按頂部車手名字再選「還原預設對手」，即可回到原有按車款決定風格的玩法。
+
+- **試招**　川龍下山的闊路至急左彎共 400 米。固定日間乾地、高手難度，玩家駕駛 T24，對手駕駛 T24 S。守位由領先 18 米開始，追擊由落後 14 米開始。行進間起步，45 秒內零碰撞勝出。賽後可即時互換攻守。
+- **戰術**　晴姐有空間才佯攻變線，卓仔提早守彎，培叔等接近再出手，阿熙直接搶位，阿婷伺機在出彎反擊。森哥和小喬改變尾段節奏，家琪會因應濕地選線。阿洛擅長連彎，阿謙會讀取之前一局的走線。車手挑戰與指定車手對決沿用這些性格。
+- **攻防回顧**　車距圖以先行車的位置取樣，記錄到第一架車衝線。上半領先，下半落後。闊路和左彎前兩個標記顯示當時的米數，終點顯示秒差。按實際超車、轉攻、守位和碰撞情況提示。
+- **進度**　川龍試招只在本次開啟遊戲時保留分角色、分攻守的成績及重賽記憶。不計入主賽、星章、車款解鎖或故事。正式山路對決的指定車手記憶與原有車款記憶分開。第 07 章阿婷仍用隊友邏輯，舊存檔及私人邀請不變。
 
 ## R57.0　川龍拍檔
 
