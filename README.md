@@ -1,6 +1,18 @@
-# 港山夜行　｜　NIGHT PASS　·　R56.0
+# 港山夜行　｜　NIGHT PASS　·　R57.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=56.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=56.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=56.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=56.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=56.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=56.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=56.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=57.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=57.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=57.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=57.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=57.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=57.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=57.0&hub=seat)
+
+## R57.0　川龍拍檔
+
+[直接入場](https://dickylaw.github.io/night-pass/?v=57.0&hub=tandem)　·　[第 07 章選關](https://dickylaw.github.io/night-pass/?v=57.0&chapter=07)
+
+首頁「川龍拍檔」是單人雙車賽。第一轉揸阿翔的緋紅 T24，第二轉換阿婷的曜黑 T24 S，追住自己第一轉留下的車影。每轉 1 公里，行進間起步。車影先行 1.2 秒，兩車獨立計時，車影不會碰撞、推車或額外加速。
+
+- **一前一後**　阿婷要在入村、茶樓、闊路三道計時門各遲 0.2 至 2.2 秒通過。
+- **交換領放**　頭兩道門照跟。第一轉過茶樓右彎後靠左，直路收油約三秒。第二轉靠右，在 582 至 800 米的闊路分線超車，兩車中心橫距至少 1.8 米。阿婷在第三道門要領先 0.1 至 2.2 秒。
+- **評級**　兩轉用時相加，每次碰撞加 2 秒。金牌須 80 秒內、三門全中、零碰撞。銀牌 90 秒內至少兩門，銅牌 105 秒內至少一門。每轉限時 120 秒。
+- **本機紀錄**　可重跑第二轉。第一轉跑完才替換上次車影，兩種戰術各按獎牌、再按時間記錄最佳成績。只寫入獨立的 `np.tandem57.` 資料。儲存空間不足仍可即場完成兩轉。沿用故事、人物羈絆、相片、私人邀請及第 07 章帶風設定。
+- **街景**　參考康文署[川龍巴士站](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a11/01.1.jpg)和[芙蓉山路口](https://www.lcsd.gov.hk/en/healthy/hiking/common/hiking/graphics/photos/a2/17.1.jpg)照片。川龍兩邊站牌移到上蓋外，保留路面標記。芙蓉山路兩面路牌分別指向支路，落山向左，上山向右。
 
 ## R56.0　跟住尾燈
 

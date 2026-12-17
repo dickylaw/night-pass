@@ -1,0 +1,56 @@
+/* R57 — all sizes use the same rotating landscape canvas as the race. */
+#game .tdEntry{position:absolute;right:4.8%;bottom:29%;padding:0 1.4rem 0 1.9rem;min-height:max(6.2rem,min(43px,12vmin));gap:1.45rem;transform:skew(-7deg);background:linear-gradient(115deg,#09131be8,#161d28f0);border:.12rem solid #f8c48180;border-left:.48rem solid #ffc274;box-shadow:0 .55rem 2rem #03060959;color:white}
+.tdEntry span,.td57 .tdHero small{color:#ffd094;letter-spacing:.13em;font-size:1.7rem}
+.tdEntry b{font-size:2.25rem;letter-spacing:.07em}
+.tdEntry i{color:#ffd094;font:3.5rem/1 sans-serif}
+.td57{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#070f19;color:#f8f6f1;font-size:1.95rem}
+.td57:before,.td57:after{position:absolute;inset:0;content:"";z-index:-1}
+.td57:before{right:46%;top:6%;height:min(83%,37rem);background:url(./assets/meeting43.webp) 53% 26%/cover no-repeat;mask-image:linear-gradient(transparent,#000 14%,#000 54%,transparent 96%)}
+.td57:after{background:linear-gradient(90deg,#040b1208 29%,#070f1911 38%,#070f19 51%),linear-gradient(0deg,#040914 0%,#040914de 19%,#0409140a 64%,#04091485)}
+.td57 .tdTop{position:absolute;top:5%;left:4%;display:flex;align-items:center;gap:1.8rem;font-size:1.68rem;font-weight:700;text-shadow:0 .2rem .55rem #000}
+.td57 button{height:5.8rem;border:.12rem solid #adc7da69;background:#101a27;color:#fff;font-size:2rem;border-radius:.42rem;white-space:nowrap;letter-spacing:.05em}
+.td57 button:active,.tdEntry:active{filter:brightness(1.4)}
+.td57 .tdTop button{padding:0 1.5rem;background:#091322b5}
+.tdHero{position:absolute;left:4%;bottom:7.6%;width:40%;text-shadow:0 .16rem .7rem #01060f}
+.td57 .tdHero small{font:1.85rem/1.25 Race,sans-serif;letter-spacing:.23em;border-left:.52rem solid #eb4138;padding-left:1.2rem}
+.tdHero h1{font-size:6.85rem;line-height:1.22;margin:1rem 0;font-weight:1000;letter-spacing:.066em;transform:skew(-7deg)}
+.tdHero p{margin:0;max-width:42rem;font-size:2.08rem;line-height:1.61;font-weight:600;text-wrap:pretty;color:#f7eddf}
+.tdCard{width:47.5%;max-width:62rem;position:absolute;top:50%;right:4%;transform:translateY(-50%);box-sizing:border-box}
+.tdHead,.tdScore,.tdGrid,.tdPlans,.tdButtons,.tdCar,.tdChecks{display:flex;align-items:center;justify-content:space-between}
+.tdHead{font-size:2.55rem;letter-spacing:.05em;border-bottom:.13rem solid #6f8394;padding-bottom:1rem}
+.tdHead span,.tdScore b{font:italic 2.8rem/1 Race,sans-serif;color:#ffe0ac}
+.tdGrid{height:10.4rem;gap:1rem}
+.tdCar{position:relative;flex:1;justify-content:flex-start;gap:.65rem}
+.tdCar img{width:45%;height:auto;filter:drop-shadow(0 1rem .85rem #0008)}
+.tdCar b,.tdCar span{display:block;font-size:1.68rem;white-space:nowrap}
+.tdCar span{color:#9ddfdc;letter-spacing:.035em;margin-top:.38rem}
+.tdButtons,.tdPlans,.tdChecks{gap:1rem}
+.tdButtons button,.tdPlans button,.tdChecks span{flex:1}
+.tdPlans .sel{color:#90ffe1;background:linear-gradient(115deg,#143635,#0c272d);border-color:#66e6cd;box-shadow:inset 0 -.26rem #55dac0}
+.tdPlans .sel:before{content:"✓";font:bold 1.9rem sans-serif}
+.tdRules{margin:1.35rem 0 0;line-height:1.47;color:#f8fafc;font-size:1.91rem;text-wrap:balance}
+.tdRules small{color:#ffda99;font-size:1.74rem;display:block;margin-top:.48rem}
+.tdButtons .go{background:linear-gradient(115deg,#fe412e,#c81920);border:none;font-weight:900;font-size:2.3rem;flex:1.35}
+.tdButtons button{height:6.45rem}
+.tdNote{font-size:1.72rem;color:#b7c7dc;margin:1.35rem 0}
+.tdChecks span{font-size:1.64rem;line-height:1.5;text-align:center;color:#ff9889;background:#ff795a12;padding:.4rem 0}
+.tdChecks span.yes{background:#69e5c817;color:#92ffe3}
+.tdChecks b{display:block;color:white;font-size:1.68rem}
+.tdScore{margin:0 0 1.2rem;color:#ffe0ac}
+.tdScore strong{font-size:2.55rem;letter-spacing:.09em}
+.tdScore small{color:#ccd8e7;font-size:1.77rem}
+.race.tdRace .split{inset:18.5% auto auto 50%;width:max-content;max-width:56%;transform:translateX(-50%);font-size:1.94rem;font-weight:700;background:#091524d9;color:#fff1cd;padding:.48rem 1.6rem;border-left:.4rem solid #ffd288}
+.race.tdRace .split:empty,.race.tdRace #rank:empty{display:none}
+.race.tdRace .progress em{width:.6rem;bottom:-.56rem;background:#ffe3a4;z-index:1}
+.race.tdRace .progress em.yes{background:#6affe2}
+.race.tdRace .progress em.miss{background:#ff594f}
+.race.tdRace #rank{font-size:2.38rem;padding:.42rem .6rem;line-height:1.25;color:#a2ffe8;background:#07131cbf}
+.race.tdRace #loc{font-size:1.78rem;color:#fff}
+.race.tdRace .progress i{background:linear-gradient(90deg,#117e78,#4fe4c8)}
+.td57 .tdTop .tdChange{border-color:#7dcfc5aa;color:#96ffde}
+.td57 .tdTop .tdChange+span{display:none}
+.td57 .tdRules{font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:3/2) and (orientation:landscape),(min-aspect-ratio:2/3) and (orientation:portrait){
+ .td57:before{top:13%;height:min(63%,37rem);background-position:52% 31%}
+ .tdHero{bottom:14%}
+}

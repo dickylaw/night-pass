@@ -52,24 +52,31 @@ async function routed(request){
 (async()=>{
  await lifecycle('install');
  assert(skipped);
- assert(stores.has('night-pass-56.0'));
- const shell=stores.get('night-pass-56.0');
- for(const core of ['./index.html','./night.js?v=56.0','./pwa.js?v=56.0','./assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
+ assert(stores.has('night-pass-57.0'));
+ const shell=stores.get('night-pass-57.0');
+ for(const core of ['./index.html','./night.js?v=57.0','./pwa.js?v=57.0','./tandem.js?v=57.0','./tandem.css?v=57.0',
+  './assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set('night-pass-54.1',new Map());
+ stores.set('night-pass-56.0',new Map());
+ stores.set('night-pass-runtime-56.0',new Map());
  stores.set('unrelated-cache',new Map());
  await lifecycle('activate');
  assert(claimed);
  assert(!stores.has('night-pass-54.1'));
+ assert(!stores.has('night-pass-56.0'));
+ assert(!stores.has('night-pass-runtime-56.0'));
  assert(stores.has('unrelated-cache'));
 
  online=false;
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
  assert.equal(navigation.value.body,keyOf('./index.html'));
- const core=await routed({method:'GET',mode:'same-origin',url:keyOf('./night.js?v=56.0')});
- assert(core.called);
- assert.equal(core.value.body,keyOf('./night.js?v=56.0'));
+ for(const path of ['./night.js?v=57.0','./tandem.js?v=57.0','./tandem.css?v=57.0']){
+  const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
+  assert(core.called);
+  assert.equal(core.value.body,keyOf(path));
+ }
  const outside=await routed({method:'GET',mode:'cors',url:'https://stun.example.test/private-room'});
  assert.equal(outside.called,false);
  online=true;partial=true;

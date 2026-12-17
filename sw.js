@@ -1,4 +1,4 @@
-const VERSION='56.0';
+const VERSION='57.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -6,10 +6,11 @@ const CORE=[
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
  './icons/apple-touch-icon.png','./assets/hero.webp','./assets/logo.webp',
+ './assets/meeting43.webp','./assets/model0.webp','./assets/model1.webp',
  './assets/xiang0.webp','./assets/ting0.webp','./assets/race.ttf',
- ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','start','night']
+ ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','tandem','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','bonds','return','screens']
+ ...['night','story','bonds','return','screens','tandem']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
