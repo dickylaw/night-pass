@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R60.7
+# 港山夜行　｜　NIGHT PASS　·　R60.8
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.7)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.7&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.7&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.7&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.7&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.7&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.7&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=60.8)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=60.8&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=60.8&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=60.8&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=60.8&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=60.8&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=60.8&hub=seat)
+
+## R60.8　出彎再鬥
+
+[大帽山上段・進階](https://dickylaw.github.io/night-pass/?v=60.8&hub=duel&route=5&level=2)　·　[高手](https://dickylaw.github.io/night-pass/?v=60.8&hub=duel&route=5&level=3)　·　[王牌](https://dickylaw.github.io/night-pass/?v=60.8&hub=duel&route=5&level=4)　·　[雨夜上山](https://dickylaw.github.io/night-pass/?v=60.8&hub=duel&route=0&level=3&reverse=1&time=night&wet=1)
+
+- 山路對決、車手挑戰及三季單人對戰調整起步反應、入彎煞車和出彎時機。進階以上的對手會預視前方彎勢，在外線跟車時會預留護欄空間。四級難度仍可在山路對決選擇。
+- 對手在起步前按模式、級別和天氣訂好目標。沒有按玩家的油門、改裝或領先距離偷偷加速，輸贏依然以實際過線時間計算。
+- 保留玩家馬力及油門、煞車、碰撞和損耗設定。第 7 章雙車帶風、教學、個人支線、雙回合攻防和宿敵三局兩勝沿用既有設定。沒有更改存檔鍵、相簿、羈絆或私人邀請。
 
 ## R60.7　星期日，九點
 

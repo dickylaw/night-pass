@@ -26,8 +26,8 @@ for (let s = 100; s < road.length - 400; s += 2) {
   }
 }
 
-function emergencyStop({rain, playerKmh, aiKmh, gap}) {
-  const race = sim.fo(road, {car: 0, ai: 3, rival: 1, rain});
+function emergencyStop({rain, playerKmh, aiKmh, gap, ai=3, race608=''}) {
+  const race = sim.fo(road, {car: 0, ai, rival: 1, rain, race608});
   Object.assign(race.p, {
     s: straight, x: 0, v: playerKmh / 3.6, lateral: 0, yaw: 0,
     rail: 0, hit: 0, impact: 0,
@@ -67,9 +67,22 @@ test('AI leaves contact room for a braking lead car in rain', () => {
 test('R51.2 AI survives the R54 cache release', () => {
   assert.match(src, /React to a braking car ahead/);
   assert.match(src, /leadBrake=S0\(t\.brake\|\|0\)/);
-  assert.match(index, /星期日，九點 · R60\.7/);
-  assert.ok((index.match(/v=60\.7/g) || []).length >= 10);
+  assert.match(index, /出彎再鬥 · R60\.8/);
+  assert.ok((index.match(/v=60\.8/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|53\.0|54\.0)/);
   assert.match(readme, /48 組緊急煞停對照/);
   assert.match(readme, /沒有更改存檔鍵/);
+});
+
+test('faster competitive drivers still brake for a sudden stop in either weather', () => {
+  for (const race608 of ['story', 'duel', 'league', 'drama']) {
+    for (const ai of [1, 2, 3, 4]) {
+      for (const rain of [false, true]) {
+        const result = emergencyStop({rain, playerKmh: rain ? 70 : 90,
+          aiKmh: 90, gap: rain ? 20 : 28, race608, ai});
+        assert.equal(result.hit, false);
+        assert.ok(result.minimum > (rain ? 5.5 : 12), JSON.stringify({ai, race608, rain, result}));
+      }
+    }
+  }
 });

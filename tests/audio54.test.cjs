@@ -23,11 +23,11 @@ test('result stinger ducks only the music bus and restores smoothly', () => {
   assert.doesNotMatch(night, /t1\(c1,[^;]*resultDuck54/);
 });
 
-test('R54.1 audio survives the R60.7 cache release', () => {
-  assert.match(index, /星期日，九點 · R60\.7/);
-  assert.ok((index.match(/v=60\.7/g) || []).length >= 10);
+test('R54.1 audio survives the R60.8 cache release', () => {
+  assert.match(index, /出彎再鬥 · R60\.8/);
+  assert.ok((index.match(/v=60\.8/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=54\.0/);
-  assert.match(readme, /^# 港山夜行.*R60\.7/m);
+  assert.match(readme, /^# 港山夜行.*R60\.8/m);
   assert.match(readme, /同一場只會響一次/);
   assert.match(readme, /1\.12 秒內降至 24%/);
   assert.match(readme, /沒有增加音訊檔案、網絡流量或存檔欄位/);
