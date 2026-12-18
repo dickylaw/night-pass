@@ -1,6 +1,16 @@
-# 港山夜行　｜　NIGHT PASS　·　R68.1
+# 港山夜行　｜　NIGHT PASS　·　R68.2
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.1&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.2&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.2&hub=seat)
+
+## R68.2　街角光影
+
+[11 組同機位對照](https://dickylaw.github.io/night-pass/compare.html?v=68.2)　·　[南涌雨夜](https://dickylaw.github.io/night-pass/compare.html?v=68.2&view=8&mode=slide)　·　[長沙滑浪屋試乘](https://dickylaw.github.io/night-pass/?v=68.2&drive=lantau&ride=1&tour=1&view=bonnet&spot=3&time=day)
+
+- 七處地標前的行人路沿道路坡度接上建築平台。商店前有紅磚及去水位，山路用灰色石板，海濱用暖色地磚。窗台下方和石腳增加了雨痕、色差及青苔。
+- 南涌士多有生果手推車，長沙滑浪屋有太陽傘，高塘艇屋有繫船柱。伯公坳地圖前放了背囊，大潭石屋旁加了水尺，淺水灣有救援板，紅磚站亭外有郵筒。九款沿路商店也各有餐飲圖牌。場景按路段特色創作，並非實地測繪。
+- WebGL 使用建築的三面投影模擬雨天倒影，強度隨地面濕度調節。省電模式使用簡化的反光、路面分界和接地陰影。新陳設只加入近景，省電模式遠景仍每處少於 800 個四邊面。
+- 對照頁預設比較 R68.1 與 R68.2，保留 R67.0 及 R68.0。按箭嘴旁的放大鍵，直向可看建築近景，橫向可看全景。對照圖只在打開該頁時按需下載。遊戲的離線景點縮圖已更新，首次更新請連網。
+- 保留原有操控、比賽規則及存檔格式。測試涵蓋 Chromium 軟件 WebGL、Canvas、手機比例觸控操作、R68.1 升級、離線試乘及存檔保留。沒有實體手機幀率數據。
 
 ## R68.1　簷下人家
 
@@ -208,7 +218,7 @@
 
 ### 開發計劃與發佈記錄
 
-R68.1 已精修七組地標和九款商舖，加入同機位版本對照。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
+R68.2 已更新地標前的路面、外牆和陳設，並提供四個版本的同機位對照。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |

@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#0a1018;--ink:#f8f8f6;--dim:#a5b4c5;--amber:#fbd191;--edge:#344152}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 20% 10%,#18293c 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.4 system-ui,"Noto Sans TC",sans-serif;min-height:100dvh}
-main{max-width:1080px;margin:auto;width:95%;padding:clamp(10px,2vh,24px) 0 24px}
+main{max-width:1080px;margin:auto;width:95%;padding:max(10px,env(safe-area-inset-top)) env(safe-area-inset-right) max(24px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 nav,.row,.choice,header,footer,.pager{display:flex;align-items:center;gap:10px}nav,header,footer,.row{justify-content:space-between}
 nav{color:var(--dim);border-bottom:1px solid var(--edge);padding:0 0 12px;letter-spacing:.12em;font-size:12px}
 .brand{font-weight:900;color:white;font-size:16px;letter-spacing:.13em}
@@ -25,17 +25,24 @@ h1{font-size:clamp(21px,2.6vw,32px);margin:1px 0 4px;line-height:1.18;letter-spa
 #count{min-width:66px;text-align:center;color:var(--amber);font-weight:650;font-variant-numeric:tabular-nums}
 #stage{position:relative;isolation:isolate;overflow:hidden;background:#101c2b;border-radius:9px;display:grid;gap:4px;box-shadow:0 0 0 1px #fff2}
 figure{position:relative;aspect-ratio:2/1;width:100%;margin:0;overflow:hidden;pointer-events:none;user-select:none}
-figure img{width:100%;height:300%;position:absolute;display:block;left:0;top:-100%;object-fit:fill}
-#after img{top:-200%}
+figure img{width:100%;height:300%;position:absolute;display:block;left:0;top:-200%;object-fit:fill}
+#after img{top:0;height:100%}
 figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-left:3px solid #ccd5df;background:#030b16de;letter-spacing:.05em;font:700 13px system-ui}
 #after figcaption{left:auto;right:10px;color:var(--amber);border-color:var(--amber)}
-#stage[data-kind=slide] #after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+#stage[data-kind=slide] #after{position:absolute;inset:0}
+#stage[data-kind=slide] #after img{clip-path:inset(0 0 0 var(--cut))}
+#stage[data-kind=slide] figcaption{z-index:1}
+#stage[data-kind=slide] #tag::before{content:'左　'}
+#stage[data-kind=slide] #after figcaption::before{content:'右　'}
+#stage[data-kind=slide][data-only=before] #after figcaption,#stage[data-kind=slide][data-only=after] #tag{display:none}
 #scrub,#line{display:none}
-#stage[data-kind=slide] #line{display:grid;place-items:center;position:absolute;inset:0 auto 0 var(--cut);transform:translateX(-50%);width:2px;background:#fff;box-shadow:0 0 5px #0009;pointer-events:none}
-#line:after{content:'‹　›';display:grid;place-items:center;font:800 19px Arial;width:37px;height:37px;border-radius:100%;background:#101622e0;color:#fff;border:2px solid #fff;position:absolute}
-#stage[data-kind=slide] #scrub{display:block;position:absolute;inset:0;cursor:ew-resize;margin:0;width:100%;height:100%;appearance:none;opacity:0;touch-action:pan-y}
-#scrub::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
-#stage:focus-within{outline:2px solid var(--amber)}
+#stage[data-kind=slide] #line{display:block;position:absolute;inset:0;pointer-events:none}
+#line::before,#line::after{content:'';position:absolute;left:var(--cut);top:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #0009}
+#line::before{height:100%;width:2px;background:#fff}
+#line::after{top:clamp(50%,74% - 6px,100% - 54px);content:'‹  ›';white-space:pre;display:grid;place-items:center;left:clamp(23px,var(--cut),100% - 23px);font:800 23px/1 Arial;width:36px;height:36px;border-radius:50%;background:#101622df;color:#fff;border:2px solid #fff}
+#stage[data-kind=slide] #scrub{display:block;position:absolute;inset:0;cursor:ew-resize;z-index:2;margin:0;padding:0;width:100%;height:100%;appearance:none;opacity:0;touch-action:pan-y}
+#scrub::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+span#count{white-space:nowrap}#stage:focus-within{outline:2px solid var(--amber)}
 .choice{gap:0}.choice button{background:#0f1823;color:#b0bfd2;border-radius:0}
 .choice button+button{margin-left:-1px}
 .choice button:first-child{border-radius:7px 0 0 7px}.choice button:last-child{border-radius:0 7px 7px 0}
@@ -48,55 +55,107 @@ figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-left:
 footer{margin:7px 0 0;font-size:12px;color:#a0afc1}
 #wait{position:absolute;inset:0;z-index:10;display:grid;place-items:center;color:var(--amber);background:#101c2b}
 #wait[hidden]{display:none}
-@media(min-width:850px){#stage[data-kind=pair]{grid-template-columns:1fr 1fr}#stage[data-kind=pair] figcaption{left:9px;right:auto}}
-@media(max-width:600px){main{width:94%}nav{letter-spacing:.05em}nav small{display:none}nav a{padding:7px 10px}header{margin:13px 0 10px;gap:3px}#meta{font-size:11px}.pager{gap:3px}.pager button{height:38px;padding:0 8px}#count{font-size:12px;min-width:45px}#tools{gap:6px}.choice button{font-size:13px;padding:10px 9px}#caption{font-size:14px}figcaption{font-size:11px;bottom:6px;left:5px}#after figcaption{right:5px}footer{font-size:11px}#places button{font-size:13px}}
-@media(max-height:500px) and (orientation:landscape){main{max-width:min(96vw,150vh)}nav{display:none}header{margin:0 0 8px}h1{font-size:19px}#meta{font-size:11px}.choice button{font-size:12px;padding:7px 12px}#tools{margin:9px 0}#stage[data-kind=pair]{grid-template-columns:1fr 1fr}}
+#expand{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+#expand svg{width:18px;height:18px}
+#zoom{padding:0;margin:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:#04080d}
+#zoom[open]{display:grid;place-items:center;overflow:hidden}
+#zoom::backdrop{background:#04080d}
+body:has(#zoom[open]){overflow:hidden}
+#zoom #stage{width:min(100%,200vh);width:min(100%,200dvh);border-radius:0}
+#zoom #scrub{touch-action:none}
+#zoom #tag{left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}
+#zoom #after figcaption{right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
+#zoom .pager{position:absolute;z-index:20;top:max(9px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:3px;background:#030b16dd;box-shadow:0 0 0 1px #ffffff35;border-radius:10px}
+#zoom .pager button{background:transparent;border-color:transparent;width:40px;padding:0;height:37px}
+#zoom .pager button:focus-visible{outline-offset:-2px}
+#zoom .pager #exit{padding:0 12px;width:auto;color:var(--amber);border-left:1px solid var(--edge);border-radius:0;font-size:14px}
+#zoomName{text-align:center;font-size:14px;min-width:84px;white-space:nowrap}
+@media(min-width:850px),(max-height:510px) and (orientation:landscape){#stage[data-kind=pair]{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+ main{width:94%}nav{letter-spacing:.05em}nav small{display:none}nav a{padding:7px 10px}
+ header{margin:11px 0 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}header>div:first-child{display:contents}
+ h1{font-size:clamp(17px,5.15vw,22px)}#meta{font-size:12px;grid-row:2;grid-column:1/-1}
+ .pager{gap:4px}.pager button{height:38px;width:39px;padding:0}#count{font-size:12px;min-width:44px}#expand span{display:none}
+ #tools{gap:4px}.choice button{font-size:13px;padding:10px clamp(6px,2.5vw,14px)}#caption{font-size:14px}
+ figcaption{font-size:12px;bottom:6px;left:6px;padding:4px 7px}#after figcaption{right:6px}
+ footer{font-size:11px}#places button{font-size:13px}
+}
+@media(max-width:370px){
+ nav{font-size:11px}.brand{font-size:14px}h1{font-size:16px}#meta{font-size:11px}
+ .pager{gap:2px}.pager button{width:34px}#tools{row-gap:8px}
+ .choice button{padding:10px 6px}#zoomName{font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ main{padding-top:max(6px,env(safe-area-inset-top))}nav{display:none}header{margin:0 0 8px}
+ h1{font-size:19px}#meta{font-size:11px}.choice button{font-size:13px;padding:8px 12px}#tools{margin:9px 0}
+ #stage[data-kind=slide]{width:min(100%,max(115dvh,200dvh - 244px));margin:auto}
+}
+#crop{display:none}
+#zoomName{color:white}
+#zoom .pager button,#expand{-webkit-tap-highlight-color:transparent}
+@media(orientation:portrait){
+ #crop{display:flex;gap:9px;align-items:center;justify-content:center;position:absolute;bottom:max(12px,env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+ #scale{color:var(--amber);padding:10px 12px}
+ #zoom[data-crop=on] #stage{width:min(100%,100dvh - 140px)}
+ #zoom[data-crop=on] figure{aspect-ratio:1}
+ #zoom[data-crop=on] img{width:200%}
+ #zoom[data-crop=on] #after img{clip-path:inset(0 0 0 calc(var(--cut) / 2))}
+ #zoom[data-crop=on][data-side=right] img{left:-100%}
+ #zoom[data-crop=on][data-side=right] #after img{clip-path:inset(0 0 0 calc(50% + var(--cut) / 2))}
+}
 </style>
 <main>
-<nav><span class="brand">港山夜行　<small>NIGHT PASS</small></span><span>路旁建築精修</span><a id="play" href="./?v=68.1">試乘這段路 ↗</a></nav>
+<nav><span class="brand">港山夜行　<small>NIGHT PASS</small></span><span>路旁建築精修</span><a id="play" href="./?v=68.2">試乘這段路 ↗</a></nav>
 <header><div aria-live="polite"><h1 id="title">南涌士多</h1><div id="meta"></div></div>
-<div class="pager"><button id="prev" aria-label="上一個機位">←</button><span id="count"></span><button id="next" aria-label="下一個機位">→</button></div></header>
+<div class="pager"><button id="prev" aria-label="上一個機位">←</button><span id="count"></span><button id="next" aria-label="下一個機位">→</button><button id="expand" title="放大比較" aria-label="放大並拖動比較" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg><span>放大比較</span></button></div></header>
 <section id="stage" data-kind="pair" style="--cut:23%" aria-label="相同機位遊戲截圖">
- <figure id="before"><img alt="舊版本"><figcaption id="tag">R68.0　精修前</figcaption></figure>
- <figure id="after"><img alt="新版本"><figcaption>R68.1　精修後</figcaption></figure>
+ <figure id="before"><img alt="舊版本"><figcaption id="tag">R68.1</figcaption></figure>
+ <figure id="after"><img alt="新版本"><figcaption>R68.2</figcaption></figure>
  <span id="line"></span>
  <input type="range" id="scrub" min="0" max="100" aria-label="拖動比較兩個版本">
  <div id="wait">正在載入畫面…</div>
 </section>
 <div class="row" id="tools">
- <div class="choice" aria-label="選擇舊版"><button id="first" aria-pressed="false">R67.0</button><button id="prior" aria-pressed="true">R68.0</button></div>
+ <div class="choice" aria-label="選擇舊版"><button id="first" aria-pressed="false">R67.0</button><button id="prior" aria-pressed="false">R68.0</button><button id="last" aria-pressed="true">R68.1</button></div>
  <div class="choice" aria-label="比較方式"><button id="pair" aria-pressed="true">並排看</button><button id="slide" aria-pressed="false">拖動比較</button></div>
 </div>
 <p id="caption"></p>
 <div id="places" aria-label="選擇機位"></div>
-<footer><span>同機位車頭視角 · 里程由正向起點計算<br>試乘會由景點前方起步，畫質按裝置而定。</span><a id="ride" href="./?v=68.1">試乘 ↗</a></footer>
+<footer><span>同機位車頭視角 · 里程由正向起點計算<br>試乘會由景點前方起步，畫質按裝置而定。</span><a id="ride" href="./?v=68.2">試乘 ↗</a></footer>
 </main>
+<dialog id="zoom" aria-label="放大比較">
+ <div id="crop"><button id="scale" aria-pressed="true">看全景</button><span>拖動分界線，或橫放手機看全景</span></div>
+ <div class="pager"><button id="zoomPrev" aria-label="上一個機位">←</button><span id="zoomName" aria-live="polite"></span><button id="zoomNext" aria-label="下一個機位">→</button><button id="exit" autofocus>收起 ✕</button></div>
+</dialog>
 <script>
 const scenes=[
- ['南涌士多','鹿頸路',1840,22,'冷氣機加了扇葉和外架，窗台下可見水管。直式燈箱下方是單車補給櫥窗。','luk',2],
- ['紅磚站亭','大埔滘',2487,78,'看右邊的鐘樓。屋脊下有一排通風窗，鐵支架連上簷篷，長椅後方加了售票窗。','taipo',2],
- ['長沙滑浪屋','嶼南道',7351,20,'滑浪板後方有遮陽篷、木框窗及戶外長椅。路邊的板架已調低，駛近時可看清店名。','lantau',3],
- ['伯公坳涼亭','東涌道',4422,22,'朱紅柱上加了木托架。近路面的白石牆後，兩側各有一幅不同的郊遊徑地圖。','tung',2],
- ['大潭水塘石屋','大潭道',1567,78,'拱形窗加了石砌外框。留意山牆圓窗、瓦頂煙囪，以及水管旁的壓力錶。','taitam',0],
- ['高塘艇屋','北潭路',4751,80,'艇屋端牆多了交叉木門、百葉和招牌。屋簷下的救生圈及漁具也可從車上看到。','paktam',2],
- ['海濱更衣亭','淺水灣道',2947,81,'服務窗加上間條遮陽篷，鐘樓上有旗杆，窗下放了海邊長椅。','repulse',1],
- ['南涌士多 · 雨夜','鹿頸路',1869,78,'從另一方向駛近，留意亮起的窗戶、飲品櫃及側牆的直式燈箱。','luk',2],
- ['海風冰室','嶼南道',4142,21,'二樓的窗框、伸出街外的燈箱和簷下的櫥窗，令兩層店面有了前後距離。','lantau',2],
- ['海風冰室 · 省電','嶼南道',4142,21,'在省電畫面中，原本正對鏡頭的店面已改成有側牆、窗台和簷篷的立體店舖。','lantau',2],
- ['南涌士多 · 省電','鹿頸路',1840,22,'用省電畫面回到第一張的位置。近看保留冷氣機、直式招牌和貨架，遠看會略去細小配件。','luk',2]
+ ['南涌士多','鹿頸路',1840,22,'原來的水泥空地鋪上紅磚。望向左邊，生果車和盆栽旁邊有渠蓋，路壆也加了去水口。','luk',2],
+ ['紅磚站亭','大埔滘',2487,78,'鐘樓下面多了一個紅色郵筒。拉動分界線，看看雨水怎樣把磚地上的黃燈映出來。','taipo',2],
+ ['長沙滑浪屋','嶼南道',7351,20,'左邊的太陽傘下放了小桌和盆栽。滑浪板架前方鋪了暖色地磚，近路壆留有去水位。','lantau',3],
+ ['伯公坳涼亭','東涌道',4422,22,'郊遊徑地圖前有人放下了背囊、睡墊和行山杖。沿石級底部可看到潮濕的石腳。','tung',2],
+ ['大潭水塘石屋','大潭道',1567,78,'沿反方向駛近水塘，右邊石牆旁有黃黑水尺和蕨類植物。外牆石縫也有新舊色差。','taitam',0],
+ ['高塘艇屋','北潭路',4751,80,'艇屋前有繫船柱、下垂的纜繩和浮標。新鋪的地磚沿斜路接到路壆。','paktam',2],
+ ['海濱更衣亭','淺水灣道',2947,81,'站亭前放了黃紅色救援板，地面改用淺沙色石板。留意救援板和長椅腳下的陰影。','repulse',1],
+ ['南涌士多 · 雨夜','鹿頸路',1869,78,'從另一邊看南涌士多，對比雨夜的紅磚地、店前的生果車，以及路面上斷續的櫥窗倒影。','luk',2],
+ ['海風冰室','嶼南道',4142,21,'冰室的窗前掛了港式奶茶圖牌。看上方的間條簷篷和窗台旁的飲品樽。','lantau',2],
+ ['海風冰室 · 省電','嶼南道',4142,21,'省電模式也加了奶茶圖牌、間條簷篷和窗下的腰線。門口花盆和台階現已完整露出。','lantau',2],
+ ['南涌士多 · 省電','鹿頸路',1840,22,'跟第一張相同的機位。省電模式保留了生果車、盆栽和紅磚分界，以簡化的陰影和線條呈現。','luk',2]
 ];
 const $=id=>document.getElementById(id);
-let at=-1,old=1;
+const versions=[$('first'),$('prior'),$('last')];
+let at=-1,old=2,revision=0;
 function split(value){
  $('scrub').value=value;
  $('stage').style.setProperty('--cut',value+'%');
- $('scrub').setAttribute('aria-valuetext','舊版 '+value+'%')
+ $('stage').dataset.only=+value===0?'after':+value===100?'before':'';
+ $('scrub').setAttribute('aria-valuetext','左邊 '+versions[old].textContent+' 佔 '+value+'%，右邊 R68.2 佔 '+(100-value)+'%')
 }
 function toggle(before){
  old=before;
- $('prior').setAttribute('aria-pressed',String(!!old));$('first').setAttribute('aria-pressed',String(!old));
- $('tag').textContent=old?'R68.0　精修前':'R67.0　早期版';
- $('before').querySelector('img').style.top=old?'-100%':'0';
+ versions.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===old)));
+ $('tag').textContent=versions[old].textContent;
+ $('before').querySelector('img').style.top=old?(-100*old)+'%':'0';
+ split($('scrub').value)
 }
 function layout(kind){
  $('stage').dataset.kind=kind;
@@ -104,32 +163,69 @@ function layout(kind){
 }
 async function show(index){
  at=(index+scenes.length)%scenes.length;
- const here=at,[title,road,m,cut,note,drive,spot]=scenes[at],wet=at===1||at===7,back=at===4||at===7;
- $('title').textContent=title;
+ const here=++revision,[title,road,m,cut,note,drive,spot]=scenes[at],wet=at===1||at===7,back=at===4||at===7;
+ $('title').textContent=$('zoomName').textContent=title;
  $('count').textContent=String(at+1).padStart(2,'0')+' / '+scenes.length;
  $('meta').textContent=road+' · '+(back?'反向':'正向')+' · '+(m/1000).toFixed(3)+' km · '+(wet?'雨夜':'日間')+' · '+(at>=9?'省電':'WebGL');
  $('caption').textContent=note;
- const url='./?v=68.1&drive='+drive+'&ride=1&tour=1&view=bonnet&spot='+spot+'&reverse='+(+back)+(wet?'&time=night&wet=1':'&time=day');
+ const url='./?v=68.2&drive='+drive+'&ride=1&tour=1&view=bonnet&spot='+spot+'&reverse='+(+back)+(wet?'&time=night&wet=1':'&time=day');
  $('play').href=$('ride').href=url;
- split(cut);
+ zoom.dataset.side=cut>50?'right':'left';
+ split(cropVisible()?(cut%50)*2:cut);
  [...$('places').children].forEach((el,i)=>el.setAttribute('aria-current',String(i===at)));
  const btn=$('places').children[at];$('places').scrollLeft=btn.offsetLeft-$('places').offsetLeft-18;
  $('wait').textContent='正在載入畫面…';$('wait').hidden=false;
  const images=[...document.querySelectorAll('figure img')];
- for(const img of images)img.src='./assets/compare681/'+(at+1)+'.webp';
- try{await Promise.all(images.map(img=>img.decode()));if(here===at)$('wait').hidden=true}
- catch{if(here===at)$('wait').textContent='未能載入，請檢查連線，再點選下方機位。'}
+ images[0].src='./assets/compare681/'+(at+1)+'.webp';
+ images[1].src='./assets/compare682/'+(at+1)+'.webp';
+ try{await Promise.all(images.map(img=>img.decode()));if(here===revision)$('wait').hidden=true}
+ catch{if(here===revision)$('wait').textContent='未能載入，請檢查連線，再點選下方機位。'}
 }
 scenes.forEach(([name],i)=>{
  const b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+name;
  b.onclick=()=>show(i);$('places').append(b)
 });
-$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);
+$('prev').onclick=$('zoomPrev').onclick=()=>show(at-1);
+$('next').onclick=$('zoomNext').onclick=()=>show(at+1);
+const zoom=$('zoom');
+let previousMode='pair';
+const portrait=matchMedia('(orientation:portrait)');
+zoom.dataset.crop='on';
+function cropVisible(){
+ return zoom.open&&zoom.dataset.crop==='on'&&portrait.matches
+}
+function reframe(){
+ const cut=scenes[at][3];
+ split(cropVisible()?(cut%50)*2:cut)
+}
+portrait.addEventListener('change',()=>{if(zoom.open)reframe()});
+$('scale').onclick=()=>{
+ const cropped=zoom.dataset.crop==='on';
+ zoom.dataset.crop=cropped?'off':'on';
+ $('scale').textContent=cropped?'看近景':'看全景';
+ $('scale').setAttribute('aria-pressed',String(!cropped));
+ reframe()
+};
+$('expand').onclick=()=>{
+ previousMode=$('stage').dataset.kind;
+ layout('slide');
+ zoom.append($('stage'));
+ zoom.showModal();
+ if(cropVisible())reframe()
+};
+$('exit').onclick=()=>zoom.close();
+zoom.onclose=()=>{
+ $('tools').before($('stage'));
+ layout(previousMode);
+ if(portrait.matches&&zoom.dataset.crop==='on')reframe();
+ $('expand').focus({preventScroll:true})
+};
 $('scrub').oninput=e=>split(e.target.value);
-$('first').onclick=()=>toggle(0);$('prior').onclick=()=>toggle(1);
+versions.forEach((b,i)=>b.onclick=()=>toggle(i));
 for(const k of ['slide','pair'])$(k).onclick=()=>layout(k);
 const p=new URLSearchParams(location.search);
-toggle(p.get('from')==='67'?0:1);
+const from=p.get('from');
+toggle(from==='67'?0:from==='68'?1:2);
 layout(p.get('mode')==='slide'?'slide':'pair');
 show(Math.max(0,Math.min(scenes.length-1,Math.trunc(Number(p.get('view'))||1)-1)));
 </script>

@@ -10,7 +10,7 @@ function part(first,next){
 }
 function canvas(width,height){
  const text=[];
- const ctx={save(){},restore(){},scale(){},fillRect(){},fillText(str){text.push(str)}};
+ const ctx={save(){},restore(){},scale(){},beginPath(){},ellipse(){},fill(){},fillRect(){},fillText(str){text.push(str)}};
  return {width,height,text,getContext:()=>ctx}
 }
 const api=new Function('B5',[
@@ -39,6 +39,9 @@ test('each neighbourhood shop has real depth and legible signs on both approache
   assert.equal(mesh.pix.length,mesh.points.length);
   for(const [x,y,z] of mesh.points)assert(Number.isFinite(y)&&x>.1&&x<10&&Math.abs(z)<7,name);
   assert(mesh.faces.some(f=>f.detail)&&mesh.faces.some(f=>f.lit62));
+  const panels=mesh.faces.filter(f=>f.day.width===240);
+  assert.equal(panels.length,2);
+  assert(panels[0].day.text[0].length>=2);
   const blades=mesh.faces.filter(f=>f.day.width===96);
   assert.deepEqual(blades.map(f=>Math.sign(mesh.points[f.a][2])),[-1,1]);
   for(const f of blades)assert.equal(f.night.text.join(''),name)

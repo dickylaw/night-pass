@@ -29,9 +29,11 @@ test('all new models fit the cleared shoulder and have night lights and a cheape
   }
   assert(mesh.faces.some(f=>f.lit62));
   assert(mesh.faces.some(f=>f.detail));
-  // Near details can use the larger R68.1 budget. Keep the previous
+  // Near details can use the larger R68.2 budget. Keep the previous
   // 800-quad cap on distant views and check every model independently.
-  assert(mesh.faces.length<=1450);
+  const props=mesh.faces.filter(f=>f.surface682);
+  assert(props.length>=100&&props.length<=300&&props.every(f=>f.detail));
+  assert(mesh.faces.length-props.length<=1450&&mesh.faces.length<=1650);
   assert(mesh.faces.filter(f=>!f.detail).length<800);
   assert.equal(mesh.depth681.length,4*256*256);
   assert(mesh.depth681.some((v,i)=>i%4===0&&v>=80));
@@ -52,7 +54,7 @@ test('the WebGL turnout consumes the shared geometry exactly once and labels bot
    return {
     pt:([x,y,z])=>[side*x,y,station+z],
     quad:(a,b,c,d,color,shade,material,uv,rigid)=>{
-     for(const point of [a,b,c,d])assert(point.every(Number.isFinite)&&point[0]>.1);
+     for(const point of [a,b,c,d])assert(point.every(Number.isFinite)&&point[0] >= (material===22 ? .01 : .1));
      if(rigid&&mesh.points.includes(a))emitted++
     },
     box:(x,y,z,w,h,d)=>assert(x-w/2>0&&h>0&&d>0),
@@ -63,7 +65,7 @@ test('the WebGL turnout consumes the shared geometry exactly once and labels bot
     }
    }
   },(key,label)=>{assert(['site68','shop681'].includes(key));return label});
-  assert.equal(emitted,mesh.faces.length);
+  assert.equal(emitted,mesh.faces.filter(face=>!face.canvas682).length);
   assert.equal(signs,4)
  }
 });
@@ -109,5 +111,51 @@ test('end boards face each approach and keep their lettering upright',()=>{
    assert(a[1]===b[1]&&c[1]===d[1]&&d[1]>a[1]);
    assert.equal(f.surface681,2)
   }
+ }
+});
+
+test('the apron shares each edge on a bend, in both directions and on a grade',()=>{
+ for(const route of routes)for(const direction of [-1,1]){
+  const info=api.sites68[route],rows=[];
+  const material={uniforms:{local682:{},plinth681:{}}};
+  api.streetMesh68(route,(s,side)=>({
+   pt:([x,y,z])=>{
+    const distance=s-info.at;
+    return [side*x+distance*distance*.002,5+distance*.06+y,direction*(distance+z)]
+   },
+   quad:(a,b,c,d,col,tone,k)=>{
+    if(k!==21&&k!==22&&k!==23)return;
+    for(const q of [a,b,c,d])assert(q.every(Number.isFinite));
+    rows.push({a,b,c,d,k})
+   },
+   box(){},panel(){}
+  }),()=>1,material);
+  assert.equal(material.uniforms.plinth681.value,5);
+  assert.equal(rows.length,30*6);
+  for(let row=0;row<30;row++){
+   const band=rows.slice(row*6,(row+1)*6);
+   assert.deepEqual(band.map(q=>q.k),[22,22,22,22,23,21]);
+   for(const [i,q] of band.entries()){
+    if(i>0){
+     assert.deepEqual(q.a,band[i-1].d);
+     assert.deepEqual(q.b,band[i-1].c);
+    }
+    if(row>0){
+     assert.deepEqual(q.a,rows[(row-1)*6+i].b);
+     assert.deepEqual(q.d,rows[(row-1)*6+i].c)
+    }
+   }
+   if(Math.abs(row-15)<=8)assert.equal(band[5].a[1],.119);
+  }
+ }
+});
+test('street furniture and contact shadows disappear together from distant Canvas geometry',()=>{
+ for(const route of routes){
+  const mesh=api.mesh68(api.sites68[route]);
+  const far=new Set(mesh.far681.indices);
+  assert(mesh.faces.some(f=>f.canvas682));
+  assert(!mesh.far681.faces.some(f=>f.surface682||f.canvas682));
+  for(const f of mesh.far681.faces)for(const i of [f.a,f.b,f.c,f.d])assert(far.has(i));
+  for(const f of mesh.faces.filter(f=>f.canvas682))assert(!far.has(f.a));
  }
 });
