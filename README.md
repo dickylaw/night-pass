@@ -1,6 +1,21 @@
-# 港山夜行　｜　NIGHT PASS　·　R68.4
+# 港山夜行　｜　NIGHT PASS　·　R74.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.4)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.4&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.4&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.4&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.4&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.4&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=74.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=74.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=74.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=74.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=74.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=74.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=74.0&hub=seat)
+
+## R74.0　四區爭冠
+
+[賽道微調](https://dickylaw.github.io/night-pass/?v=74.0&hub=tune)　·　[車房外觀](https://dickylaw.github.io/night-pass/?v=74.0&hub=body)　·　[白金挑戰](https://dickylaw.github.io/night-pass/?v=74.0&hub=clock)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=74.0&hub=career)　·　[車手存檔](https://dickylaw.github.io/night-pass/?v=74.0&hub=save)
+
+- **R69　零碰撞白金**　撞欄角度與持續擦欄會影響速度，回正及收油有助恢復抓地。進入「計時挑戰」，按白金牌可看個人紀錄。13 組路段（含大帽山上段）分方向及乾濕地，每種損耗模式 52 項。全程零碰撞、限時內完賽才算。保留原有紀錄及金銀銅門檻。
+- **R70　對手攻防**　高手及王牌會按彎位、車距和濕滑程度預判，前車封位時懂得轉攻或收油，保留原有引擎性能與緊急煞車。
+- **R71　存檔與離線**　從「存檔」下載備份，支援完整還原或只還原主檔。保留一次撤銷，接受舊版備份，上限 12 MB。附加紀錄異常會提示只匯出主檔。首次啟動請保持連線，在設定確認離線狀態。圖片暫時缺失會自動補載，片頭影片和大型對照圖維持按需下載。儀錶只在數值變更時重寫名次及檔位。
+- **R72　車王之路**　在「車隊生涯」進入「爭冠」。常規賽完成 2、5、8、12 站，依次開放港島、西貢、大嶼及新界北。完成 14 站並贏齊四區後決戰大帽山，再挑戰三場衛冕。八戰均零碰撞勝出，取得全金車王。
+- **R73　收車之約**　「人物羈絆」達到 Ⅳ 階後，各有兩個 600 米約定。守約一次升至 Ⅴ 階，兩條線都完成可看角色尾聲並獲得稱號。共 13 位車友、26 個駕駛任務和 26 段夜話。任務中的對講機回應實際車距及碰撞。
+- **R74　德記車房**　「調校」內可比較 A／B 方案。按路線、方向和天氣建議扭力分配、終傳比、收油鎖定、前煞比例和回彈阻尼。舊 GRIP 或 POWER 預設開始微調時以標準底盤為基礎。車隊每項新增或更改的非中性設定收 80 CR，折扣另計。「外觀」加入金色八幅、鈦銀密幅、低翼、高翼、雙層翼及三款下擾流套件，可另選飾邊。外觀不改變抓地或動力。
+
+### 本機驗證
+
+在專案目錄用 Node.js 執行 `node --test tests/*.test.cjs` 跑回歸測試，`node tools/check-platinum.cjs --verbose` 以原裝 T24 測試 104 組限時。以靜態 HTTP 伺服器開啟遊戲即可試玩。離線安裝須使用 HTTPS 或 localhost。流暢度和觸控手感仍需按實際裝置確認。
 
 ## R68.4　山海燈影
 

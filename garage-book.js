@@ -1,7 +1,7 @@
 // Two ledgers share the same format. The owner is either the free garage
 // (slot 0) or a contracted team (slot 1). No extra storage key or network.
 const NightGarage603=(()=>{
- const modes=['clock','duel','league','story','drama','career','cup','grudge','tour43'];
+ const modes=['clock','duel','league','story','drama','career','cup','grudge','tour43','crown72'];
  const max=1e9;
  const valid=(v,cap=max)=>Number.isInteger(v)&&v>=0&&v<=cap;
  const num=(n,cap)=>valid(n,cap)?n:0;
@@ -26,7 +26,13 @@ const NightGarage603=(()=>{
    const fit={...t,kind:'fit',mask:e.mask,cost:num(e.cost)};
    // Numeric part codes only. No player text or historic registration numbers.
    if(Array.isArray(e.parts)&&e.parts.length===12)
-    fit.parts=[2,2,2,2,999999,999,16777216,21,3,21,3499,1].map((cap,i)=>num(e.parts[i],cap));
+    fit.parts=[2,2,2,2,999999,999,16777216,21,5,354,3499,1].map((cap,i)=>{
+     const value=e.parts[i];
+     // Optional R74 chassis extension. Five trims precede the original
+     // geometry digits. Keep rejecting arbitrary oversized part codes.
+     if(i===4&&Number.isInteger(value)&&/^1[0-4]{10}[0-2]$/.test(String(value)))return value;
+     return num(value,cap)
+    });
    return fit
   }
   if(!modes.includes(e.kind)||!valid(e.route,12)||!valid(e.ms,86400000)||!e.ms||!valid(e.m,20000)||!e.m)return null;
@@ -80,7 +86,7 @@ const NightGarage603=(()=>{
  function diff(previous,next){
   const fields=p=>{
    const t=p.tune,l=p.look;
-   return [t.engine,t.tyres,t.gears,t.brakes,t.geo15,t.p25,l.paint,l.wrap,l.rims,[l.wing,l.kit],[l.trim,l.cab23],l.plate.trim()]
+   return [t.engine,t.tyres,t.gears,t.brakes,[t.geo15,t.fine74],t.p25,l.paint,l.wrap,l.rims,[l.wing,l.kit,l.stripe74||0],[l.trim,l.cab23],l.plate.trim()]
   };
   const a=fields(previous);
   return fields(next).reduce((mask,x,i)=>mask|(JSON.stringify(x)!==JSON.stringify(a[i])?1<<i:0),0)
@@ -102,13 +108,13 @@ const NightGarage603=(()=>{
  function ticket(mode,opt,slot,own){
   if(!own||!modes.includes(mode)||!carOK(opt.car)||!valid(slot,1))return;
   const kind=mode==='career'?opt.kind26||mode:mode;
-  if(mode==='career'&&!['career','cup','grudge','tour43'].includes(kind))return;
+  if(mode==='career'&&!['career','cup','grudge','tour43','crown72'].includes(kind))return;
   return {id:opt.car,slot,kind}
  }
  function finish(race,opt,length,rival){
   const t=race?.carLog603,c=race?.npClubReceipt;
   if(!t||!carOK(t.id)||!modes.includes(t.kind)||!race.done||race.logged603||race.trial58||race.ns22||race.call602||race.passDrill)return;
-  if(['career','cup','grudge','tour43'].includes(t.kind)&&!c)return;
+  if(['career','cup','grudge','tour43','crown72'].includes(t.kind)&&!c)return;
   const e=event({...t,route:opt.route,reverse:opt.reverse,weather:opt.dynamic58?2:+!!opt.rain,
    ms:Math.floor(race.time*1000),hits:race.p.hit,m:Math.round(length),clean:race.p.hit===0,
    win:!!race.bot&&!!race.won,paid:c?.pay,met:c?.ok,crew:t.crew,rival,

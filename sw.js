@@ -1,4 +1,4 @@
-const VERSION='68.4';
+const VERSION='74.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -37,7 +37,7 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  ...['sen1','qiao1','wen45','jia45','qing45','qiao45'].map(id=>'./assets/'+id+'.webp'),
- './assets/spots68.webp?v=68.4','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
+ './assets/spots68.webp?v=74.0','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
  ...['xiang','ting','jia','qiao','qing','wen'].map(id=>'./assets/'+id+'-day2.webp'),
@@ -52,6 +52,24 @@ const CORE=[
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
+// R71: Only a complete, version-checked set of scripts and driving textures
+// can replace the working shell. Artwork can be repaired independently.
+const pending71='./__missing-art-71';
+const art71=url=>/\.webp(?:\?|$)/.test(url)&&!/^\.\/assets\/(?:hero|logo|trees|sky\d|terrain\d|drive28)\./.test(url);
+async function load71(cache,urls){
+ const missing=[];
+ let first=0;
+ async function next(){
+  while(first<urls.length){
+   const url=urls[first++];
+   try{await cache.addAll([url])}catch{missing.push(url)}
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(6,urls.length)},next));
+ if(missing.length)await cache.put(pending71,new Response(JSON.stringify(missing)));
+ else if(cache.delete)await cache.delete(pending71);
+ return missing.length
+}
 async function installShell(){
  // A fresh worker can still see the previous release in the HTTP cache.
  // Never replace the working offline copy with HTML for a different bundle.
@@ -60,7 +78,9 @@ async function installShell(){
   throw Error('Offline page and game version differ')
  }
  const cache=await caches.open(SHELL);
- await cache.addAll(CORE);
+ const essential=CORE.filter(u=>!art71(u));
+ for(let i=0;i<essential.length;i+=8)await cache.addAll(essential.slice(i,i+8));
+ await load71(cache,CORE.filter(art71));
  await cache.put('./index.html',page.clone());
  await cache.put('./',page);
  await self.skipWaiting()
@@ -76,12 +96,30 @@ self.addEventListener('activate',event=>{
  ]))
 });
 
+let repairing71;
+async function repair71(){
+ const cache=await caches.open(SHELL),entry=await cache.match(pending71);
+ if(!entry)return;
+ const keys=await entry.json();
+ const left=await load71(cache,keys.filter(url=>CORE.includes(url)&&art71(url)));
+ const pages=await self.clients.matchAll({type:'window'});
+ for(const page of pages)page.postMessage({type:'np-art71',left})
+}
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='np-repair71')return;
+ repairing71??=repair71().finally(()=>{repairing71=null});
+ event.waitUntil(repairing71)
+});
 async function navigation(request){
  // The comparison is a separate document. Its query only selects a view.
  const gallery=new URL(request.url).pathname.endsWith('/compare.html');
  const target=gallery?'./compare.html':'./index.html';
  try{
   const response=await fetch(request);
+  if(response.status>=500||response.status===408){
+   const copy=await caches.match(target);
+   if(copy)return copy
+  }
   if(response.ok){
    try{await (await caches.open(RUNTIME)).put(target,response.clone())}catch{}
   }

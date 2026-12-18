@@ -92,3 +92,22 @@
 #over .npVault.rewind64 h3{color:#a6ede2;font-size:2.45rem}
 #over .npVault.rewind64 .checkpoint47{color:#f2f5fb}
 #over .npVault [data-a="vaultFull64"]{color:#ffd198}
+
+/* R71 – compare local and imported counts before replacing either. */
+#over .npVault{max-height:95%;overscroll-behavior:contain}
+#over .npVault .tally71{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.4rem 0 .9rem;
+ border-block:1px solid #92c7d82e;background:#07132080;padding:1rem 0
+}
+#over .tally71 div{color:#b3c6d8;text-align:center;font-size:1.65rem;line-height:1.28}
+#over .tally71 div+div{border-left:1px solid #bacbd924}
+#over .tally71 b{display:block;color:#fff;font-size:2.18rem;font-variant-numeric:tabular-nums}
+#over .tally71 span{color:#79e1d5}
+#over .npVault:has(.tally71) p:not(.checkpoint47){margin:.8rem 0;line-height:1.45}
+#over .npVault:has(.tally71) .op{margin-top:1.35rem}
+#over .npVault .op button{padding-inline:.55rem}
+@media (max-height:430px){
+ #over .npVault:has(.tally71){padding:1.6rem 2.55rem 2rem}
+ #over .npVault:has(.tally71) h3{margin:.55rem 0;font-size:2.45rem}
+ #over .npVault .tally71{margin:.95rem 0 .7rem;padding:.7rem 0}
+}

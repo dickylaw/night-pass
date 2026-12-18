@@ -18,12 +18,12 @@ const BondRoom45 = (() => {
  const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
  const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
   [[17,29],[50,14],[83,29],[17,69],[50,85],[83,69]],[[22,28],[78,28],[50,83]]];
- let root,people,gates,leave,click,page,chosen,mode,index,hidden,side,post67;
+ let root,people,gates,leave,click,page,chosen,mode,index,hidden,side,post67,pact73;
  const main=()=>people.find(p=>p.id==='xiang');
  const roster=()=>people.filter(p=>p.season===page&&p.id!=='xiang');
  const openCount=p=>p.art.filter(a=>a.open).length;
- function open(el,list,unlocked,exit,fx,start=1,person="",personal=null,post=null){
-  side=personal;post67=post;
+ function open(el,list,unlocked,exit,fx,start=1,person="",personal=null,post=null,invite=null){
+  side=personal;post67=post;pact73=invite;
   root=el;people=list;gates=unlocked;leave=exit;click=fx;
   root.addEventListener('click',action);
   root.addEventListener('error',NightWardrobe607.fallback,true);
@@ -41,7 +41,7 @@ const BondRoom45 = (() => {
   const center=p.id==='xiang',is=p===chosen;
   return '<button class="kinNode45 '+(p.met?'seen':'unknown')+(center?' centre':'')+'" data-person="'+p.id+'" '+
     'style="left:'+x+'%;top:'+y+'%" aria-label="'+p.name+' '+p.rank+'" aria-pressed="'+is+'">'+
-    '<span class="kinFace45">'+face(p,true)+'</span><b>'+p.name+(p.met&&!center?'<i>'+stages[p.level]+'</i>':'')+'</b></button>'
+    '<span class="kinFace45">'+face(p,true)+'</span><b>'+p.name+(p.met&&!center?'<i>'+(p.kept73?'Ⅴ':stages[p.level])+'</i>':'')+'</b></button>'
  }
  function map(){
   const crew=roster(),xy=pads[page-1];
@@ -50,6 +50,7 @@ const BondRoom45 = (() => {
    return '<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" stroke-width="'+(p===chosen?3:p.met?1+p.level*.32:1)+'" vector-effect="non-scaling-stroke" class="'+(p===chosen?'lit':p.met?'seen':'dim')+'"/>'
   }).join('');
   return '<div class="kinMap45"><div class="kinTabs45">'+[1,2,3].map(n=>'<button data-chapter="'+n+'" aria-pressed="'+(n===page)+'" '+(gates[n-1]?'':'disabled')+'>'+(gates[n-1]?'':lock)+season[n]+'</button>').join('')+
+   (pact73?'<button data-pact73>收車之約</button>':'')+
    '</div><div class="kinWheel45"><svg class="rays45" viewBox="0 0 100 100" preserveAspectRatio="none">'+rays+'</svg>'+node(main(),50,50)+crew.map((p,i)=>node(p,...xy[i])).join('')+'</div></div>'
  }
  // Each interlude is performed from the speakers' own portrait sets.
@@ -138,11 +139,14 @@ const BondRoom45 = (() => {
   scene.querySelector('[data-advance]').setAttribute('aria-label',end);
   scene.querySelector('.duoDialogue45').innerHTML='<b>'+(first?actor:me)+'</b><p>'+script[frame]+'</p><div>'+steps+'<span>'+end+'　›</span></div>'
  }
+ function rank73(p){
+  return p.kept73?'Ⅴ　'+NightPromise73.title(p.id,p.kept73):stages[p.level]+'　'+p.rank
+ }
  function profile(){
   const p=chosen;
   const who='<div class="kinId45"><small>'+(p.role||season[p.season])+'</small><h2>'+p.name+'</h2>'+
    (p.met?'<p>'+p.relation+'</p>':'')+'</div>';
-  const status='<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' <em>/ 100</em></span></div>'+points(p);
+  const status='<div class="kinRank45"><b>'+rank73(p)+'</b><span>'+p.points+' <em>/ 100</em></span></div>'+points(p);
   const intro=p.met?'<button class="kinLevel45" data-trail>'+status+'<small>羈絆足跡　›</small></button>':'';
   const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:'第 '+a.level+' 階解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?'<img alt="" draggable="false" src="'+a.src+'">'+(a.limited?'<em class="limited53">限定</em>':'')+'<b>'+a.title+'</b>':lock+'<b>'+stages[a.level]+'</b>')+'</button>').join('');
   return '<article class="bondDetail45 '+(p.met?'known':'secret')+'"><div class="kinScene45" style="background-image:url(./assets/set'+scenes[page]+'.webp)">'+
@@ -207,9 +211,12 @@ const BondRoom45 = (() => {
   const p=chosen;
   if(!p.met)return;
   mode='trail';
+  const next=pact73&&p.id!=='xiang'&&p.level===4?
+   '<button data-pact73 class="trail73">Ⅴ　收車之約　'+(p.kept73||0)+' / 2　·　'+(p.kept73===2?'重溫尾聲':p.kept73?'再約一次':'接受邀約')+'　›</button>':
+   '<p class="kinNext52"><b>'+(p.next?'下一步':'里程完成')+'</b><span>'+(p.next?p.next:'相簿已集齊　・　'+p.rank)+'</span></p>';
   root.querySelector('.bondDetail45').innerHTML='<div class="kinTrail45"><header><button data-return>'+left+p.name+'</button><b>羈絆足跡</b></header>'+
-   '<div class="kinRank45"><b>'+stages[p.level]+'　'+p.rank+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
-   milestones52(p)+'<p class="kinNext52"><b>'+(p.next?'下一步':'里程完成')+'</b><span>'+(p.next?p.next:'相簿已集齊　・　'+p.rank)+'</span></p><ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><em>'+eventKind52(e)+'</em><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
+   '<div class="kinRank45"><b>'+rank73(p)+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
+   milestones52(p)+next+'<ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><em>'+eventKind52(e)+'</em><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
    '</ol><small>'+(p.id==='ting'?'賽事成績與故事選擇分開記錄；同一件事只計一次。':'同一件事只計一次，羈絆上限 100。')+'</small></div>'
  }
  function photo(n){
@@ -275,6 +282,7 @@ const BondRoom45 = (() => {
     draw();root.querySelector('[data-inbox67]')?.focus({preventScroll:true})
    })
   }
+  else if('pact73' in d&&pact73)pact73(chosen.id);
   else if('side' in d&&side)side(chosen.id);
   else if('shelf' in d)shelf(null);
   else if('pic' in d)showPic(+d.pic);
@@ -314,4 +322,255 @@ const BondRoom45 = (() => {
   if(!race)setTimeout(()=>flash.remove(),3950)
  }
  return {open,entry,back,cue}
+})();
+
+// 收車之約 · 兩個回答各有一段試車及一段夜話。成績只來自已完賽的
+// 600 m 路段。既有相簿、來信、星期日與 100 點羈絆的解鎖條件不變。
+const NightPromise73=(()=>{
+ 'use strict';
+ // 場地、場景、邀約、雙線尾聲。每個回答指定排位、課題、門檻、紀念物及對白。
+ const book={
+  ting:[4,'sunday607','收車之後，留唔留低陪我？',['吓？你喺月曆度圈晒成個月嘅星期日？','唔使次次約。邊日你冇空，先至話我知。'],
+   ['我跟你，今次你揀路。',0,'tail',8,'手畫路線',
+    ['你有冇發覺，我哋頭先兜咗個大圈？','發覺。過咗兩次同一個巴士站。','我仲諗緊，點開口叫你陪我行多陣。','咁就唔好上車住。下個站，行過去。']],
+   ['一齊過線，影低今日。',2,'pair',15,'銀包相',
+    ['我揀咗張最矇嗰張，晒兩張細嘅。','呢張？我個頭擰咗去你嗰邊喎。','咁你睇真啲，我望緊邊個？','……畀張我。張車牌相要搬去第二格喇。']]],
+  wen:[9,'set6','計時掣借你。今晚幾時可以收咪？',['點解今個禮拜張當值表冇我個名嘅？','你睇漏咗一欄。嘉賓，第一個。'],
+   ['約準時間，一齊熄機。',1,'beat',25,'停咗嘅秒錶',
+    ['零點零一秒，我平時都會追住人問。','頭先你遲咗五分鐘，我都冇催你。','咪住，我要寫低先。你幾點到㗎？','你落到嚟嗰刻，啱啱好。']],
+   ['你慢慢點名，我等你。',0,'even',14,'兩張尾班車飛',
+    ['廿三、廿四、廿五……齊晒。','漏咗一個。嘉雯呢？','我係點名嗰個，點會有我份㗎？','下次你報完廿五，我就嗌你。你要應我呀。']]],
+  ken:[2,'pass2','張起步紙仲有兩行吉嘅。點填？',['等陣。有一欄未填，兩個人都要簽。','車隊名？……東峰同德記，打個斜棟得唔得？'],
+   ['我包尾起步，追返上嚟。',0,'pass',0,'廿三號的紅筆',
+    ['卓仔話你追過佢嗰陣，完全冇掂到。','你支紅筆又喺邊個彎畫咗個交叉？','畫星呀。聽朝借條線畀我試吓。','得。不過下次你做示範，我抄你。']],
+   ['我帶頭，你喺終點計。',1,'clock',26,'兩份時間紙',
+    ['呢張畀你。背脊仲有一行數。','三年前嗰個時間？嗰日我冇嚟喎。','我由驗車等到收檔，撳咗幾耐，就記低幾耐。','今日嗰行寫零啦。下次我早過你到。']]],
+  de:[5,'set0','架車交到畀你，間舖呢？',['條匙你袋好。聽朝我晏啲先落嚟。','得。你瞓到自然醒，我開好舖先去買腸粉。'],
+   ['我試車，你坐低聽吓。',1,'even',13,'褪色工單',
+    ['聽到未？有把聲一路跟住你。','唔通又係尾箱嗰盒士巴拿？','係我呀。你細個推架膠車出門口，我都係咁嗌慢啲。','咁聽日我企門口。你推，我嗌。']],
+   ['我準時返，陪你落閘。',1,'beat',26,'半截鉛筆',
+    ['支筆仔短到咁，點解仲擺喺度？','細個你幫我度高，次次都用佢畫喺牆。','聽朝帶把尺嚟。幅牆就拆，啲記號點算？','我畫落條木方度。新舖都知我點大。']]],
+  zhuo:[2,'set5','兩個徒弟啱啱放學。教邊樣先？',['啱啱佢哋叫我師傅，你聽到吖嘛？','聽到。仲叫我問你，聽日可唔可以加堂。'],
+   ['輪流行頭，等佢哋睇清楚。',1,'lead',0,'湊更紙',
+    ['你贏咗，我兩個徒弟反而拍晒手。','佢哋話終於見到你跟人。','跟人有咩咁好睇呀？','佢哋想學識輸咗，點樣行返嚟同人握手。']],
+   ['唔鬥快，先教佢哋望遠。',0,'tail',7,'第一張功課',
+    ['兩張功課一模一樣。','我叫佢哋畫低前面架車，緊係一樣啦。','連車尾隻花貓都畫埋？','你自己架車貼咗咩，你唔知㗎？']]],
+  luo:[0,'pass0','今晚尾箱清空。你話擺咩好？',['兩個人，一人拎一邊，係咪輕好多？','係呀。下次有嘢要搬，記住打畀我先。'],
+   ['一張櫈，畀你坐低抖吓。',1,'even',12,'摺櫈邊的名牌',
+    ['點解張櫈底寫住我個名？','唔寫低，轉頭又畀你借咗畀人。','咁你坐邊呀？','隔籬。你估得你一個識帶多張櫈咩？']],
+   ['搭多個人？我陪你返。',2,'pair',12,'後座車票',
+    ['好耐冇試過坐後座，望啲燈一路向後走。','頭先係邊個話五分鐘就換手？','嘈醒咗你？我係咪打鼻鼾？','冇。只係聽到有人發夢都話，等我嚟。']]],
+  qing:[1,'set6','阿女整咗兩條題目，揀一條。',['佢話你兩題都啱，想頒個獎畀你。','呢張貼紙我貼喺錶板度。第一個滿分呀！'],
+   ['落雨嗰陣，跟幾遠先好？',0,'tail',8,'格仔簿',
+    ['佢畫咗兩架車，中間留晒白。','中間嗰度，係咪要我填答案？','佢話要畀啲雨落，唔可以畫到咁逼。','呢個答案靚過我嗰個喎。']],
+   ['條路咁濕，可唔可以準時？',1,'beat',30,'蓋印手冊',
+    ['阿女話準時就有印仔。伸隻手出嚟。','我以為手冊先至有得蓋？','佢話返到屋企先洗得甩，等你記得。','咁你都伸手。陪我淋雨，有兩個印。']]],
+  sen:[3,'set7','教完一輪，仲有咩想試？',['頭先你講漏咗一句。','我知。多謝你，森哥。呢句想等佢哋走晒先講。'],
+   ['試吓收慢，逐個彎講。',0,'even',14,'紅粉筆',
+    ['你講到第三隻彎嗰陣，停咗好耐。','我諗緊，你會點講。','我會話，等我諗吓先。','原來呢句都教得。等我寫低。']],
+   ['同一個彎，我做一次畀你睇。',2,'pair',12,'一條弧線',
+    ['我哋條線疊埋，差咁少，你估點解？','我一路照你嗰套跑囉。','弊。頭先我又一路學緊你。','好彩冇學生喺度，唔係點解釋呀？']]],
+  qian:[8,'pass0','今次唔准偷睇我本簿。你先寫。',['咦，兩本簿啲字調轉晒？','冇攞錯。交換睇一個禮拜，星期三還。'],
+   ['寫點樣守住你。',1,'lead',0,'後鏡草圖',
+    ['你今次淨係望咗一次鏡。','你又知嘅？','估㗎。我顧住搵位，邊得閒數。','嗱，第一行寫低。阿謙原來都會緊張。']],
+   ['寫你幾時會追到我。',1,'beat',24,'摺角筆記',
+    ['你連過線時間都估中。點計㗎？','我睇返你試車嗰日張紙。','你話唔偷睇㗎喎！','張紙你貼喺車窗，全場都睇到呀。']]],
+  qiao:[9,'set6','仲有兩格菲林。影快啲定慢啲？',['張相入面有三個人喎。','玻璃倒影嗰個？你阿媽企咗喺度等你收工呀。'],
+   ['影兩架車，一齊入鏡。',2,'pair',14,'兩條光軌',
+    ['兩條光好似綁鞋帶咁。','我仲以為張相影矇咗。','嗰個位我差啲伸手，想打個蝴蝶結。','下次用條紅色鞋帶，綁喺相架度。']],
+   ['你慢慢影，我跟住你。',0,'tail',12,'第一張試相',
+    ['有張影到你等我收工，企到挨住支燈柱。','原來嗰陣你已經喺度？','隔住玻璃影㗎。唔知點解，呢張先係最清。','借畀我。下次輪到我等你，跟返呢個位企。']]],
+  xi:[6,'set7','今次到我揸機。你想企邊？',['點解你企咗去最後排？','你一擰轉頭搵我，我就知幾時撳快門。'],
+   ['企喺你隔籬。',2,'pair',10,'未裁的相紙',
+    ['晒相舖問我，兩邊咁多吉位，裁唔裁？','你唔係最想影大啲咩？','忽然諗起，下年仲有師弟妹。','留返位畀佢哋。年年駁落去。']],
+   ['企頭排，同你鬥快。',0,'pass',0,'反轉的名牌',
+    ['頭先我追唔切你，張相淨係影到你個背脊。','背脊咪有我個名囉。','有咩？我件衫個名喺心口㗎喎。','咁你頭先影到嗰個，係幫你拎衫嘅德叔。']]],
+  jia:[7,'set4','個箱有兩個扣。你開邊邊先？',['個箱右邊嗰格點解空咗？','擺你副手套。以後一人一邊，唔使再問邊個看住。'],
+   ['開左邊，搵返舊工具。',0,'tail',10,'刻錯字的套筒',
+    ['又係個翔字，今次隻羊下面少咗一劃。','細個驚唔夠位，寫寫吓縮細晒。','點解啲工具越大，個名反而越細？','因為大個咗，知你會認得。']],
+   ['開右邊，放張新相。',2,'pair',12,'防水相套',
+    ['嗰日袋住張相，我成晚都唔敢除雨褸。','而家套咗兩層，落大雨都唔怕。','咁借把遮嚟做乜？','張相唔怕濕，你怕凍吖嘛。']]],
+  pei:[5,'set1','成枱點心，你估你老竇叫邊樣？',['提你一句。你老竇次次都叫兩份。','我知。留起嗰份，等我放學落嚟。'],
+   ['腸粉。要等佢慢慢蒸。',0,'tail',9,'點心紙',
+    ['你老竇嗌親腸粉，豉油都另外上。','我細個唔食豉油，淨係食齋腸。','你而家夾完，又將碟豉油推咗過嚟。','你咪又係？仲係淨係點少少。']],
+   ['燒賣。夠鐘就要搶。',1,'clock',27,'一粒青豆',
+    ['嗰粒青豆你唔食就畀我。','我老竇都係咁講。','傻仔，佢最憎食青豆。','……咁畀返我啦。今日我食。']]]
+ };
+ const ids=Object.keys(book);
+ const titles={ting:'兩心知',de:'德記傳人',wen:'收咪知己',ken:'亦敵亦友',
+  zhuo:'同門師傅',luo:'有難同當',qing:'滿分拍檔',sen:'教學相長',qian:'交換筆記',
+  qiao:'鏡頭知己',xi:'同窗老友',jia:'並肩開工',pei:'兩代知交'};
+ const title=(id,n)=>n===2?titles[id]:'守約';
+ const retry={ting:'我喺終點等你，慢慢試。',de:'入嚟抹把面，再出去試。',wen:'未收咪呀。再畀你一轉。',
+  ken:'唔好畀張時間紙嚇親，仲有位寫。',zhuo:'兩個徒弟仲未走，等你再嚟。',luo:'嚟啦，我仲有大把時間。',
+  qing:'阿女話可以改正，唔使擦走。',sen:'你諗到下次點改未？',qian:'記低呢次，下一轉有得比。',
+  qiao:'我仲有菲林。再影過呀。',xi:'等埋你，唔會走先㗎。',jia:'把遮仲喺度，等你。',pei:'茶未凍，唔使急。'};
+ const slot=(id,pick)=>Object.hasOwn(book,id)&&(pick===0||pick===1)?book[id][pick+4]:null;
+ const ready=p=>!!p?.met&&p.level===4&&Object.hasOwn(book,p.id);
+ const earned=(data,id)=>data?.[id]?.filter(Boolean).length||0;
+ // The position gap is captured by the stepper at the first crossing.
+ // Even pace counts moving time inside the band until the player's line.
+ const task=([,,kind,n])=>({
+  tail:'首車過線前，落後 3 至 32 米累積 '+n+' 秒',
+  pair:'首車過線一刻，相距不超過 '+n+' 米',
+  lead:'領跑起步，守住頭位率先過線',
+  pass:'從後起步，超越對手率先過線',
+  even:'時速 60 至 100 公里累積 '+n+' 秒',
+  beat:'在 '+(n-2)+' 至 '+(n+2)+' 秒之間過線',
+  clock:'在 '+n+' 秒內過線'
+ })[kind];
+ function pass(branch,r){
+  if(!branch||!r||r.hits!==0)return false;
+  const [,,kind,n]=branch;
+  switch(kind){
+   case 'lead':case 'pass':return r.won;
+   case 'pair':return r.cm<=n*100;
+   case 'tail':return r.tail>=n*1000;
+   case 'even':return r.even>=n*1000;
+   case 'beat':return Math.abs(r.ms-n*1000)<=2000;
+   case 'clock':return r.ms<=n*1000;
+   default:return false
+  }
+ }
+ function record(r){
+  const ok=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+  if(typeof r?.won!=='boolean'||!ok(r.ms,3600000)||!r.ms||!ok(r.cm,60000)||
+   !ok(r.hits,9999)||!ok(r.tail,r.ms)||!ok(r.even,r.ms))return null;
+  return {won:r.won,ms:r.ms,cm:r.cm,tail:r.tail,even:r.even,hits:r.hits}
+ }
+ function better(branch,a,b){
+  if(!b)return a;
+  if(!a)return b;
+  const [,,kind,n]=branch;
+  const cost=r=>kind==='tail'?-r.tail:kind==='even'?-r.even:kind==='pair'?r.cm:
+   kind==='beat'?Math.abs(r.ms-n*1000):r.ms;
+  return cost(a)===cost(b)?a.ms<=b.ms?a:b:cost(a)<cost(b)?a:b
+ }
+ function merge(...sources){
+  const out={};
+  for(const id of ids)for(const pick of [0,1]){
+   const br=slot(id,pick);
+   for(const data of sources){
+    const r=record(data?.[id]?.[pick]);
+    if(pass(br,r)){
+     const pair=out[id]??=[null,null];
+     pair[pick]=better(br,pair[pick],r)
+    }
+   }
+  }
+  return out
+ }
+ function ticket(id,pick){
+  if(!slot(id,pick))return;
+  return {id,pick,venue:book[id][0],round:slot(id,pick)[1],follow:0,even:0,at:0}
+ }
+ function settle(r){
+  const m=r?.promise73;
+  if(!m||m.settled||!slot(m.id,m.pick)||!r.done||!Number.isFinite(m.gap))return null;
+  const ms=Math.round(1000*r.time);
+  const result=record({won:r.won,ms,cm:Math.ceil(m.gap*100-1e-6),hits:r.p.hit,
+   tail:Math.min(ms,Math.floor(m.follow*1000+1e-6)),even:Math.min(ms,Math.floor(m.even*1000+1e-6))});
+  if(!result)return;
+  m.settled=true;
+  return result
+ }
+ const seconds=ms=>(ms/1000).toFixed(3)+' 秒';
+ function score(branch,r){
+  const kind=branch[2];
+  return kind==='pair'?'相距 '+(r.cm/100).toFixed(2)+' 米':kind==='tail'?'跟車 '+seconds(r.tail):
+   kind==='even'?'定速 '+seconds(r.even):kind==='lead'||kind==='pass'?(r.won?'率先過線':'第二名')+' · '+seconds(r.ms):seconds(r.ms)
+ }
+ function hud(r){
+  const m=r.promise73,[,,kind,n]=slot(m.id,m.pick),d=r.bot.s-r.p.s;
+  if(r.p.hit)return '碰撞 '+r.p.hit+' 次 · 可重試';
+  const timer=t=>(Math.floor(t*10)/10).toFixed(1)+'/'+n+'s';
+  if(kind==='tail')return (m.follow>=n?'達成 ':m.gap!=null?'跟車 ':d<3?'收油 ':d>32?'追近 ':'跟車 ')+timer(m.follow);
+  if(kind==='even')return (m.even>=n?'達成 ':r.p.speed<60?'加速 ':r.p.speed>100?'收油 ':'穩住 ')+timer(m.even);
+  if(kind==='pair')return '相距 '+Math.ceil(m.gap??Math.abs(d))+'/'+n+'m';
+  if(kind==='beat')return (n-2)+'–'+(n+2)+'s · '+r.time.toFixed(1);
+  if(kind==='clock')return r.time.toFixed(1)+'/'+n+'s';
+  return (d>0?'落後 ':'領先 ')+Math.ceil(Math.abs(d))+'m'
+ }
+ function echo(p){
+  const has=id=>p.events.find(e=>e.id===id)?.points;
+  if(p.id==='ting'){
+   if(has('promise34')===6)return '上次川龍飲茶，你留咗件蝦餃畀我。';
+   if(has('promise34')===5)return '上次影全家福，你差啲趕唔切入鏡。';
+   if(has('rain')===13)return '土地灣嗰晚，多謝你肯講畀我聽。'
+  }
+  if(p.id==='ken')return {win:'上次德記贏咗，我仲未服氣。',draw:'上次一毫秒都唔差喎。',loss:'上次我哋贏。今次到你揀。'}[p.outcome]||'';
+  if(p.id==='wen'&&has('result'))return '德記兩個時間，我仲記得。';
+  if(p.id==='de'&&has('face0'))return '你上次話要氹我笑吖嘛。';
+  if(p.id==='de'&&has('tape'))return '部錄音機拎返嚟，仲識轉喎。';
+  if(p.id==='zhuo'&&has('wait'))return '上次多謝你肯等佢哋。';
+  if(p.id==='qiao'&&has('32run'))return '黃泥涌峽嗰筒仲未曬。';
+  if(p.id==='qing'&&has('35run'))return '你企後排嗰張相，佢好鍾意。';
+  if(p.id==='jia'&&has('31clean'))return '大潭落咁大雨，你都冇撞花架車。';
+  if(p.id==='luo'&&has('34run'))return '副腳架還咗畀德叔。';
+  return ''
+ }
+ const btn=(key,label,css='')=>'<button data-a="pact'+key+'" class="'+css+'">'+label+'</button>';
+ const img=(id,style,pose)=>'<img draggable="false" alt="" src="./assets/'+NightWardrobe607.picture(id,style,pose)+'.webp" data-stock607="'+id+'">';
+ function scene(p,branch,frame,both,looks,saved){
+  const [,place,,extra]=book[p.id],name=branch[4],lines=branch[5].concat(both?extra:[]);
+  frame=Math.min(Math.max(frame,0),lines.length-1);
+  const who=frame%2?'阿翔':p.name,pose=frame<2?0:1;
+  // Recall the recorded run, even after story replays and different tail times.
+  if(frame===0&&p.id==='ting'&&branch[2]==='pair')lines[0]=saved.won?
+   '你過線快過我，揀相就讓吓我啦。最矇嗰張，晒兩張細嘅。':'今次我先到，張相我揀。最矇嗰張，晒兩張細嘅。';
+  if(frame===0&&p.id==='de'&&branch[2]==='beat')lines[0]=saved.ms<26000?
+   '早咗返嚟，幫我執吓。支短鉛筆仲要唔要？':'啱啱好，趕得切執嘢。支短鉛筆仲要唔要？';
+  if(frame===0&&p.id==='wen'&&branch[2]==='beat')lines[0]=saved.ms<25000?
+   '你早到喎。平時早一秒，我都要再對錶。':'零點零一秒，我平時都會追住人問。';
+  const style=p.id==='ting'&&looks?'date':'day';
+  return '<div class="cut73" style="--scene:url(./assets/'+place+'.webp)">'+
+   '<div class="pair73 '+(frame%2?'me':'you')+'">'+img('xiang',style,pose)+img(p.id,style,pose)+'</div>'+
+   '<header>'+btn('Back','‹　收車之約')+'<b>'+name+'</b><em>'+(frame>=4?'兩約達成　／　尾聲':'收車夜話')+'</em></header>'+
+   '<footer>'+(frame?btn('Prev','‹　上一句'):'<span></span>')+'<b>'+who+'</b><small>'+(frame+1)+'　／　'+lines.length+'</small>'+
+   '<p aria-live="polite">'+lines[frame]+'</p><strong>'+(frame===lines.length-1?'收好紀念物':'下一句')+'　›</strong></footer>'+
+   '<button data-a="pactNext" aria-label="'+(frame===lines.length-1?'收好紀念物':'下一句')+'" class="advance73"></button></div>'
+ }
+ function markup({people,id,data,places,drivers,car,pick,last,frame}){
+  const p=people.find(x=>x.id===id),open=ready(p),wins=open?earned(data,id):0;
+  if(id==='xiang')return '<div class="desk73" style="--scene:url(./assets/set0.webp)"><header>'+btn('Back','‹　人物羈絆')+
+   '<b>收車之約</b><em>紀念物　0 / 26</em></header><aside>'+img(id,'day',1)+
+   '<div><small>德記　·　24 號</small><b>阿翔</b></div></aside><article><small>三季　／　13 位車友</small>'+
+   '<h2>收車之後，仲有個約。</h2><p>從第一季《兩格空白》開始，結識第一位車友。</p>'+
+   '<p>羈絆達到 Ⅳ 階後，為對方跑一段 600 米試車。守約一次升至 Ⅴ 階，兩個約定都完成，就能看到專屬尾聲。</p>'+
+   btn('Back','返回人物羈絆','gold73')+'</article></div>';
+  const [venue,place,invitation]=book[id],br=slot(id,pick),saved=br&&data?.[id]?.[pick];
+  if(open&&saved&&Number.isInteger(frame))return scene(p,br,frame,wins===2,
+   p.id==='ting'&&NightWardrobe607.allowed(p,'date',people),saved);
+  const total=people.filter(ready).reduce((n,x)=>n+earned(data,x.id),0);
+  const rank=wins?'Ⅴ　'+title(id,wins):open?'Ⅳ　'+p.rank:'Ⅳ 階開放';
+  const name=drivers[venue].name;
+  const list=people.filter(v=>v.met&&Object.hasOwn(book,v.id));
+  const nav=list.length>1;
+  let text;
+  if(!open){
+   text='<small>第一份約定</small><h2>先收齊個人相片</h2><p>'+p.points+' / 90 點　·　'+p.next+'</p>'+
+    '<p>達到 Ⅳ 階後，接受對方的試車邀請。完成任何一約升至 Ⅴ 階，兩約都完成，再看夜話就有尾聲。</p>'+btn('Back','返回人物羈絆','gold73')
+  }else if(!br){
+   const choices=[0,1].map(i=>{
+    const b=slot(id,i),done=data?.[id]?.[i];
+    return btn('Pick'+i,'<span>'+(done?'✓':'0'+(i+1))+'</span><b>'+b[0]+'</b><small>'+(done?'已收藏　·　'+b[4]:task(b))+'</small><strong>›</strong>','answer73'+(done?' got':''))
+   }).join('');
+   text='<small>'+places[venue][2]+'　／　600 m　·　全程零碰撞</small><p class="invite73">'+echo(p)+invitation+'</p>'+choices+
+    '<small>'+(wins===2?'兩份紀念物已集齊　·　重溫夜話可看尾聲':wins?'再完成另一約，解鎖雙線尾聲。':'守約一次升至 Ⅴ 階　·　可再選另一約')+'</small>'
+  }else{
+   const ok=last&&pass(br,last);
+   const status=last?ok?'約定達成　／　'+br[4]:'未達成　·　'+retry[id]:saved?'已收藏　／　'+br[4]:'阿翔　／　你的回答';
+   const record=last?score(br,last)+'　·　碰撞 '+last.hits+' 次':saved?'最佳　'+score(br,saved):'試車拍檔　'+name+'　·　'+car;
+   text='<small>'+status+'</small><h2>'+br[0]+'</h2><div class="stub73">'+
+    '<small>'+places[venue][2]+'　／　600 m　·　'+['後追','領跑','並排'][br[1]]+'　·　零碰撞</small>'+
+    '<b>'+task(br)+'</b><p class="'+(last&&!ok?'miss':'')+'">'+record+'</p></div>'+
+    '<div class="row73">'+(saved?btn('Watch',ok?'收車夜話　›':'重溫夜話','gold73'):'')+
+    btn('Go',last||saved?'再跑一次':'出發　›',saved?'':'gold73')+'</div>'
+  }
+  return '<div class="desk73" style="--scene:url(./assets/'+place+'.webp)">'+
+   '<header>'+btn('Back',br?'‹　再揀回答':'‹　人物羈絆')+'<b>收車之約</b><em>紀念物　'+total+' / 26</em></header>'+
+   '<aside>'+img(id,'day',wins?1:0)+'<div><small>'+rank+'</small><b>'+p.name+'</b></div>'+
+   (nav&&!br?btn('Left','‹')+btn('Right','›'):'')+'</aside><article>'+text+'</article></div>'
+ }
+ return {book,ids,title,ready,earned,slot,pass,task,merge,normalise:merge,ticket,settle,score,hud,echo,markup}
 })();

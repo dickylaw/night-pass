@@ -519,3 +519,61 @@
 .fit66 .fitWide small,.fit66 .fitWide b{font-size:1.91rem;text-align:right;flex:1}
 .fit66 .fitWide b{color:var(--paper)}
 .fit66 .fitWide em{color:#f9ac78;font-style:normal;margin:0 1.1rem}
+
+/* R72. Championship ladder and single-race preview. */
+#app .n17 .n17tabs [data-a="clcrown72"]:not(.on){box-shadow:inset 0 0 0 .13rem #ffcb78;color:#ffdc96;background:linear-gradient(115deg,#69371f,#39231d)}
+.crown72{margin-top:1.17%;height:75.5%;display:grid;grid-template-columns:47fr 53fr;gap:1.1rem;font-size:1.8rem;line-height:1.23}
+.crown72 article{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:space-between;padding:1.55rem 1.75rem;min-width:0;min-height:0;border-top:.3rem solid #f6bf75}
+.crown72 .rank72{background:radial-gradient(ellipse at 10% 20%,#763e1e7a,transparent 70%),linear-gradient(120deg,#241f22fa,#0d1420f7)}
+.crown72 .match72{background:linear-gradient(119deg,#172639fd 19%,#142336f2 64%,#0b121cee);border-color:#ff5f44}
+.crown72 header,.crown72 footer,.crown72 .title72{display:flex;align-items:center;justify-content:space-between}
+.crown72 header span{font-weight:700;color:#ffdfac;font-size:1.74rem}
+.crown72 small{font-size:1.82rem;font-weight:750;letter-spacing:.045em;color:#ffcd91}
+.crown72 p{margin:0;color:#d9e4f1;font-size:1.74rem}
+.crown72 strong{font-style:italic;font-size:3.28rem;font-weight:950}
+.crown72 .title72{justify-content:flex-start;gap:1.6rem;padding-bottom:.52rem}
+.crown72 .title72 i{background:linear-gradient(130deg,#fff3c5 8%,#ffc36c 49%,#e79035 50%,#ffdd8a);color:#562a0e;width:6.5rem;height:7rem;display:grid;place-items:center;clip-path:polygon(50% 0,100% 10%,95% 65%,78% 85%,50% 100%,22% 85%,5% 65%,0 10%)}
+.crown72 .title72 svg{width:4rem;height:4rem}
+.crown72 nav{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:.58rem;height:53%}
+.crown72 nav button{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.29rem;padding:0;line-height:1.22;color:#d6deea;background:#192335db;border:.14rem solid #93a8bc4d}
+.crown72 nav b{font-size:2.04rem}
+.crown72 nav span{font-size:1.57rem;color:#a1b5cd}
+.crown72 nav .open{background:#29394a;border-color:#6eb7cc80}
+.crown72 nav .open span{color:#9ae4ff}
+.crown72 nav .won{background:#103632;border-color:#4fb79b9c}
+.crown72 nav .won span{color:#8eeaca}
+.crown72 nav .gold{background:linear-gradient(120deg,#603d20,#2f241d);border-color:#de9b53a3;color:#fff0d9}
+.crown72 nav .gold span{color:#ffcf7c}
+.crown72 nav [aria-pressed=true]{background:linear-gradient(120deg,#a43021,#671c16);color:white;border-color:#ff9b80;box-shadow:inset .4rem 0 #ff8d69}
+.crown72 nav [aria-pressed=true] span{color:#fff5de}
+.crown72 .match72 img{position:absolute;right:0;top:0;width:40%;height:48%;object-fit:contain;object-position:center;z-index:-1;filter:drop-shadow(.3rem .8rem .8rem #0008)}
+.crown72 em{color:#d5e2f1;font-size:1.72rem}
+.crown72 .route72{background:linear-gradient(105deg,#09121ed1,#0b1522a1);padding:.94rem 1.2rem;border-left:.3rem solid #ff6747}
+.crown72 .route72 b{font-size:1.83rem}
+.crown72 .route72 p{margin-top:.32rem}
+.crown72 footer b{color:#ffd499;font-size:1.82rem}
+.crown72 footer .primary{font-size:2.1rem;width:42%;height:5.4rem;min-height:0;padding:0 .5rem}
+#app .n17 .n17tabs button{padding:0;flex:1 1 0;white-space:nowrap;min-width:0}
+#app .n17 .n17tabs .n17wallet{flex:none;margin-left:.9rem;position:static;height:100%;white-space:nowrap}
+.crown72 .title72 p{white-space:nowrap}
+@media(max-aspect-ratio:3/2){
+ .crown72{height:74%}
+}
+.crown72 header button,.c26driver .profile72{font-size:1.78rem;font-weight:760;background:#ffc36719;color:#ffda9e;box-shadow:inset .25rem 0 #ffb554;min-height:0;padding:.43rem 1rem}
+.c26driver .profile72{padding:.3rem 1rem}
+.honours72{margin-top:1.17%;height:75%;display:flex;flex-direction:column;gap:.68rem}
+.honours72 header,.honours72>div>div{display:flex;align-items:center;gap:1.66rem;padding:0 1.48rem}
+.honours72 header{background:linear-gradient(125deg,#573415f5,#221b17f7);border-left:.32rem solid #ffbe67;height:21%;font-size:1.92rem;color:#ffdfac}
+.honours72 strong{font-size:2.83rem;color:white;font-style:italic}
+.honours72 .primary{height:82%;min-height:0;margin-left:auto;font-size:2.08rem;padding:0 3rem}
+.honours72>div{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:.5rem 1rem}
+.honours72>div>div{background:#121d2cf7;color:#aec1d7;font-size:1.77rem;border-left:.32rem solid #4e627c}
+.honours72 i{font-weight:750;letter-spacing:.08em}
+.honours72 span{margin-left:auto}
+.honours72 header span{margin-left:1.7rem}
+.honours72 b{font-size:2.04rem;color:white}
+.honours72 .earned{background:#10302df7;color:#9be6cc;border-color:#4fb79b}
+.honours72 .next{background:#72261df7;color:#ffdfac;border-color:#ff9067}
+
+/* The side-by-side call and the start signal can coexist during the first second. */
+#app:has(#count:not(:empty)) #overtake:not(:empty){top:5.6%}

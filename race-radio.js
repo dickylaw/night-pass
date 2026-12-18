@@ -43,10 +43,40 @@ const NightRadio606=(()=>{
   W01:'工位得一個，睇你點爭。',W02:'要我幫手？追到我先講。',W03:'等陣教班細路，你做示範吖。',W04:'你點入彎，班細路就點學。',W05:'今次唔講提示，自己揀。',W06:'我收咗工，今轉輪到你加班。',W07:'晨光對德記，等到今日喇。',
   P01:'今次我自己嚟，你唔好讓我。',P02:'件工具我仲幫你收住㗎。',P03:'機就帶咗。你諗好點企未？',P04:'同你老竇跑過嗰轉，我仲記得。',P05:'等陣影相，預埋我呀。',P06:'你哋影相唔好漏咗我呀。',P07:'今次唔做拍檔。贏咗我先！'
  };
+ // Each answer gets its own opening. The person who invited you can be
+ // watching from the finish, even when a third driver is running the course.
+ const promises73={
+  ting:['嗱，跟住我。兜遠少少，唔准投訴。','一陣入鏡，記住笑呀。','唔緊要，我陪你再跑。'],
+  wen:['廿四號，對錶。廿五秒見。','我慢慢點，你穩住個車速。','時間作廢，個約繼續。'],
+  ken:['卓仔行先，你追。我睇住㗎。','你帶頭，我撳錶。廿六秒。','撞咗唔計。張紙仲有位。'],
+  de:['你揸穩啲，畀我聽吓把聲。','試完車，返嚟幫我落閘。','花咗少少啫。返嚟睇吓。'],
+  zhuo:['你行先呀，佢哋喺度睇緊。','兩個徒弟想學跟車，教兩手吖。','啱喇，教埋佢哋點改。'],
+  luo:['慢慢嚟，尾箱張櫈未綁實。','拍埋啲，睇唔睇到我？','我有架生，收車幫你睇。'],
+  qing:['佢話會數住你跟咗幾多秒。','小老師撳咗錶喇，卅秒呀。','今次唔使扣分，畀你改正。'],
+  sen:['慢少少，試吓一路揸一路講。','好，畀我睇吓你條線。','記住呢度。返去一齊睇。'],
+  qian:['我追上嚟喇，你守唔守得住？','廿四秒，估中請你飲嘢。','呢個位我都記低咗。'],
+  qiao:['我校好部機喇，等埋我呀。','跟實啲，仲有一格菲林。','我收埋張相，唔畀人睇。'],
+  xi:['一人一邊，唔好攝出鏡呀。','頭排個位，追到我先講啦。','好彩仲未撳快門。'],
+  jia:['睇實我對尾燈，小心啲水呀。','我哋兩個都要入鏡㗎。','工具箱喺我度，一齊整。'],
+  pei:['阿翔，跟住我。腸粉未蒸好。','燒賣出籠喇，廿七秒夠唔夠？','下籠就到，唔好心急。']
+ };
+ function advice73(m,delta){
+  const [,,kind,n]=NightPromise73.slot(m.id,m.pick);
+  if(kind==='tail')return m.follow>=n?'夠鐘喇。穩穩陣陣返嚟。':delta>-3?'留返少少位跟車呀。':delta< -32?'拉近少少先計到秒數。':'就係咁，跟實呢個距離。';
+  if(kind==='even')return m.even>=n?'夠鐘喇，保持住。':'六十至一百，穩穩陣陣。';
+  if(kind==='pair')return Math.abs(delta)<=n?'啱喇，過線嗰吓都要咁近。':delta>0?'前面嗰架，等一等呀。':'後面嗰架，跟貼少少。';
+  if(kind==='pass'||kind==='lead')return delta>0?'守到尾呀，仲未過線。':'睇清楚先出，仲有機會。';
+  return kind==='beat'?'記住，早到多過兩秒都唔計。':'記住睇時間，仲有半程。'
+ }
  // Do not advance a story beat, award points, or infer a character from a car.
  function profile(opt,r){
   const {mode,chapter}=opt;
   if(opt.skip)return null;
+  if(mode==='promise73'){
+   const m=r.promise73;
+   if(!r.bot||!m||!Object.hasOwn(promises73,m.id)||!NightPromise73.slot(m.id,m.pick))return null;
+   return {id:m.id,kind:people[m.id]===r.rival58?'side':'desk'}
+  }
   if(mode==='tandem57')return r.bot?{id:'xiang',kind:'pair'}:null;
   if(mode==='story'){
    if(chapter===7&&r.bot)return {id:'ting',kind:'pair'};
@@ -164,6 +194,28 @@ const NightRadio606=(()=>{
    if(current&&now>=current.until)current=null;
    const gap=b?p.s-b.s:0,d=Math.abs(gap),lead=gap>0?1:-1;
    const fraction=(p.s-start)/Math.max(1,end-start);
+   if(opt.mode==='promise73'){
+    const m=r.promise73,lines=promises73[who.id];
+    // Keep the channel clear in a corner. A lost clean run has one
+    // driver's reaction and never gets an erroneous success message.
+    if((p.impact||0)>.02)blocked=now+1.2;
+    if(p.hit&&current?.tag!=='再試')current=null;
+    if(now<blocked||now<1.2||fraction>.90||(p.brake||0)>.3||Math.abs(p.steer||0)>.7)return current;
+    if(p.hit){
+     if(late)return current;
+     late=true;
+     return say(who.id,lines[2],'再試','focus',now)
+    }
+    if(!opening&&fraction>.01&&fraction<.26){
+     opening=true;
+     return say(who.id,lines[m.pick],'約定','laugh',now,2.8)
+    }
+    if(now>=next&&!mid&&fraction>=.45&&fraction<=.74){
+     mid=true;
+     return say(who.id,advice73(m,gap),'途中','focus',now,2.6)
+    }
+    return current
+   }
    if(b){
     // Require clearance on both sides and a clean interval. Ignore the
     // millimetres of lead chatter during a side-by-side launch.

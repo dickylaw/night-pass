@@ -70,3 +70,13 @@ test('race targets respect car limits and are independent of player parts',()=>{
   assert(stock.estimate22()<old.estimate22())
  }
 });
+
+test('Crown events use league attack profiles and other career events stay on their original pace',()=>{
+ for(const wet of [false,true])for(const level of [2,3,4]){
+  const profile=pace608('career',level,wet,'crown72');
+  assert.deepEqual(profile,pace608('league',level,wet));
+  assert(profile.read>0);
+  assert.equal(pace608('career',level,wet,'grudge'),null)
+ }
+ assert(src.includes('c.duel.race608=pace608(race608,n,o,kind26)'))
+});

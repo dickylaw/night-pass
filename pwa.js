@@ -2,7 +2,7 @@
 // private invite payloads stay in the browser and are never sent by this code.
 const pwaNavigator=typeof navigator==='undefined'?{}:navigator;
 const pwa55=window.NightPWA55={
- version:'68.4',
+ version:'74.0',
  supported:'serviceWorker' in pwaNavigator,
  registration:null
 };
@@ -24,6 +24,11 @@ const pwa55=window.NightPWA55={
   if(sw.controller?.scriptURL===new URL('./sw.js?v='+version,location.href).href){
    try{
     if(await caches.match('./index.html',{cacheName:'night-pass-'+version})){
+     const pending=await caches.match('./__missing-art-71',{cacheName:'night-pass-'+version});
+     if(pending?.json){
+      const n=(await pending.json()).length;
+      if(n)return show('partial','可離線 · 尚欠 '+n+' 張圖片')
+     }
      return show('ready','離線包已備妥')
     }
    }catch{}
@@ -36,32 +41,57 @@ const pwa55=window.NightPWA55={
  const local=/^(localhost|127(?:\.\d+){3}|\[::1\])$/.test(location.hostname);
  if(location.protocol!=='https:'&&!local)return;
  const refresh=()=>pwa55.checkOffline();
- pwaNavigator.serviceWorker.addEventListener('controllerchange',refresh);
+ const sw=pwaNavigator.serviceWorker;
+ let retry,attempt=0;
+ function repair(){
+  refresh();
+  if(!pwaNavigator.onLine)return;
+  if(sw.controller?.scriptURL===new URL('./sw.js?v='+pwa55.version,location.href).href){
+   sw.controller.postMessage({type:'np-repair71'})
+  }else if(failed&&!pwa55.registration?.installing)install()
+ }
+ function again(){
+  if(!pwaNavigator.onLine||attempt>=3)return;
+  clearTimeout(retry);
+  retry=setTimeout(repair,[12000,45000,120000][attempt++])
+ }
+ sw.addEventListener('controllerchange',repair);
+ sw.addEventListener('message',e=>{
+  if(e.data?.type!=='np-art71')return;
+  refresh();
+  if(e.data.left)again()
+ });
  addEventListener('offline',refresh);
- addEventListener('online',refresh);
- addEventListener('load',async()=>{
+ addEventListener('online',()=>{clearTimeout(retry);attempt=0;repair()});
+ const seen=new WeakSet();
+ async function install(){
   try{
-   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=68.4',{
+   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=74.0',{
     scope:'./',updateViaCache:'none'
    });
    pwa55.registration=registration;
    const watch=()=>{
     const worker=registration.installing;
-    if(!worker)return;
+    if(!worker||seen.has(worker))return;
+    seen.add(worker);
     failed=false;
     worker.addEventListener('statechange',()=>{
      failed=worker.state==='redundant';
+     if(failed)again();
      refresh()
     });
    };
-   registration.addEventListener('updatefound',watch);
+   if(!seen.has(registration))registration.addEventListener('updatefound',watch);
+   seen.add(registration);
    watch();refresh();
+   if(!registration.installing&&sw.controller)repair();
    // Pages can remain open for a whole race. Check for an update without
    // forcing a disruptive mid-race reload; the next navigation gets it.
    registration.update().catch(()=>{});
   }catch(error){
-   failed=true;refresh();
+   failed=true;refresh();again();
    console.warn('離線安裝暫時不可用',error)
   }
- },{once:true})
+ }
+ addEventListener('load',install,{once:true})
 })();
