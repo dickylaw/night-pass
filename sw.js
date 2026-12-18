@@ -1,4 +1,4 @@
-const VERSION='63.0';
+const VERSION='64.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -28,6 +28,15 @@ const CORE=[
  ...['mo10full','mo10town','mo10upper',...[0,1,2,3,4,6,7,8,9,10,11,12].map(n=>'course9'+n)]
    .flatMap(id=>['d','n'].map(light=>'./assets/'+id+light+'.webp')),
  ...Array.from({length:30},(_,n)=>'./assets/model'+n+'.webp'+(n<10?'?v=32.0':'')),
+ // Install the exact URLs requested by the rival notes, cups and tour.
+ // Sector cards cover both directions, including the short upper road (5).
+ ...Array.from({length:10},(_,n)=>'./assets/rival'+n+'.webp?v=32.0'),
+ ...Array.from({length:13},(_,n)=>'./assets/sector'+n)
+   .flatMap(stem=>[stem+'f.webp',stem+'r.webp']),
+ // Cold-start scenic stops and earned album photos can be opened without
+ // first driving the road or having unlocked them on the current device.
+ ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
+ ...['sen1','qiao1','wen45','jia45','qing45','qiao45'].map(id=>'./assets/'+id+'.webp'),
  './assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),

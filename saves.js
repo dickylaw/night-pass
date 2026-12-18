@@ -13,6 +13,16 @@ const NightSave47 = (() => {
    [data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
+ // A story rewind can move a chapter back behind its race. Keep the best
+ // times outside clears so a record alone cannot unlock the next chapter.
+ function chapterBests(...sources){
+  const result={};
+  for(let i=0;i<7;i++)for(const key of ['geo9Time','geo10Time']){
+   const times=sources.map(s=>s?.[i]?.[key]).filter(t=>Number.isFinite(t)&&t>0);
+   if(times.length)(result[i]??={})[key]=Math.min(...times)
+  }
+  return result
+ }
  function exact(store,key,raw){
   if(raw===null)store.removeItem(key);
   else store.setItem(key,raw);
@@ -24,10 +34,10 @@ const NightSave47 = (() => {
   // these for export and undo only. An imported file still has to pass A6.
   const upgrade=slot=>slot&&typeof slot==='object'&&!Array.isArray(slot)?
    {...JSON.parse(JSON.stringify(defaults)),...slot}:slot;
-  function readSlots(includePending){
+  function readSlots(includePending,strict=false){
    const slots=keys.map((key,index)=>{
     if(includePending&&pending.has(index))return unpack(pending.get(index).raw);
-    try{return unpack(read().getItem(key))}catch{return null}
+    try{return unpack(read().getItem(key))}catch(err){if(strict)throw err;return null}
    });
    slots[0]=slots[0]?upgrade(slots[0]):JSON.parse(JSON.stringify(base()));
    return {format,time:Date.now(),slots}
@@ -83,17 +93,52 @@ const NightSave47 = (() => {
    notify(pending);
    return true
   }
+  // Project the first season's narrative keys onto the current local driver.
+  // Later seasons are complete, story-only slots. Take both from the same
+  // snapshot, including null, so a rewind never combines unrelated paths.
+  function storyPreview(pack){
+   const source=validate(JSON.parse(JSON.stringify(pack)));
+   const current=readSlots(false,true);
+   validate(JSON.parse(JSON.stringify(current)));
+   const main=current.slots[0],target=source.slots[0];
+   const best=chapterBests(main.clears,main.pbStory64,target.clears,target.pbStory64);
+   for(const key of ['ch','end','clears','choices','mark30','team30','side604']){
+    if(Object.hasOwn(target,key))main[key]=target[key];
+    else delete main[key]
+   }
+   if(Object.keys(best).length){
+    main.pbStory64=best;
+    for(const [i,record] of Object.entries(best)){
+     const clear=main.clears?.[i];
+     if(clear&&typeof clear==='object')Object.assign(clear,record)
+    }
+   }
+   current.time=source.time;
+   current.slots[2]=source.slots[2];
+   current.slots[3]=source.slots[3];
+   // Validate a copy: normalizing an unrelated garage must not write it back.
+   validate(JSON.parse(JSON.stringify(current)));
+   return current
+  }
   // Keep an undo record *before* changing any slot. If a later write fails,
   // only roll back keys actually changed here, never clear all save slots.
-  function restore(snapshot,values,undoKey){
+  function restore(snapshot,values,undoKey,storyOnly=false){
    if(pending.size)throw Error('pending');
    const store=read(),undo=store.getItem(undoKey);
-   const before=JSON.stringify(readSlots(false));
+   const beforePack=readSlots(false,storyOnly);
+   if(storyOnly){
+    // Undo keeps the same scope, even if a player races or buys a car
+    // after rewinding. Never write the career key or clear its backup.
+    beforePack.storyOnly64=true;
+    values=storyPreview({format,slots:values}).slots
+   }
+   const before=JSON.stringify(beforePack);
    const changed=[];
    if(keys.some((key,i)=>store.getItem(key)!==snapshot[i]))throw Error('stale');
    exact(store,undoKey,before);
    try{
     keys.forEach((key,i)=>{
+     if(storyOnly&&i===1)return;
      const next=values[i]===null?null:JSON.stringify(values[i]);
      if(next===snapshot[i])return;
      if(store.getItem(key)!==snapshot[i])throw Error('stale');
@@ -109,7 +154,7 @@ const NightSave47 = (() => {
     throw err
    }
   }
-  return {write,previousSave,onExternal,retry,restore,has:i=>i===undefined?pending.size>0:pending.has(i),
+  return {write,previousSave,storyPreview,onExternal,retry,restore,has:i=>i===undefined?pending.size>0:pending.has(i),
    snapshot:()=>readSlots(true),backup:()=>validate(readSlots(true))}
  }
  function download(pack){
@@ -167,5 +212,5 @@ const NightSave47 = (() => {
   }
   return controller
  }
- return {create,connect,download};
+ return {create,connect,download,chapterBests};
 })();
