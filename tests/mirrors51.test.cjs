@@ -30,8 +30,8 @@ test('right mirror uses a separate restrained shadow lift', () => {
 });
 
 test('R51.1 mirrors survive the R52 cache release', () => {
-  assert.match(index, /四區爭冠 · R74\.0/);
-  assert.ok((index.match(/v=74\.0/g) || []).length >= 10);
+  assert.match(index, /山路原聲 · R75\.0/);
+  assert.ok((index.match(/v=75\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R51\.1　夜鏡曝光/);
   assert.match(readme, /AI、操控、碰撞、賽事時間、改裝數值、故事、00 解鎖/);

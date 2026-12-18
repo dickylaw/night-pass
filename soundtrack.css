@@ -1,0 +1,77 @@
+/* R75. Use #game's landscape coordinates for cover screens and folded phones. */
+#game .homeTop .jukebox75{font-size:1.91rem;font-weight:800;min-height:4.55rem;padding:0 1.52rem;color:#b1f8eb;background:linear-gradient(112deg,#17484aeb,#091421e8);border:1px solid #70e4d185;border-radius:1rem;letter-spacing:.06em}
+#game .homeTop .jukebox75 i{font:700 2rem/1 system-ui;margin-right:.45rem}
+#game .homeTop:has(.jukebox75){gap:.8rem}
+#game .homeTop:has(.jukebox75) .vault21{padding-inline:1.52rem}
+#game .route .songLine75{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:3.65rem}
+#game .songLine75>div:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;letter-spacing:.055em;font-size:1.32rem}
+#game button.routeMusic75,#game .npOptions button.musicPause75{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:0 1.06rem;border-radius:.45rem;border:1px solid #85efda7a;background:#0b383ecc;color:#87efdb;min-height:3.95rem;font-size:1.62rem;font-weight:760;white-space:nowrap;max-width:63%;min-width:0}
+#game .songLine75 button.routeMusic75{flex-shrink:0}
+#game .routeMusic75 b{font-size:1.44rem;color:#edf7f6;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game .npD .routeMusic75{position:absolute;right:5%;top:69.6%;width:39%}
+#game .npOptions .npOption{gap:.7rem;padding-inline:1rem;white-space:nowrap}
+#game .npOptions .musicPause75{padding:0 .9rem}
+#game .songNote75{position:absolute;z-index:102;bottom:10%;left:50%;transform:translateX(-50%);background:#122636ed;color:#fff;padding:1.1rem 2.2rem;font-size:1.65rem;pointer-events:none;white-space:nowrap}
+#game .score75{position:absolute;inset:0;z-index:125;display:grid;place-items:center;background:linear-gradient(120deg,#03070cfa,#071324ee),url(./assets/hero.webp) 50%/cover;color:#f5f4ed;letter-spacing:.02em}
+.score75 button,.score75 input{pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.score75 button{height:100%;padding:0 1.7rem;line-height:1.1;font-size:1.88rem;font-weight:750;background:#152435ed;border:1px solid #98b9d245;border-radius:.46rem;color:#ecf3f6;white-space:nowrap}
+.score75 button:active{filter:brightness(1.4)}
+.score75 button:focus-visible,.score75 input:focus-visible{outline:.28rem solid #fff;outline-offset:-.1rem}
+.score75 [hidden]{display:none!important}
+.score75 .deck75{width:93%;max-width:127rem;height:90%;max-height:69rem;display:grid;grid-template-rows:14% 1fr 15%;gap:4%;min-height:0}
+.score75 header,.score75 footer,.score75 .deckhead75,.score75 .transport75,.score75 label,.score75 .modes75{display:flex;align-items:center;gap:1.2rem}
+.score75 header{border-bottom:1px solid #8faac454;padding-bottom:1.14rem}
+.score75 header h2{font-size:2.75rem;font-weight:860;white-space:nowrap}
+.score75 header h2:before{content:"";display:inline-block;height:1.98rem;width:1.9rem;margin-inline:.45rem .9rem;background:repeating-linear-gradient(90deg,#ff4938 0 .35rem,transparent .35rem .66rem);transform:skew(-20deg)}
+.score75 header small{color:#a2bdcb;font:italic 1.67rem Race,system-ui;letter-spacing:.17em}
+.score75 header button:first-child{color:#10161c;background:#faf4e8;transform:skew(-7deg);border:0;min-width:10rem}
+.score75 header [data-do=unmute]{margin-left:auto;color:#ffd59b;background:#382719;font-size:1.67rem}
+.score75 .body75{display:grid;gap:2.7%;grid-template-columns:42.5% 1fr;min-height:0}
+.score75 .list75{display:grid;grid-template-rows:18.7% 1fr;gap:4%;min-height:0;min-width:0}
+.score75 .modes75{gap:.51rem}
+.score75 .modes75 button{flex:1;background:#0b1725;padding:0 .5rem;font-size:1.77rem;color:#bfcdd9}
+.score75 .modes75 button[aria-pressed=true]{background:#faf3e7;color:#101721;border-color:transparent;box-shadow:inset 0 -.39rem #ff5244}
+.score75 .rows75{min-height:0;display:grid;grid-auto-rows:30.65%;gap:4%;overflow-y:auto;touch-action:pan-y;scroll-snap-type:y proximity;scrollbar-width:thin;overscroll-behavior:contain}
+.score75 .rows75 .songRow75{display:grid;align-items:center;grid-template-columns:11.5% 1fr auto;gap:.9rem;color:#d7e3ec;text-align:left;padding:0 1.32rem 0 .3rem;background:linear-gradient(105deg,#192838,#0d1b29);border:1px solid #99c2d72b;border-left:.5rem solid #435363;min-width:0;touch-action:pan-y;scroll-snap-align:start}
+.score75 .rows75 .songRow75[aria-pressed=true]{color:white;border-color:var(--row75);background:linear-gradient(110deg,color-mix(in srgb,var(--row75) 21%,#0c1823),#112131 93%)}
+.score75 .songRow75 i{font:italic 2.52rem Race,system-ui;color:var(--row75);text-align:center}
+.score75 .songRow75 span{display:grid;gap:.44rem;min-width:0}
+.score75 .songRow75 b{font-size:2rem;line-height:1.31;overflow:hidden;text-overflow:ellipsis}
+.score75 .songRow75 small{color:#abc0d0;font-size:1.39rem;font-weight:550;letter-spacing:.065em}
+.score75 time{font:1.96rem Race,system-ui;letter-spacing:.044em;color:#d6e2ed}
+.score75 .listen75{display:grid;grid-template-rows:12% 18% 1fr 21% 18%;gap:3%;padding:1.56rem 2.02rem 1.17rem;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(114deg,#122536f7,#14273ae6 45%,#0c192aed),url(./assets/mo10fulln.webp) center/cover;border:1px solid #96c5db40;border-top:.38rem solid var(--song75);border-radius:.42rem}
+.score75 .deckhead75{justify-content:space-between}
+.score75 .deckhead75 span{color:var(--song75);font:italic 1.76rem Race,system-ui;letter-spacing:.18em}
+.score75 .listen75 h3{align-self:center;font-size:3.19rem;line-height:1.44;letter-spacing:-.025em;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score75 .wave75{position:relative;min-height:0;margin:.55rem 0}
+.score75 .wave75 div{display:flex;align-items:center;gap:.17rem;position:absolute;inset:0}
+.score75 .wave75 i{flex:1;background:var(--song75);border-radius:.14rem}
+.score75 .wave75:after{content:"";position:absolute;inset:0 0 0 var(--at75,0%);border-left:.31rem solid white;background:#1225389c;pointer-events:none}
+.score75 .wave75 input{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:.01;margin:0;touch-action:none}
+.score75 .transport75{gap:.58rem}
+.score75 .transport75 button{min-width:0;flex:1;font-size:1.7rem;padding-inline:.5rem;background:#041323a8}
+.score75 .transport75 button:first-child{flex:1.65;background:var(--song75);color:#091522;border:0;font-size:1.83rem}
+.score75 .transport75 button:last-child{flex:1.47}
+.score75 .transport75 button:disabled{color:#a2b7c2;cursor:default}
+.score75 label{color:#d9e4ee;font-size:1.65rem;font-weight:650;white-space:nowrap}
+.score75 label input{min-width:0;flex:1;margin:0;accent-color:var(--song75);height:100%;touch-action:none}
+.score75 output{min-width:5.4rem;color:var(--song75);text-align:right;font-variant-numeric:tabular-nums}
+.score75 footer{justify-content:space-between;border-top:1px solid #93b5cf40;padding-top:1.21rem}
+.score75 footer div{display:grid;gap:.26rem}
+.score75 footer b,.score75 footer small,.score75 .rows75 p{font-size:1.72rem;font-weight:560;line-height:1.42;color:#c8d9e4}
+.score75 footer small{color:#ffce8a;font-size:1.54rem}
+.score75 footer small:empty{display:none}
+.score75 footer button{min-width:21.3rem;transform:skew(-7deg);border:0;background:linear-gradient(105deg,#ff4637,#ba101e);color:#fff;font-size:2.18rem}
+.score75.locked75 .modes75 strong{font-size:2.05rem;color:var(--song75)}
+.score75.locked75 .rows75{grid-template-rows:40% 1fr}
+.score75.locked75 .rows75 p{padding-top:1rem;line-height:1.7}
+@media(max-aspect-ratio:5/4){
+ #game .score75 .deck75{max-height:71rem}
+ #game .score75 header small{font-size:1.43rem}
+}
+#game .race .credit75{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);pointer-events:none;max-width:39%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.8rem 1.66rem;font-size:1.8rem;font-weight:750;letter-spacing:.035em;color:#eafefc;background:linear-gradient(106deg,#0b243ce8,#061220b8);border-left:.38rem solid #75efdb;border-radius:.23rem}
+#game .race #count:empty+.credit75,#game .race .credit75:empty{display:none}
+@media(max-width:690px) and (orientation:landscape),(max-height:690px) and (orientation:portrait){
+ #game .startScreen47 .homeTop .bondHome46{padding-left:1.17rem}
+ #game .startScreen47 .homeTop .bondHome46 span{display:none}
+}

@@ -29,7 +29,7 @@
    try{if(!link.sheet?.cssRules.length)return fail()}
    catch{return fail()}
   }
-  if(typeof NightScript==='undefined'||typeof NightPrologue==='undefined'||
+  if(typeof NightSongs75==='undefined'||typeof NightScore75==='undefined'||!NightScore75||typeof NightScript==='undefined'||typeof NightPrologue==='undefined'||
      typeof NightHomecoming==='undefined'||typeof NightStory==='undefined'||
      typeof NightMail67==='undefined'||typeof MailView67==='undefined'||typeof NightBonds==='undefined'||typeof BondRoom45==='undefined'||
      typeof NightSide604==='undefined'||typeof NightWardrobe607==='undefined'||typeof NightRadio606==='undefined'||typeof NightGarage603==='undefined'||typeof NightSave47==='undefined'||typeof NightTandem57==='undefined'||

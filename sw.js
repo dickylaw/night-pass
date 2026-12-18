@@ -1,6 +1,7 @@
-const VERSION='74.0';
+const VERSION='75.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
+const MUSIC75='night-pass-music-75';
 const CORE=[
  './manifest.webmanifest','./np.svg',
  './icons/icon-192.png','./icons/icon-512.png',
@@ -37,7 +38,7 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  ...['sen1','qiao1','wen45','jia45','qing45','qiao45'].map(id=>'./assets/'+id+'.webp'),
- './assets/spots68.webp?v=74.0','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
+ './assets/spots68.webp?v=75.0','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
  ...['xiang','ting','jia','qiao','qing','wen'].map(id=>'./assets/'+id+'-day2.webp'),
@@ -46,9 +47,9 @@ const CORE=[
  ...['qing','luo','sen','xi','qian'].map(id=>`./assets/${id}0.webp`),
  './assets/meeting43.webp','./assets/model0.webp','./assets/model1.webp',
  './assets/xiang0.webp','./assets/ting0.webp','./assets/zhuo0.webp','./assets/jia0.webp','./assets/pei0.webp','./assets/qiao0.webp','./assets/wen0.webp','./assets/de0.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','story-script','prologue','homecoming','story','mail','bonds-data','bonds','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
+ ...['boot','pwa','story-script','prologue','homecoming','story','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
+ ...['night','story','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
@@ -90,7 +91,7 @@ self.addEventListener('install',event=>event.waitUntil(installShell()));
 self.addEventListener('activate',event=>{
  event.waitUntil(Promise.all([
   caches.keys().then(keys=>Promise.all(keys
-   .filter(key=>key.startsWith('night-pass-')&&key!==SHELL&&key!==RUNTIME)
+   .filter(key=>key.startsWith('night-pass-')&&key!==SHELL&&key!==RUNTIME&&key!==MUSIC75)
    .map(key=>caches.delete(key)))),
   self.clients.claim()
  ]))
@@ -142,11 +143,65 @@ async function asset(request){
  return response
 }
 
+// Only the player's download action can save music. Normal playback never
+// enters asset() or navigation(), even when the server sends a full 200.
+function isMusic75(url){
+ const scope=self.registration?.scope;
+ return /\/assets\/music\/[^/]+\.mp3$/i.test(url.pathname)&&
+  (!scope||url.pathname.startsWith(new URL('./assets/music/',scope).pathname))
+}
+function range75(value,length){
+ // Ignore unsupported units and multipart requests. A full 200 is playable
+ // offline without manufacturing a multipart response or dropping ranges.
+ if(!value||!/^\s*bytes\b/i.test(value)||value.includes(','))return null;
+ const match=/^\s*bytes\s*=\s*(\d*)-(\d*)\s*$/i.exec(value);
+ if(!match||!(match[1]||match[2]))return false;
+ const start=match[1]?Number(match[1]):Math.max(0,length-Number(match[2]));
+ const end=match[1]&&match[2]?Math.min(length-1,Number(match[2])):length-1;
+ return start<=end?[start,end]:false
+}
+async function music75(request,url){
+ try{
+  // The download key has no Range header or query. Search only this cache,
+  // never a stale runtime copy. A miss must not even open an empty cache.
+  const saved=await caches.match(url.origin+url.pathname,{cacheName:MUSIC75,ignoreVary:true});
+  if(saved?.status===200&&!saved.headers.has('Content-Range')&&
+    !/^text\//i.test(saved.headers.get('Content-Type')||'')){
+   // Blob.slice avoids copying the entire track into a JS array for a seek.
+   const file=await saved.blob(),n=file.size;
+   const expected=saved.headers.get('Content-Length');
+   if(n&&(expected===null||saved.headers.has('Content-Encoding')||Number(expected)===n)){
+    const headers=new Headers({'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'});
+    for(const k of ['ETag','Last-Modified'])if(saved.headers.has(k))headers.set(k,saved.headers.get(k));
+    const check=request.headers.get('If-Range');
+    const valid=!check||(!/^W\//i.test(check)&&(check===headers.get('ETag')||check===headers.get('Last-Modified')));
+    const span=valid?range75(request.headers.get('Range'),n):null;
+    if(span===false){
+     headers.set('Content-Range','bytes */'+n);
+     headers.set('Content-Length','0');
+     return new Response(null,{status:416,headers})
+    }
+    if(span){
+     const [first,last]=span;
+     headers.set('Content-Range','bytes '+first+'-'+last+'/'+n);
+     headers.set('Content-Length',String(last-first+1));
+     return new Response(file.slice(first,last+1),{status:206,headers})
+    }
+    headers.set('Content-Length',String(n));
+    return new Response(file,{status:200,headers})
+   }
+  }
+ }catch{/* Denied storage or an unreadable download must not prevent streaming. */}
+ // Forward the original Range, status, headers and stream on every miss.
+ try{return await fetch(request)}catch{return Response.error()}
+}
+
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);
  if(url.origin!==location.origin)return;
+ if(isMusic75(url))return event.respondWith(music75(request,url));
  if(request.mode==='navigate')return event.respondWith(navigation(request));
  event.respondWith(asset(request))
 });

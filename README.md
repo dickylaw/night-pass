@@ -1,6 +1,31 @@
-# 港山夜行　｜　NIGHT PASS　·　R74.0
+# 港山夜行　｜　NIGHT PASS　·　R75.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=74.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=74.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=74.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=74.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=74.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=74.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=74.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=75.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=75.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=75.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=75.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=75.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=75.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=75.0&hub=seat)
+
+## R75.0　山路原聲
+
+[賽事選曲及試聽](https://dickylaw.github.io/night-pass/?v=75.0&hub=music)
+
+- **自由選曲**　從首頁、設定、出發前或暫停畫面按「♫ 選曲」。點歌名試聽副歌，可拖動波形、從頭播放、調整音量。按「套用選曲」才會儲存播放方式。返回會放棄本次選曲，音量則即時生效。
+- **自由賽事**　預設隨機播放，換歌時避開上一首。選一首歌可以單曲循環。選「只聽車聲」會保留行車及提示聲效。起步倒數會顯示歌名，暫停後可換歌。沿用原曲時，繼續比賽會回到暫停位置。
+- **故事模式**　賽前可查看及試聽該章指定歌曲。三季共 21 個賽事，分支跟隨玩家選擇，另有川龍回程。故事不會覆蓋自由選曲。音樂音量調至零可將兩種模式的音樂一併靜音。開場影片、章節對白及結算保留原配樂。
+- **離線播放**　歌曲按需載入。要在無網絡時播放，先連線開啟遊戲，逐首按「存至離線」，在設定確認遊戲離線包已備妥。清除網站資料也會移除離線歌曲。賽事中如未能載入歌曲，會改用原配樂。
+
+| 完整曲目 | 長度 | 第一季 | 第二季 | 第三季 |
+| --- | --- | --- | --- | --- |
+| Full Speed | 3:02 | 01、05、07 | 01、07 | 01、04 |
+| Run It To The Edge | 3:42 | 02、04 | 02、03、05、06 | 02、05、06 |
+| Ride the Silver Line | 3:30 | 03、06、川龍回程 | 04 | 03、07 |
+
+### 新增曲目
+
+在原始碼目錄以 Python 3 和 FFmpeg 執行下列指令。把原檔保留在公開目錄以外。範例曲名和參數請換成新歌資料。
+
+```sh
+python3 tools/add-song.py ../track.mp3 --id night-drive --title "Night Drive" --tag 夜行 --bpm 160 --cue 48.5
+```
+
+工具會複製完整音軌、去除封面與標籤並比對解碼結果，將波形及時長寫入 `songs.js`，音檔放在 `assets/music/`。副歌起點以秒計，省略時從頭試聽。新歌會加入自由選曲及隨機播放。要指定故事賽事，在 `songs.js` 的 `story` 將該場的值改成新曲 ID 字串，例如 `P07:"night-drive"`。ID 供存檔和離線快取識別，新版本音檔請使用新 ID。發佈時同步更新網頁與離線包版本，檢查曲目、故事對照表及回歸測試。
 
 ## R74.0　四區爭冠
 
