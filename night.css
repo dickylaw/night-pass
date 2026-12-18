@@ -295,3 +295,19 @@
 .driversEye .gauges[data-rev613="3"] .gear{color:#fff2de;text-shadow:0 0 .65rem #ff391b}
 /* A sector time must not obscure the passing-zone distance. */
 #game .driversEye #overtake:not(:empty):not(.voiced606)~#split.split{top:calc(16.1% + 4.4rem)}
+
+/* R65 · advice and the road segment to revisit */
+.summary .line65{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.25rem;width:100%;box-sizing:border-box;padding:.85rem 1.18rem .9rem 1.45rem;background:linear-gradient(98deg,#0d2d39e8,#0a1626d9);border-left:.32rem solid #77ebd7;line-height:1.43;letter-spacing:.02em;text-align:left;color:#f3f6fc}
+.summary .line65.flagged65{border-color:#ffce82;background:linear-gradient(98deg,#292634f2,#0a1626dd)}
+.summary .line65 strong,.summary .line65 small{font-size:1.78rem;display:block;font-weight:600}
+.summary .line65 strong{font-size:1.98rem;color:#8af2e3;font-variant-numeric:tabular-nums}
+.summary .line65.flagged65 strong{color:#ffd495}
+#game .summary .focus65{display:flex;align-items:center;justify-content:center;flex:none;min-height:5.25rem;padding:0 1rem 0 1.2rem;font-size:1.78rem;color:#ffe6b7;border:.13rem solid #f5c27596;border-radius:.32rem;background:#93632926;gap:.3rem}
+#game .summary .focus65 svg{width:1.75rem;height:1.75rem}
+#game .summary .focus65:active{background:#835f39}
+.summary>div:has(.line65){min-width:0}
+.summary>div:has(.line65) h1{margin:.55rem 0}
+.summary>div:has(.line65) .op{margin-top:1.2rem}
+/* Let the clock, rather than each medal threshold, own the large digits. */
+.summary .medals{max-width:none;width:100%;height:auto}
+.summary .medals b.num{font-size:2.48rem;line-height:1.2}

@@ -239,3 +239,178 @@
  #film.narrative29.words29 #subtitle{bottom:max(10%,calc(var(--film-tap) + .6rem))}
  .narrative29 .answerZone{bottom:max(11.8%,calc(var(--film-tap) + .6rem))}
 }
+
+/* R65. Leave the centre of the photo clear. Both orientations use
+   the same rotated landscape stage and the existing rem scale. */
+#game .startScreen47{--white65:#fff8ef}
+#game .startScreen47 .mark{left:4.8%;top:6.25%;width:34rem}
+#game .startScreen47 .homeTop{top:5.4%;right:4%;left:auto}
+#game .startScreen47 .gate65{
+ position:absolute;left:5.3%;width:min(43%,47rem);top:40%;height:32%;
+ display:grid;grid-template-rows:1.38fr 1fr;gap:1.14rem;transform:skew(-9deg);color:var(--white65)
+}
+#game .gate65 .next47{position:relative;display:flex;align-items:center;gap:2.2rem;overflow:hidden;padding:0 2rem 0 0;
+ background:linear-gradient(114deg,#ff503a 16%,#e61c25 66%,#a70b16);
+ border-radius:.42rem;box-shadow:inset 0 .18rem #ffb89c99,0 .6rem 2rem #3100046b}
+.gate65 .next47:before{content:"";position:absolute;inset:0 15% 0 auto;width:11%;
+ background:repeating-linear-gradient(90deg,#fff2 0 14%,transparent 14% 33.3%);transform:skew(-14deg)}
+#game .gate65 .ticket47{font-size:4.9rem;transform:none}
+#game .gate65 .ticket47 small{font-size:max(10px,1.7rem)}
+#game .gate65 .title47{gap:.36rem;min-width:0;flex:1;white-space:nowrap}
+#game .gate65 .title47 b{font-size:3.08rem;line-height:1.16}
+#game .gate65 .title47 small{font-size:max(11px,1.81rem);line-height:1.24;letter-spacing:.025em}
+#game .gate65 .go47 svg{width:3.4rem;height:3.4rem}
+.actions65{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.actions65 button,.dock65 button{border:1px solid #99a9c276;border-radius:.38rem;
+ background:linear-gradient(120deg,#1a2738f2,#060b13ed);box-shadow:0 .7rem 1rem #0103084d}
+.actions65 button{display:flex;align-items:center;justify-content:center;gap:1.12rem;border-left:.36rem solid #b8c7d8}
+.actions65 button>*{transform:skew(9deg)}
+.actions65 b{font-size:max(13px,2.24rem);font-weight:740;letter-spacing:.08em}
+.actions65 svg{width:3rem;height:3rem;stroke-width:1.8}
+.actions65 [data-a=school65]{background:linear-gradient(120deg,#423121f5,#171513ed);border-color:#e4b67499;
+ border-left-color:#ffc981;color:#ffda98}
+.dock65{position:absolute;inset:auto 4.3% 5% 4.3%;height:16.5%;display:grid;grid-template-columns:repeat(5,1fr);gap:.85rem;transform:skew(-8deg)}
+.dock65 button{display:grid;align-items:center;min-width:0;border-top-color:#d3e0f184;box-shadow:0 .55rem 1.5rem #01060db5;
+ background:linear-gradient(125deg,#1b2839f5,#07101bfa 95%);color:var(--white65);padding:0}
+.dock65 button>span{display:flex;gap:1.15rem;align-items:center;justify-content:center;transform:skew(8deg);white-space:nowrap}
+.dock65 button span span{text-align:left;display:grid;gap:.52rem;line-height:1.15}
+.dock65 svg{width:3.35rem;height:3.35rem;color:#ff695f;stroke-width:1.76}
+.dock65 b{font-size:max(13px,2.24rem);letter-spacing:.055em;font-weight:790}
+.dock65 small{color:#c8d4e2;font-size:max(10px,1.52rem);letter-spacing:.015em}
+.dock65 [data-a=clock] svg{color:#8fded7}
+.dock65 [data-a=clubHub] svg{color:#ffd197}
+.dock65 [data-a=meets65] svg{color:#b0c4ec}
+.dock65 button:last-child{color:#111b25;background:linear-gradient(116deg,#fffdf5,#c2d0de)}
+.dock65 button:last-child small,.dock65 button:last-child svg{color:#343f50}
+.dock65 button[aria-haspopup]:after{content:'';position:absolute;right:.62rem;top:.62rem;border:solid currentColor;border-width:.24rem .24rem 0 0;width:.6rem;height:.6rem;opacity:.7}
+.dock65 button[aria-haspopup]{position:relative}
+#panel65{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(155deg,#010614de,#020915bd);
+ -webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem)}
+#panel65 .sheet65{width:90%;max-width:101rem;animation:slide65 .17s ease-out both}
+@keyframes slide65{from{transform:translateY(1rem);opacity:.25}}
+#panel65 .head65{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+#panel65 .head65 h2{display:flex;align-items:center;gap:1.2rem;margin:0;font:italic 870 3.72rem/1.1 system-ui,sans-serif;letter-spacing:.08em}
+#panel65 .head65 .round{width:max(36px,5.6rem);height:max(36px,5.6rem);border:1px solid #c3ccd587}
+#panel65 .head65 svg{width:max(17px,2.6rem);height:max(17px,2.6rem)}
+#panel65 .cards65{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:1.4rem}
+#panel65 .cards65 button{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);place-items:stretch;place-content:stretch;position:relative;overflow:hidden;isolation:isolate;
+ height:min(27.8rem,56vmin);min-height:22rem;border:1px solid #a3b5cb7a;border-radius:.55rem;background:#101929;padding:0}
+#panel65 .photo65{position:relative;display:flex;align-items:flex-end;justify-content:center;
+ background-size:cover;background-repeat:no-repeat;background-position:center;overflow:hidden}
+#panel65 .photo65 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+#panel65 [data-a=classic] .photo65{background-size:105% auto}
+#panel65 .photo65 i{position:absolute;left:1.2rem;top:1.1rem;color:white;text-shadow:0 .15rem .45rem #000;
+ font-size:2.25rem;line-height:1.2;background:#0c1423d4;border-left:.39rem solid #f34436;transform:skew(-9deg);padding:.1rem .94rem}
+#panel65 .legend65{background:linear-gradient(110deg,#223143,#101827);display:grid;
+ border-top:1px solid #dee9fe54;gap:.78rem;align-content:center;text-align:left;padding:0 1.6rem;height:10rem}
+#panel65 .legend65 b{font-size:max(14px,2.4rem);letter-spacing:.04em;color:white;line-height:1.15}
+#panel65 .legend65 small{color:#c9d8e7;font-size:max(10px,1.61rem);line-height:1.25}
+#panel65 .cards65 button:is(:active,:focus-visible),.dock65 button:focus-visible,.actions65 button:focus-visible{border-color:#fff;outline-offset:.3rem}
+#game .graduate65 section{width:59rem}
+#game .graduate65 section>div{grid-template-columns:1fr 1fr 1.6fr}
+@media(hover:hover){
+ #panel65 .cards65 button:hover,.dock65 button:hover,.gate65 button:hover{filter:brightness(1.24);border-color:white}
+}
+@media(max-aspect-ratio:17/10) and (orientation:landscape),(min-aspect-ratio:10/17) and (orientation:portrait){
+ #game .startScreen47 .gate65{width:44%;top:41%;height:30%;max-height:24rem}
+ #game .startScreen47 .mark{top:8%;width:36rem}
+ #game .startScreen47 .dock65{height:15%;max-height:12rem;bottom:6%;gap:.7rem}
+ .dock65 button>span{gap:.83rem}
+ .dock65 b{font-size:2.14rem}
+ .dock65 small{font-size:1.49rem}
+ .dock65 svg{width:3rem;height:3rem}
+}
+@media(max-aspect-ratio:13/10) and (orientation:landscape),(min-aspect-ratio:10/13) and (orientation:portrait){
+ #game .startScreen47 .gate65{top:42%;max-height:26rem}
+ #game .startScreen47 .mark{top:11%;width:40rem}
+ #game .startScreen47 .dock65{height:18%;max-height:16.5rem;bottom:5%}
+ #game .dock65 button>span{flex-direction:column;gap:1rem}
+ #game .dock65 button span span{text-align:center}
+ #game .dock65 b{font-size:2.34rem}
+ #game .dock65 small{font-size:1.65rem}
+ #game .dock65 svg{width:3.8rem;height:3.8rem}
+}
+@media(max-width:665px) and (orientation:landscape),(max-height:665px) and (orientation:portrait){
+ #game .startScreen47 .gate65{width:45.5%;gap:.9rem}
+ #game .dock65{left:3.45%;right:3.45%;gap:.68rem}
+ #game .dock65 button>span{gap:.66rem}
+ #game .dock65 svg{width:2.86rem;height:2.86rem}
+ #game .dock65 b{letter-spacing:.015em}
+ #game .dock65 small{font-size:10px;letter-spacing:0}
+ #game .gate65 .next47{gap:1.6rem;padding-right:1.6rem}
+}
+@media(min-aspect-ratio:23/10),(max-aspect-ratio:10/23){
+ #game .startScreen47 .gate65{width:43%;max-width:54rem}
+ #game .dock65 b{font-size:2.55rem}
+ #game .dock65 small{font-size:max(10px,1.8rem)}
+}
+@media(prefers-reduced-motion:reduce){#panel65 .sheet65{animation:none}}
+@media(max-width:610px) and (orientation:landscape),(max-height:610px) and (orientation:portrait){
+ #game .startScreen47 .mark{width:30.5rem;top:5.7%}
+ #game .startScreen47 .dock65 button>span{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:.5rem .7rem}
+ #game .startScreen47 .dock65 button span span{display:contents}
+ #game .startScreen47 .dock65 button small{grid-column:1/-1;text-align:center}
+ #game .startScreen47 .dock65 button svg{justify-self:end}
+ #game .startScreen47 .dock65 button b{justify-self:start;line-height:1.16}
+ #panel65 .legend65{padding:0 .98rem}
+ #panel65 .legend65 small{font-size:10px}
+}
+
+/* First solo run. Keep both thumbs' instructions and both exits in view. */
+#app .setup .optionList.first65{
+ gap:1.35rem;
+ color:#f7faff;
+ font-size:1.8rem
+}
+#app .first65 .meta65,.first65 h2,.first65 .grip65>div,.first65 .grip65 b{
+ display:flex;align-items:center
+}
+#app .first65 .meta65{
+ justify-content:space-between;white-space:nowrap;
+ color:#c5d1df;font-size:1.65rem;font-weight:610
+}
+#app .first65 .meta65 b{
+ color:#79ebd8;background:#133735ad;padding:.35rem 1.03rem;
+ letter-spacing:.04em;font-size:1.57rem;line-height:1.26
+}
+#app .first65 h2{
+ font-size:2.86rem;line-height:1.24;letter-spacing:.025em;
+ gap:.88rem;margin:1rem 0 .15rem;color:white
+}
+#app .first65 h2 svg{height:2.9rem;width:2.9rem;color:#ffbc6e}
+#app .first65 .gas65{
+ display:grid;grid-template-columns:30% 1fr 1fr;align-items:stretch;gap:.7rem;
+ border-top:1px solid #e8edf72e;padding-top:1.45rem
+}
+#app .first65 .gas65 span{
+ align-self:center;font-size:1.85rem;font-weight:750;line-height:1.27
+}
+#app .first65 small{
+ display:block;font-size:1.43rem;font-weight:500;letter-spacing:.06em;
+ line-height:1.35;margin-top:.2rem
+}
+#app .first65 .gas65 small{color:#aebed0}
+#app .first65 .gas65 button{
+ background:#18263a;border:1px solid #44576d;border-radius:.16rem;
+ font-weight:750;font-size:1.86rem;min-height:5.36rem;color:#dee7f4;
+ white-space:nowrap;line-height:1;padding:0
+}
+#app .first65 .gas65 button[aria-pressed=true]{
+ background:var(--np48-switch,#ffeece) border-box no-repeat;
+ color:#101923;border-color:transparent;font-weight:830
+}
+#app .first65 .grip65{
+ display:grid;gap:.66rem;color:#ecf0f5;
+ font-size:1.79rem;line-height:1.35
+}
+#app .first65 .grip65>div{gap:1.18rem}
+#app .first65 .grip65 b{
+ flex:none;justify-content:center;gap:.3rem;background:#162836;color:#80e6da;
+ width:5.6rem;height:2.8rem;border-radius:.46rem;border:1px solid #334e60
+}
+#app .first65 .grip65 svg{height:2rem;width:2rem;stroke-width:2.55}
+#app .first65 .schoolEntry47{margin-top:.22rem}
+#app .first65 .schoolEntry47 button{height:6.54rem;min-height:0;margin:0}
+#app .first65 .schoolEntry47 .flat{display:flex;flex-direction:column;gap:0;line-height:1.18}
+#app .first65 .schoolEntry47 small{color:#f4d4a6}
+#app .first65 .schoolEntry47 .primary{font-size:2.23rem}

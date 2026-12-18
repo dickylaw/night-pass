@@ -180,3 +180,110 @@ const NightOpening48=(()=>{
  }
  return {automatic,show}
 })();
+
+// The start screen only reads progress. Opening a drawer must not create a
+// career save or consume an invitation from a rival.
+const NightMenu65=(()=>{
+ const paths={
+  school65:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM3 10q9-4 18 0M3 11q7 1 8 10m10-10q-7 1-8 10M13 12a1 1 0 1 0-2 0 1 1 0 1 0 2 0',
+  story:'M3 5l3-2h14v16H6a2 2 0 0 0-2 2M4 21h16M4 5v16M8 3v15m4-10h5m-5 4h3',
+  side65:'M12 21l-8-8C-2 6 7 .5 12 7c5-6.5 14-1 8 6Z',
+  duel:'M4 22V3m0 1q4-3 8 0t9 0v11q-4 3-9 0t-8 0m0-5q4-3 8 0t9 0M9 3v11m7-9v11',
+  clock:'M20.5 13a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM10 1h4m-2 0v3m7 3 2-2m-9 8 4-5',
+  clubHub:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H2q0 7 5 7M17 5h5q0 7-5 7M12 15v5m-5 1h10M10 7h4',
+  meets65:'M3 7l6-3 6 3 6-3m-18 8 6-3 6 3 6-3M3 17l6-3 6 3 6-3M3 21l6-3 6 3 6-3',
+  motor65:'M2 20V7L12 2l10 5v13M5 20v-7l2-4h10l2 4v7h-2v-2H7v2zM5 13h14M8 15.5h1m6 0h1'
+ };
+ function icon(code){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[code]+'"/></svg>'
+ }
+ function crewLabel(save,crews,rounds){
+  const valid=save?.ver===1&&Array.isArray(save.cars)&&save.cars.includes(0)&&Number.isInteger(save.crew);
+  const team=valid&&crews[save.crew];
+  if(!team)return '選擇車隊簽約';
+  const next=rounds.findIndex(r=>!save.race?.[r[0]]?.clear);
+  return team[0]+' · '+(next<0?'完成':(next+1)+'/'+rounds.length)
+ }
+ function switcher(card){
+  const key=card.season?'story':'side65';
+  return '<button data-a="'+key+'">'+icon(key)+'<b>'+(card.season?'故事選章':'人物支線')+'</b></button>'
+ }
+ function dock(crew,car){
+  return [['duel','山路對決','自選對手、天氣'],['clock','計時挑戰','刷新個人最佳'],
+   ['clubHub','車隊生涯',crew],['meets65','更多賽事','宿敵・拍檔・好友'],['motor65','我的車房',car]]
+   .map(([key,label,detail])=>'<button data-a="'+key+'"'+(key.endsWith('65')?' aria-haspopup="dialog"':'')+'>'+
+    '<span>'+icon(key)+'<span><b>'+label+'</b><small>'+detail+'</small></span></span></button>').join('')
+ }
+ function body(card,crew,car){
+  return '<nav class="gate65" aria-label="故事及練習">'+NightStart47.button(card)+
+   '<div class="actions65"><button data-a="school65" aria-label="駕駛練習，手動油門，不計成績">'+icon('school65')+
+   '<b>駕駛練習</b></button>'+switcher(card)+'</div></nav>'+
+   '<nav class="dock65" aria-label="賽事及車房">'+dock(crew,car)+'</nav>'
+ }
+ function panel(mode,car,classic,rival,face,online){
+  const garage=mode==='motor65';
+  const cards=garage?[
+   ['garage','選車改裝',car,'frame12','01'],
+   ['cabin','3D 駕駛席','坐進車廂看內裝','drive28','02'],
+   ['book603','德記車歷','戰績、里數及工單','ins17','03'],
+   ['classic','山路經典','查看 '+classic,'model5','04']
+  ]:[
+   ['league','車手挑戰','逐一擊敗各路車手','mo10uppern','01'],
+   ['rvOpen','宿敵約戰',rival,'pass4','02'],
+   ['tdOpen','川龍拍檔','跟自己的走線合作','set3','03'],
+   ...(online?[['ghHome17','好友競速','好友走線、即時對戰','pass0','04']]:[])
+  ];
+  return '<section id="panel65" role="dialog" aria-modal="true" aria-labelledby="panelTitle65" data-root="'+mode+'">'+
+   '<div class="sheet65"><div class="head65"><h2 id="panelTitle65"><i class="slashes"></i>'+
+    (garage?'我的車房':'更多賽事')+'</h2><button class="round" aria-label="關閉" data-a="closePanel65">'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>'+
+   '<div class="cards65">'+cards.map(([key,title,desc,art,no])=>{
+    const url='./assets/'+art+'.webp'+(art==='model5'?'?v=32.0':'');
+    return '<button data-a="'+key+'"><span class="photo65" style="background-image:url('+url+')">'+
+      (key==='rvOpen'?face:'')+'<i class="en">'+no+'</i></span><span class="legend65"><b>'+title+
+      '</b><small>'+desc+'</small></span></button>'
+   }).join('')+'</div></div></section>'
+ }
+ return {body,dock,switcher,panel,crewLabel}
+})();
+
+// Android browsers that expose the system close gesture as CloseWatcher can
+// dismiss a game menu without adding a fake page to the browser's history.
+function NightClose65(read,back){
+ const idle=()=>{};
+ if(typeof CloseWatcher!=='function'||typeof MutationObserver!=='function')return idle;
+ const entry=location.href,url=new URL(entry);
+ if(url.hash||[...url.searchParams].some(([k,v])=>k!=='v'&&(k!=='source'||v!=='pwa')))return idle;
+ const menus=new Set(['story29','selector','album44','league','brief','garage','club','bonds45','side604','rivals602','tandem57','coach47']);
+ const dialogs=new Set(['home65','settings','mix28','book603','vault']);
+ const screen=()=>{
+  if(location.href!==entry)return '';
+  const [page,layer,tab]=read();
+  return (page==='home'?dialogs.has(layer):menus.has(page))?page+'/'+layer+'/'+tab:''
+ };
+ let watcher;
+ const observer=new MutationObserver(()=>{if(!screen())detach()});
+ function detach(){
+  observer.disconnect();
+  watcher?.destroy();
+  watcher=null
+ }
+ function attach(){
+  if(watcher||!screen())return;
+  try{
+   const w=watcher=new CloseWatcher();
+   observer.observe(document.getElementById('app'),{childList:true});
+   observer.observe(document.getElementById('over'),{childList:true});
+   w.onclose=()=>{
+    if(watcher!==w)return;
+    const from=screen();
+    detach();
+    if(from&&back()&&screen()!==from)attach()
+   }
+  }catch{detach()}
+ }
+ addEventListener('pagehide',detach);
+ addEventListener('hashchange',detach);
+ addEventListener('popstate',detach);
+ return attach
+}
