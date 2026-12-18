@@ -1,6 +1,16 @@
-# 港山夜行　｜　NIGHT PASS　·　R68.2
+# 港山夜行　｜　NIGHT PASS　·　R68.3
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.2)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.2&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.2&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.2&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.2&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.2&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.3)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.3&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.3&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.3&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.3&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.3&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.3&hub=seat)
+
+## R68.3　越嶺燈火
+
+[12 組山景對照](https://dickylaw.github.io/night-pass/compare.html?v=68.3&set=land)　·　[試乘大帽山夜景](https://dickylaw.github.io/night-pass/?v=68.3&drive=mo&ride=1&tour=1&view=bonnet&vista=0&reverse=0&time=night&wet=0)　·　[北潭路雨中岩壁](https://dickylaw.github.io/night-pass/compare.html?v=68.3&set=land&view=6&mode=slide)
+
+- 大帽山望向山谷時，可見冷暖窗光、樓頂警示燈和街道燈光。亮度隨距離和雨勢變化，山脊會擋住後面的燈。燈光分布按遊戲裡的樓群位置設計，並非香港現場燈光測量。
+- 沿山路的樹冠、樹幹和樹根有更多變化，路肩附近有高低不同的蕨葉和細花。部分岩坡加了突出的石層、裂隙和苔痕，雨天會有濕石反光。
+- 省電模式另行繪製坡邊草叢和岩壁，修正山坡截斷樹冠的問題。遠處的窗光跟隨樓身移動。省電模式用簡化畫面，效果可看第 10 至 12 組。
+- 山景對照使用 R68.2 和 R68.3 在同一路段、方向、天氣和鏡頭下的遊戲截圖。點選試乘會在機位前約 22 米出發，沿用裝置的畫質設定。街景頁仍可重看 R67.0 至 R68.2 的 11 組對照。
+- 首次更新請連網。試乘縮圖會隨遊戲離線儲存，對照大圖只在按需瀏覽時載入。操控、碰撞、成績與存檔格式維持原樣。測試使用 Chromium 的軟件 WebGL 和 Canvas，未量度實體手機幀率。
 
 ## R68.2　街角光影
 
