@@ -311,3 +311,16 @@
 /* Let the clock, rather than each medal threshold, own the large digits. */
 .summary .medals{max-width:none;width:100%;height:auto}
 .summary .medals b.num{font-size:2.48rem;line-height:1.2}
+
+/* R68: 4 uncropped-in-width route views. One strip per road in a shared
+   offline atlas. Keep the image centred when a device unfolds. */
+#views30.roads68 .spots30{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.18rem}
+#views30.roads68 .spots30 button{container-type:size;isolation:isolate}
+#views30.roads68 .shot68{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;aspect-ratio:16/9;background-image:url("./assets/spots68.webp");background-size:400% 1200%;background-repeat:no-repeat}
+@supports(width:1cqh){#views30.roads68 .shot68{width:max(100cqw,177.78cqh)}}
+#views30.roads68 .spots30 span{padding:1.38rem 1.76rem;justify-content:flex-end;gap:.64rem;background:linear-gradient(10deg,#020810ed,transparent 65%),linear-gradient(90deg,#1017274a,transparent 70%)}
+#views30.roads68 .spots30 span:after{content:"›";position:absolute;right:1.4rem;bottom:1.5rem;border:1px solid #fff8;display:grid;place-items:center;width:3.36rem;height:3.36rem;border-radius:50%;line-height:1;color:#fff;font-size:2.7rem;background:#020c1b6b}
+#views30.roads68 .spots30 small{font-size:1.48rem;color:#ffda9d;padding:0;background:none;text-shadow:0 .1em .24em #000}
+#views30.roads68 .spots30 b{font-size:2.62rem;letter-spacing:.055em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#views30.roads68 .shot68{transition:scale .32s;transform-origin:0 0}#views30.roads68 button:hover .shot68{scale:1.05}}
+@media(max-aspect-ratio:1.48){#views30.roads68 .spots30 b{font-size:3rem}#views30.roads68 .spots30 small{font-size:1.92rem}}

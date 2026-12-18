@@ -1,0 +1,90 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const file=f=>fs.readFileSync(path.join(__dirname,'..',f));
+const src=file('night.js').toString();
+function part(a,b){
+ const i=src.indexOf(a),j=src.indexOf(b,i+a.length);
+ assert(i>=0&&j>i,a);
+ return src.slice(i,j)
+}
+const api=new Function(
+ part('function tung68(){','function dragonBack46(){')+';'+
+ part('const stops68=',';function Mc(){')+';'+
+ 'return {sites68,mesh68,clear68,terrace68,streetMesh68,stopView68,tourSpot68,routeStops68}')();
+const routes=Object.keys(api.sites68).map(Number);
+test('all new models fit the cleared shoulder and have night lights and a cheaper distant mesh',()=>{
+ assert.deepEqual(routes,[6,7,8,9,10,11,12]);
+ for(const route of routes){
+  const site=api.sites68[route],mesh=api.mesh68(site);
+  assert.equal(api.mesh68(site),mesh);
+  assert.equal(site.at%2,0);
+  assert(api.routeStops68(route).some(row=>row[1]===site.at));
+  for(const p of mesh.points){
+   const [x,y,z]=p;
+   assert(p.every(Number.isFinite));
+   assert(x>=1.3&&x<=8&&y>=.119&&y<7&&Math.abs(z)<=6,route+' '+p);
+   assert(api.clear68(route,site.at+z,site.side));
+   assert(!api.clear68(route,site.at+z,-site.side))
+  }
+  assert(mesh.faces.some(f=>f.lit62));
+  assert(mesh.faces.some(f=>f.detail));
+  assert(mesh.faces.length<800);
+  for(const f of mesh.faces){
+   for(const i of [f.a,f.b,f.c,f.d])assert(mesh.points[i]);
+   assert(!/NaN/.test(f.day+f.night))
+  }
+ }
+});
+test('the WebGL turnout consumes the shared geometry exactly once and labels both approaches',()=>{
+ for(const route of routes){
+  let emitted=0,signs=0;
+  const site=api.sites68[route],mesh=api.mesh68(site);
+  api.streetMesh68(route,(station,side)=>{
+   assert.equal(side,site.side);
+   return {
+    pt:([x,y,z])=>[side*x,y,station+z],
+    quad:(a,b,c,d,color,shade,material,uv,rigid)=>{
+     for(const point of [a,b,c,d])assert(point.every(Number.isFinite)&&point[0]>.1);
+     if(rigid&&mesh.points.includes(a))emitted++
+    },
+    box:(x,y,z,w,h,d)=>assert(x-w/2>0&&h>0&&d>0),
+    panel:(x,y,z,w,h,label,tilt,dir)=>{
+     assert.equal(label,site.zh);
+     assert([1,-1].includes(dir));
+     assert(x-w/2>0);signs++
+    }
+   }
+  },(key,label)=>{assert.equal(key,'site68');return label});
+  assert.equal(emitted,mesh.faces.length);
+  assert.equal(signs,4)
+ }
+});
+test('vegetation exclusion covers the existing Pui O petrol station only on its own shoulder',()=>{
+ for(const at of [3559,3574,3589]){
+  assert(api.terrace68(7,at,1));
+  assert(!api.terrace68(7,at,-1));
+  assert(!api.terrace68(6,at,1))
+ }
+ assert(!api.terrace68(7,3550,1));
+ assert(!api.terrace68(7,3609,1))
+});
+test('all route and upper-road bookmarks have a unique offline image and reject out-of-range indices',()=>{
+ const sw=file('sw.js').toString();
+ const core=vm.runInNewContext(sw.split('async function installShell')[0]+';CORE');
+ assert(core.includes('./assets/spots68.webp'));
+ const sheet=file('assets/spots68.webp');
+ assert.equal(sheet.toString('ascii',8,16),'WEBPVP8X');
+ assert.equal(sheet.readUIntLE(24,3)+1,4*384);
+ assert.equal(sheet.readUIntLE(27,3)+1,12*216);
+ const seen=new Set();
+ for(let route=0;route<=12;route++){
+  const stops=api.routeStops68(route);
+  for(const value of ['-1','',null,String(stops.length),'1e0','02','3a'])assert(!api.tourSpot68(route,value));
+  stops.forEach((stop,i)=>{
+   assert.equal(api.tourSpot68(route,String(i)),stop);
+   seen.add(api.stopView68(route,i))
+  })
+ }
+ assert.equal(seen.size,56)
+});

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const source=fs.readFileSync(path.resolve(__dirname,'../start.js'),'utf8');
 
-function simulate(url='?v=67.0',support=true){
+function simulate(url='?v=68.0',support=true){
  let page='home',layer='',tab='',listen,calls=0;
  const cards=[],events={};
  const env={

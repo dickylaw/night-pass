@@ -1,6 +1,23 @@
-# 港山夜行　｜　NIGHT PASS　·　R67.0
+# 港山夜行　｜　NIGHT PASS　·　R68.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=67.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=67.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=67.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=67.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=67.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=67.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=67.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.0&hub=seat)
+
+## R68.0　山海街景
+
+[嶼南道景點選單](https://dickylaw.github.io/night-pass/?v=68.0&drive=lantau&ride=1&tour=1&view=bonnet&places=1)　·　[伯公坳日景](https://dickylaw.github.io/night-pass/?v=68.0&drive=tung&ride=4&tour=1&view=bonnet&spot=2&time=day)　·　[大埔滘雨夜](https://dickylaw.github.io/night-pass/?v=68.0&drive=taipo&ride=3&tour=1&view=bonnet&spot=2&time=night&wet=1)　·　[鹿頸路慢遊](https://dickylaw.github.io/night-pass/?v=68.0&drive=luk&ride=4&tour=1&view=bonnet&spot=2&time=day)
+
+在「山路對決」選路後按「試乘」，輕觸畫面選「沿途景點」。各條路都可選日間、清晨、夜晚、乾地或落雨，亦可在「原位試看」直接轉換方向或天氣。切換行車方向後，選單會依沿途先後次序重新排列，里數從該方向的起點起計。
+
+- **路邊建築**　東涌道伯公坳涼亭、嶼南道長沙滑浪屋、大潭道水塘石屋、淺水灣海濱更衣亭、大埔滘紅磚站亭、北潭路高塘艇屋及鹿頸路南涌士多均有獨立立體模型。場景以香港環境為創作參考，建築、店名和擺位經遊戲化設計，並非實地導航資料。
+- **沿途景點**　12 條主路線及大帽山上段合共 56 個試乘位置，保留原有大帽山 8 個位置，另加 48 個。新縮圖取自日間遊戲畫面。選擇一個位置後，車輛會由地標前方開始慢遊，試乘不計成績。
+- **兩種畫質**　新建築使用同一套模型。精簡模式按距離略去細節，沿用道路資料補上沿路站牌、店舖、郊遊徑及貝澳油站。已清理油站頂棚內的樹木和山坡。精簡模式的雨夜車頭和追車鏡頭亦可看見路燈、尾燈在濕地上的倒影。保留道路寬度、碰撞、AI、物理及原有存檔格式。
+- **離線**　48 張縮圖共用一張約 1.21 MiB 的 WebP 圖集，隨離線版本一併安裝。更新後首次啟動請保持網絡連線，讓快取完成。
+
+### 驗證範圍
+
+使用遊戲本身的道路及試乘駕駛程式，逐一測試 56 個位置的雙向進場。另以 Chromium 測試橫向手機與接近方形的視窗、R67 升級、離線景點、車隊進度及車手來信。WebGL 畫面在軟件模擬 GPU 下核對。尚待實體手機長時間測試。
+
+在專案根目錄執行 `node --test --test-concurrency=4 tests/*.test.cjs` 可重跑測試。
 
 ## R67.0　車手來信
 
@@ -180,7 +197,7 @@
 
 ### 開發計劃與發佈記錄
 
-R67.0 已整合車手來信、選擇及賽後回信。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
+R68.0 已加入七組路旁建築及全線沿途景點。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -196,7 +213,7 @@ R67.0 已整合車手來信、選擇及賽後回信。下列版本為建議次�
 | R65 | 初次遊玩與手機介面 | 已推出「出車之前」，包括獨立練習、首頁分組、首戰簡報及賽後分段練習。 |
 | R66 | 車隊生涯 | 已加入每站挑戰、賽季徽章、車隊合約導引與改裝報價。 |
 | R67 | 人物羈絆 | 13 位車手會記住回覆，在賽中開咪，按下一場賽果寫回信。 |
-| R68 | 香港街景 | 計劃精修各路線的地標及沿途環境。 |
+| R68 | 香港街景 | 已加入七組地標、56 個試乘位置及離線景點選單。 |
 | R69 | 車輛與聲音 | 計劃區分車款手感與聲效。 |
 | R70 | 整體驗證、封閉測試及商業發行評估 | 待真機長跑、跨網對戰及完整回歸。 |
 
