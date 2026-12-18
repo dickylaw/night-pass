@@ -1,6 +1,22 @@
-# 港山夜行　｜　NIGHT PASS　·　R68.3
+# 港山夜行　｜　NIGHT PASS　·　R68.4
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.3)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.3&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.3&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.3&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.3&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.3&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.3&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.4)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.4&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.4&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.4&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.4&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.4&hub=seat)
+
+## R68.4　山海燈影
+
+[12 組遠景與路面對照](https://dickylaw.github.io/night-pass/compare.html?v=68.4&set=sky)　·　[大帽山道夜景](https://dickylaw.github.io/night-pass/?v=68.4&drive=mo&ride=1&tour=1&view=bonnet&horizon=0&reverse=0&time=night&wet=0)　·　[大潭道望海](https://dickylaw.github.io/night-pass/compare.html?v=68.4&set=sky&view=4&mode=slide)
+
+- 在大帽山道落山約 632 米，左手邊可以望向荃灣。青馬大橋及汀九橋按地圖橋塔位置與橋型重建，遠處橋身有部分被山坡遮住。放大第 1、2、3 張，可比較不同機位和光線下的山脊。兩橋模型用於 WebGL 的大帽山道全段和上段，沒有改動行車路線、計時和碰撞。
+- WebGL 在原有道路地形之外增加連續的海岸及山地網格，延伸至約 35 公里。遠山以 200 米格網簡化，省電模式按同一份地形計算各方向的輪廓。山形、距離及樓宇位置取材自地圖，橋面、外牆、索線粗細、光照和水面仍有美術簡化。夜間按道路及樓群分布估算燈光。海上船隻屬場景演出，沒有使用即時船位。
+- 新增瀝青接縫、磨耗、反光路釘與濕路光斑。WebGL 車燈會稍微跟隨前方彎位，坡頂遮光。前車尾燈及車牌在積水上的反光會隨相機高度和車距改變。路面磨耗、天氣和補路位置由遊戲模擬。
+- 新舊截圖採用相同里程、方向、鏡頭、光線設定及天氣。拖動分界線後點放大即可查看局部，直屏可放大 3 倍。試乘由拍攝位置前約 22 米起步，畫質按裝置設定。「地圖定位」和「附近街景」用遊戲道路中心線的經緯度及行駛方向尋找參考地點。Google 街景能否打開、拍攝日期與實際角度視該處覆蓋而定。山景、建築兩頁仍保留上幾版的畫面。
+- 首次更新請連網。遊戲和景點縮圖會離線儲存，大幅對照圖按需下載。沿用舊版存檔。測試使用 Chromium 軟件 WebGL 和 Canvas，未量度實體手機幀率。
+
+### R68.4 地圖及高程來源
+
+- 橋位、走線和遠處街區參考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的 [Geofabrik 香港摘錄](https://download.geofabrik.de/asia/china/hong-kong.html)。兩橋支柱中心取自 OSM ways 916956799、916956800、1184210857、1184210858、1184210856。處理後的橋塔座標、道路光點及街區分布見 [crossings684.json](assets/crossings684.json)，採用香港 1980 方格網 EPSG:2326，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。光點屬道路抽樣，並非路燈清單。
+- 結構比例參考路政署的[青馬大橋](https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Tsing_Ma_Bridge.pdf)、[汀九橋及高架引道](https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_TingKau_Bridge.pdf)及 [sbp 汀九橋工程資料](https://www.sbp.de/en/project/ting-kau-bridge/)。
+- 地形沿用[香港特別行政區政府地政總署數碼地形模型](https://www.landsd.gov.hk/en/spatial-data/open-data/kf_dtm.html)，遠處及資料不足的地區以 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 高程資料補足。Terrain Tiles was accessed on 2026-12-18 from https://registry.opendata.aws/terrain-tiles. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. [Terrain data credits and terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 ## R68.3　越嶺燈火
 

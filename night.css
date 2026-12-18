@@ -316,7 +316,7 @@
    offline atlas. Keep the image centred when a device unfolds. */
 #views30.roads68 .spots30{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.18rem}
 #views30.roads68 .spots30 button{container-type:size;isolation:isolate}
-#views30.roads68 .shot68{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;aspect-ratio:16/9;background-image:url("./assets/spots68.webp?v=68.3");background-size:400% 1200%;background-repeat:no-repeat}
+#views30.roads68 .shot68{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;aspect-ratio:16/9;background-image:url("./assets/spots68.webp?v=68.4");background-size:400% 1200%;background-repeat:no-repeat}
 @supports(width:1cqh){#views30.roads68 .shot68{width:max(100cqw,177.78cqh)}}
 #views30.roads68 .spots30 span{padding:1.38rem 1.76rem;justify-content:flex-end;gap:.64rem;background:linear-gradient(10deg,#020810ed,transparent 65%),linear-gradient(90deg,#1017274a,transparent 70%)}
 #views30.roads68 .spots30 span:after{content:"›";position:absolute;right:1.4rem;bottom:1.5rem;border:1px solid #fff8;display:grid;place-items:center;width:3.36rem;height:3.36rem;border-radius:50%;line-height:1;color:#fff;font-size:2.7rem;background:#020c1b6b}
