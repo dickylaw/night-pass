@@ -35,8 +35,8 @@ test('four milestones show exact thresholds without changing relationship data',
 });
 
 test('R52.1 survives the R54 cache release and documents old-save preservation', () => {
-  assert.match(index, /出車之前 · R65\.0/);
-  assert.ok((index.match(/v=65\.0/g) || []).length >= 10);
+  assert.match(index, /全季目標 · R66\.0/);
+  assert.ok((index.match(/v=66\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R52\.1　阿婷羈絆分支/);
   assert.match(readme, /## R52\.0　羈絆里程/);

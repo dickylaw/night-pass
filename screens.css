@@ -414,3 +414,108 @@
 #app .first65 .schoolEntry47 .flat{display:flex;flex-direction:column;gap:0;line-height:1.18}
 #app .first65 .schoolEntry47 small{color:#f4d4a6}
 #app .first65 .schoolEntry47 .primary{font-size:2.23rem}
+
+/* R66. Calendar, assignments and season ledger. */
+#app .n17 .n17tabs{gap:.41rem}
+#app .n17 .n17tabs button{padding:0 1.17rem;letter-spacing:.02em;font-size:1.88rem}
+#app .n17 .n17tabs button:nth-child(5){margin:0;color:#fff}
+#app .n17 .n17tabs button:nth-child(6){margin-left:.56rem}
+#app .n17 .n17wallet{gap:.95rem}
+#app .n17 .n17wallet b{font-size:2.17rem}
+#app .n17 .n17wallet span,#app .n17 .n17wallet i{font-size:1.58rem}
+#app .n17 .cal66{grid-template-columns:2.05fr 1fr;gap:1.2rem;height:62%}
+.cal66 .n17poster{justify-content:space-between;padding:1.4rem 1.7rem 1.15rem;min-width:0}
+.cal66 .n17poster h1{margin:0;font-size:3.78rem}
+.cal66 .n17poster p{margin:0;font-size:1.77rem}
+.cal66 .np14tip{display:inline;font-size:1.56rem}
+.cal66 .n17rule{margin:0;font-size:2.1rem}
+.cal66 .n17rule b{font-size:1.71rem;letter-spacing:.01em;color:#ffe6ab;margin-left:2rem}
+.cal66 .n17rule span{margin-right:1.1rem}
+.tasks66{width:100%;height:25%;display:flex;align-items:center;gap:.74rem;font-size:1.8rem}
+.tasks66 small{font-size:1.65rem;font-weight:700}
+.tasks66 button{display:flex;align-items:center;justify-content:space-evenly;flex:1;height:100%;background:#0f1929db;color:#fff;border:1px solid #ebf4ff40;min-width:0;padding:0 .26rem;font-weight:700;font-size:1.8rem}
+.tasks66 button b{color:#ffe0a3;font-size:1.64rem}
+.tasks66 button[aria-pressed=true]{border-color:#ffd08b;background:linear-gradient(115deg,#613515eb,#342113c2);box-shadow:inset .42rem 0 #ffb44f}
+.tasks66 button:disabled,.tasks66 button:disabled b{color:#98eabb;opacity:1}
+#app .n17 .n17stages .full66:after{background:#ffc669}
+.plan66{height:75.5%;margin:1.17% 0 0;display:grid;grid-template-columns:2fr 1fr;gap:1.2rem}
+.plan66>div{padding:1.8rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#213046f2,#0a1321ec);border-top:.28rem solid #ff6747;min-width:0}
+.plan66 .team66{border-color:#f1be7b;background:linear-gradient(145deg,#3e2e24eb,#15171f 62%)}
+.plan66 p,.plan66 em,.plan66 small{font-size:1.77rem;margin:0;font-style:normal}
+.plan66 em,.plan66 small,.lead66 span,.board66 p{color:#ffd69a}
+.plan66 em{font-size:1.63rem}
+.lead66{display:flex;align-items:center;justify-content:space-between;font-size:1.88rem}
+.plan66 b{font-size:2.66rem;font-weight:800}
+.meter66,.map66{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+.meter66 i{height:.68rem;background:linear-gradient(to right,#ffbd67 var(--bar),#425264 var(--bar))}
+.map66{grid-template-columns:repeat(7,1fr);height:60%;grid-template-rows:1fr 1fr}
+.map66 button{background:#101d2e;border:1px solid #ffffff24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.13rem;min-width:0;min-height:0}
+.map66 button.now{border-color:#ff8567;background:linear-gradient(120deg,#882d26,#471b1a)}
+.map66 button.passed{background:#183334;border-color:#6bcfb599}
+.map66 button.passed small{color:#85ecbb}
+.map66 small{font-size:1.54rem}
+.map66 b{font:italic 800 2.58rem/1.06 system-ui}
+.map66 button:disabled{opacity:.52}
+.map66 i{display:flex;gap:.5rem;transform:skew(-14deg);margin-top:.33rem}
+.map66 i:before,.map66 i:after{content:'';height:.52rem;width:2.32rem;background:#495d70}
+.map66 .m3:before,.map66 .m3:after,.map66 .m1:before,.map66 .m2:after{background:#ffc35b}
+.plan66 .primary{font-size:2rem;height:5.2rem;min-height:0}
+.result66 .stamp66{color:#98f3cc;font-weight:700}
+.result66>div{min-width:0}
+.result66 h1,.result66 h2,.result66 b{margin:.6rem 0}
+@media(max-aspect-ratio: 3/2){
+ #app .n17 .n17tabs button{padding:0 1rem}
+ .plan66{height:74%}
+}
+#app .n17 .n17lots .wish66{box-shadow:inset 0 0 0 .19rem #ffcf83}
+#app .n17 .n17lots .wish66 em{color:#ffde9f}
+.board66 .track66{display:flex;align-items:center;justify-content:space-between;background:#ffca7517;border-left:.3rem solid #ffbd67;color:#ffda9e;padding:0 1rem;height:16%;text-align:left;font-size:1.79rem}
+.shop66 p{line-height:1.6}
+#goal66{position:absolute;top:calc(100% + .45rem);left:0;display:flex;align-items:center;background:linear-gradient(90deg,#06121ce6,#071429b0);font:700 1.6rem/1.48 system-ui;letter-spacing:.02em;white-space:nowrap;pointer-events:none;color:#f6f9ff;box-shadow:inset .25rem 0 #f84838;padding:0 .84rem;gap:.66rem}
+#goal66 b{color:#ffe09c;padding-left:.66rem;border-left:1px solid #fff5}
+#goal66.missed b,#goal66.late span{color:#ffa999;text-decoration:line-through}
+
+
+/* Team workshop quote. Re-use the title screen's rotated game frame. */
+#over .fit66{--paper:#ffedd0;--gold:#ffcc85;--line:#ffffff32;position:absolute;inset:0;display:grid;align-content:center;justify-content:center;grid-template-columns:min(96rem,96%);grid-template-rows:7rem 33rem 8rem;background:#070c15cc;color:#f8f8f8;line-height:1.22;font-size:1.9rem;font-weight:650;font-variant-numeric:tabular-nums}
+.fit66 header,.fit66 .fitRow,.fit66 .fitNote,.fit66 footer{display:flex;align-items:center;gap:1.45rem}
+.fit66 header,.fit66 footer{padding:0 1.8rem;background:linear-gradient(115deg,#222c39,#0c111a 78%)}
+.fit66 header{border-top:.4rem solid #ed3b2b;border-bottom:.14rem solid var(--line)}
+.fit66 header strong{font-size:2.7rem;letter-spacing:.04em}
+.fit66 header b{margin-left:auto;color:var(--paper);font-size:2.05rem}
+.fit66 header span{margin-left:1.3rem;color:#c5d1dc}
+.fit66 .round{height:5rem;min-width:5rem}
+.fit66 header .round{border-radius:0;transform:skew(-7deg);background:var(--paper);color:#ab2118}
+.fit66 main{display:grid;grid-template-columns:56fr 44fr;gap:2rem;background:linear-gradient(125deg,#0a1018fa,#171f29f2);padding:0 1.7rem}
+.fit66 section,.fit66 aside{display:grid;grid-template-rows:6.5rem 1fr 6rem;min-width:0}
+.fit66 .fitRow{gap:1rem}
+.fit66 .fitRow strong{font-size:2.32rem}
+.fit66 .fitRow span{margin-left:auto;color:var(--gold);font-size:2.05rem}
+.fit66 .fitList{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:3.35rem;align-content:start;column-gap:1.5rem}
+.fit66 .fitList div{display:flex;align-items:center;gap:.55rem;justify-content:space-between;border-top:.12rem solid var(--line);font-size:1.78rem;white-space:nowrap}
+.fit66 .fitList span,.fit66 .fitNote,.fit66 aside>small{color:#beccd9}
+.fit66 .fitList b{font-weight:700}
+.fit66 .fitNote{justify-content:space-between;border-top:.13rem solid var(--line);font-size:1.8rem}
+.fit66 .fitNote button,.fit66 footer button{background:#ffffff09;border:.14rem solid #95a0b5;padding:0 1.6rem;min-height:4.8rem;color:#fff}
+.fit66 aside{grid-template-rows:6.5rem 10.1rem 10.1rem 1fr;gap:.6rem;background:linear-gradient(115deg,#57322255,#160f0c85);padding:0 1.4rem;border-left:.13rem solid #f4b57940}
+.fit66 aside>small{align-self:center;font-size:1.67rem}
+.fit66 aside button{display:grid;grid-template-columns:auto 1fr auto;justify-items:start;align-content:center;gap:.36rem .95rem;background:#5a3827aa;border:.14rem solid #ce9460aa;padding:0 1rem;text-align:left}
+.fit66 aside button:disabled{background:#131c23ad;border-color:#65767c;color:#c0cfd9}
+.fit66 aside button strong{font-size:2rem;color:var(--gold)}
+.fit66 aside button span{grid-column:2/4;font-size:1.8rem}
+.fit66 aside button small,.fit66 aside button b{grid-column:1/3;font-size:1.68rem}
+.fit66 aside button em{grid-area:2/3/4/4;font-style:normal;align-self:end;color:var(--gold)}
+.fit66 footer{border-top:.13rem solid var(--line);gap:2rem}
+.fit66 footer div{min-width:20rem;color:#cfdae8;font-size:1.75rem}
+.fit66 footer b{display:block;color:white;font-size:2.45rem;line-height:1.4}
+.fit66 footer div+div b{color:#82efd1}
+.fit66 footer button{margin-left:auto;height:5.8rem;min-width:13rem;transform:skew(-6deg);font-size:2.13rem}
+.fit66 footer button:last-child{margin-left:0;min-width:20rem;background:linear-gradient(114deg,#ef4130,#ba161b);border-color:#e94230}
+.fit66 footer button:disabled{background:#27313b;border-color:#758591;color:#bcc6ce}
+.fit66 .low,.fit66 footer .low b{color:#ff9c85}
+.fit66 .fitList.fitWide{grid-template-columns:1fr;grid-auto-rows:minmax(3.35rem,4.75rem);align-content:start}
+.fit66 .fitWide div{font-size:2rem}
+.fit66 .fitWide span{min-width:10rem}
+.fit66 .fitWide small,.fit66 .fitWide b{font-size:1.91rem;text-align:right;flex:1}
+.fit66 .fitWide b{color:var(--paper)}
+.fit66 .fitWide em{color:#f9ac78;font-style:normal;margin:0 1.1rem}
