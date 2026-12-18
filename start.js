@@ -254,7 +254,7 @@ function NightClose65(read,back){
  if(typeof CloseWatcher!=='function'||typeof MutationObserver!=='function')return idle;
  const entry=location.href,url=new URL(entry);
  if(url.hash||[...url.searchParams].some(([k,v])=>k!=='v'&&(k!=='source'||v!=='pwa')))return idle;
- const menus=new Set(['story29','selector','album44','league','brief','garage','club','bonds45','side604','rivals602','tandem57','coach47']);
+ const menus=new Set(['story29','selector','album44','league','brief','garage','club','bonds45','mail67','side604','rivals602','tandem57','coach47']);
  const dialogs=new Set(['home65','settings','mix28','book603','vault']);
  const screen=()=>{
   if(location.href!==entry)return '';

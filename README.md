@@ -1,6 +1,21 @@
-# 港山夜行　｜　NIGHT PASS　·　R66.0
+# 港山夜行　｜　NIGHT PASS　·　R67.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=66.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=66.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=66.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=66.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=66.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=66.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=66.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=67.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=67.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=67.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=67.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=67.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=67.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=67.0&hub=seat)
+
+## R67.0　車手來信
+
+[打開來信](https://dickylaw.github.io/night-pass/?v=67.0&hub=mail)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=67.0&hub=bonds)
+
+- **收信**　第一季 01 完賽後，德叔先問你一件小事。其後按三季實際完賽和分支逐步收到 13 位角色的信。首頁「人物羈絆」會提示有多少封待回覆或未讀的回信，進入後按「車手來信」。每位角色有兩個回覆選項，作答後可回看原信。
+- **約定**　回覆後，下一場故事正賽、山路對決、車手挑戰或車隊生涯會接續約定。一次覆了幾個人，最後回覆的角色會在對講機有空檔時開咪，其他人也會在完賽後回信。帶風、報彎等提示優先。試車、練習、600 米衝刺、私人連線、計時及回程不會消耗約定。
+- **賽果**　勝出、落敗、雙人賽平手及單人完賽有不同回信。每人首次取得回信時羈絆加 2 分，上限 100。可按結算畫面的「新回信」直接查看。已完成的信件保留當時的問答及賽果，重賽不重複加分。
+- **進度**　舊存檔可直接收到已解鎖的來信，未跑過的支線路口不會推定為相遇。來信與回覆隨故事存檔匯出及還原。遊戲內信件只存在本機。
+
+### 驗證範圍
+
+- 逐項驗證 26 個回覆選擇及四種後續賽果。單人章節不會誤判為勝出。第一季 07 用模擬時間核對剛好追平和落後一毫秒的差異。
+- Chromium 測試包括賽後讀信再回到劇情、車隊入帳、跨頁還原、R66 升級與離線重開。尚未量度實體手機長時間運作的表現。
+- 在專案目錄執行 `node --test --test-concurrency=4 tests/*.test.cjs` 可重跑自動測試。
 
 ## R66.0　全季目標
 
@@ -165,7 +180,7 @@
 
 ### 開發計劃與發佈記錄
 
-R66.0 已整合賽季挑戰、購車目標及車隊改裝明細。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
+R67.0 已整合車手來信、選擇及賽後回信。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -180,7 +195,7 @@ R66.0 已整合賽季挑戰、購車目標及車隊改裝明細。下列版本�
 | R64 | 比賽公平性、故事回溯及離線圖片 | 已推出「一線之差」。 |
 | R65 | 初次遊玩與手機介面 | 已推出「出車之前」，包括獨立練習、首頁分組、首戰簡報及賽後分段練習。 |
 | R66 | 車隊生涯 | 已加入每站挑戰、賽季徽章、車隊合約導引與改裝報價。 |
-| R67 | 人物羈絆 | 計劃加強選擇與賽果對後續互動的影響。 |
+| R67 | 人物羈絆 | 13 位車手會記住回覆，在賽中開咪，按下一場賽果寫回信。 |
 | R68 | 香港街景 | 計劃精修各路線的地標及沿途環境。 |
 | R69 | 車輛與聲音 | 計劃區分車款手感與聲效。 |
 | R70 | 整體驗證、封閉測試及商業發行評估 | 待真機長跑、跨網對戰及完整回歸。 |

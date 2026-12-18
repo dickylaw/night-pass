@@ -1,5 +1,6 @@
 // 港山夜行 · 同行者。The room is a read-only projection of three story slots.
 const BondRoom45 = (() => {
+ const waiting67=list=>list.filter(p=>p.mail67&&(p.mail67.pick===null||p.mail67.unread)).length;
  const stages=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'], season=['','第一季','第二季','第三季'];
  const scenes=[0,2,4,1];
  const link='<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="8" cy="13" r="6"/><circle cx="24" cy="13" r="6"/><path d="M8 13h16"/></svg>';
@@ -7,8 +8,8 @@ const BondRoom45 = (() => {
  const left='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>';
  function entry(where='',list=[]){
   if(where!=='home')return '<button data-a="bonds" class="kinEntry45 '+where+'46">'+link+'人物羈絆</button>';
-  const album=list.flatMap(p=>p.art);
-  return '<button data-a="bonds" class="bondHome46" aria-label="人物羈絆，查看角色及相簿"><span><img src="./assets/xiang0.webp" alt=""><img src="./assets/ting0.webp" alt=""></span><b>人物羈絆<small>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'</small></b><i>›</i></button>'
+  const album=list.flatMap(p=>p.art),news=waiting67(list);
+  return '<button data-a="bonds" class="bondHome46" aria-label="人物羈絆，查看角色及相簿"><span><img src="./assets/xiang0.webp" alt=""><img src="./assets/ting0.webp" alt=""></span><b>人物羈絆<small'+(news?' class="newMail67"':'')+'>'+(news?'車手來信　'+news:'相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length)+'</small></b><i>›</i></button>'
  }
  const face=(p,personal=false)=>{
   const src=personal&&p.met?NightWardrobe607.chosen(p,people):p.portrait;
@@ -17,12 +18,12 @@ const BondRoom45 = (() => {
  const points=p=>'<div class="kinBar45"><i style="width:'+p.points+'%"></i><b></b><b></b><b></b></div>';
  const pads=[[ [25,22],[76,22],[25,76],[76,76] ],
   [[17,29],[50,14],[83,29],[17,69],[50,85],[83,69]],[[22,28],[78,28],[50,83]]];
- let root,people,gates,leave,click,page,chosen,mode,index,hidden,side;
+ let root,people,gates,leave,click,page,chosen,mode,index,hidden,side,post67;
  const main=()=>people.find(p=>p.id==='xiang');
  const roster=()=>people.filter(p=>p.season===page&&p.id!=='xiang');
  const openCount=p=>p.art.filter(a=>a.open).length;
- function open(el,list,unlocked,exit,fx,start=1,person="",personal=null){
-  side=personal;
+ function open(el,list,unlocked,exit,fx,start=1,person="",personal=null,post=null){
+  side=personal;post67=post;
   root=el;people=list;gates=unlocked;leave=exit;click=fx;
   root.addEventListener('click',action);
   root.addEventListener('error',NightWardrobe607.fallback,true);
@@ -186,9 +187,10 @@ const BondRoom45 = (() => {
  function draw(){
   mode='map';
   const album=people.flatMap(p=>p.art);
-  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆</h1><span>同行者　'+people.filter(p=>p.met).length+' / '+people.length+'</span>'+NightWardrobe607.entry+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'返回</button><h1>人物羈絆<small class="met67" aria-label="已相識人數">'+people.filter(p=>p.met).length+' / '+people.length+'</small></h1>'+(post67?'<button data-inbox67>車手來信'+(waiting67(people)?'　'+waiting67(people):'')+'</button>':'')+NightWardrobe607.entry+(side?'<button data-side>人物支線　›</button>':'')+'<button data-shelf>相片圖鑑　'+album.filter(a=>a.open).length+' / '+album.length+'　›</button></header>'+map()+profile()
  }
  function eventKind52(e){
+  if(e.id==='letter67')return '來信';
   if(e.id==='evening614')return '信物';
   if(e.id.startsWith('side604'))return '支線';
   if(/^(promise34|hello|bet|rain|meal|reply\d|face\d)$/.test(e.id))return '選擇';
@@ -263,6 +265,14 @@ const BondRoom45 = (() => {
    NightWardrobe607.open(root,known,chosen,p=>{
     chosen=p;page=p.id==='xiang'?page:p.season;draw();
     root.querySelector('[data-closet]').focus({preventScroll:true})
+   })
+  }
+  else if('inbox67' in d&&post67){
+   const who=chosen.mail67&&!people.some(p=>p.mail67?.unread&&p!==chosen)?chosen.id:'';
+   post67(who,fresh=>{
+    const id=chosen.id;
+    people=fresh;chosen=people.find(p=>p.id===id)||main();
+    draw();root.querySelector('[data-inbox67]')?.focus({preventScroll:true})
    })
   }
   else if('side' in d&&side)side(chosen.id);

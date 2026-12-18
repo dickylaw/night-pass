@@ -291,7 +291,10 @@ const NightBonds = (() => {
   if(first.side604){
    for(const [id,events] of Object.entries(progress))events.push(...NightSide604.credit(id,events,first.side604))
   }
+  const mailbox=typeof NightMail67!=='undefined'?NightMail67.normalise(first.mail67):null;
   return cast.map(([id,season,name,role,relation,final,photo,bio,quote,prints])=>{
+   const letter=mailbox&&NightMail67.offer(id,progress[id],first,s2.slot,s3.slot,mailbox);
+   if(letter?.next)add(id,'letter67',2,'車手來信 · '+MailText67[id].title);
    const events=progress[id],points=Math.min(100,total(id)),level=stage(points);
    const met=level>0,show=v=>met?v:'';
    const rank=level===4?final:id===X?['','啟程','重返賽道','並肩'][level]:ranks[level];
@@ -306,7 +309,7 @@ const NightBonds = (() => {
     return {level:need,open,limited:file==='ting53',src:open?src(file):'',title:open?title:'',caption:open?caption:''}
    });
    return {id,name,season,outcome:id===T||id===K?outcome:'',role:show(role),relation:show(relation),bio:show(bio),
-    quote:show(quote),portrait:show(src(photo)),met,level,rank,points,max:100,
+    quote:show(quote),portrait:show(src(photo)),met,level,rank,points,max:100,...(letter?{mail67:letter}:{}),
     next:level===4?'':hint[id],target:levels[level+1]||100,events,art}
   })
  }

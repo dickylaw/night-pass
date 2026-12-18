@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const source=fs.readFileSync(path.resolve(__dirname,'../start.js'),'utf8');
 
-function simulate(url='?v=66.0',support=true){
+function simulate(url='?v=67.0',support=true){
  let page='home',layer='',tab='',listen,calls=0;
  const cards=[],events={};
  const env={
@@ -65,4 +65,11 @@ test('Deep links, private invites, unsupported browsers, races and films never g
   const s=simulate();s.show('home','home65');s.arm();assert.equal(s.active(),1);
   s.show(page);s.arm();assert.equal(s.active(),0);assert.equal(s.calls(),0)
  }
+});
+
+test('Mail stays inside the menu dismissal path, without claiming private links or a race',()=>{
+ const s=simulate();
+ s.show('bonds45');s.arm();s.show('mail67');assert.equal(s.active(),1);
+ s.show('bonds45');assert.equal(s.active(),1);
+ s.show('race');assert.equal(s.active(),0)
 });

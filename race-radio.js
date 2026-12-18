@@ -7,8 +7,10 @@ const NightRadio606=(()=>{
   zhuo:'卓仔',luo:'阿洛',sen:'森哥',qian:'阿謙',xi:'阿熙',pei:'培叔'
  };
  const ids=new Map(Object.entries(people).map(([k,v])=>[v,k]));
+ // 阿健 can call in, but he is not a selectable opponent.
+ people.ken='阿健';
  const guestRows=['qing','qiao','jia','wen'];
- const role={pair:'隊友',duel:'對手',desk:'場邊',home:'回程',crew:'德記',side:'同行'};
+ const role={pair:'隊友',duel:'對手',desk:'場邊',home:'回程',crew:'德記',side:'同行',mail67:'連線'};
  // Lines are spoken by the other driver. Columns: grid, passed by player,
  // counter-pass, far in front of player, far behind player, close again.
  const calls={
@@ -113,9 +115,17 @@ const NightRadio606=(()=>{
   }
   return pool(who)[index]
  }
+ function letter67(opt){
+  const m=opt.mail67;
+  if(!m||!['story','drama','duel','league','career'].includes(opt.mode))return null;
+  if(typeof m.id!=='string'||m.id==='xiang'||!Object.hasOwn(people,m.id)||
+     typeof m.text!=='string'||!m.text.trim())return null;
+  return {id:m.id,text:m.text.trim(),mood:'laugh'}
+ }
  function controller(opt,r){
   const who=profile(opt,r);
   if(!who)return null;
+  let mail=letter67(opt);
   const team=who.kind==='pair',short=!!(r.call602||r.trial58),threshold=short?36:team?42:60;
   const end=r.call602?.end||r.trial58?.finish||opt.end;
   const start=r.call602?.start??r.trial58?.start??opt.start??0;
@@ -128,7 +138,7 @@ const NightRadio606=(()=>{
   let gapCall=0;
   function say(id,text,tag,mood,now,duration=3.1,gapSide=0){
    gapCall=gapSide;
-   const kind=id===who.id?who.kind:id==='wen'?'desk':'crew';
+   const kind=id===who.id?who.kind:tag==='來信'?'mail67':id==='wen'?'desk':'crew';
    current={id,text,tag,mood,kind,at:now,until:now+duration};
    log.push(current);if(log.length>16)log.shift();
    next=current.until+(short?1.1:2.3);
@@ -226,6 +236,15 @@ const NightRadio606=(()=>{
     spokeAlong=true;
     return say(who.id,exchange[0],'並排','focus',now,2.25)
    }
+   // Wait for a clear stretch after the grid exchange. This pending call
+   // belongs to this run only and never changes the opponent or save.
+   if(mail&&opening&&now>=7&&now>=next&&!current&&!pass&&!note&&
+      fraction<.84&&p.s>start+1&&(p.impact||0)<=.02&&
+      (p.brake||0)<.3&&Math.abs(p.steer||0)<.72){
+    const {id,text,mood}=mail;
+    mail=null;
+    return say(id,text,'來信',mood,now,3.4)
+   }
    return current
   }
   return {tick,log,who}
@@ -234,6 +253,7 @@ const NightRadio606=(()=>{
  let visible=true;
  function portrait(msg){
   const {id,mood}=msg,row=guestRows.indexOf(id);
+  if(id==='ken')return ['ken-day1',1,1,0];
   if(id==='ting'&&mood!=='home')
    return ['ting-radio',2,2,{wink:0,pout:1,focus:2,laugh:3}[mood]??2];
   if(row>=0&&(mood==='wink'||mood==='pout'))return ['crew-radio',2,4,2*row+(mood==='pout'?1:0)];
@@ -252,10 +272,11 @@ const NightRadio606=(()=>{
    img.style.left=-(tile%cols)*100+'%';img.style.top=-Math.floor(tile/cols)*100+'%'
   }
   img.onerror=()=>{
-   if(img.src.endsWith('/'+msg.id+'0.webp')){
+   const fallback=msg.id==='ken'?'ken43':msg.id+'0';
+   if(img.src.endsWith('/'+fallback+'.webp')){
     img.remove();box.textContent=people[msg.id].slice(-1);return
    }
-   img.removeAttribute('style');img.src='./assets/'+msg.id+'0.webp'
+   img.removeAttribute('style');img.src='./assets/'+fallback+'.webp'
   };
   box.append(img);img.src='./assets/'+key+'.webp';
   return box
@@ -281,11 +302,16 @@ const NightRadio606=(()=>{
   const session=controller(opt,r);
   if(!session)return;
   sessions.set(r,session);
-  // Decode only this speaker's grid portrait and any reaction sheet during
-  // the countdown. Release these references with the race.
+  // Decode the grid speaker and queued caller only during the countdown.
+  // Release these references with the race.
   const id=session.who.id;
   const keys=[portrait({id,mood:'focus'})[0]];
   if(guestRows.includes(id))keys.push('crew-radio');
+  const mail=letter67(opt);
+  if(mail){
+   const key=portrait(mail)[0];
+   if(!keys.includes(key))keys.push(key)
+  }
   session.art=keys.map(key=>{
    const img=new Image();
    img.src='./assets/'+key+'.webp';

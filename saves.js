@@ -10,7 +10,8 @@ const NightSave47 = (() => {
   // A backup should take the player to a different choice or scene, not
   // just to the previous frame of the same conversation.
   return JSON.stringify(slot===0?
-   [data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved])]:
+   [data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
+    Object.entries(data.mail67?.rows||{}).map(([id,d])=>[id,d?.pick,d?.next?.route,d?.next?.result])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
  // A story rewind can move a chapter back behind its race. Keep the best
@@ -102,7 +103,7 @@ const NightSave47 = (() => {
    validate(JSON.parse(JSON.stringify(current)));
    const main=current.slots[0],target=source.slots[0];
    const best=chapterBests(main.clears,main.pbStory64,target.clears,target.pbStory64);
-   for(const key of ['ch','end','clears','choices','mark30','team30','side604']){
+   for(const key of ['ch','end','clears','choices','mark30','team30','side604','mail67']){
     if(Object.hasOwn(target,key))main[key]=target[key];
     else delete main[key]
    }
