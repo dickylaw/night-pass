@@ -1,4 +1,4 @@
-const VERSION='68.0';
+const VERSION='68.1';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -37,7 +37,7 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  ...['sen1','qiao1','wen45','jia45','qing45','qiao45'].map(id=>'./assets/'+id+'.webp'),
- './assets/spots68.webp','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
+ './assets/spots68.webp?v=68.1','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
  ...['xiang','ting','jia','qiao','qing','wen'].map(id=>'./assets/'+id+'-day2.webp'),
@@ -77,11 +77,17 @@ self.addEventListener('activate',event=>{
 });
 
 async function navigation(request){
+ // The comparison is a separate document. Its query only selects a view.
+ const gallery=new URL(request.url).pathname.endsWith('/compare.html');
+ const target=gallery?'./compare.html':'./index.html';
  try{
   const response=await fetch(request);
-  if(response.ok)(await caches.open(RUNTIME)).put('./index.html',response.clone());
+  if(response.ok){
+   try{await (await caches.open(RUNTIME)).put(target,response.clone())}catch{}
+  }
   return response
  }catch{
+  if(gallery)return (await caches.match(target))||Response.error();
   return (await caches.match('./index.html'))||(await caches.match('./'))
  }
 }

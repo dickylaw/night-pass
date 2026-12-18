@@ -29,7 +29,14 @@ test('all new models fit the cleared shoulder and have night lights and a cheape
   }
   assert(mesh.faces.some(f=>f.lit62));
   assert(mesh.faces.some(f=>f.detail));
-  assert(mesh.faces.length<800);
+  // Near details can use the larger R68.1 budget. Keep the previous
+  // 800-quad cap on distant views and check every model independently.
+  assert(mesh.faces.length<=1450);
+  assert(mesh.faces.filter(f=>!f.detail).length<800);
+  assert.equal(mesh.depth681.length,4*256*256);
+  assert(mesh.depth681.some((v,i)=>i%4===0&&v>=80));
+  assert(mesh.depth681.some((v,i)=>i%4===1&&v>=80));
+  assert(mesh.depth681.some((v,i)=>i%4===2&&v>0));
   for(const f of mesh.faces){
    for(const i of [f.a,f.b,f.c,f.d])assert(mesh.points[i]);
    assert(!/NaN/.test(f.day+f.night))
@@ -55,7 +62,7 @@ test('the WebGL turnout consumes the shared geometry exactly once and labels bot
      assert(x-w/2>0);signs++
     }
    }
-  },(key,label)=>{assert.equal(key,'site68');return label});
+  },(key,label)=>{assert(['site68','shop681'].includes(key));return label});
   assert.equal(emitted,mesh.faces.length);
   assert.equal(signs,4)
  }
@@ -72,7 +79,8 @@ test('vegetation exclusion covers the existing Pui O petrol station only on its 
 test('all route and upper-road bookmarks have a unique offline image and reject out-of-range indices',()=>{
  const sw=file('sw.js').toString();
  const core=vm.runInNewContext(sw.split('async function installShell')[0]+';CORE');
- assert(core.includes('./assets/spots68.webp'));
+ const sheetURL=core.find(url=>url.startsWith('./assets/spots68.webp?v='));
+ assert(sheetURL&&file('night.css').includes(sheetURL));
  const sheet=file('assets/spots68.webp');
  assert.equal(sheet.toString('ascii',8,16),'WEBPVP8X');
  assert.equal(sheet.readUIntLE(24,3)+1,4*384);
@@ -87,4 +95,19 @@ test('all route and upper-road bookmarks have a unique offline image and reject 
   })
  }
  assert.equal(seen.size,56)
+});
+
+test('end boards face each approach and keep their lettering upright',()=>{
+ for(const route of [6,7,9,11,12]){
+  const site=api.sites68[route],model=api.mesh68(site);
+  const boards=model.faces.filter(f=>f.plaque);
+  assert.equal(boards.length,route===12?4:2);
+  for(const f of boards){
+   const [a,b,c,d]=[f.a,f.b,f.c,f.d].map(i=>model.points[i]);
+   assert(f.plaque[5].length>0);
+   assert.equal(Math.sign(b[0]-a[0]),-Math.sign(a[2])*site.side);
+   assert(a[1]===b[1]&&c[1]===d[1]&&d[1]>a[1]);
+   assert.equal(f.surface681,2)
+  }
+ }
 });

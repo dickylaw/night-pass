@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1018">
+<title>港山夜行 ｜ 路旁建築精修對照</title>
+<link rel="icon" href="./np.svg">
+<style>
+:root{color-scheme:dark;--bg:#0a1018;--ink:#f8f8f6;--dim:#a5b4c5;--amber:#fbd191;--edge:#344152}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 10%,#18293c 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.4 system-ui,"Noto Sans TC",sans-serif;min-height:100dvh}
+main{max-width:1080px;margin:auto;width:95%;padding:clamp(10px,2vh,24px) 0 24px}
+nav,.row,.choice,header,footer,.pager{display:flex;align-items:center;gap:10px}nav,header,footer,.row{justify-content:space-between}
+nav{color:var(--dim);border-bottom:1px solid var(--edge);padding:0 0 12px;letter-spacing:.12em;font-size:12px}
+.brand{font-weight:900;color:white;font-size:16px;letter-spacing:.13em}
+small{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.12em}
+button,a{border:1px solid var(--edge);text-decoration:none;color:white;background:#121e2d;border-radius:7px;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;padding:9px 14px;white-space:nowrap}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:hover,a:hover{border-color:var(--amber)}
+a{display:inline-flex;align-items:center;gap:.6em;color:#171e29;background:var(--amber);border-color:transparent}
+header{margin:17px 0 12px}
+h1{font-size:clamp(21px,2.6vw,32px);margin:1px 0 4px;line-height:1.18;letter-spacing:.05em}
+#meta{font-size:13px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.pager{gap:6px}.pager button{padding:0 12px;height:42px;font-size:20px}
+#count{min-width:66px;text-align:center;color:var(--amber);font-weight:650;font-variant-numeric:tabular-nums}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:#101c2b;border-radius:9px;display:grid;gap:4px;box-shadow:0 0 0 1px #fff2}
+figure{position:relative;aspect-ratio:2/1;width:100%;margin:0;overflow:hidden;pointer-events:none;user-select:none}
+figure img{width:100%;height:300%;position:absolute;display:block;left:0;top:-100%;object-fit:fill}
+#after img{top:-200%}
+figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-left:3px solid #ccd5df;background:#030b16de;letter-spacing:.05em;font:700 13px system-ui}
+#after figcaption{left:auto;right:10px;color:var(--amber);border-color:var(--amber)}
+#stage[data-kind=slide] #after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+#scrub,#line{display:none}
+#stage[data-kind=slide] #line{display:grid;place-items:center;position:absolute;inset:0 auto 0 var(--cut);transform:translateX(-50%);width:2px;background:#fff;box-shadow:0 0 5px #0009;pointer-events:none}
+#line:after{content:'‹　›';display:grid;place-items:center;font:800 19px Arial;width:37px;height:37px;border-radius:100%;background:#101622e0;color:#fff;border:2px solid #fff;position:absolute}
+#stage[data-kind=slide] #scrub{display:block;position:absolute;inset:0;cursor:ew-resize;margin:0;width:100%;height:100%;appearance:none;opacity:0;touch-action:pan-y}
+#scrub::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#stage:focus-within{outline:2px solid var(--amber)}
+.choice{gap:0}.choice button{background:#0f1823;color:#b0bfd2;border-radius:0}
+.choice button+button{margin-left:-1px}
+.choice button:first-child{border-radius:7px 0 0 7px}.choice button:last-child{border-radius:0 7px 7px 0}
+.choice button[aria-pressed=true],#places button[aria-current=true]{color:var(--amber);border-color:#d3a970;background:#4632206b;z-index:1}
+#tools{margin:12px 0;flex-wrap:wrap}
+#caption{font-size:15px;line-height:1.65;color:#d7dfeb;margin:9px 0 14px}
+#places{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:thin;scrollbar-color:#405873 transparent}
+#places button{font-size:14px;padding:9px 12px}
+#places b{font:600 11px monospace;color:#93a8c1;padding-right:7px}
+footer{margin:7px 0 0;font-size:12px;color:#a0afc1}
+#wait{position:absolute;inset:0;z-index:10;display:grid;place-items:center;color:var(--amber);background:#101c2b}
+#wait[hidden]{display:none}
+@media(min-width:850px){#stage[data-kind=pair]{grid-template-columns:1fr 1fr}#stage[data-kind=pair] figcaption{left:9px;right:auto}}
+@media(max-width:600px){main{width:94%}nav{letter-spacing:.05em}nav small{display:none}nav a{padding:7px 10px}header{margin:13px 0 10px;gap:3px}#meta{font-size:11px}.pager{gap:3px}.pager button{height:38px;padding:0 8px}#count{font-size:12px;min-width:45px}#tools{gap:6px}.choice button{font-size:13px;padding:10px 9px}#caption{font-size:14px}figcaption{font-size:11px;bottom:6px;left:5px}#after figcaption{right:5px}footer{font-size:11px}#places button{font-size:13px}}
+@media(max-height:500px) and (orientation:landscape){main{max-width:min(96vw,150vh)}nav{display:none}header{margin:0 0 8px}h1{font-size:19px}#meta{font-size:11px}.choice button{font-size:12px;padding:7px 12px}#tools{margin:9px 0}#stage[data-kind=pair]{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<nav><span class="brand">港山夜行　<small>NIGHT PASS</small></span><span>路旁建築精修</span><a id="play" href="./?v=68.1">試乘這段路 ↗</a></nav>
+<header><div aria-live="polite"><h1 id="title">南涌士多</h1><div id="meta"></div></div>
+<div class="pager"><button id="prev" aria-label="上一個機位">←</button><span id="count"></span><button id="next" aria-label="下一個機位">→</button></div></header>
+<section id="stage" data-kind="pair" style="--cut:23%" aria-label="相同機位遊戲截圖">
+ <figure id="before"><img alt="舊版本"><figcaption id="tag">R68.0　精修前</figcaption></figure>
+ <figure id="after"><img alt="新版本"><figcaption>R68.1　精修後</figcaption></figure>
+ <span id="line"></span>
+ <input type="range" id="scrub" min="0" max="100" aria-label="拖動比較兩個版本">
+ <div id="wait">正在載入畫面…</div>
+</section>
+<div class="row" id="tools">
+ <div class="choice" aria-label="選擇舊版"><button id="first" aria-pressed="false">R67.0</button><button id="prior" aria-pressed="true">R68.0</button></div>
+ <div class="choice" aria-label="比較方式"><button id="pair" aria-pressed="true">並排看</button><button id="slide" aria-pressed="false">拖動比較</button></div>
+</div>
+<p id="caption"></p>
+<div id="places" aria-label="選擇機位"></div>
+<footer><span>同機位車頭視角 · 里程由正向起點計算<br>試乘會由景點前方起步，畫質按裝置而定。</span><a id="ride" href="./?v=68.1">試乘 ↗</a></footer>
+</main>
+<script>
+const scenes=[
+ ['南涌士多','鹿頸路',1840,22,'冷氣機加了扇葉和外架，窗台下可見水管。直式燈箱下方是單車補給櫥窗。','luk',2],
+ ['紅磚站亭','大埔滘',2487,78,'看右邊的鐘樓。屋脊下有一排通風窗，鐵支架連上簷篷，長椅後方加了售票窗。','taipo',2],
+ ['長沙滑浪屋','嶼南道',7351,20,'滑浪板後方有遮陽篷、木框窗及戶外長椅。路邊的板架已調低，駛近時可看清店名。','lantau',3],
+ ['伯公坳涼亭','東涌道',4422,22,'朱紅柱上加了木托架。近路面的白石牆後，兩側各有一幅不同的郊遊徑地圖。','tung',2],
+ ['大潭水塘石屋','大潭道',1567,78,'拱形窗加了石砌外框。留意山牆圓窗、瓦頂煙囪，以及水管旁的壓力錶。','taitam',0],
+ ['高塘艇屋','北潭路',4751,80,'艇屋端牆多了交叉木門、百葉和招牌。屋簷下的救生圈及漁具也可從車上看到。','paktam',2],
+ ['海濱更衣亭','淺水灣道',2947,81,'服務窗加上間條遮陽篷，鐘樓上有旗杆，窗下放了海邊長椅。','repulse',1],
+ ['南涌士多 · 雨夜','鹿頸路',1869,78,'從另一方向駛近，留意亮起的窗戶、飲品櫃及側牆的直式燈箱。','luk',2],
+ ['海風冰室','嶼南道',4142,21,'二樓的窗框、伸出街外的燈箱和簷下的櫥窗，令兩層店面有了前後距離。','lantau',2],
+ ['海風冰室 · 省電','嶼南道',4142,21,'在省電畫面中，原本正對鏡頭的店面已改成有側牆、窗台和簷篷的立體店舖。','lantau',2],
+ ['南涌士多 · 省電','鹿頸路',1840,22,'用省電畫面回到第一張的位置。近看保留冷氣機、直式招牌和貨架，遠看會略去細小配件。','luk',2]
+];
+const $=id=>document.getElementById(id);
+let at=-1,old=1;
+function split(value){
+ $('scrub').value=value;
+ $('stage').style.setProperty('--cut',value+'%');
+ $('scrub').setAttribute('aria-valuetext','舊版 '+value+'%')
+}
+function toggle(before){
+ old=before;
+ $('prior').setAttribute('aria-pressed',String(!!old));$('first').setAttribute('aria-pressed',String(!old));
+ $('tag').textContent=old?'R68.0　精修前':'R67.0　早期版';
+ $('before').querySelector('img').style.top=old?'-100%':'0';
+}
+function layout(kind){
+ $('stage').dataset.kind=kind;
+ for(const k of ['pair','slide'])$(k).setAttribute('aria-pressed',String(k===kind));
+}
+async function show(index){
+ at=(index+scenes.length)%scenes.length;
+ const here=at,[title,road,m,cut,note,drive,spot]=scenes[at],wet=at===1||at===7,back=at===4||at===7;
+ $('title').textContent=title;
+ $('count').textContent=String(at+1).padStart(2,'0')+' / '+scenes.length;
+ $('meta').textContent=road+' · '+(back?'反向':'正向')+' · '+(m/1000).toFixed(3)+' km · '+(wet?'雨夜':'日間')+' · '+(at>=9?'省電':'WebGL');
+ $('caption').textContent=note;
+ const url='./?v=68.1&drive='+drive+'&ride=1&tour=1&view=bonnet&spot='+spot+'&reverse='+(+back)+(wet?'&time=night&wet=1':'&time=day');
+ $('play').href=$('ride').href=url;
+ split(cut);
+ [...$('places').children].forEach((el,i)=>el.setAttribute('aria-current',String(i===at)));
+ const btn=$('places').children[at];$('places').scrollLeft=btn.offsetLeft-$('places').offsetLeft-18;
+ $('wait').textContent='正在載入畫面…';$('wait').hidden=false;
+ const images=[...document.querySelectorAll('figure img')];
+ for(const img of images)img.src='./assets/compare681/'+(at+1)+'.webp';
+ try{await Promise.all(images.map(img=>img.decode()));if(here===at)$('wait').hidden=true}
+ catch{if(here===at)$('wait').textContent='未能載入，請檢查連線，再點選下方機位。'}
+}
+scenes.forEach(([name],i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+name;
+ b.onclick=()=>show(i);$('places').append(b)
+});
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);
+$('scrub').oninput=e=>split(e.target.value);
+$('first').onclick=()=>toggle(0);$('prior').onclick=()=>toggle(1);
+for(const k of ['slide','pair'])$(k).onclick=()=>layout(k);
+const p=new URLSearchParams(location.search);
+toggle(p.get('from')==='67'?0:1);
+layout(p.get('mode')==='slide'?'slide':'pair');
+show(Math.max(0,Math.min(scenes.length-1,Math.trunc(Number(p.get('view'))||1)-1)));
+</script>
+</html>

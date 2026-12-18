@@ -1,6 +1,17 @@
-# 港山夜行　｜　NIGHT PASS　·　R68.0
+# 港山夜行　｜　NIGHT PASS　·　R68.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=68.1)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=68.1&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=68.1&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=68.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=68.1&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=68.1&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=68.1&hub=seat)
+
+## R68.1　簷下人家
+
+[路邊建築精修前後對照](https://dickylaw.github.io/night-pass/compare.html)　·　[紅磚站亭雨夜](https://dickylaw.github.io/night-pass/compare.html?view=2&mode=slide)　·　[試乘南涌士多](https://dickylaw.github.io/night-pass/?v=68.1&drive=luk&ride=4&tour=1&view=bonnet&spot=2&time=day)
+
+在對照頁選「拖動比較」移動分界線，或並排細看。手機直屏時兩張圖會上下排列。預設比較 R68.0 和 R68.1，選 R67.0 可回看七組地標加入之前的路段。11 組畫面均取自遊戲，三個版本採用相同路程位置、方向、天氣和車頭視角，當中九組使用 WebGL，兩組使用省電模式。按「試乘」會從景點前一小段路起步，畫質隨裝置而定。
+
+- **地標**　南涌士多加上冷氣機、喉管和貨架，紅磚站亭加上通風窗和售票窗。另有長沙滑浪屋、伯公坳涼亭、大潭水塘石屋、高塘艇屋及海濱更衣亭。建築按各段道路的特色設計，並非實地測繪。
+- **商舖**　九款店面有伸出外牆的招牌、簷篷和窗框。省電模式下也能從側面看到立體外牆。
+- **效能與離線**　省電模式按距離簡化七組地標。每組近景不超過 1,450 個四邊面，遠景少於 800 個。對照圖按所選場景載入，不納入遊戲的離線安裝清單。更新時先連網開啟遊戲。
+- **驗證**　Chromium 測試涵蓋軟件 WebGL、Canvas 省電畫面、手機比例的觸控操作、R68.0 升級、存檔保留與離線試乘。未量度實體手機幀率。
 
 ## R68.0　山海街景
 
@@ -197,7 +208,7 @@
 
 ### 開發計劃與發佈記錄
 
-R68.0 已加入七組路旁建築及全線沿途景點。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
+R68.1 已精修七組地標和九款商舖，加入同機位版本對照。下列版本為建議次序，封閉測試與發行評估安排在整體驗證階段。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -213,7 +224,7 @@ R68.0 已加入七組路旁建築及全線沿途景點。下列版本為建議�
 | R65 | 初次遊玩與手機介面 | 已推出「出車之前」，包括獨立練習、首頁分組、首戰簡報及賽後分段練習。 |
 | R66 | 車隊生涯 | 已加入每站挑戰、賽季徽章、車隊合約導引與改裝報價。 |
 | R67 | 人物羈絆 | 13 位車手會記住回覆，在賽中開咪，按下一場賽果寫回信。 |
-| R68 | 香港街景 | 已加入七組地標、56 個試乘位置及離線景點選單。 |
+| R68 | 香港街景 | 七組地標、九款沿路商舖、56 個試乘位置及同機位精修對照。 |
 | R69 | 車輛與聲音 | 計劃區分車款手感與聲效。 |
 | R70 | 整體驗證、封閉測試及商業發行評估 | 待真機長跑、跨網對戰及完整回歸。 |
 
