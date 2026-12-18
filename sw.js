@@ -1,4 +1,4 @@
-const VERSION='62.0';
+const VERSION='63.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const CORE=[
@@ -10,6 +10,24 @@ const CORE=[
  // room behind it, the relationship tabs and Ting's keepsake sequence.
  ...['set0','set1','set2','set3','set4','set5','set6','set7','pass5',
      'pass1','pass4','ins17','ins18','pei1','zhuo1','de1','pass2','ins3','ting11','ting8','ins1','ting45','ting53'].map(id=>'./assets/'+id+'.webp'),
+ // Complete the 23 mandatory prologue shots, then the three seasons'
+ // dialogue layers and alternate endings. Keep videos on demand.
+ ...['prologue34-0','prologue34-1','prologue34-2','frame0','frame5','frame14','frame31',
+     'pass3','pass6','ting1','ting2','ting4','ting9','ting10',
+     'xiang1','xiang2','xiang3','xiang5','xiang7','xiang9',
+     'frame9','frame12','frame13','frame16','frame19','frame20','frame21','frame22','frame23','frame25',
+     'ins0','ins2','ins4','ins7','ins8','ins9','ins10','ins11','ins12','ins13','ins14',
+     'de2','wen2','ting3','ting5','ting7','ting12','ting13','ting14',
+     'xiang4','xiang6','xiang10','xiang11','xiang12','xiang13','xiang14','garage44','family44','tea44',
+     'pass0','pass7','ins5','ins6','ins16','ins19','set8','set9','set10','set11','set12','set14','set15',
+     'luo1','qian1','qing1','qing2','xiang8','zhuo2','jia1','wen1','xi1'].map(id=>'./assets/'+id+'.webp'),
+ // Both renderers share these road textures. Route 5 uses the upper
+ // Tai Mo Shan card. Car IDs 0–9 use the original versioned preview URLs.
+ ...['trees','sky0','sky1','sky2','sky3','terrain0','terrain1','terrain2','terrain3','drive28']
+   .map(id=>'./assets/'+id+'.webp'),
+ ...['mo10full','mo10town','mo10upper',...[0,1,2,3,4,6,7,8,9,10,11,12].map(n=>'course9'+n)]
+   .flatMap(id=>['d','n'].map(light=>'./assets/'+id+light+'.webp')),
+ ...Array.from({length:30},(_,n)=>'./assets/model'+n+'.webp'+(n<10?'?v=32.0':'')),
  './assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
  ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
    .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
@@ -19,9 +37,9 @@ const CORE=[
  ...['qing','luo','sen','xi','qian'].map(id=>`./assets/${id}0.webp`),
  './assets/meeting43.webp','./assets/model0.webp','./assets/model1.webp',
  './assets/xiang0.webp','./assets/ting0.webp','./assets/zhuo0.webp','./assets/jia0.webp','./assets/pei0.webp','./assets/qiao0.webp','./assets/wen0.webp','./assets/de0.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','wardrobe','race-radio','side-stories','garage-book','tandem','finish-replay','start','night']
+ ...['boot','pwa','story-script','prologue','homecoming','story','bonds-data','bonds','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','finish-replay']
+ ...['night','story','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 

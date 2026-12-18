@@ -1,6 +1,26 @@
-# 港山夜行　｜　NIGHT PASS　·　R62.0
+# 港山夜行　｜　NIGHT PASS　·　R63.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=62.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=62.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=62.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=62.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=62.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=62.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=62.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=63.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=63.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=63.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=63.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=63.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=63.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=63.0&hub=seat)
+
+## R63.0　雨夜試車
+
+[效能試跑](https://dickylaw.github.io/night-pass/?v=63.0&hub=performance)　·　[大帽山雨夜衝刺](https://dickylaw.github.io/night-pass/?v=63.0&drive=upper&dash=1&time=night&wet=1)　·　[石澳日間衝刺](https://dickylaw.github.io/night-pass/?v=63.0&drive=shek&dash=1&time=day)　·　[私人好友競速](https://dickylaw.github.io/night-pass/?v=63.0&hub=online)
+
+### 在自己的手機試跑
+
+在主頁或賽前按齒輪，選「音量及效能」→「效能試跑」。選擇畫質後，T24 會沿大帽山自動行駛，無須按油門。
+
+- **60 秒三段比較**　日間追車、雨夜車廂、雨夜車廂開鏡各 20 秒。每段回到相同起點，後兩段採用同一條行車線，方便直接比較開鏡的影響。
+- **5 分鐘雨夜長跑**　車廂開鏡從山上出發，每分鐘分開列出平均 FPS、P95 幀時間和逾 50 毫秒的畫格數。P95 是涵蓋 95% 畫格的幀時間上限。沿途景物不同，單靠五段數字不能判斷是否因發熱而降速。
+- **量度方法**　試跑鎖定繪圖解像度，物理以每秒 120 步推進。幀時間取自瀏覽器的動畫回呼間隔，包含長幀，略過載入、預熱和暫停。切換程式後可繼續。改變畫面尺寸或繪圖中斷需重跑。正式賽事仍沿用玩家的解像度設定。
+- **私隱及進度**　結果只保留在本頁，重新載入後清除。「複製結果」只複製版本、繪圖方式、畫質、解像度、路段數字和建議。試跑不記車手成績、不派獎、不改進度或畫質設定。
+
+### 修正及驗證
+
+- **後視鏡**　WebGL 車廂保留主鏡與側鏡使用的像素、邊緣餘量及更新頻率。五條賽道共六組對照，鏡面複製像素合計由 244,694 減至 206,578，減少約 15.6%。這是鏡面複製工作量的變化，整場幀率仍視乎裝置。
+- **離線**　首次連網開啟後，可在「音量及效能」確認「離線包已備妥」。補齊序章、主線及行車所需圖片。核心檔案未壓縮合計約 22.1 MB，較上版多約 11.3 MB。片頭與簡化版賽前影片仍按需載入，離線缺片時略過或改用遊戲畫面。
+- **好友**　暫停退出連線時，兩端會關閉實際通道，仍可單人續跑。從瀏覽器歷史返回時清除已失效的房間。私人邀請及好友走線連結沿用目前遊戲版本。沒有新增公開配對或排行榜。
+- **測試範圍**　Chromium 已驗證 WebGL 三段試跑、簡化畫面五分鐘長跑、R62.0 升級接回存檔、首次斷網由序章至第一章起跑，以及兩個瀏覽器透過本機 WebRTC 配對與重連。Fold 7 真機的幀率、發熱和兩部手機跨網直連仍待實測。
 
 ## R62.0　決勝一格
 
@@ -86,7 +106,7 @@
 
 ### 開發計劃與發佈記錄
 
-以下按原定工作內容追蹤進度。R62.0 已完成本輪演出及街景更新。下一步為 R63 手機實機驗收，重點包括長時間駕駛、雨夜後視鏡、舊檔升級及私人好友連線。
+以下按原定工作內容追蹤進度。R63.0 已加入手機試跑及離線包狀態，完成本輪瀏覽器驗證。下一步以真機數據評估畫質預設與連線穩定性。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -97,7 +117,7 @@
 | R60 | 德記車房、車輛歷史及生涯整合 | 網頁 R60.3 已推出自由與車隊分帳、賽後工單及紀念配色。 |
 | R61 | 羈絆深化及角色個人支線 | 網頁 R60.4 已推出六人支線、賽果分支和同行手記。 |
 | R62 | 香港街景、車輛、人物及電影演出精修 | R62.0 已推出互動終段重播、龍脊入口、雙向車燈、對白反應和地形裁切。 |
-| R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
+| R63 | 實機效能及完整回歸 | R63.0 已推出試跑、後視鏡優化、離線及連線修正。待 Fold 7 及雙手機實測。 |
 | R64 | 封閉測試及商業發行評估 | 未開始。 |
 
 ## R60.6　賽道對講機

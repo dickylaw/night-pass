@@ -102,7 +102,7 @@ test('back returns from Sunday to the same open keepsake before leaving the albu
  const name=game.slice(start).match(/^window\.nightPassBack=(\w+)/)[1];
  const src=game.slice(game.lastIndexOf('function '+name+'(){',start),start);
  const calls=[];
- const ctx={e0:'side604',q0:'',NightWardrobe607:{back:()=>{calls.push('sunday');return calls.length===1}},back604:()=>calls.push('card')};
+ const ctx={trial63:null,e0:'side604',q0:'',NightWardrobe607:{back:()=>{calls.push('sunday');return calls.length===1}},back604:()=>calls.push('card')};
  const back=vm.runInNewContext(src+';'+name,ctx);
  back();assert.deepEqual(calls,['sunday']);
  back();assert.deepEqual(calls,['sunday','sunday','card'])
