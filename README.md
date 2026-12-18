@@ -1,6 +1,18 @@
-# 港山夜行　｜　NIGHT PASS　·　R61.4
+# 港山夜行　｜　NIGHT PASS　·　R62.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=61.4)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=61.4&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=61.4&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=61.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=61.4&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=61.4&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=61.4&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=62.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=62.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=62.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=62.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=62.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=62.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=62.0&hub=seat)
+
+## R62.0　決勝一格
+
+[石澳 600 米衝刺](https://dickylaw.github.io/night-pass/?v=62.0&drive=shek&dash=1&time=day)　·　[大帽山雨夜衝刺](https://dickylaw.github.io/night-pass/?v=62.0&drive=upper&dash=1&time=night&wet=1)　·　[龍脊入口](https://dickylaw.github.io/night-pass/?v=62.0&drive=shek&ride=5&tour=1&view=bonnet&at=3945&time=day)　·　[土地灣雨夜](https://dickylaw.github.io/night-pass/?v=62.0&drive=shek&ride=1&tour=1&view=bonnet&at=74&reverse=1&time=night&wet=1)　·　[序章的約定](https://dickylaw.github.io/night-pass/?v=62.0&prologue=1)
+
+- **終段重播**　跑完衝刺，在成績頁按「終段重播」。拖動時間軸或按左右鍵逐格查看車速、檔位、油門、煞車和餘下距離。若出現金色菱形，按旁邊的事件名稱可跳至超前、被超前、碰撞、並排或重煞的一刻。只標出這段錄影中實際發生的一件事。
+- **取景**　按「導播」輪換追車、迎面及俯瞰。按「漸慢」切換原速、半速或四分之一速度。相機鍵暫停並下載一張無介面的 JPG。按四角圖示隱藏介面，再輕觸畫面即可還原。鍵盤可用空格播放或暫停，C 換鏡，H 隱藏介面，Home 和 End 直達頭尾。
+- **賽果**　自動衝線片段保持 4 秒。手動重播最多保留衝線前 4.8 秒，預設漸慢播放 6.2 秒後定格，可重播至按「看成績」離開。錄影只留在本場記憶內，重看不會再次派獎、記錄成績或推進劇情。分段練習、人物支線及專用挑戰保留各自的結算方式。
+- **土地灣**　沿用遊戲中的巴士站和龍脊路牌，增添 13 級石階、木扶手、候車座椅、班次牌和晚間照明。日間有五名新增行人，夜間保留兩名。簡化畫面也有兩側行人路和巴士站標記。站牌及人物為遊戲場景設計。
+- **車身與山路**　WebGL 夜間兩車互換位置時，後車頭燈會跟着行車方向掃過前車，受距離、彎位和坡頂遮擋影響。手動重播按四條輪胎各自的滑移及煞車碟溫度補間。地形按主鏡頭及後視鏡分區繪製，原有地形面數和法線不變。
+- **人物**　三季共 35 處表情跟隨對白關鍵字切換。補回第一季 01 至 06 章六個聽者特寫。序章兩個約定會影響第一章的表情，第六章播放錄音帶時可看到阿翔與德叔的反應。另一分頁儲存無關進度時，正在看的支線會留在原頁。
+- **驗證**　R61.4 舊存檔、斷網重開、跨分頁及手機尺寸已用 Chromium 測試。地形裁切獨立比較五個 WebGL 視角，畫面一致，提交三角形減少約 21% 至 29%，繪圖呼叫增加 5 至 11 次。實際幀率及發熱仍須在 Fold 7 量度。比賽操控、電腦對手設定、三季解鎖和私人好友邀請維持原有規則。
 
 ## R61.4　散場之後
 
@@ -74,7 +86,7 @@
 
 ### 開發計劃與發佈記錄
 
-以下以原定工作內容追蹤進度。網頁版本號用於部署及快取更新，網頁 R60.6 及 R60.7 為 R62 之後的賽中對講機及生活演出更新，R63 實機驗收仍待進行。
+以下按原定工作內容追蹤進度。R62.0 已完成本輪演出及街景更新。下一步為 R63 手機實機驗收，重點包括長時間駕駛、雨夜後視鏡、舊檔升級及私人好友連線。
 
 | 計劃 | 工作 | 目前進度 |
 | --- | --- | --- |
@@ -84,7 +96,7 @@
 | R59 | 宿敵 AI、人物記憶及主動約戰 | 網頁 R60.2 已推出十位車手的跨場記憶與三局兩勝約戰。 |
 | R60 | 德記車房、車輛歷史及生涯整合 | 網頁 R60.3 已推出自由與車隊分帳、賽後工單及紀念配色。 |
 | R61 | 羈絆深化及角色個人支線 | 網頁 R60.4 已推出六人支線、賽果分支和同行手記。 |
-| R62 | 香港街景、車輛、人物及電影演出精修 | 網頁 R60.5 已推出山路光影、車房輪胎細節與對話正反打。 |
+| R62 | 香港街景、車輛、人物及電影演出精修 | R62.0 已推出互動終段重播、龍脊入口、雙向車燈、對白反應和地形裁切。 |
 | R63 | 實機效能及完整回歸 | 瀏覽器模擬持續進行，待實機驗收。 |
 | R64 | 封閉測試及商業發行評估 | 未開始。 |
 

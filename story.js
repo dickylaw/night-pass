@@ -104,6 +104,29 @@ const NightStory=(()=>{
   '20a10 21b3 22a3 23a6 24b2 25b2 26a2 27b7 28b7 29b9 '+
   '30a7 30b6 31a2 32b4 33b2 34a2 35b3 36a2 37b3 38b3 39b2'
  ).split(' '));
+ // The words below are cues in the *spoken* Cantonese, after choices,
+ // race memories and the dialogue revision have been applied. An older
+ // line without the cue can still use the original timing.
+ const beats62={
+  '9a3':'書包','9a5':'車手位','9a13':'打和','9a16':'德叔|蝦餃','9a18':'邊個',
+  '10a6':'阿爸','10a9':'大帽山','10a15':'遮光板|肯唔肯','10b6':'三年前|自拍|你請',
+  '11a4':'節奏|交代','11b5':'個人組','12a2':'第二個人','12a6':'盒帶','12b5':'驚你返嚟',
+  '13a3':'唔知點','13b3':'退埋賽','13b5':'自己做|擔心你',
+  '14b3':'等咗三年','15a4':'另一面','15b4':'慢慢揸','15b6':'掛住你','15b7':'原來',
+  '16b8':'唔慣|失蹤','16b10':'電話|三年','16b11':'盞燈',
+  '20a7':'學整車','20b3':'街邊','23a5':'學生','25a5':'你肯等','26a6':'日出',
+  '30a16':'唔使|贏呀','31b4':'德叔手字','33b5':'個仔笑','36a6':'好啦|執執個頭','36b4':'留咗'
+ };
+ function beatTime62(phrase,line,count){
+  if(phrase)for(const word of phrase.split('|')){
+   const at=line.indexOf(word);
+   if(at>=0)return .10+Array.from(line.slice(0,at+word.length)).length/25
+  }
+  return Math.min(1.3,.27+count*.034)
+ }
+ // Some conversations start wide and end on the person who heard the line.
+ // Others hold on a phone split or the speaker's close-up.
+ const land62=new Set('9a3 9a16 10a6 10a9 11b5 15b4 15b6 16b11 20b3 23a5 25a5 26a6 31b4 33b5'.split(' '));
  const isRadio=d=>!d.signal&&d.fx==='radio'&&!!d.who&&d.who!=='大會廣播';
  function plan(A,part,lines,choice={},outcome=0,won30=false){
   const key=A===NightPrologue.reel?9:index[A.title],raw=scenes[key]?.[part==='post'?1:0]?.split(' ')||[];
@@ -131,16 +154,28 @@ const NightStory=(()=>{
     return {plate:art(pic),insert:true,key,still:pic}
    }
    const cue=key+(part==='post'?'b':'a')+j;
-   if(choice.hello===1&&cue==='10a15')step='X14T14~X12';
+   // The tripod gets a knowing smile. Racing to the tea house gets a laugh.
+   if(cue==='9a16'&&choice.promise34===0)step='X0T8~X5';
+   if(cue==='9a16'&&choice.promise34===1)step='X5T1~X1';
+   if(cue==='10a15'&&choice.hello===1)step='X14T14~X12';
+   if(cue==='10a16'&&choice.hello===1)step='X12T14~T12';
+   if(cue==='10b6'&&choice.promise34===0)step='X0T6~X5';
+   if(cue==='10b6'&&choice.promise34===1)step='X0T1~X1';
+   if(cue==='11a4'&&choice.bet===1)step='X5T10~X0';
+   if(cue==='12a6')step='X7D0~X14';
+   // On side B of the tape, take the reaction off the recorded voices
+   // and give it to the two people listening at the table.
+   if(cue==='15b4')step='X10D2~D0';
+   if(cue==='15b6')step='X2D0~X4';
+   if(cue==='16b8')step='X4T6~T2';
+   if(cue==='16b11')step='X6D0~X4';
    if(key===16&&part==='post'&&lines[7]?.promise44){
     if(j===4)step='X6D0~X1';
     if(j===5)step='X1D0~D1';
     if(j===6)step='X5D1';
     if(j===8)step='X4T4~T2';
-    if(j===11)step='X6D0~X4';
    }
    if(choice.hello===1&&cue==='16b10')step='X5T6~T1';
-   if(choice.bet===1&&cue==='11a4')step='X5T10';
    if(choice.bet===1&&cue==='11a5')step='X11T1';
    if(choice.rain===1&&cue==='13b5')step='X4T2~T4';
    if(d.trust46&&cue==='16a2')step=d.trust46>=3&&choice.rain===1?'X4T4~T2':'X0T11~X6';
@@ -152,8 +187,8 @@ const NightStory=(()=>{
    if(cue==='26b3'&&typeof d.words==='string'&&d.words.includes('卓仔攞咗'))step='X6T4';
    if(cue==='26b4'&&String(lines[3]?.words).includes('卓仔攞咗'))step='X11T2~T6';
    if(cue==='33a1'&&String(d.words).includes('仲有冇'))step='X11P0';
-   if(choice.reply===1&&cue==='30a16')step='X3T3';
-   if(choice.face===1&&cue==='36a6')step='X1D0~D1';
+   if(cue==='30a16')step=choice.reply===1?'X3T3~T8':'X3T6~T1';
+   if(cue==='36a6')step=choice.face===1?'X1D0~D1':'X5D2~D1';
    if((cue==='37b6'||cue==='38b6'||cue==='39b5')&&d.who==='阿婷')step='X0T0~X1';
    if(d.pose59)step=d.pose59;
    const [both,after]=step.split('~');
@@ -163,7 +198,10 @@ const NightStory=(()=>{
    const radio=isRadio(d),single=!!d.close||singles.has(cue)&&!!d.who&&!alt&&!radio;
    const reverse=!single&&!alt&&!radio&&!d.options&&reverses.has(cue)&&
     (d.who===name(left)?'left':d.who===name(right)?'right':null);
-   return {key,reverse,plate:closing44?'./assets/garage44.webp':art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio,phone:!!alt,single}
+   const listen=single&&!!after&&name(after)!==d.who&&!d.options&&!d.action;
+   const turn=land62.has(cue)&&!!after&&!single&&!radio&&!alt&&!d.options&&name(after)!==d.who;
+   const tape=cue==='15b3'||cue==='15b4';
+   return {key,reverse,beat:beats62[cue],listen,turn,tape,plate:closing44?'./assets/garage44.webp':art(place),place,other:art(alt),left,right,after,cut:listenerCuts.has(cue),radio,phone:!!alt,single}
   });
  }
 
@@ -309,12 +347,16 @@ const NightStory=(()=>{
    const actor=(p,left)=>portrait(s,p,left,a===name(p))+(swap&&swap[0]===p[0]?portrait(s,swap,left,a===name(p),true):'');
    if(s.single){
     const left=a===name(s.left),p=left?s.left:s.right;
-    return '<div class="stage29 single29" data-place="'+s.place+'">'+plate(s)+'<div class="vignette29"></div>'+actor(p,left)+'</div>'
+    // A single only mounts the speaker. The reverse close-up is optional
+    // art, so a missing cutout never blocks the usable shot or its text.
+    const reply=s.listen?portrait(s,swap,!left,false,true):'';
+    return '<div class="stage29 single29" data-place="'+s.place+'">'+plate(s)+'<div class="vignette29"></div>'+actor(p,left)+reply+'</div>'
    }
    const b=s.other||s.radio;
    const right=b?{...s,other:s.other||art('p3')}:s;
    const composition=s.phone?' phone29':s.radio?' radio29':'';
-   const axis=s.reverse?' data-focus="'+s.reverse+'"':'';
+   // The cassette is audible off screen. Keep the listener in focus.
+   const axis=s.tape?' data-focus="left" data-tape62=""':s.reverse?' data-focus="'+s.reverse+'"':'';
    return '<div class="stage29'+composition+'" data-place="'+s.place+'"'+axis+'>'+plate(s)+(b?plate(right,true):'')+
     '<div class="vignette29"></div>'+actor(s.left,true)+actor(s.right,false)+
     (b?'<span class="channel29"><i></i>'+(s.radio?'無線電　02':'通話中')+'</span>':'')+'</div>'
@@ -379,7 +421,7 @@ const NightStory=(()=>{
    q.setAttribute('aria-label',speaker+'　'+line);
    characters=Array.from(line);written=0;
    printing=q.querySelector('strong');
-   poseAt=Math.min(1.3,.27+characters.length*.034);
+   poseAt=beatTime62(script[j]?.beat,line,characters.length);
    paint(now||reduced)
   }
   function begin(n,d,line,isChoice){
@@ -433,17 +475,24 @@ const NightStory=(()=>{
     const after=script[j].after;
     const actor=stock.querySelector('.later29');
     if(actor&&actor.complete&&actor.naturalWidth){
-     const current=stock.querySelector('[data-id="'+after[0]+'"]:not(.later29)');
+     const shot=script[j];
      poseAt=0;
+     if(shot.listen){
+      actor.classList.add('listening38');
+      actor.parentElement.classList.add('reaction38','reply62');
+      actor.classList.remove('later29');
+      return
+     }
+     const current=stock.querySelector('[data-id="'+after[0]+'"]:not(.later29)');
      if(current){
       current.style.visibility='hidden';
       actor.classList.remove('later29');
-      const shot=script[j];
       if(!actor.classList.contains('active29')){
        // Keep a reaction readable even when the player reveals a whole
        // sentence with a tap. Only change focus after the new pose loaded.
-       if(shot.reverse)actor.parentElement.dataset.focus=actor.classList.contains('left29')?'left':'right';
-       else if(shot.key<20&&!(shot.key===16&&part==='post'))return;
+       if(shot.reverse||shot.turn)actor.parentElement.dataset.focus=actor.classList.contains('left29')?'left':'right';
+       else if(shot.key<20&&!shot.phone&&!(shot.key===16&&part==='post'))return;
+       if(shot.phone)actor.parentElement.classList.add('answer62');
        actor.classList.add('listening38');
        if(shot.cut&&!shot.radio&&!shot.phone&&!shot.single&&!reduced){
         actor.parentElement.classList.add('single29','reaction38')

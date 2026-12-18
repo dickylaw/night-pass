@@ -1,0 +1,72 @@
+/* R62 • touch controls for manually opened finish clips */
+#npCinema.cut62{
+ --edge62:max(2.65rem,env(safe-area-inset-left),env(safe-area-inset-right));
+ --ctl62:clamp(35px,5.45rem,58px);
+ --hot62:#ff523a;
+ --glass62:#0d1623bc;
+ font:700 clamp(12px,1.8rem,20px)/1.2 system-ui,sans-serif;
+ background:linear-gradient(180deg,#030916c4,transparent 23%,transparent 63%,#030915dc 95%);
+ touch-action:none;container-type:inline-size
+}
+#npCinema.cut62:before,#npCinema.cut62:after,#npCinema.cut62>.npFilmCorner,
+#npCinema.cut62>.npFilmName,#npCinema.cut62>.npCars,#npCinema.cut62>.npFilmTime{display:none}
+#npCinema.cut62 button{
+ display:inline-flex;justify-content:center;align-items:center;gap:.58rem;
+ background:var(--glass62);color:white;border:1px solid #f5faff48;
+ border-radius:1rem;height:var(--ctl62);min-width:var(--ctl62);
+ margin:0;padding:0;position:static;font:inherit;line-height:1;white-space:nowrap;
+ box-sizing:border-box;letter-spacing:.025em;cursor:pointer;touch-action:manipulation;
+}
+#npCinema.cut62 button:active{background-color:#e53b29;transform:scale(.96)}
+#npCinema.cut62 :focus-visible{outline:2px solid #ffdeb0;outline-offset:1px}
+#npCinema.cut62 button svg{height:clamp(16px,2.8rem,31px);width:clamp(16px,2.8rem,31px);fill:none}
+#npCinema.cut62 button svg[fill=currentColor]{fill:currentColor}
+.cut62 .cutHeader,.cut62 .cutBar,.cut62 .cutInfo{
+ position:absolute;left:var(--edge62);right:var(--edge62);display:flex;gap:.78rem;
+ align-items:center;justify-content:flex-start
+}
+.cut62 .cutHeader{top:max(1.75rem,env(safe-area-inset-top));height:var(--ctl62)}
+.cut62 .cutHeader strong{font-size:1.19em;font-weight:900;font-style:italic;letter-spacing:.11em;white-space:nowrap;display:flex;align-items:center;gap:1rem}
+.cut62 .cutHeader strong:before{content:"";width:1.88rem;height:1.7rem;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--hot62) 0 .44rem,transparent .44rem .7rem)}
+.cut62 .cutHeader>span{margin-right:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:.065em;margin-left:.8rem;padding-left:1.6rem;border-left:1px solid #fffb}
+#npCinema.cut62 .npFilmSkip{padding:0 1.42rem 0 1.7rem;background:#101622ba}
+#npCinema.cut62 .npFilmSkip svg{fill:currentColor;width:1.1em}
+.cut62 .cutBar{bottom:max(1.7rem,env(safe-area-inset-bottom));height:var(--ctl62);gap:.52rem}
+#npCinema.cut62 [data-a=cutPlay]{background:#dc3726;border-color:#ff8778}
+#npCinema.cut62 [data-a=cutPrev],#npCinema.cut62 [data-a=cutNext]{border-color:transparent;background:transparent}
+#npCinema.cut62 [data-a=cutView]{padding:0 1.4rem}
+#npCinema.cut62 [data-a=cutRate]{width:4.55em;font-variant-numeric:tabular-nums}
+.cut62 .cutSeek{flex:1;display:flex;align-items:center;align-self:stretch;min-width:0;padding:0 1.5rem;cursor:ew-resize;touch-action:none}
+.cut62 .cutSeek>div{position:relative;width:100%;height:clamp(4px,.57rem,8px);background:#e4ecf858;border-radius:2rem}
+.cut62 .cutSeek i,.cut62 .cutSeek b{position:absolute;top:0;left:0;border-radius:2rem;background:var(--hot62);height:100%;width:100%;transform-origin:left}
+.cut62 .cutSeek b{top:50%;width:clamp(13px,2.12rem,25px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);background:white;box-shadow:0 0 0 2px #fe543b,0 .16rem 1rem #0008}
+.cut62 .cutSeek:active b{transform:translate(-50%,-50%) scale(1.27)}
+.cut62 .cutBar .cutTime{width:4.75em;text-align:center;font-size:1.22em;letter-spacing:.045em;white-space:nowrap;margin-right:.6rem}
+.cut62 .cutInfo{bottom:calc(var(--ctl62) + max(1.7rem,env(safe-area-inset-bottom)) + 1.2rem);pointer-events:none;text-shadow:0 .2rem .6rem #000;gap:.8rem}
+.cut62 .cutInfo .cutKph{line-height:.94;font-size:clamp(23px,4.7rem,57px);font-style:italic;letter-spacing:.045em}
+.cut62 .cutInfo small{font-size:.87em;margin-top:.6em}
+.cut62 .cutGear{font-weight:750;border-left:1px solid #fffa;padding-left:1.25rem;margin-left:.4rem}
+.cut62 .cutInfo span{display:flex;align-items:center;font-size:.94em;gap:.7rem;margin-left:1rem}
+.cut62 .cutInfo i{width:6.5rem;background:#ccd9eb50;height:.63rem;transform:skew(-20deg);box-shadow:0 0 .4rem #02091388}
+.cut62 .cutInfo u{display:block;transform-origin:left;background:#4ffad1;height:100%}
+.cut62 .cutInfo span+span u{background:var(--hot62)}
+.cut62 .cutInfo strong{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.cut62 .cutNotice:not(:empty){position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:1rem 1.7rem;background:#071121ea;border-left:.42rem solid var(--hot62);pointer-events:none}
+#npCinema.cut62.clear62{background:none;cursor:pointer}
+#npCinema.cut62.clear62>*{visibility:hidden}
+@container (width<630px){
+ .cut62 .cutBar .cutTime{font-size:13px;margin-right:0}
+ #npCinema.cut62 [data-a=cutView]{padding:0 .88rem}
+ #npCinema.cut62 [data-a=cutView] svg{display:none}
+ .cut62 .cutInfo{gap:.5rem}
+}
+.cut62 .cutSeek em,.cut62 [data-a=cutJump] em{display:inline-block;background:#ffcc69;width:.7em;height:.7em;transform:rotate(45deg);border:1px solid #1b1f2a}
+.cut62 .cutSeek em{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none}
+.cut62 .cutSeek b{z-index:1}
+.cut62 .cutBar .cutTime{text-transform:none}
+#npCinema.cut62 [data-a=cutJump]{border-color:#ffcc6990;color:#ffe0a0;pointer-events:auto;padding:0 1.18rem;height:clamp(29px,4.8rem,56px);font-size:.96em}
+@container (width<530px){
+ .cut62 .cutInfo i{width:4.4rem}
+ .cut62 .cutInfo span{margin-left:.25rem}
+ .cut62 .cutHeader>span{border-left:none;padding-left:0}
+}

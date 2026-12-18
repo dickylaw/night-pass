@@ -411,3 +411,12 @@
  .stage29[data-focus=right] .actor29.left29,.stage29[data-focus=left] .actor29.right29{height:128%;top:8%;left:2%}
  .stage29[data-focus=left] .actor29.right29{left:98%}
 }
+
+/* A cut from one close-up to the answering face keeps the original
+   eyeline. The workshop tape and telephone scenes have their own light. */
+.stage29.reply62 .plate29 {background-position:65% 48%;transform:scale(1.08);transform-origin:75% center}
+.stage29.reply62:has(.left29.listening38) .plate29 {background-position:35% 48%;transform-origin:25% center}
+.stage29[data-tape62][data-focus=left] .actor29.left29,
+.stage29[data-tape62][data-focus=right] .actor29.right29 {filter:brightness(.99) sepia(.12) drop-shadow(.2rem 0 1rem #efb97329)}
+.stage29.phone29.answer62 .actor29.active29 {filter:brightness(.78) saturate(.8)}
+.stage29.phone29.answer62 .channel29 i {background:#ffd391;box-shadow:0 0 1rem #e5a155}
