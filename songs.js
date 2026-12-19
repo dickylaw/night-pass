@@ -21,12 +21,19 @@ const NightSongs75=(()=>{
   if(mode==="drama")return options?.drama||"W01";
   return ""
  }
- function pick(code,id,last,rand=Math.random){
+ function pick(code,id,last,rand=Math.random,available=tracks){
   if(code)return get(story[code])||tracks[0];
   if(preference(id)==="off")return null;
   if(get(id))return get(id);
-  const pool=tracks.filter(t=>t.id!==last);
-  return pool[Math.floor(rand()*pool.length)]||tracks[0]
+  const pool=available.filter(t=>t.id!==last);
+  return pool[Math.floor(rand()*pool.length)]||available[0]||null
  }
- return {tracks,story,get,chapter,pick,preference}
+ // Matching bars measured on the shipped 48 kHz masters. Seconds are local
+ // to each recording. New songs without markers use a short end dissolve.
+ const edits={
+  [F]:{launch:14.245,out:154.100,into:61.892,fade:1.485,finish:138.60,anchor:139.326,beat:.37120,start:.29,choruses:[[47,73],[94,117]]},
+  [E]:{launch:16.015,out:188.020,into:65.016,fade:1.500,finish:171.25,anchor:171.625,beat:.37457,start:.29,choruses:[[48,74],[109,138]]},
+  [S]:{launch:12.885,out:180.630,into:67.816,fade:1.542,finish:161.84,anchor:162.598,beat:.38539,start:.18,choruses:[[49,75],[109,136]]}
+ };
+ return {tracks,story,get,chapter,pick,preference,edits}
 })();

@@ -56,7 +56,7 @@ test('the outer DEM meshes sea and land and never wraps a 16-bit index',()=>{
  assert(facets.some((v,i)=>i%4===3&&v>1.1))
  assert(facets.some((v,i)=>i%4===3&&v===0))
 })
-test('R75.0 map links and gallery launches agree with all 12 pairs and reject unrelated roads',()=>{
+test('R78.0 map links and gallery launches agree with all 12 pairs and reject unrelated roads',()=>{
  const route={mo:0,shek:1,fei:2,tung:6,taitam:8}
  const at=new Function(section('const horizons684=','function tourSpot68(')+';return horizon684')()
  assert.equal(geo.length,12)

@@ -75,3 +75,9 @@
  #game .startScreen47 .homeTop .bondHome46{padding-left:1.17rem}
  #game .startScreen47 .homeTop .bondHome46 span{display:none}
 }
+.score75 .stored78 time:before{content:"✓";color:#88f5df;font:750 1.5rem system-ui;margin-right:.58rem}
+.score75 header [data-do=arrange]{margin-left:auto;font-size:1.78rem;border:1px solid #9bafc174;min-width:12.5rem}
+.score75 header [data-do=arrange][aria-pressed=true]{background:#113739;color:#88f5df;border-color:#7debd7aa}
+.score75 header [data-do=arrange]:before{content:'♬';margin-right:.74rem}
+.score75 header [data-do=unmute]{margin-left:0}
+.score75 header:has([data-do=unmute]:not([hidden])) small{display:none}

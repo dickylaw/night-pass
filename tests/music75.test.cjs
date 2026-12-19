@@ -79,7 +79,7 @@ test('Install does not download songs. Activation preserves the player’s exist
 });
 test('Offline full responses, Safari probe, inclusive seeks, suffixes and oversized ranges return exact bytes',async()=>{
  const w=player();w.save();
- const full=await w.get(null,{url:song+'?v=75.0'});
+ const full=await w.get(null,{url:song+'?v=78.0'});
  assert.equal(full.status,200);assert.equal(full.headers.get('Content-Range'),null);
  assert.equal(full.headers.get('Content-Length'),'16');assert.equal(full.headers.get('Accept-Ranges'),'bytes');
  assert.deepEqual(await body(full),bytes);

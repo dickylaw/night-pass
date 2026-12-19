@@ -13,7 +13,35 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
  const settings=()=>access?.read()||{};
  const preference=()=>catalog.preference(settings().song75);
  const volume=()=>clamp((settings().music28??100)/100);
- function connect(api){access=api}
+ const offlineNow=()=>!globalThis.NightLocal75&&globalThis.navigator?.onLine===false;
+ const saved=new Set(),saving=new Set();
+ let inventory=0,usable=false;
+ // A downloaded file alone does not mean the page can start offline.
+ async function scan(){
+  if(!globalThis.caches||globalThis.NightLocal75)return;
+  const ticket=++inventory;
+  try{
+   const sw=globalThis.navigator?.serviceWorker?.controller;
+   const version=globalThis.NightPWA55?.version;
+   const worker=sw&&version&&sw.scriptURL===new URL('./sw.js?v='+version,location.href).href;
+   const [keys,page]=await Promise.all([
+    caches.open(bank).then(c=>c.keys()),
+    worker&&caches.match('./index.html',{cacheName:'night-pass-'+version})
+   ]);
+   if(ticket!==inventory)return;
+   const urls=new Set(keys.map(r=>r.url));
+   saved.clear();
+   for(const t of tracks)if(urls.has(new URL(file(t),location.href).href))saved.add(t.id);
+   usable=!!page;
+  }catch{if(ticket===inventory)usable=false}
+  updateCache()
+ }
+ function connect(api){
+  access=api;scan();
+  globalThis.navigator?.serviceWorker?.addEventListener?.('controllerchange',scan);
+  globalThis.addEventListener?.('offline',scan);
+  globalThis.addEventListener?.('online',scan)
+ }
  function attach(context,synth,bus){
   graph={context,synth,bus};
   sync()
@@ -21,10 +49,14 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
  function ramp(node,value,t=.055){
   if(!node||node.target75===value)return;
   node.target75=value;
+  const p=node.gain,now=graph.context.currentTime;
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(now);
+  else if(p.cancelScheduledValues){const v=p.value;p.cancelScheduledValues(now);p.setValueAtTime(v,now)}
   node.gain.setTargetAtTime(value,graph.context.currentTime,t)
  }
  function playable(d){
   if(!graph||document.hidden||quiet||!d||d.failed||!d.song||!volume())return false;
+  if(d===next)return !!(d.intent&&playable(race));
   return d===sample?!!(panel&&d.intent):d===race&&zone==='race'&&!panel
  }
  function mix(){
@@ -35,31 +67,38 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   const live=race&&race.audible&&playable(race);
   const held=race&&(zone==='pause'||zone==='race')&&!race.failed&&!race.blocked;
   ramp(graph.synth,audition||held?0:1,.065);
-  if(race)ramp(race.gain,live?volume()*race.song.gain*(race.code==='return43'?.38:.63):0,.07);
+  if(race)ramp(race.gain,live?bed(race):0,race.flag?.5:.09);
   if(sample)ramp(sample.gain,audition?volume()*sample.song.gain*.68:0,.045)
  }
- function release(d){
-  if(!d?.media)return;
-  const m=d.media;
+ function dispose(d){
+  d.media.pause();d.source?.disconnect();d.gain?.disconnect();
+  d.media.removeAttribute('src');d.media.load();
+  if(d.url)URL.revokeObjectURL(d.url)
+ }
+ function release(d,fade=.03){
+  if(!d||d.dead)return;
   d.dead=true;
+  if(!d.media)return;
   d.fetching?.abort();
   clearTimeout(d.timeout);
-  ramp(d.gain,0,.03);
-  setTimeout(()=>{
-   m.pause();
-   d.source?.disconnect();d.gain?.disconnect();
-   m.removeAttribute('src');m.load();
-   if(d.url)URL.revokeObjectURL(d.url)
-  },145)
+  ramp(d.gain,0,fade);
+  setTimeout(()=>dispose(d),Math.round(4800*fade))
  }
  function fail(d){
   if(d.dead||d.failed)return;
+  if(d===next){if(race)race.skip76=true;cancelNext();return}
+  if(d===race){cancelNext();retire()}
   d.failed=true;d.intent=false;d.waiting=false;d.audible=false;
   d.fetching?.abort();
   clearTimeout(d.timeout);d.media?.pause();
+  if(d===race&&!d.code&&d.choice==='mix'&&d.song){
+   const missed=new Set(d.missed);missed.add(d.song.id);
+   const possible=tracks.filter(t=>saved.has(t.id)&&!missed.has(t.id));
+   if(possible.length){begin('',d.choice,possible,missed);return}
+  }
   mix();
   if(d===sample)note('試聽未能播放，請檢查連線後再試。');
-  if(d===race&&zone==='race')announce('未能載入歌曲，已切回原配樂');
+  if(d===race&&zone==='race')announce(offlineNow()?'沒有可播放的離線歌曲，已切回原配樂':'未能載入歌曲，已切回原配樂');
   refresh()
  }
  // Some embedded browsers and static servers do not expose a seekable
@@ -68,7 +107,7 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   const m=d.media;
   d.at=at;
   if(!m?.readyState||d.fetching)return;
-  if(d===sample&&at>0&&!d.url&&!globalThis.NightLocal75&&
+  if((d===sample||d===next)&&at>0&&!d.url&&!globalThis.NightLocal75&&
      (!m.seekable.length||m.seekable.end(m.seekable.length-1)<at)){
    d.fetching=new AbortController();
    d.serial++;d.pending=false;d.audible=false;
@@ -81,7 +120,7 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
     if(d.dead||d.failed)return;
     d.fetching=null;
     m.src=d.url=URL.createObjectURL(blob);
-    sync()
+    if(d!==next)sync()
    }catch{fail(d)}
    return
   }
@@ -97,6 +136,7 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
    m.addEventListener('playing',()=>{
     if(d.dead||d.fetching)return;
     if(!playable(d)){m.pause();return}
+    if(d===next){segue(d);return}
     clearTimeout(d.timeout);d.waiting=false;d.audible=true;d.pending=false;
     mix();refresh()
    });
@@ -107,12 +147,13 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
     if(d.dead||!playable(d))return;
     if(!d.waiting){d.waiting=true;clearTimeout(d.timeout);d.timeout=setTimeout(()=>fail(d),12000)}
    });
-   m.addEventListener('timeupdate',()=>{if(d===sample)counter()});
+   m.addEventListener('timeupdate',()=>{if(d===sample)counter();else if(d===race)tick()});
    m.addEventListener('error',()=>fail(d));
    m.addEventListener('ended',()=>{
     if(d.dead)return;
     if(d===sample){d.intent=false;d.audible=false;mix();refresh();return}
     if(d!==race)return;
+    cancelNext();retire();d.skip76=false;
     if(!d.code&&d.choice==='mix'){begin('',d.choice);return}
     m.currentTime=0;d.pending=false;sync()
    });
@@ -136,6 +177,7 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   const refused=err=>{
    if(d.dead||serial!==d.serial||!playable(d))return;
    d.pending=false;
+   if(d===next){fail(d);return}
    if(err?.name==='NotAllowedError'){
     clearTimeout(d.timeout);d.waiting=false;d.blocked=true;
     if(d===sample)note('請再按播放鍵開始試聽。');
@@ -145,21 +187,149 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   try{d.blocked=false;d.media.play()?.catch(refused)}catch(err){refused(err)}
  }
  function sync(){
+  if(!playable(race)){cancelNext();retire()}
   reconcile(race);reconcile(sample);mix()
  }
  function unlock(){if(race?.blocked||sample?.blocked)sync()}
  function mute(v){quiet=!!v;sync();refresh()}
  function scene(next){
   zone=next;
-  if(next!=='race'&&next!=='pause'){release(race);race=null}
+  if(next!=='race'&&next!=='pause'){
+   cancelNext();retire();
+   release(race,next==='finish'&&arranged()?.13:.03);race=null
+  }
   sync()
  }
- function begin(code='',choice=preference()){
-  const song=catalog.pick(code,choice,last);
-  if(song)last=song.id;
-  release(race);
-  race={code,choice,song,serial:0,at:0};
-  sync()
+ function begin(code='',choice=preference(),pool,missed){
+  cancelNext();retire();release(race);
+  const d=race={code,choice,serial:0,at:0,missed};
+  const choose=available=>{
+   if(d!==race||d.dead)return;
+   d.song=catalog.pick(code,choice,last,Math.random,available);
+   if(d.song)last=d.song.id;
+   else if(choice==='mix'){fail(d);return}
+   sync()
+  };
+  // Use only explicit local downloads when offline. Story IDs always win.
+  if(!code&&choice==='mix'&&offlineNow()&&!pool){
+   scan().then(()=>choose(tracks.filter(t=>saved.has(t.id))))
+  }else choose(pool)
+ }
+ // Two streaming decks. A standby deck never takes over until it actually
+ // produces audio. Only the gain envelopes are automated, never the tempo.
+ let next=null,tail=null,wake=0;
+ const arranged=()=>settings().arrange76!==false;
+ const bed=d=>volume()*d.song.gain*(d.code==='return43'?.38:.63)*(d.dynamics??1);
+ function retire(){
+  const t=tail;tail=null;
+  if(t){clearTimeout(t.stop);dispose(t)}
+ }
+ function cancelNext(){
+  clearTimeout(wake);wake=0;
+  const n=next;next=null;
+  if(n)release(n)
+ }
+ function envelope(node,level,up,seconds){
+  const now=graph.context.currentTime,p=node.gain;
+  const start=p.value;
+  p.cancelScheduledValues(now);p.setValueAtTime(start,now);
+  for(let i=1;i<=20;i++){
+   const x=i/20,curve=up?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2);
+   p.linearRampToValueAtTime(level*curve,now+seconds*x)
+  }
+  node.target75=up?level:0
+ }
+ function segue(d){
+  if(d!==next||!race||!playable(race))return;
+  const old=race,plan=d.plan;
+  if(!d.intent||d.media.seeking||d.media.readyState<2)return;
+  if(d.at||Math.abs(d.media.currentTime-plan.into-(old.media.currentTime-plan.out))>.26){
+   // A late seek or slow connection must not cut away from a good stream.
+   old.skip76=true;cancelNext();return
+  }
+  next=null;clearTimeout(wake);clearTimeout(d.timeout);
+  retire();
+  race=d;last=d.song.id;tail=old;old.dead=true;
+  clearTimeout(old.timeout);
+  d.pending=false;d.audible=true;d.waiting=false;
+  d.dynamics=old.dynamics;d.final=old.final;
+  if(plan.type==='finish')d.final=true;
+  const len=plan.fade;
+  envelope(old.gain,old.gain.gain.value,false,len);
+  envelope(d.gain,bed(d),true,len);
+  old.stop=setTimeout(()=>{if(tail===old)retire()},len*1000+70);
+  if(old.song!==d.song)announce('♫　'+d.song.title);
+  mix()
+ }
+ function queue(plan,song){
+  cancelNext();
+  next={code:race.code,choice:race.choice,serial:0,at:plan.into,song,plan};
+  create(next)
+ }
+ function planEnd(d){
+  const edit=catalog.edits[d.song.id],m=d.media;
+  const shuffle=!d.code&&d.choice==='mix';
+  const pool=offlineNow()?tracks.filter(t=>saved.has(t.id)):tracks;
+  const change=shuffle&&pool.some(t=>t.id!==d.song.id);
+  if(!change&&edit&&!d.final){
+   if(m.currentTime>=edit.out-6&&m.currentTime<=edit.out+.12)
+    queue({type:'loop',out:edit.out,into:edit.into,fade:edit.fade},d.song);
+   if(m.currentTime<edit.out+.12)return
+  }
+  const out=m.duration-3.3;
+  if(out<4||m.currentTime<out-5||m.currentTime>out+.17)return;
+  const song=change?catalog.pick('','mix',d.song.id,Math.random,pool):d.song;
+  if(song)queue({type:'end',out,into:catalog.edits[song.id]?.start||0,fade:2.05},song)
+ }
+ function tick(){
+  const d=race,m=d?.media;
+  if(!m||!playable(d)||!arranged()||!d.audible||d.skip76||d.flag||m.paused||m.seeking||
+     !Number.isFinite(m.duration)||!d.gain.gain.linearRampToValueAtTime)return;
+  if(!next)planEnd(d);
+  const n=next;
+  if(!n||n.intent)return;
+  const delta=m.currentTime-n.plan.out;
+  if(delta<-.012){
+   if(delta>-.6&&!wake)wake=setTimeout(()=>{wake=0;tick()},Math.max(10,-delta*1000-5));
+   return
+  }
+  if(delta>.34){d.skip76=true;cancelNext();return}
+  if(!n.media?.readyState||n.fetching||n.media.seeking)return;
+  const expected=n.plan.into+Math.max(0,delta);
+  if(Math.abs(n.media.currentTime-expected)>.055&&n.media.seekable.length)n.media.currentTime=expected;
+  n.intent=true;reconcile(n)
+ }
+ function grid(){
+  if(!race||!arranged())return;
+  race.grid=true;race.dynamics=.055;mix()
+ }
+ function road(seconds,left,count,competition){
+  const d=race;
+  if(!d||!d.song||d.failed||d.flag||!arranged())return;
+  // Open the mix on GO. The backing track and vocals keep their recorded pitch.
+  if(d.grid){
+   const mark=catalog.edits[d.song.id]?.launch;
+   if(count>=-.9||!mark)d.grid=false;
+   else if(d.media?.readyState&&d.media.seekable?.length&&d.media.seekable.end(0)>mark){
+    d.grid=false;
+    if(d.media.currentTime<mark+count-.2)d.media.currentTime=mark+count
+   }
+  }
+  const gain=count<0?.57:1;
+  if(d.dynamics!==gain){d.dynamics=gain;mix()}
+  if(!competition||d.final||seconds<23||left>500||left<=0||!d.audible||!playable(d))return;
+  d.final=true;
+  const edit=catalog.edits[d.song.id],pos=d.media.currentTime;
+  // Never cut out of a chorus, or jump again during an existing transition.
+  if(!edit||next||tail||pos<20||pos>edit.finish-10||
+     edit.choruses.some(([a,b])=>pos>=a-4&&pos<b))return;
+  const bar=edit.beat*4;
+  const out=edit.anchor+Math.ceil((pos+1.6-edit.anchor)/bar)*bar;
+  queue({type:'finish',out,into:edit.finish,fade:edit.beat*1.5},d.song)
+ }
+ function flag(){
+  if(!race||!arranged())return;
+  cancelNext();race.flag=true;race.dynamics=.66;mix()
  }
  function announce(text){
   if(!document.getElementById('game'))return;
@@ -193,9 +363,14 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
  }
  function audition(at,play=true){
   const t=panel.track;
+  if(!play&&sample){
+   sample.intent=false;note('');sync();refresh();return
+  }
   if(quiet||!volume()){
    note(quiet?'遊戲已靜音，按右上角「開啟音效」即可試聽。':'請先調高音樂音量。');return
   }
+  // Keyboard activation inside the modal does not reach the game's document listener.
+  if(!graph||graph.context.state==='suspended')globalThis.Sound?.unlock();
   if(!graph){note('目前的瀏覽器未能播放音訊。');return}
   if(!sample||sample.failed||sample.song!==t){
    release(sample);sample={song:t,serial:0,at:at??t.cue??0}
@@ -214,6 +389,9 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   el('title').textContent=track.title;
   el('play').textContent=sample?.intent&&!sample.blocked?(sample.audible?'Ⅱ　暫停':'載入中…'):'▶　試聽';
   el('unmute').hidden=!quiet;
+  el('arrange').textContent=panel.adaptive?'賽事編排':'原曲播放';
+  el('arrange').setAttribute('aria-pressed',panel.adaptive);
+  if(code)root.querySelector('[data-do=apply]').textContent=panel.paused&&race?.failed?'重試指定歌曲　›':'完成　›';
   root.querySelector('[data-do=hook]').disabled=!track.cue;
   el('level').textContent=Math.round(volume()*100)+'%';
   el('state').textContent=code?'本場由劇情指定，保留自由選曲設定。':choice==='mix'?'每場隨機起播，播完自動換歌。':choice==='off'?'自由賽事只播行車聲效，故事賽仍有指定歌曲。':'自由賽事循環播放所選單曲。';
@@ -224,13 +402,18 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   }
   counter();updateCache()
  }
- const saved=new Set(),saving=new Set();
  function updateCache(){
   const b=el('cache');if(!b)return;
   const id=panel.track.id;
   const busy=saving.has(id),exists=saved.has(id);
   b.disabled=busy||exists||!!globalThis.NightLocal75;
-  b.textContent=globalThis.NightLocal75?'已內置':busy?'儲存中…':exists?'已可離線':'存至離線'
+  b.textContent=globalThis.NightLocal75?'已內置':busy?'儲存中…':exists?(usable?'已可離線':'已儲存'):'存至離線';
+  for(const row of panel.root.querySelectorAll('[data-song]')){
+   row.classList.toggle('stored78',!!globalThis.NightLocal75||usable&&saved.has(row.dataset.song))
+  }
+  const hint='已儲存，待遊戲離線包備妥。';
+  if(exists&&!usable&&!el('note').textContent)note(hint);
+  else if((!exists||usable)&&el('note').textContent===hint)note('')
  }
  async function offline(){
   const t=panel.track;
@@ -240,8 +423,8 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
    const store=await caches.open(bank);
    const response=await fetch(file(t));
    if(response.status!==200||!response.headers.get('content-type')?.startsWith('audio/'))throw Error();
-   await store.put(file(t),response);saved.add(t.id);
-   if(panel?.track===t)note(navigator.serviceWorker?.controller?'此曲可離線播放。':'歌曲已儲存，待遊戲離線包備妥即可使用。')
+   await store.put(file(t),response);saved.add(t.id);await scan();
+   if(panel?.track===t&&usable)note('此曲可離線播放。')
   }catch{if(panel?.track===t)note('儲存未完成，請檢查網絡及可用空間。')}
   finally{saving.delete(t.id);updateCache()}
  }
@@ -252,9 +435,20 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   old.root.remove();
   old.under.forEach(([node,value])=>node.inert=value);
   release(sample);sample=null;
-  if(save&&!old.code){
-   access.save(old.choice);
-   if(old.paused&&race&&!race.code&&(race.choice!==old.choice||race.failed))begin('',old.choice)
+  if(save){
+   if(old.adaptive!==arranged()){
+    access.arrange(old.adaptive);
+    if(race){cancelNext();race.dynamics=1;race.skip76=false}
+   }
+   if(!old.code)access.save(old.choice);
+   if(old.paused&&race){
+    if(race.failed)begin(race.code,race.code?race.choice:old.choice);
+    else if(!race.code&&!old.code&&race.choice!==old.choice){
+     // Switching shuffle to repeat on the current song must keep its cursor.
+     if(race.song?.id===old.choice)race.choice=old.choice;
+     else begin('',old.choice)
+    }
+   }
   }
   if(old.trigger?.isConnected)old.trigger.focus({preventScroll:true});
   sync();access.changed();return true
@@ -270,8 +464,8 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   root.className='score75'+(code?' locked75':'');
   root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',code?'故事指定配樂':'自由選曲');
   const under=['app','over'].map(id=>document.getElementById(id)).map(n=>[n,n.inert]);
-  panel={root,code,paused,track,choice,under,trigger:document.activeElement};
-  root.innerHTML='<div class="deck75"><header><button data-do="cancel" aria-label="返回">‹　返回</button><h2>'+(code?'故事指定配樂':'賽事選曲')+'</h2><small>NIGHT PASS　/　SOUNDTRACK</small><button data-do="unmute" data-part="unmute">開啟音效</button></header>'+
+  panel={root,code,paused,track,choice,under,adaptive:arranged(),trigger:document.activeElement};
+  root.innerHTML='<div class="deck75"><header><button data-do="cancel" aria-label="返回">‹　返回</button><h2>'+(code?'故事指定配樂':'賽事選曲')+'</h2><small>NIGHT PASS　/　SOUNDTRACK</small><button data-do="arrange" data-part="arrange" aria-label="自動銜接歌曲及衝線副歌"></button><button data-do="unmute" data-part="unmute">開啟音效</button></header>'+
    '<div class="body75"><div class="list75"><div class="modes75">'+(code?'<strong>本場指定　／　'+(code==='return43'?'川龍回程':esc(code))+'</strong>':'<button data-mode="single">單曲循環</button><button data-mode="mix">隨機播放</button><button data-mode="off">只聽車聲</button>')+'</div><div class="rows75">'+
    (code?row(track,tracks.indexOf(track))+'<p>這場比賽的歌曲會跟隨故事。<br>可調整音量，或將音量調到零。</p>':tracks.map(row).join(''))+'</div></div>'+
    '<div class="listen75"><div class="deckhead75"><span>'+(code?'STORY':paused?'PAUSED':'PREVIEW')+'</span><time data-part="clock"></time></div>'+
@@ -295,6 +489,11 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
     if(mode==='off'){release(sample);sample=null;sync()}
     note('');refresh();return
    }
+   if(act==='arrange'){
+    panel.adaptive=!panel.adaptive;
+    note(panel.adaptive?'原速銜接段落，長途賽尾段可切入副歌。':'按原版次序播放全曲，保留自然結尾。');
+    refresh()
+   }
    if(act==='play')audition(undefined,!sample?.intent||sample.blocked);
    if(act==='first')audition(0);
    if(act==='hook')audition(panel.track.cue||0);
@@ -303,7 +502,9 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
    if(act==='cancel'||act==='apply')close(act==='apply')
   });
   el('volume').addEventListener('input',ev=>{
-   access.level(+ev.target.value);sync();refresh()
+   access.level(+ev.target.value);
+   if(volume()&&el('note').textContent==='請先調高音樂音量。')note('');
+   sync();refresh()
   });
   el('volume').addEventListener('change',()=>access.persist());
   el('seek').addEventListener('input',ev=>audition(Math.min(panel.track.seconds-.1,+ev.target.value*panel.track.seconds/1000)));
@@ -314,13 +515,10 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
   try{panel.watcher=new CloseWatcher();panel.watcher.onclose=()=>close()}catch{}
   root.querySelector('button').focus({preventScroll:true});
   if(!globalThis.NightLocal75&&(!globalThis.caches||!navigator.serviceWorker))el('cache').hidden=true;
-  if(!globalThis.NightLocal75&&globalThis.caches)caches.open(bank).then(c=>c.keys()).then(keys=>{
-   const urls=new Set(keys.map(r=>r.url));saved.clear();for(const t of tracks)if(urls.has(new URL(file(t),location.href).href))saved.add(t.id);
-   updateCache()
-  }).catch(()=>{});
+  scan();
   sync();refresh();
   if(quiet)note('遊戲已靜音，可在右上角開啟音效。');
-  else if(paused&&race?.failed)note('歌曲未能載入。套用選曲可再試。')
+  else if(paused&&race?.failed)note(code?'歌曲未能載入，可在連線後重試。':'歌曲未能載入。套用選曲可再試。')
  }
  function credit(){
   return '<div class="credit75" aria-hidden="true">'+esc(playingTitle())+'</div>'
@@ -331,9 +529,9 @@ const NightScore75=typeof NightSongs75==='undefined'?null:(()=>{
  function current(){return race?.song?.title||''}
  if(typeof document!=='undefined'){
   document.addEventListener('visibilitychange',sync);
-  globalThis.addEventListener?.('pagehide',()=>{race?.media?.pause();sample?.media?.pause()});
+  globalThis.addEventListener?.('pagehide',()=>{cancelNext();retire();race?.media?.pause();sample?.media?.pause()});
   globalThis.addEventListener?.('pageshow',sync)
  }
- return {connect,attach,unlock,mute,scene,begin,open,close,route,caption,pauseText,current,credit,
+ return {connect,attach,unlock,mute,scene,begin,open,close,route,caption,pauseText,current,credit,grid,road,flag,
   get visible(){return !!panel}}
 })();

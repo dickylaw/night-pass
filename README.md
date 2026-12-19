@@ -1,6 +1,25 @@
-# 港山夜行　｜　NIGHT PASS　·　R75.0
+# 港山夜行　｜　NIGHT PASS　·　R78.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=75.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=75.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=75.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=75.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=75.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=75.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=75.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=78.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=78.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=78.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=78.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=78.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=78.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=78.0&hub=seat)
+
+## R78.0　原速夜行
+
+[試聽及選曲](https://dickylaw.github.io/night-pass/?v=78.0&hub=music)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=78.0&hub=story)　·　[存檔備份](https://dickylaw.github.io/night-pass/?v=78.0&hub=save)
+
+**全程維持歌曲原速，包括最後 500 米。** 三首歌沿用原本完整音檔。故事模式按實際章節選歌，玩家在故事外的單曲、隨機或只聽車聲設定會保留。
+
+- **R75.1　選曲修正**　離線隨機播放只會從已下載的歌曲中選擇。只存一首時會循環該曲。沒有可用曲目會用原有後備配樂。故事歌曲載入失敗時，可在連線後暫停，進入「故事指定」，按「重試指定歌曲」再繼續。隨機改成同一首單曲可原位續播。修正音量為零時按暫停及純鍵盤開啟試聽的問題。
+- **R76　賽事編排**　按選曲頁右上角切換「賽事編排」及「原曲播放」，再按「套用選曲」或「完成」。預設的賽事編排會在歌曲可定位時讓主拍跟上起步，長途單曲及故事賽按量度過的樂句交叉淡化。隨機模式有其他可播放曲目時，會在尾段換歌。一般長途賽進入最後 500 米時，合適的段落會在下一個小節切入尾段副歌。已經在副歌、短途練習及回程不強行轉段。衝線重播會收低歌曲。選「原曲播放」可從頭到尾按原版次序播放。選曲頁的試聽一直使用完整原曲。
+- **R77　行車混音**　排氣聲隨轉速與負荷改變，輪胎聲反映左右滑動，車廂與車外的音色不同。碰撞聲按方向與力度調整。「設定 → 音量及效能 → 最後 500 米提示」只控制一次性的四音及氣流聲，音量跟隨行車聲效。舊版關閉加速的玩家預設關閉提示。後備配樂也取消加速。
+- **R78　存檔與離線驗收**　保留 R75 存檔、自由選曲及已下載的歌。在每首歌下按「存至離線」。顯示「已儲存」時，遊戲的離線包仍未備妥。見到「已可離線」及歌曲旁的勾號，才代表這一首可離線使用。首次安裝或更新時，請先保持連線。
+
+### 本版驗證
+
+以 Node.js 執行 `node --test tests/*.test.cjs`。以 `node tools/check-platinum.cjs --verbose` 重跑 104 組白金限時模擬。另以瀏覽器驗證三季 21 場及川龍回程、舊版備份匯入、離線更新、三首歌的原速銜接與最後 500 米提示。章節測試用預置進度進入各場。手機尺寸驗證使用 Chromium 模擬，實體手機上的幀率、音訊延遲及瀏覽器差異仍須實測。
+
+### 之後加入新歌
+
+下方 R75 的匯入工具仍然適用。新歌會加入自由選曲及隨機播放。未標記樂句時，賽事編排在曲尾做短交接。可在 `songs.js` 的 `edits` 加入實測起步點、前後樂句、淡化秒數和副歌位置。新增曲目不會自動更換故事指定歌。
 
 ## R75.0　山路原聲
 
@@ -737,7 +756,7 @@ Photoreal very wide 2.15:1 cinematic still from a Hong Kong motorsport drama. De
 - **慢遊**　直接試乘[川龍茶樓](https://dickylaw.github.io/night-pass/?v=32.0&drive=mo&ride=6&tour=1&at=3656)或[荃灣雨夜](https://dickylaw.github.io/night-pass/?v=32.0&drive=rain&ride=10&tour=1&at=7891)。沿路新增招牌、茶客、的士、小巴、屋苑平台及雨夜反光。建築按路段特徵重構，街旁車輛與人物以場景陳設為主。
 - **第一身**　進入 3D 駕駛席，開啟「內裝配件」可換軚環、波棍和副錶。按「看細節」檢視，返回車房儲存。車內油溫、水溫及動力房數值均為遊戲模擬。
 - **動力房**　從車房「調校」進入。更換 ECU、終傳和煞車碟，對照 A、B 方案的輪上功率、加速、煞停距離和連續重煞後碟溫。套用到車房後再儲存，亦可先試車。
-- **音量及效能**　在設定獨立調整背景音樂及行車聲效，亦可關閉最後 500 米的音樂加速。自動模式在幀率持續偏低時降低 3D 解像度，儀錶文字維持原有解像度。
+- **音量及效能**　在設定獨立調整背景音樂及行車聲效，亦可關閉最後 500 米的提示聲。自動模式在幀率持續偏低時降低 3D 解像度，儀錶文字維持原有解像度。
 
 
 
