@@ -33,7 +33,7 @@ const context={
  self,caches,location:{origin:'https://dickylaw.github.io'},URL,
  fetch:async (request,options)=>{
   if(!online)throw Error('offline');
-  if(keyOf(request)===keyOf('./index.html?v=78.0')){
+  if(keyOf(request)===keyOf('./index.html?v=79.0')){
    assert.equal(options.cache,'reload');
    return response(`<script src="./night.js?v=${htmlVersion}"></script>`)
   }
@@ -58,13 +58,13 @@ async function routed(request){
  await assert.rejects(lifecycle('install'),/version differ/);
  assert(!skipped);
  assert(stores.has('night-pass-74.0'));
- assert(!stores.has('night-pass-78.0'));
- htmlVersion='78.0';
+ assert(!stores.has('night-pass-79.0'));
+ htmlVersion='79.0';
  await lifecycle('install');
  assert(skipped);
- assert(stores.has('night-pass-78.0'));
- const shell=stores.get('night-pass-78.0');
- for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/pei1.webp','./assets/zhuo1.webp','./assets/de0.webp','./assets/workshop.webp','./side-stories.js?v=78.0','./side-stories.css?v=78.0','./wardrobe.js?v=78.0','./wardrobe.css?v=78.0','./assets/sunday607.webp','./assets/ting-date2.webp','./assets/qiao-day1.webp','./race-radio.js?v=78.0','./race-radio.css?v=78.0','./assets/ting-radio.webp','./assets/crew-radio.webp','./garage-book.js?v=78.0','./garage-book.css?v=78.0','./night.js?v=78.0','./pwa.js?v=78.0','./tandem.js?v=78.0','./tandem.css?v=78.0','./finish-replay.js?v=78.0','./finish-replay.css?v=78.0','./road-test.js?v=78.0','./road-test.css?v=78.0',
+ assert(stores.has('night-pass-79.0'));
+ const shell=stores.get('night-pass-79.0');
+ for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/pei1.webp','./assets/zhuo1.webp','./assets/de0.webp','./assets/workshop.webp','./side-stories.js?v=79.0','./side-stories.css?v=79.0','./wardrobe.js?v=79.0','./wardrobe.css?v=79.0','./assets/sunday607.webp','./assets/ting-date2.webp','./assets/qiao-day1.webp','./race-radio.js?v=79.0','./race-radio.css?v=79.0','./assets/ting-radio.webp','./assets/crew-radio.webp','./garage-book.js?v=79.0','./garage-book.css?v=79.0','./night.js?v=79.0','./pwa.js?v=79.0','./tandem.js?v=79.0','./tandem.css?v=79.0','./finish-replay.js?v=79.0','./finish-replay.css?v=79.0','./road-test.js?v=79.0','./road-test.css?v=79.0',
   './assets/hero.webp','./assets/logo.webp','./assets/xiang0.webp','./assets/ting0.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set('night-pass-54.1',new Map());
@@ -146,7 +146,7 @@ async function routed(request){
  assert(stores.has('unrelated-cache'));
 
  const gallery=keyOf('./compare.html?view=8');
- const runtime=await caches.open('night-pass-runtime-78.0');
+ const runtime=await caches.open('night-pass-runtime-79.0');
  await routed({method:'GET',mode:'navigate',url:gallery});
  assert.equal(await runtime.match('./index.html'),undefined);
  assert.equal((await runtime.match('./compare.html')).body,gallery);
@@ -162,9 +162,9 @@ async function routed(request){
  }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
- assert.equal(navigation.value.body,'<script src="./night.js?v=78.0"></script>');
+ assert.equal(navigation.value.body,'<script src="./night.js?v=79.0"></script>');
  assert.equal(shell.get(keyOf('./')).body,navigation.value.body);
- for(const path of ['./night.js?v=78.0','./tandem.js?v=78.0','./tandem.css?v=78.0','./finish-replay.js?v=78.0','./finish-replay.css?v=78.0','./road-test.js?v=78.0','./road-test.css?v=78.0']){
+ for(const path of ['./night.js?v=79.0','./tandem.js?v=79.0','./tandem.css?v=79.0','./finish-replay.js?v=79.0','./finish-replay.css?v=79.0','./road-test.js?v=79.0','./road-test.css?v=79.0']){
   const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
   assert(core.called);
   assert.equal(core.value.body,keyOf(path));

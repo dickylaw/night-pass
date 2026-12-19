@@ -13,7 +13,7 @@ const layout=new Function('s','d','rev','finishS','route',`
  return [station,roadX,side30,cell684]
 `)
 
-test('R78.0 road repairs stay on the same strip in either direction and on the shorter Tai Mo Shan route',()=>{
+test('R79.0 road repairs stay on the same strip in either direction and on the shorter Tai Mo Shan route',()=>{
  for(const route of [0,1,2,5,7,8,9,11,12]){
   for(const d of [-2.61,-1,0,1,2.61])for(let m=80.5;m<1900;m+=13.125){
    const a=layout(m,d,0,8120,route)
@@ -23,7 +23,7 @@ test('R78.0 road repairs stay on the same strip in either direction and on the s
   }
  }
 })
-test('R78.0 cuts stay clear of the gutter and centre and all paint chips fade in the distance',()=>{
+test('R79.0 cuts stay clear of the gutter and centre and all paint chips fade in the distance',()=>{
  const sample=new Function('edge','mid','roadNear','roadFoot','x',`
   const tile684={x},min=Math.min,smoothstep=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)}
   ${field('vis684')};${field('fine684')}

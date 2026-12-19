@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R78.0
+# 港山夜行　｜　NIGHT PASS　·　R79.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=78.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=78.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=78.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=78.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=78.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=78.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=78.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=79.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=79.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=79.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=79.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=79.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=79.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=79.0&hub=seat)
+
+## R79.0　衝線之後
+
+[試乘東涌道最後 86 米](https://dickylaw.github.io/night-pass/?v=79.0&drive=tung&reverse=1&ride=5&at=7060&view=bonnet&tour=1)　·　[試乘大帽山閘口](https://dickylaw.github.io/night-pass/?v=79.0&drive=summit&ride=10&at=8092&view=bonnet&tour=1)
+
+13 條路線、正反兩個方向都保留原來的終點。衝線前、重播和試乘可看見終點外的道路、坡面、護欄和植被。大部分路段在畫面中向前接續 320 米，實際可見距離視彎位、地形和畫質而定。黃石碼頭用 92 米回車彎收尾。荃錦交匯處保留原有立體迴旋道路，簡化模式補上橋面、隔音屏和燈柱。
+
+延伸部分只供顯示。賽道長度、分段、計時、排行及舊紀錄均維持不變。大帽山上段沿用全段荃錦公路的走線，其他路段的彎向參考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的 [Geofabrik 香港摘錄](https://download.geofabrik.de/asia/china/hong-kong.html)，並配合遊戲地形調整坡度和轉彎半徑。路口、迴旋處和回車位經簡化，沒有新設可駕駛賽段。
 
 ## R78.0　原速夜行
 
