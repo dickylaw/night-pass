@@ -6,7 +6,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 function slice(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i,a);return s.slice(i,j)}
 const files=['songs','scenes80','night80','start'].map(n=>read(n+'.js')).join('\n');
 const build=new Function('NightRadio606','document',files+';return {night:Night80,start:NightStart47,opening:NightOpening48}');
-function game(initial={}){
+function game(initial={},overrides={}){
  const goal={dataset:{}},ctx={...build({finish80:()=>null},{getElementById:id=>id==='goal80'?goal:null}),goal,
   writes:0,reports:0,races:[],auto:false,save:structuredClone(initial)};
  ctx.night.connect({
@@ -19,7 +19,7 @@ function game(initial={}){
   road:o=>({length:o.route===5?1976:4200,image:'test',date:'test',road:'test'}),
   race:o=>{ctx.races.push(o);ctx.opt=o},run:s=>{ctx.scene=s},time:t=>t.toFixed(3),
   home(){ctx.screen='home'},side(){ctx.screen='side'},people:()=>ctx.save.done,
-  report:before=>{assert.equal(ctx.save.done,before+1);ctx.reports++}
+  report:before=>{assert.equal(ctx.save.done,before+1);ctx.reports++},...overrides
  });
  ctx.click=(cmd,connected=true)=>{
   const tag=ctx.html.match(new RegExp('<button[^>]*data-np80="'+cmd+'"[^>]*>'));

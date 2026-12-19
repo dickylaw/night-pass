@@ -100,6 +100,8 @@ const NightRadio606=(()=>{
   const n=who.n;
   if(n==null)return null;
   const data=typeof Night80!=='undefined'?Night80.chapters[n]?.radio:null;
+  const story=typeof Night80!=='undefined'?Night80.state?.():null;
+  const guide=opt.guide83??story?.choices?.[n===6?5:13];
   const first=opt.leg80===1;
   const make=(id,words)=>({id,words,who:people[id]});
   // The chapter 14 script starts with the handover. The first leg is Ting's.
@@ -108,10 +110,24 @@ const NightRadio606=(()=>{
    rows=[make('ting','廿四號，試咪。見到我對尾燈就跟住嚟。'),make('tak','啱啱換咗迫力油，入彎前試清楚。')];
    marks=[0,.46]
   }else if(n===1)marks=[0,.12,.30,.48];
-  else if(n===5)marks=[0,.23,.44,.50,.85];
-  else if(n===10)marks=[0,.15,.34,.70];
+  else if(n===2&&story?.results?.[1]?.won){
+   const lead=story.results[1].lead;
+   rows=rows.slice();
+   rows[0]=make('ken',lead>0?'快過嘉雯又點？上到山，睇吓你追唔追到我。':'嗰晚你跟得貼嘉雯。今日追唔追得貼我呀？')
+  }else if(n===5)marks=[0,.23,.44,.50,.85];
+  else if(n===6&&guide){
+   rows=rows.slice();
+   if(guide==='ken')rows[0]=make('ken','尋晚你帶我返車房。今日你揸，我幫你計住車速。');
+   if(guide==='tak')rows[0]=make('tak','尋晚開門等你哋。今日時間到，我可唔會等你。')
+  }else if(n===10){
+   rows=rows.slice();
+   rows[0]=make('fish','見到影相區就拍埋行，記得留個位畀阿婷呀！');
+   marks=[0,.15,.34,.78]
+  }
   else if(n===14&&first){
    rows=[make('jason','廿五號，聽講大帽山係你主場。石澳呢？'),make('ting','開咗咪就聽清楚，呢把係廿五號嘅聲。'),make('man','阿婷，集中跑埋尾段，我幫你對錶！')];
+   if(guide==='ting')rows[1]=make('ting','阿翔親口叫我跑頭棒，我實會帶部廿五號返嚟。');
+   if(guide==='man')rows[1]=make('man','阿翔叫我報時。阿婷，望實條路，隻錶交畀我。');
    marks=[0,.42,.79];result=null
   }else if(n===21){
    if(first){rows=rows.slice(0,2);marks=[0,.48]}
@@ -119,7 +135,7 @@ const NightRadio606=(()=>{
   }
   // The selected farewell is personal, in addition to the scripted team channel.
   if(n===21&&opt.leg80===2){
-   const id=typeof Night80!=='undefined'&&Night80.state?.().choices?.[20];
+   const id=story?.choices?.[20];
    const echo={
     ting:'手上面個御守扣實未？十隻燒鵝脾呀，唔准賴帳。',
     man:'阿翔，仲欠我一場㗎。下次得我同你，咩都唔賭。',
@@ -133,7 +149,7 @@ const NightRadio606=(()=>{
   }
   if(n===1||n===5||n===21)result=null;
   let pending=0,warned=false;
-  function due(f,gap,remaining,p,near80){
+  function due(f,gap,remaining,p,near80,photo83,braking){
    if(n===1&&data?.[4]&&!warned&&p.hit>0){
     warned=true;
     return {...data[4],tag:'擦碰'}
@@ -144,6 +160,7 @@ const NightRadio606=(()=>{
     if(sprint?(remaining>600||f<.70):f<point)return;
     const last=(n===1&&i>=2||sprint) ? .98 : Math.min(.98,(marks[i+1]??.97)-.015);
     if(!line||f>last){pending++;continue}
+    if(braking&&!(n===5&&(i===2||i===3)))return;
     // Proximity and pass reactions are contingent on what actually happened.
     if(n===1&&i===2&&Math.abs(gap)>50){
      if(f<.48||gap<0)return;
@@ -171,14 +188,18 @@ const NightRadio606=(()=>{
     if(n===8&&i===2&&(gap>0||!near))words=gap>0?'咩料？！部老車竟然喺我前面？':'直路就知邊個快喇！';
     if(n===8&&i===3&&gap< -25)words='Jason，個彎未過晒，唔好咁快就鬆懈。';
     if(n===9&&i===2)words='嘩，架廿四號出彎順咗好多喎！';
-    if(n===10&&i===2&&Math.abs(gap)>6){
-     if(f<.62)return;
-     words='哢嚓！影到喇，啲燈映落地，靚到癲呀！'
+    if(n===10&&i===2){
+     // The photo zone is scored by Night80. Raw bumper distance can also
+     // mean following in the same lane, which is never a two-car shot.
+     if(photo83!==2&&f<.62)return;
+     if(photo83===2)words='哢嚓！成秒都排得咁齊！兩條光帶拍埋一齊，靚呀！';
+     else if(photo83!==1)words='哢嚓！今次未拍得齊，我影咗地上面啲倒影呀！'
     }
     if(n===11&&i===1&&gap>0)words='就係咁！架車咬得好實，條線你揀！';
     if(n===11&&i===2&&gap< -25)words='等我睇下你入彎有幾快！';
     if(n===12&&i===1&&gap>0)words='佢車頭重，出彎嗰吓你仲有位拉開！';
     if(n===13&&i===3&&gap>0)words='火雞哥，前面我幫你開路！';
+    if(n===14&&first&&i===2&&guide==='ting')words=gap>0?'阿婷，守住內線，唔使搶喇！':'阿婷，Jason 仲喺前面，出彎先搶位！';
     if(n===14&&!first&&i===0){
      const s=opt.margin80;
      words=!Number.isFinite(s)||Math.abs(s)<.005?'石澳雨夜，最後呢棒靠你自己喇。':
@@ -349,8 +370,9 @@ const NightRadio606=(()=>{
     if(current&&(current.tag==='報彎'||current.tag==='帶風'))current=null
    }
    if(now<blocked||now<1||fraction>.989)return current;
+   const busy=(p.brake||0)>=.3||Math.abs(p.steer||0)>=.72;
    if(script&&p.s>start+1&&now>=next){
-    const v=script.due(fraction,gap,end-p.s,p,r.near80);
+    const v=script.due(fraction,gap,end-p.s,p,r.near80,r.photo83,busy);
     if(v){
      const msg=say(v.id,v.words,v.tag,v.tag!=='護航'&&/[笑哈]|靚呀|燒鵝脾|兜風|飲杯啡/.test(v.words)?'laugh':'focus',
       now,Math.max(2.8,Math.min(5.2,1.25+v.words.length*.102)));
@@ -362,7 +384,7 @@ const NightRadio606=(()=>{
      return msg
     }
    }
-   if(current?.scripted||script&&(who.n===5&&fraction>=.40||who.n===18))return current;
+   if(busy||current?.scripted||script&&(who.n===5&&fraction>=.40||who.n===10&&fraction>=.29&&fraction<=.69||who.n===18))return current;
    if(b&&pass&&d>5.5&&now-pass.at>=.32&&(!current||now-current.at>2.15)){
     pass=null;closed=false;
     return event(lead===1?1:2,now)
@@ -404,12 +426,16 @@ const NightRadio606=(()=>{
  }
  const sessions=new WeakMap();
  let visible=true;
- // The two expressions are ordered differently on each illustration sheet.
- const seriousPose={sho:0,ting:1,man:1,snow:1,viv:1,fish:1,lam:1,tak:0,ken:0,fire:1,jason:0,bin:0,dad:1,lei:1};
+ // All expressions are cut from the same outfit. Keep the racing cue
+ // names for the log, and choose the portrait independently of the UI tint.
+ const moods={focus:'serious',laugh:'smile',wink:'smile',pout:'worry',home:'smile',
+  serious:'serious',smile:'smile',worry:'worry',angry:'angry',blink:'blink'};
  function portrait(msg){
   const id=Object.hasOwn(people,msg.id)?msg.id:'tak';
-  const focus=seriousPose[id],pose=msg.mood==='laugh'||msg.mood==='wink'?1-focus:focus;
-  return ['np80/'+id+'/'+pose,1,1,0]
+  let mood=Object.hasOwn(moods,msg.mood)?moods[msg.mood]:'serious';
+  if(msg.tag==='擦碰'||/撞唔爛|讓開！|唔好睇小/.test(msg.text))mood='angry';
+  else if(msg.tag==='再試'||/甩尾|收油！|留神|頂死|唔好呀/.test(msg.text))mood='worry';
+  return ['np85/mood/'+id+'-'+mood,1,1,0]
  }
  function face(msg){
   const box=document.createElement('span');
@@ -418,7 +444,10 @@ const NightRadio606=(()=>{
   if(msg.kind==='signal'){box.textContent='…';return box}
   const img=document.createElement('img');
   img.alt='';img.draggable=false;
-  img.onerror=()=>{img.remove();box.textContent=(msg.who||people[msg.id]||'…').slice(-1)};
+  img.onerror=()=>{
+   img.onerror=()=>{img.remove();box.textContent=(msg.who||people[msg.id]||'…').slice(-1)};
+   img.src='./assets/np80/dialogue/'+(Object.hasOwn(people,msg.id)?msg.id:'tak')+'/hero.webp'
+  };
   box.append(img);img.src='./assets/'+portrait(msg)[0]+'.webp';
   return box
  }

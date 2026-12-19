@@ -39,13 +39,14 @@ test('fresh, partial and legacy saves cannot reveal an unknown character or skip
   const list=B.list(old);
   assert(!W.tickets(list).some(Boolean));
   for(const p of list){
-   assert.equal(W.allowed(p,'day',list),p.met);
-   assert.equal(W.allowed(p,'date',list),p.met&&!['sho','ting'].includes(p.id));
+   assert.equal(W.allowed(p,'base',list),p.met);
+   assert.equal(W.allowed(p,'day',list),n>=0&&p.id==='sho'||n>=1&&p.id==='ting');
+   assert.equal(W.allowed(p,'date',list),false);
   }
   assert.equal(JSON.stringify(old),before)
  }
  slot(-1,[]);
- assert.deepEqual(B.list().filter(p=>W.allowed(p,'day',[])).map(p=>p.id).join(','),'sho')
+ assert.equal(B.list().filter(p=>W.allowed(p,'day',[])).length,0)
 });
 test('both CH03 keepsakes unlock the date independently and select their own outcome',()=>{
  for(const pick of [0,1])for(const run of [loss,success])for(const promise of [undefined,0,1]){
@@ -54,7 +55,7 @@ test('both CH03 keepsakes unlock the date independently and select their own out
   const list=B.list(old),p=who(list,'ting'),score=run===success?6:3;
   assert.equal(W.tickets(list)[pick],score);
   assert(W.allowed(p,'date',list));assert(W.allowed(who(list,'sho'),'date',list));
-  assert(W.allowed(who(list,'man'),'date',list));
+  assert(!W.allowed(who(list,'man'),'date',list));
   assert(!W.allowed(who(list,'snow'),'date',list));
   const lines=W.story(p,pick);
   assert.equal(lines.length,11);
@@ -83,6 +84,7 @@ test('portrait preference accepts only active local outfits and cannot expose lo
 });
 test('portrait preferences leave dialogue outfits, driver uniforms and keepsake cutouts intact',()=>{
  const state=slot(21,[success,loss]);
+ for(const {id} of S.arcs)state.side604[id]={best:[success,loss]};
  const places=Array.from({length:13},()=>[0,490,'山路']);
  const people=B.list(state);
  for(const a of S.arcs){
@@ -96,11 +98,11 @@ test('portrait preferences leave dialogue outfits, driver uniforms and keepsake 
   const first=view('reply'),second=view('reply',1);
   for(const html of [first,second]){
    assert(html.includes('np80/dialogue/sho/hero.webp'));
-   assert(html.includes('np80/dialogue/'+id+'/'+({ken:'casual',snow:'alt',bin:'alt'}[id]||'hero')+'.webp'));
+   assert(html.includes('np80/dialogue/'+id+'/'+({ken:'hero',snow:'alt',bin:'alt'}[id]||'hero')+'.webp'));
    assert.match(html,/class="mood80"/)
   }
   assert(view('grid').includes('np80/'+id+'/'+(['ting','snow','bin'].includes(id)?'hero':'alt')+'.webp'));
-  assert(view('',0,0).includes('np80/'+id+'/'+(id==='ken'?'hero':'casual')+'.webp'));
+  assert(view('',0,0).includes('np80/'+id+'/casual.webp'));
  }
  settings.clear()
 });
@@ -140,10 +142,12 @@ test('The full-length view shows one unlocked look only, even with a stale portr
  wardrobe.open(host,list,who(list,'sho'));
  assert.doesNotMatch(box.innerHTML,/data-sheet|人物設定圖|原畫設定|\/sheet\.webp|\/casual\.webp|深藍飛行褸/);
  assert.match(box.innerHTML,/data-fit="date"[^>]*disabled/);
- assert.match(box.innerHTML,/data-detail[^>]*><img[^>]*\/sho\/alt\.webp/);
+ assert.match(box.innerHTML,/data-fit="day"[^>]*disabled/);
+ assert.doesNotMatch(box.innerHTML,/\/alt\.webp|紅黑皮褸/);
+ assert.match(box.innerHTML,/data-detail[^>]*><img[^>]*\/sho\/hero\.webp/);
  click({detail:''});assert.equal(detail.textContent,'看介紹');
  click({fit:'date'});click({pin:''});
- assert.equal(saved.get(key),'day/0');
+ assert.equal(saved.get(key),'base/0');
  assert.doesNotMatch(box.innerHTML,/\/casual\.webp/);
  const unlocked=B.list(slot(3,[success,null]));
  wardrobe.open(host,unlocked,who(unlocked,'sho'));

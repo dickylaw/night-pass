@@ -151,3 +151,14 @@
  .scene80.s80CG:not(.s80hide) .s80plate img{top:max(-6cqh,32cqw - 50cqh)}
 }
 @media (prefers-reduced-motion:reduce){.scene80.s80CG .s80plate img{animation:none}}
+
+/* Leave the portrait and the registered facial details on one plane.
+   Offset the two speakers' breathing so a reverse shot never moves in unison. */
+.scene80 .s80options img{object-position:50% 0;background:linear-gradient(145deg,#273548,#162335)}
+.scene80 .s80call img{background:linear-gradient(120deg,#25364b,#111b29)}
+@media (prefers-reduced-motion:no-preference){
+ .scene80 .s80person{animation:s80fade .2s ease-out both,s82breath 4.7s ease-in-out infinite}
+ .scene80 .s80person.right{animation-delay:0s,-1.85s;animation-duration:.2s,5.2s}
+ .scene80.s80hide .s80person{animation-play-state:running,paused}
+}
+@keyframes s82breath{0%,100%{translate:0}47%{translate:0 -.37cqh}}

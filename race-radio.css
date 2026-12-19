@@ -31,8 +31,8 @@
  isolation:isolate
 }
 #game .face606 img{
- display:block;position:absolute;width:106%;height:106%;max-width:none;max-height:none;
- left:-3%;top:-3%;object-fit:cover;object-position:50% 0;transform:scale(1.007);transform-origin:center
+ display:block;position:absolute;width:165%;height:209%;max-width:none;max-height:none;
+ left:-32.5%;top:-2%;object-fit:contain;object-position:50% 0
 }
 #game .transmission606 .face606{
  margin-right:-.12rem;clip-path:polygon(13% 0,100% 0,87% 100%,0 100%)

@@ -1,0 +1,143 @@
+/* Private dates share #app's rotation and safe area with the rest of the game. */
+#date84{
+ position:absolute;inset:0;isolation:isolate;overflow:hidden;container:dates84 / size;z-index:22;
+ background:#0b111d;color:#fff8f0;line-height:1.45;font-variant-numeric:tabular-nums;
+ --paper:#101621f7;--mist:#c9d4e3;--rule:#f1f6ff3d;--body:max(13px,min(2.28cqw,4.72cqh));--sub:max(11px,min(1.86cqw,3.86cqh))
+}
+#date84 *{box-sizing:border-box}
+#date84,#date84 :is(h2,p,ul){margin:0;outline:none}
+#date84 button{
+ display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;
+ color:inherit;font-family:inherit;font-weight:700;line-height:1.3;font-size:var(--sub);
+ min-height:max(32px,8.8cqh);padding:.35em 1em;letter-spacing:.025em;white-space:nowrap;
+ border:1px solid var(--rule);border-radius:.3em;background:#09101bc4;cursor:pointer
+}
+#date84 button.hot84{color:#14111a;background:var(--ink);border-color:transparent;font-weight:900;padding-inline:1.45em}
+#date84 button:focus-visible{outline:2px solid #ffe1aa;outline-offset:-3px}
+@media (hover:hover){
+ #date84 button:not(.advance84,.full84):hover{border-color:var(--ink);filter:brightness(1.15)}
+}
+#date84 header{
+ position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:1.15cqw;pointer-events:none;
+ padding:2.3cqh 3cqw 4cqh;font-size:var(--sub);background:linear-gradient(#060914bf,transparent)
+}
+#date84 header button{pointer-events:auto}
+#date84 header span{font-weight:750;letter-spacing:.08em;margin:0 auto 0 .45em;text-shadow:0 1px 5px #030711}
+#date84 article{font-size:var(--body)}
+#date84 small{color:var(--ink);font-size:var(--sub);letter-spacing:.08em;font-weight:750}
+#date84 h2{font-size:1.78em;font-weight:900;letter-spacing:.05em;line-height:1.28}
+#date84 footer{display:flex;gap:.68em;align-items:center}
+#date84 .set84{
+ position:absolute;inset:0;background:center / cover;
+ filter:brightness(.6) saturate(.82);z-index:-2
+}
+#date84 .actor84{
+ position:absolute;top:6%;width:47%;height:116%;object-fit:contain;object-position:center top;
+ z-index:-1;pointer-events:none;user-select:none
+}
+#date84 .guest84{right:4%}
+#date84 .sho84{left:4%}
+#date84 .sho84.hero{transform:scaleX(-1)}
+#date84[data-screen84=invite] .guest84{left:3%;top:8%;width:45%;height:118%}
+#date84[data-screen84=invite]::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(0deg,#0b101d9c,transparent 32%),linear-gradient(102deg,transparent 37%,#101621f2 53%,#0a0e18)
+}
+#date84[data-screen84=invite] article{
+ position:absolute;left:51%;right:3%;top:13%;bottom:4%;display:flex;flex-direction:column;
+ justify-content:center;align-items:flex-start;gap:2.5cqh
+}
+#date84[data-screen84=invite] h2::after{
+ content:"";display:block;width:1.4em;height:3px;background:var(--ink);margin-top:.34em;transform:skewX(-32deg)
+}
+#date84 .place84{color:var(--mist);font-size:.95em;letter-spacing:.06em}
+#date84[data-screen84=invite] p{max-width:20em}
+#date84[data-screen84=invite] ul{list-style:none;padding:0;line-height:1.77;color:#ffdaa0}
+#date84[data-screen84=invite] ul+p{color:var(--mist);font-size:var(--sub)}
+#date84[data-screen84=invite] footer{margin-top:1.2cqh;flex-wrap:wrap}
+#date84[data-screen84=play][data-speaker84=guest] .sho84,
+#date84[data-screen84=play][data-speaker84=sho] .guest84{filter:brightness(.68);top:10%}
+#date84 .advance84,#date84 .full84{
+ position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;
+ border-radius:0;display:block;white-space:normal;text-align:left
+}
+#date84 .advance84{background:linear-gradient(0deg,#070b15cc,transparent 57%)}
+#date84 .line84{
+ position:absolute;display:block;inset:auto 6.2% 3.8%;padding:1em 1.45em 1.35em;
+ min-height:5.35em;font-size:var(--body);line-height:1.53;border-radius:.38em;
+ background:linear-gradient(105deg,#0c1525f7,#0c1320ee);border:1px solid #ccd6e44d;
+ box-shadow:0 .35em 1.75em #03081285
+}
+#date84 .line84 strong{
+ position:absolute;top:-.96em;left:1.1em;color:#0e1621;background:var(--ink);border-radius:.18em;
+ font-size:.94em;padding:.13em 1.1em;letter-spacing:.05em
+}
+#date84[data-speaker84=sho] .line84 strong{background:#b4d4fb}
+#date84[data-speaker84=note] .line84 strong{background:#ffe1a7}
+#date84 .line84 small{position:absolute;right:1.15em;bottom:.45em;letter-spacing:.035em}
+#date84[data-screen84=choice] article{
+ position:absolute;inset:auto 17% 5%;display:grid;gap:1.8cqh;padding:3.1cqh 3.5cqw;
+ background:var(--paper);text-align:center;border:1px solid var(--rule);border-radius:.48em;
+ box-shadow:0 .35em 1.7em #03081285
+}
+#date84[data-screen84=choice] article p{font-weight:800}
+#date84[data-screen84=choice] article button{
+ min-height:max(34px,10.8cqh);border-color:var(--ink);background:#242634;font-size:var(--body)
+}
+#date84[data-screen84=choice] article small{color:var(--mist);letter-spacing:.03em}
+/* The main photograph always fits. The colour fill occupies just its margins. */
+#date84 .still84,#date84 .still84::before,#date84 .still84 img{position:absolute;inset:0;width:100%;height:100%}
+#date84 .still84::before{content:"";background:var(--cg) center / cover;filter:blur(26px) brightness(.42)}
+#date84 .still84 img{object-fit:contain;pointer-events:none}
+#date84[data-screen84=memory] article{
+ position:absolute;inset:auto 5% 4%;border:1px solid var(--rule);border-left:4px solid var(--ink);
+ background:var(--paper);border-radius:.35em;box-shadow:0 .35em 1.75em #03081285;
+ padding:2.8cqh 2.6cqw;display:grid;grid-template-columns:1fr auto;gap:1.2cqh 2.5cqw
+}
+#date84[data-screen84=memory] article h2{font-size:1.26em;grid-column:1}
+#date84[data-screen84=memory] article p{grid-column:1/-1;font-size:.95em;line-height:1.5}
+#date84[data-screen84=memory] footer{grid-area:1/2/3/3}
+#date84[data-screen84=full] .still84::before{display:none}
+#date84[data-screen84=album]{background:radial-gradient(ellipse at 50% -10%,#37475b,#191f2d 68%,#0b111d)}
+#date84 .grid84{
+ position:absolute;inset:16% 4% 5%;display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(2,minmax(0,1fr));gap:2.8cqh 1.6cqw
+}
+#date84 .grid84>*{
+ position:relative;overflow:hidden;min-width:0;border-radius:.35em;border:1px solid var(--rule);
+ background:#121925;font-size:var(--sub);color:#97a4ba;box-shadow:0 .3em .7em #090b128c
+}
+#date84 .grid84>*::after{
+ position:absolute;content:"";margin:auto;inset:0;background:
+ repeating-linear-gradient(135deg,transparent 0 9px,#d3d8ee08 10px 11px)
+}
+#date84 .grid84 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+#date84 .grid84 small{position:absolute;left:5%;top:8%;background:#0d1222cf;color:#fff;letter-spacing:.05em;padding:.12em .58em}
+#date84 .grid84 b{
+ position:absolute;inset:auto 0 0;text-align:left;font-weight:700;padding:1.35em .8em .6em;
+ background:linear-gradient(transparent,#070a13d1 55%,#070a13ef)
+}
+#date84 .grid84 button{color:#fff}
+#date84 .grid84 button::after{display:none}
+@container dates84 (max-aspect-ratio:7/5){
+ #date84 header{padding:2.3cqh 3cqw 4cqh}
+ #date84 button{min-height:max(32px,6.5cqh);padding-inline:.9em}
+ #date84 .actor84{width:57%;height:88%;top:auto;bottom:-1%;object-position:center bottom}
+ #date84 .sho84{left:-5%}
+ #date84 .guest84{right:-5%}
+ #date84[data-screen84=play][data-speaker84=guest] .sho84,
+ #date84[data-screen84=play][data-speaker84=sho] .guest84{top:auto;bottom:-4%}
+ #date84[data-screen84=invite] .guest84{width:58%;left:-6%;top:auto;height:88%}
+ #date84[data-screen84=invite] article{left:50%;gap:2.2cqh}
+ #date84[data-screen84=invite] footer{gap:.48em}
+ #date84[data-screen84=invite] footer button{padding-inline:.8em}
+ #date84 .line84{inset:auto 4% 4%;min-height:6em;padding:1.3em 1.35em}
+ #date84 .line84>span{font-size:1.12em}
+ #date84[data-screen84=choice] article{inset:auto 10% 7%;gap:1.6cqh}
+ #date84[data-screen84=choice] article button{min-height:max(36px,7.4cqh)}
+ #date84 .grid84{inset:13% 4% 4%;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:no-preference){
+ #date84 article,#date84 .line84>span,#date84 .grid84{animation:appear84 .15s ease-out}
+ @keyframes appear84{from{opacity:.4}to{opacity:1}}
+}

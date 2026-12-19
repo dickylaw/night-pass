@@ -203,7 +203,7 @@
 #arcs604 .arcPair.pair .cast80{height:auto;max-height:86%}
 #arcs604 .arcDriver.cast80,#arcs604 .arcPrint.cast80,#arcs604 .kept614 .solo614.cast80{height:164%;width:45%;object-position:center top;top:14%;right:0}
 #arcs604 .arcSpeech{padding-left:14.5rem}
-#arcs604 .arcSpeech .mood80{left:1.35rem;top:1.15rem;width:11.15rem;height:11.15rem;object-fit:cover;border-radius:.35rem;border:1px solid #ffe4ab57;background:#0a1422}
+#arcs604 .arcSpeech .mood80{left:1.35rem;top:1.15rem;width:11.15rem;height:11.15rem;object-fit:cover;object-position:50% top;border-radius:.35rem;border:1px solid #ffe4ab57;background:#0a1422}
 #arcs604 .arcSpeech p{text-wrap:pretty;line-break:strict}
 #arcs604 .film614 .actors614 img.cast80{height:92%;top:15%;object-position:center top}
 #arcs604 .film614.near .actors614 .you614.cast80{height:106%;right:5%}

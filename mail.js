@@ -221,10 +221,12 @@ const NightMail67=(()=>{
   return people.filter(p=>p.met&&p.mail67).map(p=>{
    const {id,name,rank,portrait,points}=p,v=p.mail67;
    const msg=MailText67[id],part=msg.paths[v.pick],n=v.next;
+   const road=n&&(routes?.[n.route]?.[0]||storyRoads[n.route]);
    return {id,name,rank,points,portrait,source:v.source,title:msg.title,
+    day81:p.wardrobe81?.day===true,worried81:n?.result==='bad',
     intro:msg.neutral,ask:msg.ask,options:msg.paths.map(l=>l.say),
     pick:v.pick,now:part?.now||'',active:v.active,unread:v.unread,
-    result:n?types[n.mode]+' · '+(routes[n.route]?.[0]||storyRoads[n.route])+'　'+endings[n.result]:'',
+    result:n?types[n.mode]+(road?' · '+road:'')+'　'+endings[n.result]:'',
     after:n?part[n.result]:''}
   })
  }
@@ -281,11 +283,13 @@ const MailView67=(()=>{
  const received=p=>p.pick===0||p.pick===1;
  const tag=p=>!received(p)?'待回覆':p.after?(p.unread?'新回信':'已回信'):'待完賽';
  const art=id=>typeof id==='string'&&Object.hasOwn(MailText67,id)?id:'tak';
- const smiles=new Set(['tak','ken','bin','jason']);
  function face(p,answer,small=false){
-  const id=art(p.id),glad=smiles.has(id)?1:0;
-  const frame=small?(received(p)?glad:1-glad):answer?'alt':'hero';
-  return '<img class="face67" alt="" draggable="false" src="./assets/np80/'+(small?'':'dialogue/')+id+'/'+frame+'.webp">'
+  // Some letters arrive before the sender's second outfit is earned.
+  // The old numbered thumbnails also showed parts of locked costumes.
+  const id=art(p.id),mood=!received(p)?'serious':p.worried81?'worry':'smile';
+  const src=small?'np85/mood/'+id+'-'+mood:
+   'np80/dialogue/'+id+'/'+(answer&&p.day81?'alt':'hero');
+  return '<img class="face67" alt="" draggable="false" src="./assets/'+src+'.webp">'
  }
  function inbox(items,selected){
   const at=items.indexOf(selected),n=5,i=Math.floor(at/n),pages=Math.ceil(items.length/n);

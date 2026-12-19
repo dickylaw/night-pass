@@ -14,8 +14,9 @@ function cast(done,choices={}){
 }
 const people=cast(21);
 
-test('all 13 relationships can make promises, only at IV, and real choices shape invitations',()=>{
+test('all 13 relationships can make promises, at III after their invitation chapter, and real choices shape invitations',()=>{
  assert.equal(P.ids.length,13);
+ assert(people.every(p=>p.level===3&&p.points===60));
  assert.deepEqual(people.filter(P.ready).map(p=>p.id).sort(),[...P.ids].sort());
  assert(!cast(1).some(P.ready));
  assert(!P.ready({id:'ting',met:true,level:3}));

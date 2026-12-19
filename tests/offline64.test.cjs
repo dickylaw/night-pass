@@ -43,10 +43,11 @@ test('The scenic stop picker includes a thumbnail for each Tai Mo Shan stop',()=
  for(let i=0;i<count;i++)check('./assets/spot31-'+i+'.webp')
 });
 test('All 14 album portraits, 47 prints and every layered costume are available on the first offline visit',()=>{
- const [night,bonds]=vm.runInNewContext([read('scenes80.js'),read('night80.js'),read('bonds-data.js'),
-  ';[Night80,NightBonds]'].join('\n'));
+ const [night,bonds,promises,sides]=vm.runInNewContext([read('scenes80.js'),read('night80.js'),
+  read('bonds-data.js'),read('bonds.js'),read('side-stories.js'),
+  ';[Night80,NightBonds,NightPromise73,NightSide604]'].join('\n'));
  night.connect({read:()=>({done:21})});
- const cast=bonds.list({});
+ const cast=bonds.list(require('./bond-fixture81.cjs')(promises,sides));
  assert.equal(cast.length,14);
  assert.equal(cast.flatMap(p=>p.art).length,47);
  for(const person of cast){
@@ -57,13 +58,14 @@ test('All 14 album portraits, 47 prints and every layered costume are available 
    check(item.src);
    item.layers.forEach(check)
   }
-  for(const asset of ['hero','alt','casual','0','1'])check('./assets/np80/'+person.id+'/'+asset+'.webp')
+  for(const variant of [true,false])check(night.portrait(person.id,variant));
+  for(const asset of ['hero','alt','casual'])check('./assets/np80/'+person.id+'/'+asset+'.webp')
  }
 });
 
 test('Each dialogue portrait is a transparent high resolution close-up cached without reference sheets',()=>{
  const voices=[...shell].filter(k=>k.startsWith('./assets/np80/dialogue/'));
- assert.equal(voices.length,35);
+ assert.equal(voices.length,37);
  assert.equal([...shell].filter(k=>k.endsWith('/sheet.webp')).length,0);
  for(const key of voices){
   check(key);
@@ -74,4 +76,22 @@ test('Each dialogue portrait is a transparent high resolution close-up cached wi
   assert.ok(data.readUIntLE(24,3)+1>=600,key);
   assert.ok(data.readUIntLE(27,3)+1>=960,key)
  }
+});
+
+test('All portrait variants, the three photo grades, six dates and start inserts work without a network',()=>{
+ const night=vm.runInNewContext(read('night80.js')+';Night80');
+ const ids=Object.keys(night.roster);
+ for(const id of ids){
+  for(const mood of ['serious','smile','angry','blink','worry']){
+   const path85='./assets/np85/mood/'+id+'-'+mood+'.webp';
+   check(path85);
+   const data=fs.readFileSync(path.join(root,path85));
+   assert.ok(data.includes(Buffer.from('ALPH')),path85);
+   assert.ok(data.readUIntLE(27,3)+1>=720,path85);
+  }
+ }
+ for(const item of ['perfect','rain','date-ting','date-fish','date-lam','date-man','date-snow','date-viv',
+  'cinema-door','cinema-belt','cinema-key','cinema-needle'])check('./assets/np85/'+item+'.webp');
+ check('./assets/np80/cg10gift.webp');
+ assert.equal([...shell].filter(k=>k.includes('assets/np85/')).length,110)
 });

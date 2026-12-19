@@ -14,14 +14,14 @@ test('Every solo, reverse angle and radio call has the correct speaker, listener
    for(const [,asset] of markup.matchAll(/src="([^"]+)"/g))
     assert.ok(fs.existsSync(path.join(root,asset)),asset);
    if(/^\w{1,2}$/.test(d.stage)){
-    const faces=[...markup.matchAll(/np80\/dialogue\/(\w+)\/(hero|alt)\.webp/g)].map(x=>x[1]);
+    const faces=[...markup.matchAll(/(?:np80\/dialogue\/(\w+)\/(?:hero|alt)|np85\/mood\/(\w+)-(?:serious|smile|worry|angry|blink))\.webp/g)].map(x=>x[1]||x[2]);
     assert.deepEqual(faces,[...d.stage].map(k=>cast[k]));
     if(d.stage.length===2)pairs++;else solos++;
     if(d.mode!=='旁白')assert.ok(faces.includes(d.id))
    }
    if(d.stage.startsWith('~')){
     calls++;assert.match(markup,/s80call/);
-    assert.match(markup,new RegExp('np80/'+d.id+'/[01]\\.webp'));
+    assert.match(markup,new RegExp('(?:np85/mood/'+d.id+'-(?:serious|smile|worry|angry|blink)|np80/dialogue/'+d.id+'/alt)\\.webp'));
     assert.ok(markup.includes(d.who))
    }
    if(ch.n===20&&d.shot===4)f.cmd('pick','ting');
@@ -78,5 +78,10 @@ test('An interrupted close-up download falls back once to the same outfit, witho
   for(let n=0;n<2;n++)onError({target,stopPropagation(){events++}});
   assert.equal(target.src,'./assets/np80/ting/'+look+'.webp')
  }
- assert.equal(events,3);
+ const mood={tagName:'IMG',src:'./assets/np85/mood/fish-worry.webp',getAttribute(name){return this[name]}};
+ onError({target:mood,stopPropagation(){events++}});
+ assert.equal(mood.src,'./assets/np80/dialogue/fish/hero.webp');
+ onError({target:mood,stopPropagation(){events++}});
+ assert.equal(mood.src,'./assets/np80/fish/hero.webp');
+ assert.equal(events,5);
 });

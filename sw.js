@@ -1,4 +1,4 @@
-const VERSION='80.2';
+const VERSION='85.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const MUSIC75='night-pass-music-75';
@@ -9,10 +9,14 @@ const CORE=[
  './icons/apple-touch-icon.png','./assets/np80/cg07.webp','./assets/logo.webp',
  ...['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei']
    .flatMap(id=>[
-     ...['0','1','hero','alt','casual'].map(a=>'./assets/np80/'+id+'/'+a+'.webp'),
+     ...['serious','smile'].map(a=>'./assets/np85/icons/'+id+'-'+a+'.webp'),
+     ...['hero','alt','casual'].map(a=>'./assets/np80/'+id+'/'+a+'.webp'),
+     ...['smile','serious','angry','worry','blink'].map(a=>'./assets/np85/mood/'+id+'-'+a+'.webp'),
      ...['hero','alt'].map(a=>'./assets/np80/dialogue/'+id+'/'+a+'.webp')
    ]),
- ...['sho','ting','man','snow','fish','ken','bin'].map(id=>'./assets/np80/dialogue/'+id+'/casual.webp'),
+ ...['rain','perfect','cinema-door','cinema-belt','cinema-key','cinema-needle',
+    'date-ting','date-man','date-snow','date-fish','date-lam','date-viv'].map(id=>'./assets/np85/'+id+'.webp'),
+ ...['sho','ting','man','snow','fish','ken','bin','lam','viv'].map(id=>'./assets/np80/dialogue/'+id+'/casual.webp'),
  ...[...Array.from({length:22},(_,n)=>'cg'+String(n).padStart(2,'0')).filter(id=>id!=='cg07'),
      'cg10film','cg10gift','cg21end','cg20ting','cg20man','cg20snow','cg20viv','core','team'].map(a=>'./assets/np80/'+a+'.webp'+(/^cg(?:01|02|04|06|1[0-6]|20ting)$/.test(a)?'?v=80.1':'')),
  ...['station80','nightclub80','set0','set1','set2','set3','set4','set5','set6','set7','set13','set15','garage44','frame23','frame31','ins7','ins10','ins17','ins18',
@@ -33,9 +37,9 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  './assets/spots68.webp?v=80.0','./assets/sunday607.webp','./assets/model0.webp','./assets/model1.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
+ ...['boot','pwa','acting82','dates84','cinema85','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
+ ...['night','story','dates84','cinema85','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 

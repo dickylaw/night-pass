@@ -59,7 +59,7 @@ async function drive() {
     targets[i] = Math.min(player.spec.top, apex, approach);
   }
   // Leave space for a side-by-side pass on the tightest courses.
-  const offset = [9, 16, 19, 21].includes(n) ? 1.2 : 0;
+  const offset = n === 10 ? -1.2 : [9, 16, 19, 21].includes(n) ? 1.2 : 0;
   for (let frame = 0; frame < 60 * 600 && !race.done; frame++) {
     const pt = sample(road, player.s + player.v * .16), grip = player.w14.grip ?? 1;
     const turn = (.9 * pt.bend609 + .1 * pt.k) * player.v ** 2 / (player.spec.grip * grip)
@@ -70,13 +70,17 @@ async function drive() {
       const gap = player.s - race.bot.s;
       if (gap >= 22) speed = Math.min(speed, Math.max(5, race.bot.v - (gap - 22) / 7));
     }
+    // Keep the left lane and pace Ting for the long-exposure photograph.
+    if (n === 10 && player.s < road.length * .63 && player.s > race.bot.s - 10) {
+      speed = Math.min(speed, Math.max(5, race.bot.v - (player.s - race.bot.s) / 3));
+    }
     const input = {
       steer: Math.max(-1, Math.min(1, turn)), throttle: +(speed >= player.v),
       brake: Math.max(0, Math.min(1, (player.v - speed) * 1.6)), hand: false
     };
     race.step(1/120, input);
     race.step(1/120, input);
-    if (n === 5 || n === 6) Night80.observe(race, road, options);
+    if ([1,5,6,10,13,14].includes(n)) Night80.observe(race, road, options);
   }
   if (!race.done || player.s < road.length - .01) throw Error('Did not reach the finish');
   const lead = (race.bot ? race.otherTime() : options.limit80) - race.time;
@@ -84,7 +88,7 @@ async function drive() {
   return {
     chapter: n, leg: options.leg80, route: options.route, driver: options.you80,
     rival: options.opp80, car: options.rival, tactic: options.kind26, lead, time: race.time, hits: player.hit, wear: !!player.w14.sim,
-    passed: race.won, escort: race.near80, checkpoint: Night80.state().checkpoint
+    passed: race.won, photo: race.photo83, escort: race.near80, checkpoint: Night80.state().checkpoint
   };
 }
 
@@ -133,7 +137,7 @@ async function playThrough(browser, wear) {
     await select('go');
     await skip();
     const legs = n === 20 ? 0 : n === 14 || n === 21 ? 2 : 1;
-    let total = 0;
+    let total = 0, clean = true;
     for (let leg = 1; leg <= legs; leg++) {
       const label = chapter + ' leg ' + leg;
       const r = await page.evaluate(drive);
@@ -143,6 +147,7 @@ async function playThrough(browser, wear) {
       assert.ok(r.passed && r.time > 0 && Number.isFinite(r.lead), label + ' failed');
       assert.equal(r.checkpoint?.part, leg < legs ? 'grid' : 'post', label);
       if (n in newRoads) assert.equal(r.route, newRoads[n], label);
+      if (n === 10) assert.equal(r.photo, 2, 'Perfect photo was not taken');
       if (n === 5) assert.ok(r.escort >= 5, 'Escort target was not met');
       if (n === 14) assert.deepEqual([r.driver, r.rival], leg === 1 ? ['ting','jason'] : ['sho','viv'], label);
       if (n === 21) {
@@ -151,6 +156,7 @@ async function playThrough(browser, wear) {
       }
       total += r.time;
       hits += r.hits;
+      clean = clean && r.hits === 0;
       races++;
       await select('continue');
     }
@@ -158,6 +164,8 @@ async function playThrough(browser, wear) {
     const s = await state();
     assert.equal(s.done, n, chapter + ' did not unlock next chapter');
     if (legs) assert.equal(s.results[n]?.time, total, chapter + ' saved time');
+    if (legs) assert.equal(!!s.results[n]?.clean83, clean, chapter + ' saved clean result');
+    if (n === 10) assert.equal(s.results[n]?.photo83, 2, chapter + ' saved photo');
     assert.deepEqual(errors, [], chapter);
   }
   assert.equal(races, 23);

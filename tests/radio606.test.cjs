@@ -93,12 +93,12 @@ test('ten rivals use their own portraits and the 400m practice uses its own gap 
     const [file,cols,rows,tile]=api.portrait({id,mood});
     assert.ok(fs.existsSync(path.join(game,'assets',file+'.webp')),file);
     assert.ok(tile>=0&&tile<cols*rows);
-    assert.match(file,new RegExp('^np80/'+id+'/[01]$'));
+    assert.match(file,new RegExp('^np85/mood/'+id+'-(smile|serious|worry)$'));
     faces.add(file)
    }
   }
  }
- assert.equal(faces.size,22)
+ assert.equal(faces.size,33)
 });
 test('no opponent impersonation or race/save side effects and no stale radio after retry',()=>{
  for(const mode of ['friends','online','clock','ride','replay','test'])assert.equal(run({mode}).c,null);

@@ -29,7 +29,12 @@
 .rail80 button span{overflow:hidden;text-overflow:ellipsis}
 .rail80 button[aria-pressed]{background:linear-gradient(110deg,#e93424,#971b24);border-color:#f2785f}
 .rail80 button[aria-pressed] :is(small,i){color:#fff}
-.spread80 article{isolation:isolate;overflow:hidden;position:relative;background:#172338 var(--art) center 32%/cover;border:1px solid var(--line);border-radius:.7rem}
+.spread80 article{isolation:isolate;overflow:hidden;position:relative;background:#101d2e;border:1px solid var(--line);border-radius:.7rem}
+.spread80 article:before{content:"";position:absolute;inset:0;background:var(--art) var(--focus) 32%/cover no-repeat}
+@container (max-aspect-ratio: 8/5){
+ .spread80 article:before{bottom:24%;mask-image:linear-gradient(#000 62%,transparent)}
+ .spread80 article.wide80:before{bottom:auto;aspect-ratio:1.38;mask-image:linear-gradient(#000 70%,transparent)}
+}
 .interceptor80{position:absolute;inset:2% 0 2% -12%;background:url(./assets/np80/cg18.webp) 0% center/auto 108% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 82%,transparent);clip-path:polygon(16% 0,100% 0,86% 100%,0 100%)}
 .spread80 article:after{content:"";z-index:0;position:absolute;inset:0;background:linear-gradient(0deg,#040912 1%,#050913d9 26%,#060e1b55 59%,transparent 95%),linear-gradient(36deg,#070f1ac2,transparent 60%)}
 .info80{position:absolute;inset:auto 5.4% 6%;z-index:1;text-shadow:0 .18rem 1.12rem #000}
@@ -45,15 +50,25 @@
 .song80{color:#92ded8;margin-top:2.65cqh}
 .driver80{position:absolute;top:0;bottom:0;width:26%;left:0;z-index:0}
 .driver80:nth-child(2){left:auto;right:0}
-.driver80 img{position:absolute;left:50%;height:160%;transform:translateX(-50%);filter:drop-shadow(0 .3rem 1.6rem #000b)}
+.driver80 img{position:absolute;width:114%;height:100%;left:-7%;object-fit:contain;object-position:50% 18%;mask-image:linear-gradient(#000 71%,transparent);filter:drop-shadow(0 .3rem 1.6rem #000b)}
 .driver80 span{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#06111bd9 48%,#07101b);padding:11cqh 0 6cqh;display:grid;justify-items:center;font-size:min(3.05cqw,6cqh);text-shadow:0 2px 6px #000}
 .result80 .info80,.credits80 .info80{inset:auto auto 7% 5%;width:60%}
-.result80 h1{font-size:7.3cqh}
+.result80 h1{font-size:min(5.8cqw,7.3cqh)}
+@container (max-aspect-ratio: 8/5){
+ .driver80 img{width:105%;height:86%;top:4%;left:-2.5%;object-fit:cover;object-position:50% top;
+   mask-image:linear-gradient(#000 68%,transparent),linear-gradient(var(--fade,90deg),#000 76%,transparent);mask-composite:intersect}
+ .driver80:nth-child(2) img{--fade:270deg}
+ .result80:after{background:linear-gradient(0deg,#07101bfc,#07101bdc 33%,#070f1b66 62%,transparent)}
+ .result80 .info80{width:89%}
+ .result80 p{max-width:82cqw}
+}
 .result80 p{font-size:min(2cqw,3.85cqh);max-width:58cqw}
-.time80{font-variant-numeric:tabular-nums;font-size:9.5cqh;font-weight:900;letter-spacing:.02em;font-style:italic;line-height:1.18;margin-bottom:.9cqh}
+.time80{font-variant-numeric:tabular-nums;font-size:min(7.2cqw,9.5cqh);font-weight:900;letter-spacing:.02em;font-style:italic;line-height:1.18;margin-bottom:.9cqh}
 .credits80 .info80{bottom:12%}
 @media(hover:hover){.np80 button:not(:disabled):hover{border-color:var(--gold);filter:brightness(1.18)}}
 .fighterName .rivalShow{width:min(29%,12.2rem);border-radius:.5rem}
-#goal80{position:absolute;top:2%;left:50%;transform:translateX(-50%);padding:.5rem 1.15rem;background:#07111deb;color:#ffe4b5;text-shadow:0 1px 4px #000;font-size:1.76rem;font-weight:800;letter-spacing:.035em;border-bottom:2px solid #ff9a48;pointer-events:none;white-space:nowrap}
+#goal80{position:absolute;top:2%;left:50%;transform:translateX(-50%);padding:.5rem 1.15rem;background:#07111deb;color:#ffe4b5;text-shadow:0 1px 4px #000;font-size:1.76rem;line-height:1.3;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.035em;border-bottom:2px solid #ff9a48;pointer-events:none;white-space:nowrap}
 #goal80:empty{display:none}
 #goal80[data-ok="1"]{color:#a7ffdf;border-color:#64edad}
+/* During GO, keep the close-car warning below the objective, clear of both captions. */
+#app:has(#count:not(:empty)) #goal80:not(:empty)~#overtake:not(:empty){top:calc(2% + 3.7rem + 2px)}

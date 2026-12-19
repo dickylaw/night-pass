@@ -32,8 +32,8 @@ const NightWardrobe607=(()=>{
   return [0,1].map(i=>p?.events.find(e=>e.id==='side604'+i)?.points||0)
  }
  function allowed(p,style,list){
-  return !!(p?.met&&Object.hasOwn(looks,p.id)&&(style==='base'||style==='day'||
-   style==='date'&&(!['sho','ting'].includes(p.id)||tickets(list).some(Boolean))))
+  return !!(p?.met&&Object.hasOwn(looks,p.id)&&(style==='base'||style==='day'&&p.wardrobe81?.day||
+   style==='date'&&p.wardrobe81?.date&&(!['sho','ting'].includes(p.id)||tickets(list).some(Boolean))))
  }
  const prefKey=id=>'np.portrait.80.'+id;
  const temp=new Map();
@@ -156,10 +156,10 @@ const NightWardrobe607=(()=>{
   overlay(host,(box,close)=>episode(box,list.find(p=>p.id==='ting'),pick,close));return true
  }
  function open(host,list,chosen,finish){
-  const cast=list.filter(p=>allowed(p,'day',list));
+  const cast=list.filter(p=>allowed(p,'base',list));
   if(!cast.length)return;
   const dates=tickets(list),ting=cast.find(p=>p.id==='ting');
-  let person=cast.includes(chosen)?chosen:cast[0],style='day',pose=0,player=null,clear=false;
+  let person=cast.includes(chosen)?chosen:cast[0],style=preference(person,list)?.style||'base',pose=0,player=null,clear=false;
   overlay(host,(box,close)=>{
    const pic=(id,s,n,cls)=>'<img class="'+cls+'" alt="" draggable="false" data-stock607="'+id+'" src="'+file(picture(id,s,n))+'">';
    function choose(s,frame=0){
@@ -169,7 +169,7 @@ const NightWardrobe607=(()=>{
    function move(delta){
     if(player)return player.move(delta);
     person=cast[(cast.indexOf(person)+delta+cast.length)%cast.length];
-    choose('day')
+    choose(preference(person,list)?.style||'base')
    }
    function draw(focus='[data-fit="'+style+'"]'){
     const p=person,id=p.id,card=looks[id],idx=cast.indexOf(p);
@@ -184,7 +184,7 @@ const NightWardrobe607=(()=>{
     const rows=options.map((s,i)=>{
      const locked=!allowed(p,s,list);
      return '<button data-fit="'+s+'" aria-pressed="'+(s===style)+'" '+(locked?'disabled':'')+'>'+
-      (locked?'<i>◇</i>':pic(id,s,0,'swatch607'))+'<span><b>'+names[i]+'</b><small>'+(locked?'阿婷支線完賽解鎖':title(s))+'</small></span>'+
+      (locked?'<i>◇</i>':pic(id,s,0,'swatch607'))+'<span><b>'+names[i]+'</b><small>'+(locked?p.wardrobe81[s+'Hint']:title(s))+'</small></span>'+
       (locked?'':current.style===s?'<em>使用中</em>':'')+'</button>'
     }).join('');
     const glasses=dates.map((v,k)=>v?'<button data-episode="'+k+'">'+(k?'早餐之約':'兩個人行')+'　›</button>':'').join('');
@@ -200,7 +200,7 @@ const NightWardrobe607=(()=>{
      '<div><h2>'+p.name+'</h2><small>'+(idx+1)+' / '+cast.length+'　'+p.role+'</small></div>'+
      '<button data-move="1" aria-label="下一位" '+(cast.length<2?'disabled':'')+'>'+prev+'</button></div>'+
      '<div class="rack607">'+rows+'</div>'+
-     '<div class="finish607">'+(romance?'<div>'+glasses+'</div>':'<small>'+(date[id]&&!dateOpen?'第 03 章後完成阿婷支線':'劇情按場合換裝　·　人物照用於羈絆')+'</small>')+
+     '<div class="finish607">'+(romance?'<div>'+glasses+'</div>':'<small>'+(!p.wardrobe81.day?'第二套　'+p.wardrobe81.dayHint:!dateOpen?'第三套　'+p.wardrobe81.dateHint:'劇情按場合換裝　·　人物照用於羈絆')+'</small>')+
      '<button data-pin aria-pressed="'+selected+'">'+(selected?'✓　已用作人物照':'設為羈絆人物照')+'</button></div></section></div>';
     box.querySelector(focus)?.focus({preventScroll:true})
    }
@@ -220,7 +220,7 @@ const NightWardrobe607=(()=>{
      const saved=savePortrait(person.id,style,pose);draw('[data-pin]');
      if(!saved)box.querySelector('[data-pin]').textContent='已套用至本次遊戲'
     }
-    if('episode'in d&&style==='date'&&dates[d.episode]){
+    if('episode'in d&&style==='date'&&['sho','ting'].includes(person.id)&&dates[d.episode]){
      player=episode(box,ting,+d.episode,()=>{player=null;draw('[data-episode="'+d.episode+'"]')})
     }
    }}

@@ -56,18 +56,19 @@ for(let n=0;n<=21;n++){
   assert.equal(p.portrait,'./assets/np80/'+p.id+'/hero.webp');
   pictures.add(p.portrait);
   for(const a of p.art){
-   assert.equal(a.open,a.chapter<=n);
+   const wardrobe=p.id==='snow'&&a.chapter===9&&a.level===1?10:a.chapter;
+   assert.equal(a.open,wardrobe<=n&&a.level!==4);
    if(a.open){
     assert(a.title&&a.caption);pictures.add(a.src);
     for(const layer of a.layers)pictures.add(layer)
    }else assert(!a.title&&!a.caption&&!a.src&&!a.layers.length)
   }
  }
- if(n===7)assert(rows.filter(p=>p.season===1).every(p=>p.level===4));
+ if(n===7)assert.deepEqual([...rows.filter(p=>p.season===1).map(p=>p.points)],[45,50,52,52,60]);
  if(n===14)assert(rows.filter(p=>p.season===3).every(p=>!p.met));
  previous=rows;
 }
-assert(previous.every(p=>p.level===4&&!p.next));
+assert(previous.every(p=>p.level===3&&p.points===60&&p.next));
 assert.equal(previous.flatMap(p=>p.art).length,47);
 for(const file of pictures)assert(fs.statSync(path.join(root,file.split('?')[0])).size>1000,file);
 
@@ -84,7 +85,7 @@ for(const [n,id] of [[1,'man'],[3,'ting'],[10,'fish'],[13,'fire']]){
  assert.equal(delta[0].newArt.length,0)
 }
 
-// All sixteen routes can complete the album. A choice counts once per chapter,
+// All sixteen routes open the trials. A choice counts once per completed chapter,
 // including when the same person is chosen at the relay and at the farewell.
 for(const a of ['ken','tak'])for(const b of ['ting','man'])for(const c of ['ting','man','snow','viv']){
  const choices={5:a,13:b,20:c};
@@ -93,22 +94,24 @@ for(const a of ['ken','tak'])for(const b of ['ting','man'])for(const c of ['ting
  for(const p of people){
   const events=p.events.filter(e=>e.id.startsWith('choice80_'));
   assert.equal(events.length,[a,b,c].filter(id=>id===p.id).length);
-  assert(events.every(e=>e.points===12&&e.label));
-  assert.equal(p.level,4);assert(p.art.every(a=>a.open));
+  assert(events.every(e=>e.points===4&&e.label));
+  assert.equal(p.level,3);assert.equal(p.pactReady,p.id!=='sho');
+  assert(p.art.every(a=>a.open===(a.level!==4)));
   const cut=scene(p);
   if(p.id==='sho'){assert.equal(cut,null);continue}
   assert(cut&&cut.script.length===(p.id===c?8:4));
   assert(fs.existsSync(path.join(root,'assets',cut.place+'.webp')));
   assert.equal(scene({...p,level:1}),null);
   assert.equal(scene({...p,level:2}).close,false);
-  assert.equal(cut.close,true)
+  assert.equal(cut.close,false)
  }
 }
 assert.deepEqual(list(21,{5:'ting',13:'tak',20:'dad'}),list(21));
 assert.deepEqual(list(3,{5:'ken',20:'ting'}),list(3));
 const early=scene(take(list(17),'bin'));
 assert.equal(early.title,'耳仔');
-const late=scene(take(list(19),'bin'));
+assert.equal(scene(take(list(19),'bin')).title,'耳仔');
+const late=scene({...take(list(19),'bin'),level:4});
 assert.equal(late.title,'七年');assert.equal(late.place,'np80/cg19');
 assert.match(scene(take(list(21),'dad')).echo,/回憶/);
 assert.match(scene(take(list(21),'lei')).echo,/對峙/);

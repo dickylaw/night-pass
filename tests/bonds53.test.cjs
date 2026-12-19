@@ -48,13 +48,15 @@ test('branch presentation remains a read-only projection of the chapter log', ()
   assert.equal(JSON.stringify(log),before)
 });
 
-test('existing CH.07 progress opens all five photos, the CH.20 farewell stays separate', () => {
+test('CH.07 progress opens four photos, the fifth requires 90 points, the CH.20 farewell stays separate', () => {
   const before=ting({done:6}),after=ting({done:7});
-  assert.equal(after.level,4);
+  assert.equal(after.level,2);
+  assert.equal(after.points,52);
   assert.equal(after.art.length,5);
   assert.equal(before.art.at(-1).open,false);
-  assert.equal(after.art.at(-1).open,true);
-  assert.equal(after.art.at(-1).title,'回程留燈');
+  assert.equal(after.art.filter(a=>a.open).length,4);
+  assert.equal(after.art.at(-1).lock,'羈絆 90');
+  assert.equal(after.art.at(-1).title,'');
   assert.match(after.art[0].src,/np80\/cg03\.webp$/);
   assert.equal(scene(after).coda,null);
   for(const file of [after.art[0].src,'assets/np80/cg20ting.webp']){
@@ -65,11 +67,11 @@ test('existing CH.07 progress opens all five photos, the CH.20 farewell stays se
   }
 });
 
-test('R80.2 release includes the new gallery and the three story arcs', () => {
-  assert.match(index, /回程留燈 · R80\.2/);
-  assert.ok((index.match(/v=80\.2/g) || []).length >= 10);
+test('R85.0 release includes the new gallery and the three story arcs', () => {
+  assert.match(index, /回程留燈 · R85\.0/);
+  assert.ok((index.match(/v=85\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0|79\.0)/);
-  assert.match(readme, /^# 港山夜行.*R80\.2/m);
+  assert.match(readme, /^# 港山夜行.*R85\.0/m);
   assert.match(readme, /47 個相簿項目/);
   for(const name of ['回程留燈','第二條匙','少咗邊個'])assert.ok(readme.includes(name));
 });

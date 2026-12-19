@@ -121,7 +121,7 @@ const NightSave47 = (() => {
   // A backup should take the player to a different choice or scene, not
   // just to the previous frame of the same conversation.
   return JSON.stringify(slot===0?
-   [data.saga80?.done,data.saga80?.checkpoint?.part,data.saga80?.choices,data.saga80?.first,data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
+   [data.saga80?.done,data.saga80?.checkpoint?.part,data.saga80?.choices,data.saga80?.first,data.saga80?.results,data.promise73,data.dates84,data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
     Object.entries(data.mail67?.rows||{}).map(([id,d])=>[id,d?.pick,d?.next?.route,d?.next?.result])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
@@ -214,7 +214,7 @@ const NightSave47 = (() => {
    validate(JSON.parse(JSON.stringify(current)));
    const main=current.slots[0],target=source.slots[0];
    const best=chapterBests(main.clears,main.pbStory64,target.clears,target.pbStory64);
-   for(const key of ['saga80','ch','end','clears','choices','mark30','team30','side604','mail67']){
+   for(const key of ['saga80','ch','end','clears','choices','mark30','team30','side604','mail67','promise73','dates84']){
     if(Object.hasOwn(target,key))main[key]=target[key];
     else delete main[key]
    }

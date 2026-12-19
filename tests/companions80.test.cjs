@@ -120,7 +120,7 @@ test('story-only roads deliver mail, survive reloads and do not leak into the VS
  }
 });
 
-test('all 47 album entries under the 14 assigned names use the current cast, 21 / 16 / 10 per season',()=>{
+test('34 story photos and 13 personal keepsakes across the 47 current album entries',()=>{
  let prev=[];
  const keys=new Set();
  for(let n=-1;n<=21;n++){
@@ -130,7 +130,8 @@ test('all 47 album entries under the 14 assigned names use the current cast, 21 
   for(const p of people){
    assert.equal(p.name,story.roster[p.id]);
    for(const a of p.art){
-    assert.equal(a.open,n>=a.chapter);
+    const dayLock=p.id==='snow'&&a.level===1&&n<10;
+    assert.equal(a.open,n>=a.chapter&&a.level!==4&&!dayLock);
     if(!a.open){assert.equal(a.src,'');assert.deepEqual(a.layers,[]);continue}
     for(const url of [a.src,...a.layers]){
      const [file,...query]=url.split('?');
@@ -143,7 +144,7 @@ test('all 47 album entries under the 14 assigned names use the current cast, 21 
   }
   if(prev.length)assert.equal(people.flatMap(p=>p.art).filter(a=>a.open).length-
    prev.flatMap(p=>p.art).filter(a=>a.open).length,bonds.diff(prev,people).flatMap(m=>m.newArt).length);
-  if([7,14,21].includes(n))assert.equal(keys.size,{7:21,14:37,21:47}[n]);
+  if([7,14,21].includes(n))assert.equal(keys.size,{7:16,14:28,21:34}[n]);
   prev=people;
  }
 });
@@ -158,6 +159,7 @@ test('the selected CH20 farewell extends just that person’s vignette, never pr
   story.connect({read:()=>journal});
   for(const p of bonds.list({}).filter(v=>v.id!=='sho')){
    const cut=vignette(p);
+   if(p.level<2){assert.equal(p.id,'lei');assert.equal(cut,null);continue}
    assert.equal(cut.script.length,done>=20&&id===p.id?8:4);
    if(cut.coda)assert.ok(fs.existsSync(path.resolve(__dirname,'../assets/np80/cg20'+p.id+'.webp')));
   }
@@ -174,7 +176,7 @@ test('42 individual costume cutouts, no sheets exposing future looks. Sunday nee
   assert.ok(!fs.existsSync(path.join(folder,'sheet.webp')));
   for(const style of ['base','day','date']){
    const file=w.picture(p.id,style);
-   assert.equal(w.allowed(p,style,people),style!=='date'||!['sho','ting'].includes(p.id));
+   assert.equal(w.allowed(p,style,people),style!=='date');
    const data=fs.readFileSync(path.resolve(__dirname,'../assets/'+file+'.webp'));
    assert.equal(data.subarray(8,12).toString(),'WEBP');
    assert.ok(data.includes(Buffer.from('ALPH')));

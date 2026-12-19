@@ -16,7 +16,7 @@ function series(n,leg80,duration=160,s=5700){
   if(n===1&&f>.76&&f<.8)r.p.hit=1;
   if(n===5&&f>.44)r.near80=(f-.44)*duration;
   let e=c.tick(i/10);
-  if(e){assert.ok(e.id);assert.ok(e.text);assert.match(radio.portrait(e)[0],new RegExp('^np80/'+e.id+'/'));assert.equal(c.tick(i/10),e)}
+  if(e){assert.ok(e.id);assert.ok(e.text);assert.match(radio.portrait(e)[0],new RegExp('^np85/mood/'+e.id+'-'));assert.equal(c.tick(i/10),e)}
  }
  r.done=true;assert.equal(c.tick(duration),null);
  const win=radio.finish80(r,true,1.031),fail=radio.finish80(r,false,0);
@@ -81,11 +81,14 @@ test('CH20 farewell comes back once in the second leg while keeping both origina
   }
  }finally{delete S.state}
 });
-test('portraits cover every actor and both expressions without a fallback to the old cast',()=>{
+test('every actor keeps one outfit across five high-resolution radio expressions',()=>{
  const actors=['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei'];
  for(const id of actors){
-  const keys=['focus','laugh'].map(mood=>radio.portrait({id,mood})[0]);
-  assert.deepEqual(keys.sort(),['np80/'+id+'/0','np80/'+id+'/1']);
+  const names=['serious','smile','worry','angry','blink'];
+  const keys=['focus','laugh','pout','angry','blink'].map(mood=>radio.portrait({id,mood})[0]);
+  assert.deepEqual(keys,names.map(k=>'np85/mood/'+id+'-'+k));
+  assert.equal(radio.portrait({id,mood:'__proto__'})[0],keys[0]);
+  assert.equal(radio.portrait({id,mood:'focus',tag:'擦碰'})[0],keys[3]);
   for(const key of keys)assert.ok(fs.existsSync(path.join(__dirname,'..','assets',key+'.webp')))
  }
 });

@@ -2,8 +2,8 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=file=>fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
-const {S,B,N,Radio}=new Function(['night80','side-stories','bonds-data','race-radio'].map(n=>read(n+'.js')).join('\n')+
-  '\nreturn {S:NightSide604,B:NightBonds,N:Night80,Radio:NightRadio606}')();
+const {S,B,N,Radio,P}=new Function(['night80','side-stories','bonds-data','race-radio','bonds'].map(n=>read(n+'.js')).join('\n')+
+  '\nreturn {S:NightSide604,B:NightBonds,N:Night80,Radio:NightRadio606,P:NightPromise73}')();
 const chapter=(done,choices={},results={})=>N.connect({read:()=>({done,choices,results})});
 chapter(21);
 const pass={won:true,ms:5080,hits:0,cm:1550},miss={won:false,ms:4890,hits:1,cm:2010};
@@ -47,7 +47,8 @@ test('The after-hours shelf and other outings respect the Sunday unlock, includi
 test('Story album outfits match each chapter and do not preview the Sunday costumes',()=>{
  chapter(21);
  for(const best of [[],[miss,null]]){
-  const prints=B.list({side604:{ting:{best}}}).flatMap(p=>p.art);
+  const {promise73}=require('./bond-fixture81.cjs')(P,S);
+  const prints=B.list({promise73,side604:{ting:{best}}}).flatMap(p=>p.art);
   const layers=title=>prints.find(a=>a.title===title).layers.join(' ');
   assert.match(layers('鹿頸晨光'),/sho\/alt/);
   for(const title of ['雨夜線報','飛鵝濃霧'])assert.match(layers(title),/sho\/hero/);

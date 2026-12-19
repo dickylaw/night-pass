@@ -42,7 +42,7 @@ test('Malformed times, stale relay legs, bad frames and impossible choices canno
  for(const checkpoint of [{n:20,part:'grid'},{n:20,part:'post'},{n:19,part:'pre'},{n:21,part:'pre'}])
   assert.equal(normalize({done:19,checkpoint}).checkpoint,null);
  const x=normalize({done:19,choices:{5:'lei',13:'ting',20:'ting',1:'tak'},results:{20:{time:30,lead:5}}});
- assert.deepEqual(x.choices,{13:'ting',20:'ting'});assert.deepEqual(x.favorites,{ting:24});
+ assert.deepEqual(x.choices,{13:'ting',20:'ting'});assert.deepEqual(x.favorites,{ting:4});
  assert.deepEqual(x.results,{});assert.deepEqual(normalize(x),x)
 });
 test('After restore, keep only a numeric release parameter and clear stale links and invites',()=>{

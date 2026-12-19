@@ -49,13 +49,13 @@ test('Every story checkpoint, branch, special insert, radio and relay cut is ins
  assert.equal(calls.length,100);
  for(const msg of calls)for(const mood of ['focus','laugh']){
   const [key]=radio.portrait({...msg,mood});
-  assert.ok(key.startsWith('np80/'+msg.id+'/'),key);
+  assert.ok(key.startsWith('np85/mood/'+msg.id+'-'),key);
   checkMarkup(story.img(key),'radio '+msg.id)
  }
  assert.deepEqual(Object.keys(story.questions),['5','13','20']);
  for(const [n,q] of Object.entries(story.questions)){
   for(const [id] of q.options){
-   checkMarkup(story.img(story.sprite(id,'1')),'choice '+n);
+   checkMarkup(story.img('np85/icons/'+id+'-smile'),'choice '+n);
    if(n==='20')assert.ok(shell.has(story.art('np80/cg20'+id)),id)
   }
  }

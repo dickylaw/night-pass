@@ -150,7 +150,7 @@ const NightTandem57=(()=>{
  function menu(state,auto,notice=''){
   const {plan,first,result:r}=state,swap=plan==='swap',pb=best(plan);
   const btn=(id,label,cls='')=>'<button data-a="td'+id+'" class="'+cls+'">'+label+'</button>';
-  const car=(id,name,t)=>'<div class="tdCar"><img alt="" src="./assets/np80/'+(id?'ting/0':'sho/1')+'.webp"><div><b>'+name+'</b><span>'+(t?secs(t):id?'後發 1.2 s':'領放')+'</span></div></div>';
+  const car=(id,name,t)=>'<div class="tdCar"><img alt="" src="./assets/np85/icons/'+(id?'ting':'sho')+'-serious.webp"><div><b>'+name+'</b><span>'+(t?secs(t):id?'後發 1.2 s':'領放')+'</span></div></div>';
   const podium=r?'<div class="tdScore"><strong>'+ranks[r.rank]+'</strong><b>'+secs(r.total)+'</b><small>碰撞 +'+r.hit*2+' s</small></div>':'';
   const options=r?'<div class="tdChecks">'+r.checks.map(({gap,ok},i)=>'<span class="'+(ok?'yes':'')+'">'+(ok?'✓ ':'× ')+names[i]+'<b>'+gapText(gap)+'</b></span>').join('')+'</div>':
    '<div class="tdPlans">'+btn('Follow','一前一後',!swap?'sel':'')+btn('Swap','交換領放',swap?'sel':'')+'</div>';

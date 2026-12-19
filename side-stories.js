@@ -263,16 +263,16 @@ const button=(k,label,css='')=>'<button class="'+css+'" data-a="arc'+k+'">'+labe
 const photo=(asset,css,cover='')=>'<img draggable="false" alt="" class="'+css+'" src="./assets/'+asset+'.webp" data-backup="'+cover+'">';
 // The car, depot and after-hours outfits stay consistent through a scene.
 const figures={
- sho:['hero','alt','casual'],ting:['hero','hero','casual'],ken:['casual','alt','hero'],
+ sho:['hero','alt','casual'],ting:['hero','hero','casual'],ken:['hero','alt','casual'],
  man:['hero','alt','casual'],snow:['alt','hero','casual'],fish:['hero','alt','casual'],bin:['alt','hero','casual']
 };
-const actor=(id,stage,css)=>{
+const actor=(id,stage,css,p)=>{
  const talking=['arcX','arcY','me614','you614'].includes(css);
- const look=id+'/'+figures[id][stage];
+ const costume=figures[id][stage];
+ const look=id+'/'+(costume==='alt'&&p&&!p.wardrobe81.day?'hero':costume);
  return photo((talking?'np80/dialogue/':'np80/')+look,css+' cast80','np80/'+(talking?look:id+'/hero'))
 };
-const happy={sho:1,ting:0,ken:1,man:0,snow:0,fish:0,bin:0};
-const reaction=(id,smile)=>photo('np80/'+id+'/'+(smile?happy[id]:1-happy[id]),'mood80');
+const reaction=(id,smile)=>photo('np85/mood/'+id+'-'+(smile?'smile':'serious'),'mood80');
 function fallback(e){
  const img=e.target;
  if(img.tagName!=='IMG'||!img.hasAttribute('data-backup'))return;
@@ -315,7 +315,7 @@ function mount(args){
    const name=p.met?p.name:'未相識';
    const line=locked?gate(a.id):places[a.venue][2]+'　·　600 m';
    return '<button class="arcTile '+(locked?'locked':progress?'resume':'')+'" '+(locked?'disabled':'data-a="arcOpen'+i+'"')+'>'+
-    photo('set'+a.set,'arcBg')+(p.met?actor(a.id,0,'arcLead'):'')+
+    photo('set'+a.set,'arcBg')+(p.met?actor(a.id,0,'arcLead',p):'')+
     '<em>0'+(i+1)+'　/　'+name+'</em><strong>'+(p.met?a.title:'未解鎖')+'</strong><small>'+line+'</small>'+
     '<i>'+(locked?'鎖定':progress||(!total?'開始　›':total+' / 2　↻'))+'</i></button>'
   }).join('');
@@ -359,7 +359,7 @@ function mount(args){
  }
  const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':'同行　／　'+gate(a.id))+'</small>');
  if(grid){
-  return bg+actor(a.id,1,'arcDriver')+back+
+  return bg+actor(a.id,1,'arcDriver',p)+back+
    '<section class="arcBrief"><small>'+place+'　／　'+car+'</small><h1>'+goal[1]+'</h1><p>'+goal[2]+'</p><span>完賽得 3 點，達標共 6 點。每個選擇只計最佳成績。</span>'+
    '<div>'+button('Choose','重新選擇')+button('Drive','出發　›','gold')+'</div></section>'
  }
@@ -374,7 +374,7 @@ function mount(args){
  if(!pick&&d.phase==='intro'&&d.frame===frame)return bg+photo(insert,'arcCut')+back+talk;
  const pose=post?1:0;
  return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+actor('sho',pose,'arcX')+
-  actor(a.id,pose,'arcY')+'</div>'+back+talk
+  actor(a.id,pose,'arcY',p)+'</div>'+back+talk
 }
 
 const evenings={
@@ -759,7 +759,7 @@ function shelf614(header,open,entry,person){
   const unread=ready&&d.after614?.watch.find(Boolean);
   const label=!open(a)?gate(a.id):!ready?'先跑完一場支線':unread?'續看　'+(unread.at+1)+' / 8':last?e.object:'赴約　›';
   const action=ready?'data-a="arcMeet'+i+'"':open(a)?'data-a="arcOpen'+i+'"':'disabled';
-  const art=last?prop614(a.id):p.met?actor(a.id,ready?2:0,'arcLead'):'';
+  const art=last?prop614(a.id):p.met?actor(a.id,ready?2:0,'arcLead',p):'';
   return '<button class="box614 '+(ready?'free':'locked')+'" style="--ink614:'+accent614[a.id]+'" '+action+'>'+
    photo(scenery614[a.id],'arcBg')+art+'<em>0'+(i+1)+'　/　'+(p.met?p.name:'未相識')+'</em>'+
    '<strong>'+(ready?e.title:p.met?a.title:'未解鎖')+'</strong><small>'+label+'</small></button>'

@@ -30,6 +30,7 @@
    catch{return fail()}
   }
   if(typeof NightSongs75==='undefined'||typeof NightScore75==='undefined'||!NightScore75||typeof Night80==='undefined'||typeof Scenes80==='undefined'||
+     typeof Acting82==='undefined'||typeof NightDates84==='undefined'||typeof NightCinema85==='undefined'||
      typeof NightMail67==='undefined'||typeof MailView67==='undefined'||typeof NightBonds==='undefined'||typeof BondRoom45==='undefined'||
      typeof NightSide604==='undefined'||typeof NightWardrobe607==='undefined'||typeof NightRadio606==='undefined'||typeof NightGarage603==='undefined'||typeof NightSave47==='undefined'||typeof NightTandem57==='undefined'||
      typeof NightRoadTest63==='undefined'||typeof NightFinish62==='undefined'||typeof NightStart47==='undefined')return fail();

@@ -2,8 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=name=>fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
-const {B,M,T,S,N}=vm.runInNewContext(['scenes80.js','night80.js','mail.js','bonds-data.js','saves.js'].map(read).join('\n')+
- '\n;({B:NightBonds,M:NightMail67,T:MailText67,S:NightSave47,N:Night80})');
+const {B,M,T,S,N,V}=vm.runInNewContext(['scenes80.js','night80.js','mail.js','bonds-data.js','saves.js'].map(read).join('\n')+
+ '\n;({B:NightBonds,M:NightMail67,T:MailText67,S:NightSave47,N:Night80,V:MailView67})');
 const routes=Array.from({length:13},(_,n)=>['路段'+n]);
 function story(done=21){
  return {saga80:{done},clears:{},choices:{}}
@@ -34,6 +34,32 @@ test('Only completed chapters unlock correspondence, including the three season 
  assert.ok(who(cast(story(2)),'ting').met);
  assert.equal(msg(story(2),'ting'),undefined);
  assert.equal(msg(story(),'dad'),undefined);
+});
+test('Opening, answering and rereading every letter respects the current wardrobe',()=>{
+ for(const id of M.ids){
+  const p=story(T[id].at),get=()=>who(cast(p),id);
+  const check=(person,mood,look)=>{
+   const panel={},root={contains:()=>true,querySelector:()=>panel};
+   V.render(root,M.items([person],routes),id,()=>{});
+   const src=[...root.innerHTML.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]);
+   assert.deepEqual(src,['./assets/np85/mood/'+id+'-'+mood+'.webp','./assets/np80/dialogue/'+id+'/'+look+'.webp']);
+   for(const file of src)assert.ok(fs.existsSync(path.resolve(__dirname,'..',file)),file);
+   if(person.mail67.pick!==null){
+    const toggle=()=>root.onclick({detail:1,target:{closest:()=>({dataset:{mail67:'toggle'}})}});
+    toggle();assert.ok(panel.outerHTML.includes('/dialogue/'+id+'/hero.webp'));
+    toggle();assert.ok(panel.outerHTML.includes(src[1]));
+   }
+  };
+  check(get(),'serious','hero');
+  assert.ok(M.answer(p,cast(p),id,0));
+  const look=get().wardrobe81.day?'alt':'hero';
+  check(get(),'smile',look);
+  check({...get(),wardrobe81:undefined},'smile','hero');
+  M.finish(p,cast(p),M.grid(cast(p),'duel',0),{done:true,bot:{},won:false});
+  check(get(),'worry',look);
+  p.saga80.done=21;
+  check(get(),'worry','alt');
+ }
 });
 test('Choices, earlier finishes and later replays cannot overwrite the chosen reply or its next race',()=>{
  const p=story(13);
@@ -106,7 +132,8 @@ test('Race start freezes the recipient set, inactive modes and locked profiles c
  assert.equal(M.finish(p,cast(story(0)),t,event).length,0);
  assert.equal(M.finish(p,people(),t,event).length,2);
  assert.equal(msg(p,'man').after,'');assert.equal(msg(p,'man').active,true);
- assert.match(msg(p,'tak').result,/車隊生涯.*路段5.*勝出/)
+ assert.match(msg(p,'tak').result,/車隊生涯.*路段5.*勝出/);
+ assert.equal(who(M.items(people(),[]),'tak').result,'車隊生涯　勝出')
 });
 test('Malformed records, merges, read receipts and a concurrent rollback preserve the committed path',()=>{
  const bad={at:3,pick:0};

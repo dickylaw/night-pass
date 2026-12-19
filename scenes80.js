@@ -319,7 +319,7 @@ const Scenes80=(()=>{
     {"shot":16,"id":"sho","who":"阿翔","words":"有咗證據，就唔再係估估下。下一個目標——石澳道，先過 Jason 嗰關。","bg":"pass7","stage":"-","mode":"旁白"}
    ],
    radio:[
-    {"id":"fish","who":"小魚","words":"三、二、一，出發！我喺第三個彎位等緊影你哋呀！","cue":"起跑"},
+    {"id":"fish","who":"小魚","words":"三、二、一，出發！我喺前面嘅影相區等你哋呀！","cue":"起跑"},
     {"id":"ting","who":"阿婷","words":"新娘潭樹影暗，路肩多青苔，咬實中線！","cue":"樹影急彎"},
     {"id":"fish","who":"小魚","words":"哢嚓！！嘩——紅白兩道尾燈拉成兩條光帶，靚到癲呀！","cue":"雙車並排過鏡頭"},
     {"id":"ting","who":"阿婷","words":"影完相就到正戲啦，睇下你新避震落雨咬唔咬得實我！","cue":"尾段加速"},
@@ -679,6 +679,12 @@ const Scenes80=(()=>{
  // costume cutouts are cached independently so an interrupted update is safe.
  globalThis.document?.addEventListener?.('error',e=>{
   const el=e.target,src=el?.tagName==='IMG'&&el.getAttribute('src');
+  const mood=src&&src.match(/^\.\/assets\/np85\/(?:mood|icons)\/([a-z]+)-[a-z]+\.webp$/);
+  if(mood){
+   e.stopPropagation();
+   el.src='./assets/np80/dialogue/'+mood[1]+'/hero.webp';
+   return
+  }
   if(!src||!src.startsWith('./assets/np80/dialogue/'))return;
   e.stopPropagation();
   el.src=src.replace('/dialogue/','/');
@@ -707,31 +713,69 @@ const Scenes80=(()=>{
  };
  function pose(id,n,d){
   const day=(n===4&&id!=='man')||n===6||(n===17&&d.shot>=5);
-  return day&&['sho','man','tak','ken'].includes(id)||n===15&&d.shot>8&&id==='lam'||n===16&&d.shot>=9&&id==='bin'?'alt':'hero'
+  return day&&['sho','man','tak','ken'].includes(id)?'alt':'hero'
  }
- function expression(id,line){
-  const bright=/！哈|哈哈|嘻|得喎|多謝|幾好|贏喇|去食|好叻|靚呀|正合|恭喜|加油|燒鵝|有料|收工|影張/.test(line);
-  return Number(bright===['sho','ken','tak','jason'].includes(id))
+ // Each key is a shot in the script, not a position in the current branch.
+ // Unmarked beats use the focused expression. Listeners have a separate score.
+ const performance82=[
+  {smile:[6,8,9,10,12,18,19,20],angry:[7,11],blink:[13],worry:[21]},
+  {worry:[3,12,14,16],smile:[5,8,11],blink:[15]},
+  {worry:[3,4,8,10,12,16],angry:[7],blink:[9,15]},
+  {smile:[4,8,11,13,14],worry:[3,6,10],angry:[2],blink:[16]},
+  {smile:[4,6,16],worry:[8,10,13,14],angry:[12],blink:[9]},
+  {worry:[2,4,8,12],angry:[6],blink:[10],smile:[13]},
+  {smile:[6,9,10,12],worry:[11]},
+  {smile:[2,5,7,10],worry:[11,13,17],blink:[14]},
+  {smile:[2,3,5,8,13,15],angry:[9,14],worry:[12]},
+  {smile:[3,7,9,11,15],angry:[5],worry:[12,13,14],blink:[8]},
+  {smile:[3,4,6,7,8,13,15],angry:[12],worry:[5]},
+  {smile:[3,5,9,12,15],angry:[4,7,10],blink:[8]},
+  {smile:[4,6,9,12,13,15],worry:[5,7],angry:[14]},
+  {worry:[4,9],angry:[5,6,10],smile:[12,13]},
+  {smile:[3,4,8,10,17],worry:[6,14,15],angry:[7],blink:[16]},
+  {worry:[3,6,10,12,15],smile:[7,9,14],blink:[4]},
+  {worry:[4,7,9,10,13],smile:[8,14],blink:[11]},
+  {smile:[5,6,7,10,11],worry:[12,13],blink:[14]},
+  {smile:[2,9,10,13,14],angry:[3,4,5],worry:[6,8]},
+  {smile:[2,4,5,6,8,10,13],worry:[9],blink:[3,11]},
+  {smile:[3,13],worry:[2]},
+  {smile:[4,9,15,16,18,21],angry:[6,7],worry:[12],blink:[13,14]}
+ ];
+ const reactions82={
+  '0.7':'worry','0.9':'smile','0.10':'worry','0.11':'blink','0.12':'smile','0.20':'smile',
+  '1.12':'worry','1.14':'smile','2.4':'worry','2.6':'worry','2.14':'worry',
+  '3.8':'smile','3.10':'worry','3.13':'smile','3.14':'blink','3.16':'smile',
+  '5.2':'worry','5.5':'worry','5.9':'worry','5.12':'worry','5.13':'blink',
+  '7.10':'smile','8.10':'worry','8.14':'smile','9.5':'blink','9.13':'worry',
+  '10.3':'smile','10.7':'smile','10.13':'worry','10.15':'smile','11.3':'angry',
+  '11.9':'worry','11.14':'smile','12.12':'smile','13.10':'worry','13.13':'smile',
+  '14.3':'smile','15.3':'worry','15.14':'smile','16.10':'worry','16.16':'worry',
+  '18.9':'smile','18.10':'blink','19.6':'smile','19.11':'blink','20.3':'smile','21.13':'worry'
+ };
+ function portrait82(id,n,d){
+  if(pose(id,n,d)==='alt')return sprite('dialogue/'+id,'alt');
+  const cue=Object.entries(performance82[n]||{}).find(([,shots])=>shots.includes(d.shot));
+  const mood=(id===d.id?cue?.[0]:reactions82[n+'.'+d.shot])||'serious';
+  return 'np85/mood/'+id+'-'+mood
  }
  function blocking(n,d){
   const code=d.stage;
   if(code==='-'||code==='pick')return '';
   const insert=cutaway(code,n);
   if(insert)return insert;
-  if(code.startsWith('~'))return '<div class="s80call">'+img(sprite(d.id,expression(d.id,d.words)))+
+  if(code.startsWith('~'))return '<div class="s80call">'+img(portrait82(d.id,n,d))+
     '<div><b>'+d.who+'</b><small>'+(d.mode==='來訊'?'新訊息':'頻道 24')+'</small><i></i></div></div>';
   const solo=code.length===1;
   return Array.from(code,(letter,i)=>{
    const id=cast[letter],lead=d.id===id||solo;
    const side=solo?'solo':i?'right':'left';
    const turn=['sho','ting','man','bin','fish','jason','lei','viv'].includes(id)?side==='left':side==='right';
-   const outfit=pose(id,n,d);
-   return '<div class="s80person '+side+(lead?' speaking':'')+(turn?' flip':'')+(d.mode==='七年前'?' memory':'')+'">'+img(sprite('dialogue/'+id,outfit))+'</div>'
+   return '<div class="s80person '+side+(lead?' speaking':'')+(turn?' flip':'')+(d.mode==='七年前'?' memory':'')+'">'+img(portrait82(id,n,d))+'</div>'
   }).join('')
  }
  // Scripted cut points are stable even if the player skips, revisits a
  // chapter or returns from a checkpoint in the middle of a farewell.
- function play({container,n,part='pre',choices={},start=0,onChoice=()=>{},onFrame=()=>{},onBack=()=>{},onDone=()=>{},fx=()=>{},lead,finalLabel}){
+ function play({container,n,part='pre',choices={},start=0,onChoice=()=>{},onFrame=()=>{},onBack=()=>{},onDone=()=>{},fx=()=>{},lead,photo83=1,result83,results83={},finalLabel}){
   const ch=chapters[n],frames=ch[part];
   if(!frames?.length){onDone();return ()=>{}}
   const q=questions[n]?.part===part?questions[n]:null;
@@ -763,6 +807,7 @@ const Scenes80=(()=>{
   function dispose(){
    if(closed)return;
    closed=true;clearTimeout(timer);clearInterval(typer);
+   if(typeof Acting82!=='undefined')Acting82.stop(actors);
    window.removeEventListener('keydown',key,true);
    document.removeEventListener('visibilitychange',visibility);
    root.remove();fx('',0);
@@ -776,11 +821,23 @@ const Scenes80=(()=>{
    auto=v;button('auto').setAttribute('aria-pressed',String(auto));button('auto').textContent=auto?'手動':'自動';
    schedule()
   }
-  function allWords(){clearInterval(typer);typer=0;speech.textContent=copy;schedule()}
+  function allWords(){clearInterval(typer);typer=0;actors.classList.toggle('talking82',false);speech.textContent=copy;schedule()}
   function visibility(){
    if(document.hidden){autoplay(false);allWords();fx('',0)}
   }
+  const still=d=>n===10&&d.shot===14?(photo83===0?'np85/rain':photo83===2?'np85/perfect':plate(d)):plate(d);
   function line(d){
+   if(n===1&&d.shot===11&&lead>0)return '啲舊胎喺雨地都可以快過我……德叔知唔知，佢交咗條匙畀咩人？';
+   if(n===6&&d.shot===6&&choices[5]==='ken')return '健哥叫我提你，今日唔使等佢，睇住個錶跑。破到紀錄佢請早餐！';
+   if(n===6&&d.shot===6&&choices[5]==='tak')return '師傅琴晚等你哋等到天光，仲落手幫你校胎壓。加油呀，廿四號！';
+   if(n===10&&d.shot===14&&photo83===0)return '差少少！淨係影到盞尾燈映落雨地。下次你哋並排入彎，我再影過，好唔好？';
+   if(n===10&&d.shot===14&&photo83===2)return '睇吓，兩道光由入彎到出彎都黐實！呢張我想貼喺油站。以後跑完，每次留張相畀我吖？';
+   if(n===13&&d.shot===15&&choices[13]==='man')return '嘉雯即刻攤開張餐紙，畫咗三個彎，逐個圈低要報時嘅位。';
+   if(n===13&&d.shot===15&&choices[13]==='ting')return '電話一通，阿婷劈頭就問：「廿四號，你終於記得我個主頻道喇？」';
+   if(n===14&&d.shot===10&&result83?.clean83)return '兩棒，連條欄都冇掂過。條匙係你哋嘅。德記個舖位，聽日我叫律師同業主傾。';
+   if(n===21&&d.shot===11&&lead>0&&lead<.5)return '衝線嗰刻，我聽到兩副引擎一齊收油。等到德叔喺耳機嗌我個名，我先知贏咗。';
+   if(n===21&&d.shot===11&&lead>=3)return '過咗終點，我望住塊倒後鏡。過咗幾秒，先至見到嗰對白燈。雨細咗。';
+   if(n===21&&d.shot===16&&results83[10]?.photo83===2)return '油站嗰張相得兩對尾燈。等陣返德記，今次我要影晒你哋每一個！';
    if(n===6&&d.shot===8)return Number.isFinite(lead)&&lead>=.001?'……快過佢 '+lead.toFixed(3)+' 秒。':'……快過佢喇。';
    if(n===14&&d.shot===1)return choices[13]==='man'?'嘉雯報時。阿婷對 Jason，交棒後到我對 Vivienne。':'阿婷應承跑第一棒，對 Jason。第二棒，我對 Vivienne。';
    if(n===5&&d.shot===11&&choices[n]==='tak')return '電話入面淨係識叫我留門。咁夜拖架爛車返嚟，想我唔使瞓？';
@@ -795,17 +852,17 @@ const Scenes80=(()=>{
    i=to;
    const d=frames[i];
    clearInterval(typer);typer=0;clearTimeout(timer);
-   const photo=plate(d);
+   const photo=still(d),isCG=photo.startsWith('np80/')||photo.startsWith('np85/');
    if(bg.dataset.photo!==photo){
     bg.dataset.photo=photo;
-    bg.style.setProperty('--still',photo.startsWith('np80/')?'url("'+art(photo)+'")':'none');
+    bg.style.setProperty('--still',isCG?'url("'+art(photo)+'")':'none');
     bg.innerHTML=img(photo);
     bg.querySelector('img').onerror=e=>{
      if(e.target.dataset.fallback)return;
      e.target.dataset.fallback='yes';e.target.src='./assets/set0.webp'
     }
    }
-   root.classList.toggle('s80CG',photo.startsWith('np80/'));
+   root.classList.toggle('s80CG',isCG);
    root.classList.toggle('s80insert',['keys','book','book2','mentor','family','old'].includes(d.stage));
    root.classList.toggle('s80dawn',n===4||n===6||d.mode==='七年前'||n===17&&d.shot>=5);
    root.dataset.shot=d.shot;
@@ -815,9 +872,16 @@ const Scenes80=(()=>{
    const pairShot=/^[a-z]{2}$/.test(d.stage)&&d.stage!=='old';
    const stage=pairShot?d.stage+':'+Array.from(d.stage,s=>pose(cast[s],n,d)).join('/')+':'+(d.mode==='七年前'):d.stage;
    if(pairShot&&actors.dataset.stage===stage){
-    Array.from(actors.children).forEach((actor,side)=>actor.classList.toggle('speaking',cast[d.stage[side]]===d.id))
+    Array.from(actors.children).forEach((actor,side)=>{
+     const id=cast[d.stage[side]],face=actor.querySelector?.('img');
+     actor.classList.toggle('speaking',id===d.id);
+     const src=art(portrait82(id,n,d));
+     if(face&&face.getAttribute('src')!==src)face.src=src
+    })
    }else actors.innerHTML=block;
    actors.dataset.stage=stage;
+   actors.classList.toggle('talking82',!reduced&&!d.mode?.includes('旁白')&&d.id!==undefined);
+   if(typeof Acting82!=='undefined')Acting82.bind(actors,reduced);
    find('.s80who b').textContent=d.who;
    find('.s80who small').textContent=debut[n+'.'+d.shot]||d.mode||'';
    const timeline=n===20&&!selected?frames.filter(d=>d.shot<=6||d.shot>12):frames.filter(allowed);
@@ -850,7 +914,14 @@ const Scenes80=(()=>{
    const cue=clips[n]?.[d.shot]||(d.stage.startsWith('~')?'radio':'');
    if(cue)fx(cue,Math.min(6,Math.max(1.3,chars.length*.105)));
    const upcoming=frames[i+1];
-   if(upcoming&&plate(upcoming)!==photo){const image=new Image();image.src=art(plate(upcoming))}
+   if(upcoming&&allowed(upcoming,i+1)){
+    if(still(upcoming)!==photo){const image=new Image();image.src=art(still(upcoming))}
+    if(/^~?[a-z]{1,2}$/.test(upcoming.stage)){
+     for(const k of upcoming.stage.replace('~','')){
+      const image=new Image();image.src=art(portrait82(cast[k],n,upcoming))
+     }
+    }
+   }
    if(goingToPick&&n===20)open('choice');
   }
   function open(what){
@@ -870,7 +941,7 @@ const Scenes80=(()=>{
     inner='<h2>對白回顧</h2><div class="s80lines" tabindex="0">'+entries.join('')+'</div>'+b('close','繼續');
    }else if(what==='choice'){
     inner='<h2>'+q.ask+'</h2><div class="s80options'+(n===20?' quartet':'')+'">'+q.options.map(([id,label])=>
-     '<button type="button" data-scenecmd="pick" data-s80id="'+id+'" aria-pressed="'+(id===selected)+'">'+img(sprite(id,'1'))+'<span>'+label+'</span></button>').join('')+'</div>'+b('close',n===20?'上一句':'再看對白');
+     '<button type="button" data-scenecmd="pick" data-s80id="'+id+'" aria-pressed="'+(id===selected)+'">'+img('np85/icons/'+id+'-smile')+'<span>'+label+'</span></button>').join('')+'</div>'+b('close',n===20?'上一句':'再看對白');
    }else{
     const must=q&&i<=qi&&!selected;
     inner='<h2>'+(must?'略過至下一個選擇？':part==='pre'&&n!==20?'略過對白，準備出發？':'略過餘下對白？')+'</h2><div class="s80confirmActs">'+b('close','取消')+b('confirm',must?'前往選擇':'確定略過')+'</div>';
