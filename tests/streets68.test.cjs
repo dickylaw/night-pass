@@ -10,7 +10,9 @@ function part(a,b){
 }
 const api=new Function(
  part('function tung68(){','function dragonBack46(){')+';'+
- part('const stops68=',';function Mc(){')+';'+
+ // Story-only roads register themselves against engine globals between these sections.
+ part('const stops68=','const storyRoadInfo80')+';'+
+ part('function routeStops68(',';function Mc(){')+';'+
  'return {sites68,mesh68,clear68,terrace68,streetMesh68,stopView68,tourSpot68,routeStops68}')();
 const routes=Object.keys(api.sites68).map(Number);
 test('all new models fit the cleared shoulder and have night lights and a cheaper distant mesh',()=>{

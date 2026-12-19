@@ -29,9 +29,12 @@ test('right mirror uses a separate restrained shadow lift', () => {
   assert.equal(1 + .22 * (1 - smoothstep(.14, .44, .5)), 1);
 });
 
-test('R51.1 mirrors survive the R52 cache release', () => {
-  assert.match(index, /衝線之後 · R79\.0/);
-  assert.ok((index.match(/v=79\.0/g) || []).length >= 10);
+test('R51.1 mirrors survive the current cache release', () => {
+  const version = readme.match(/^# 港山夜行.*R(\d+\.\d+)\s*$/m)?.[1];
+  assert.ok(version && Number(version) >= 80);
+  assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
+  const tags = [...index.matchAll(/\?v=([\d.]+)"/g)];
+  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R51\.1　夜鏡曝光/);
   assert.match(readme, /AI、操控、碰撞、賽事時間、改裝數值、故事、00 解鎖/);

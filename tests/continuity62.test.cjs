@@ -3,12 +3,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const src=read('night.js');
-const S=new Function(read('side-stories.js')+'\nreturn NightSide604')();
-const B=new Function('NightSide604',read('bonds-data.js')+'\nreturn NightBonds')(S);
+const N=new Function(read('scenes80.js')+read('night80.js')+'\nreturn Night80')();
+const S=new Function('Night80',read('side-stories.js')+'\nreturn NightSide604')(N);
+const B=new Function('NightSide604','Night80',read('bonds-data.js')+'\nreturn NightBonds')(S,N);
 const win={won:true,ms:5100,hits:0,cm:1250};
-const ready=()=>({clears:Array.from({length:7},()=>({geo9Time:190})),car:0,choices:{},
+const ready=()=>({saga80:{done:13},clears:Array.from({length:7},()=>({geo9Time:190})),car:0,choices:{},
  side604:{ting:{best:[win,win],phase:'grid',pick:0,after614:{saved:null,watch:[null,{at:2,answer:null}]}},
-          wen:{best:[win,win],pick:1}}});
+          man:{best:[win,win],pick:1}}});
 const view={id:'ting',album:true,card:1,after:'film',fromCard:true};
 const shelf=['',false,null,'shelf'];
 
@@ -16,17 +17,18 @@ const shelf=['',false,null,'shelf'];
 // A remount drops focus, replays a transition and closes the Sunday overlay.
 function reader(page=view,save=ready()){
  const state={...save},calls=[],el={};
+ N.connect({read:()=>state.saga80});
  const ctx={
-  W1:state,view604:page,e0:'side604',c0:'side604',NightSide604:S,
+  W1:state,view604:page,e0:'side604',c0:'side604',NightSide604:S,Night80:N,
   safe47:{onExternal:()=>false},i8:'slot0',u4:['slot0','career','season2','season3'],
   I3:()=>state.clears.length,o3:()=>false,Je:Array(7),readBonds45:()=>B.list(state),
   venues602:S.arcs.reduce((a,c)=>(a[c.venue]=[0,0,'山路'],a),[]),p0:[['車']],
   s0:()=>el,side604:(...args)=>calls.push(args)
  };
- const handler=src.slice(src.indexOf('function EU(A){'),src.indexOf('window.addEventListener("storage",EU)'));
+ const handler=src.slice(src.indexOf('function EU(e){'),src.indexOf('window.addEventListener("storage",EU)'));
  const helper=src.slice(src.indexOf('function markup604('),src.indexOf('function write604('));
  const update=new Function(...Object.keys(ctx),helper+handler+
-  '\ns0()._html604=markup604(readBonds45());let raw;function w3(){return raw}'+
+  '\ns0()._html604=markup604(readBonds45());let raw;function nc(){return JSON.parse(raw)}'+
   'return value=>{raw=JSON.stringify(value);EU({key:i8})}')(...Object.values(ctx));
  return {update,calls,state}
 }
@@ -37,10 +39,10 @@ test('a setting or a different reader does not dismiss the current evening, card
   const next=ready();
   next.muted=true;
   update(next);
-  next.side604.wen.after614={watch:[null,{at:1,answer:null}]};
+  next.side604.man.after614={watch:[null,{at:1,answer:null}]};
   update(next);
   assert.deepEqual(calls,[]);
-  assert.equal(state.side604.wen.after614.watch[1].at,1);
+  assert.equal(state.side604.man.after614.watch[1].at,1);
   assert.equal(state.side604.ting.after614.watch[1].at,2)
  }
 });
@@ -52,7 +54,7 @@ test('a changed line retains the album return path and another card has its own 
  update(next);assert.deepEqual(calls,[['ting',true,1,'film',true]])
 });
 test('revoked access or deleted checkpoints never leave old choices active',()=>{
- for(const remove of [d=>d.clears=[],d=>delete d.side604.ting,d=>d.side604.ting.best[1]=null,
+ for(const remove of [d=>d.saga80={done:1},d=>delete d.side604.ting,d=>d.side604.ting.best[1]=null,
    d=>d.side604.ting.after614.watch[1]=null]){
   const {update,calls}=reader(),next=ready();
   remove(next);update(next);assert.deepEqual(calls,[shelf])

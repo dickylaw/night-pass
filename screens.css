@@ -210,7 +210,7 @@
 #opening48.quiet .opBar:not(:focus-within){opacity:0;pointer-events:none}
 #opening48.quiet .opExit:not(:focus-visible){opacity:.57}
 #opening48 .opPoster{display:none}
-#opening48.cover48 .opPoster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#030a1666,#03081050 55%,#030810e0),url(./assets/hero.webp) center/cover;gap:3vmin}
+#opening48.cover48 .opPoster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#030a1666,#03081050 55%,#030810e0),url(./assets/np80/cg07.webp) center/cover;gap:3vmin}
 #opening48 .opPoster img{height:clamp(68px,32vmin,205px);max-width:75vw;object-fit:contain;filter:drop-shadow(0 3px 14px #020309)}
 #opening48 .opPoster span{letter-spacing:.24em;text-shadow:0 2px 4px #000}
 #opening48 .opStart{transform:skew(-7deg);min-height:44px;padding:0 5vmin;border:none;background:linear-gradient(110deg,#fc4331,#b10818);font-size:1.1em;box-shadow:0 7px 28px #15040366}

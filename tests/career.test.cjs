@@ -72,7 +72,7 @@ assert.notEqual(key,api.fB({...trial,reverse:true},0));
 api.trial43(key,87);api.trial43(key,90);
 assert.equal(api.loadTrials43().get(key),87);
 api.trial43(key,82);assert.equal(api.loadTrials43().get(key),82);
-storage.set('np.trials.43','not JSON');
+storage.set('np.trials.80','not JSON');
 assert.equal(api.loadTrials43().size,0);
 for(let n=0;n<260;n++)api.trial43('leg'+n,120+n);
 assert.equal(api.loadTrials43().size,240);

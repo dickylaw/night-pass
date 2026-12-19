@@ -77,9 +77,12 @@ test('AI steering and straight-line throttle release keep their prior behaviour'
   assert.equal(car.slip, 0);
 });
 
-test('R51 handling survives the R52 cache release', () => {
-  assert.match(index, /衝線之後 · R79\.0/);
-  assert.ok((index.match(/v=79\.0/g) || []).length >= 10);
+test('R51 handling survives the current cache release', () => {
+  const version = readme.match(/^# 港山夜行.*R(\d+\.\d+)\s*$/m)?.[1];
+  assert.ok(version && Number(version) >= 80);
+  assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
+  const tags = [...index.matchAll(/\?v=([\d.]+)"/g)];
+  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R51　高速定舵/);
   assert.match(readme, /AI 保留原有反應和走線/);

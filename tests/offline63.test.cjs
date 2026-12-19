@@ -8,69 +8,71 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const core=vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE');
 const shell=new Set(core);
 const game=read('night.js');
-function part(start,end){
- const i=game.indexOf(start),j=game.indexOf(end,i+1);
- assert.ok(i>=0&&j>i,start);
- return game.slice(i,j)
+// Expose the real per-shot render helpers in this VM only. This exercises both
+// layered staging and full-bleed art without installing a browser or DOM shim.
+const scenes=read('scenes80.js').replace('return {chapters,play}',
+ 'return {chapters,play,questions,blocking,plate,img,sprite}');
+const opening=read('start.js').replace('return {automatic,show}','return {automatic,show,cuts}');
+const [story,intro,night,radio]=vm.runInNewContext([scenes,opening,read('night80.js'),read('race-radio.js'),
+ ';[Scenes80,NightOpening48,Night80,NightRadio606]'].join('\n'));
+function checkMarkup(markup,n){
+ assert.doesNotMatch(markup,/undefined|\bnull\b/);
+ const paths=[...markup.matchAll(/(?:src="|url\()([^")]+)[")]/g)];
+ assert.ok(paths.length,'Missing image in '+n);
+ for(const [,url] of paths)assert.ok(shell.has(url),n+' / '+url)
 }
-const planned=['prologue.js','homecoming.js','story-script.js','wardrobe.js','story.js'].map(read).join('\n');
-const scripts='const '+part('KA="\\u963F\\u7FD4",pA=',',lp=[[w2(')+';'+
- part('function zB(A){','const j={open:f1,act:q')+'return {race:K,ending:T,save:d}};';
-const requests=new Set();
-const [story,opening,home,season,build]=vm.runInNewContext(planned+'\n'+scripts+
- ';[NightStory,NightPrologue,NightHomecoming,Je,zB]',{
-  W1:{car:0},U3:()=>({}),r2:Array(16).fill(['路']),_A:Array(16).fill({name:'車手',rival:1}),
-  vA:{},p0:Array(32).fill(['車']),eA:x=>('0'+x).slice(-2),WA:String,
-  window:{},document:{createElement:()=>({dataset:{}})},matchMedia:()=>({matches:true}),
-  Image:class{async decode(){requests.add(this.src);this.naturalWidth=480}}
- });
-const film={isConnected:true,classList:{add(){},toggle(){}},setAttribute(){},insertBefore(){},
- querySelector(){return this}};
-async function check(ch,choices={},outcome=0){
- for(const key of ['pre','post']){
-  const rows=ch[key];
-  if(!rows.length)continue;
-  const reel=story.mount(film,ch,key,rows,false,choices,outcome);
-  for(const [n,row] of rows.entries()){
-   await reel.prepare(n);
-   const markup=reel.layers(n,row);
-   for(const [file] of markup.matchAll(/\.\/assets\/[\w-]+\.webp/g))requests.add(file);
-  }
-  for(const file of requests)assert.ok(shell.has(file),ch.title+' / '+key+' / '+file);
-  requests.clear()
+function check(ch){
+ const rows=[...ch.pre,...(ch.relay?[ch.relay]:[]),...ch.post];
+ for(const d of rows){
+  const markup=story.img(story.plate(d))+story.blocking(ch.n,d);
+  checkMarkup(markup,ch.title+' / '+d.shot)
  }
+ return rows.length
 }
 test('The offline shell has no duplicate cache keys, missing files or eagerly fetched opening video',()=>{
  assert.equal(shell.size,core.length);
  for(const file of core)assert.ok(fs.statSync(path.join(root,file.split('?')[0])).size>0,file);
+ const pages=[...read('index.html').matchAll(/(?:src|href)="(\.\/[^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)];
+ assert.ok(pages.length>=10);
+ for(const [,file] of pages)assert.ok(shell.has(file),file);
  assert.ok(!shell.has('./assets/opening48.mp4'))
 });
-test('All 23 mandatory 00 frames and both promises are ready before the player has opened story mode',async()=>{
- assert.equal(opening.reel.pre.length,23);
- for(const promise34 of [undefined,0,1])await check(opening.reel,{promise34})
+test('Cold start has the opening, fallback poster and all 23 prologue shots',()=>{
+ assert.ok(intro.cuts.length>=4);
+ for(const key of ['core',...intro.cuts.map(c=>c[1])])assert.ok(shell.has('./assets/np80/'+key+'.webp'),key);
+ assert.equal(check(story.chapters[0]),23)
 });
-test('Season one covers cold checkpoints, alternate race reactions, voice inserts and each keepsake',async()=>{
- assert.equal(season.length,7);
- for(const [id,ch] of season.entries()){
-  await check(home.chapter(ch,id));
-  for(const v of [0,1]){
-   const choices={promise34:v,hello:v,rain:v,meal:v,bet:v};
-   const next=home.chapter(opening.chapter(ch,id,choices),id,{ting:2,xiang:2,goal:5},choices,3);
-   for(const move59 of ['hit','clean','pass','draft','together']){
-    await check(story.after59(next,{won:!v,move59}),choices,v)
-   }
+test('Every story checkpoint, branch, special insert, radio and relay cut is installed',()=>{
+ assert.equal(story.chapters.length,22);
+ assert.equal(story.chapters.reduce((n,ch)=>n+check(ch),0),363);
+ const calls=story.chapters.flatMap(ch=>ch.radio);
+ assert.equal(calls.length,100);
+ for(const msg of calls)for(const mood of ['focus','laugh']){
+  const [key]=radio.portrait({...msg,mood});
+  assert.ok(key.startsWith('np80/'+msg.id+'/'),key);
+  checkMarkup(story.img(key),'radio '+msg.id)
+ }
+ assert.deepEqual(Object.keys(story.questions),['5','13','20']);
+ for(const [n,q] of Object.entries(story.questions)){
+  for(const [id] of q.options){
+   checkMarkup(story.img(story.sprite(id,'1')),'choice '+n);
+   if(n==='20')assert.ok(shell.has('./assets/np80/cg20'+id+'.webp'),id)
   }
  }
-});
-test('Both later seasons include their route choices, alternative outfits, prints and all six endings',async()=>{
- for(const photo of [false,true])for(const v of [0,1]){
-  const {race,ending,save}=build(photo);
-  for(let k=0;k<10;k++){
-   save.path=[0,k===2?2:1,3,k===5?5:4,6];
-   save.runs=save.path.map(()=>({win:!v,hits:v,clean:!v,time:100}));
-   await check(k<7?race(k,save.path.indexOf(k)):ending(k-7),{reply:v,face:v},v)
-  }
+ for(const css of ['scenes80.css','night80.css','opening80.css']){
+  for(const [,image] of read(css).matchAll(/url\(["']?(\.\/assets\/[^)'"]+)/g))assert.ok(shell.has(image),image)
  }
+});
+test('The complete chapter book uses 22 distinct offline covers, across all three seasons after import',()=>{
+ const covers=new Set();
+ night.connect({read:()=>({done:21}),enter(){},view(screen,html){
+  assert.equal(screen,'story29');
+  checkMarkup(html,'chapter book');
+  covers.add(html.match(/--art:url\(([^)]+)\)/)[1]);
+  return {querySelector:()=>null,addEventListener(){}}
+ }});
+ for(let n=0;n<22;n++)night.book(n);
+ assert.equal(covers.size,22)
 });
 test('Cold driving uses all weather textures and the exact route and car card URLs',()=>{
  const files=fs.readdirSync(path.join(root,'assets'));

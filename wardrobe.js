@@ -1,89 +1,61 @@
-// Clothing belongs to a scene. A player's selected portrait affects only
-// the relationship map. Never use imported strings as filenames or HTML.
+// Each costume follows the artwork sheet from left to right. The chosen
+// portrait is local to the character room and never changes a race costume.
 const NightWardrobe607=(()=>{
  'use strict';
- // Regular portrait, off-duty look, place and the detail the wearer notices.
  const looks={
-  xiang:['德記工裝','水洗丹寧','set3','塊錶行快五分鐘。德叔較㗎，話我次次都踩正。'],
-  ting:['廿五號紅白褸','士多啤梨針織衫','sunday607','今日唔使戴頭盔，終於可以放低把頭髮喇。'],
-  wen:['車會風褸','捲袖恤衫','set6','戴紅色錶帶，埋單嗰陣一舉手就見到我。'],
-  de:['車房工衣','舊格仔恤衫','pass5','件衫洗到咁腍，買過件新嘅都冇咁舒服。'],
-  ken:['東峰隊褸','黑色反領短袖','set3','隻錶有個掣壞咗。計到時間，停唔到。'],
-  zhuo:['晨光隊褸','街場波衫','set7','我兩個徒弟打波，次次都話我唔准同佢哋一隊。'],
-  luo:['淺藍運動褸','多袋工裝背心','set3','索帶、電筒、萬字夾。你估仲有邊樣我冇帶？'],
-  qing:['杏色西裝','墨綠裹身裙','set6','對耳環係阿女揀㗎。佢話我自己揀實又買返同一對。'],
-  sen:['炭灰西裝','幼紋針織衫','set7','眼鏡布喺西裝袋。換咗衫，唯一唔記得拎就係佢。'],
-  qian:['墨綠飛行褸','山系斜孭袋','set7','袋仔啱啱好，放得落一本簿同一支筆。'],
-  qiao:['紫色運動褸','霧紫攝影日','set6','相機孭喺心口，見到你笑就撳得切。'],
-  xi:['白色賽車褸','橙色棒球恤衫','set7','今日咁光猛，張大合照今次實搵到我。'],
-  jia:['黃色雨褸','小雛菊開襟衫','set7','冇落雨呀。條裙上面啲黃花，夠唔夠你認返我？'],
-  pei:['深藍背心','晨運唐裝','sunday607','你老竇成日笑我，着得咁紅，去飲茶定去飲宴？']
+  sho:['德記炭灰工裝','紅黑皮褸','set0','擰條匙嗰陣，我隻手仲震緊。','深藍飛行褸'],
+  ting:['廿五號紅白褸','牛仔工人褲','set0','扳手掛喺右邊。你要借就自己攞。','紅白露肩上衣'],
+  man:['黑影皮褸','紅黑連身賽衣','pass1','落完場先知，條拉鏈卡住咗。','黑色晚裝'],
+  tak:['捲袖工衣','工場外套','pass5','隻錶仲行得。幫我撳一下試吓。','格仔恤衫'],
+  ken:['深灰風褸','銀箭賽衣','set4','著起呢件衫，我就記得第一次上山。','修車恤衫'],
+  snow:['方格旗手','葵涌工裝','set5','手上有把扳手，我先至放心。','白背心牛仔褲'],
+  viv:['酒紅晚裝','黑色西裝','pass0','散咗會就上車，冇時間換衫。','緞面黑裙'],
+  jason:['深藍西裝背心','藍白賽衣','pass4','我仲欠廿五號一場。','砂岩色高領衫'],
+  fire:['宵夜檔圍裙','綠白運動褸','set6','呢件衫洗完，仲有陣乾炒牛河味。','棗紅恤衫'],
+  fish:['海藍衛衣','油站制服','pass7','影完先睇，沖菲林嗰晚最心急。','薰衣草色連身裙'],
+  lam:['夜渡緞裙','象牙白外套','set6','有啲人，拎住條匙先肯開口。','墨綠旗袍'],
+  bin:['黑色皮褸','深藍工裝','set2','呢個盒，跟咗我足足七年。','捲袖深灰恤衫'],
+  dad:['老廿四號紅褸','橄欖綠工裝','pass2','每次揸完車，寫低邊度要執。','車房便服'],
+  lei:['深灰西裝','夜雨長褸','set4','有冇戴錶？我唔等人。','暗紅禮服']
  };
- const names=['日常','放假','星期日'];
- const date={
-  ting:['櫻桃紅碎花裙','條絲帶係舊嗰條。今日特登綁低啲，你睇唔睇得出？'],
-  xiang:['湖藍幼紋恤衫','熨完件衫先發現，今日其實唔使揸車。']
- };
- const three=['ting','xiang','wen','qing','qiao','jia'];
+ const names=['人物造型','第二套','第三套'];
+ const date=Object.fromEntries(Object.entries(looks).map(([id,look])=>[id,[look[4],id==='ting'?'條絲帶都係舊嗰條。你仲認得呀？':id==='sho'?'今日我搭巴士嚟，想同你行多陣。':null]]));
  const file=k=>'./assets/'+k+'.webp';
- const regular=id=>id==='ken'?'ken43':id+(id==='ting'?6:0);
- const count=id=>three.includes(id)?3:2;
- function picture(id,style,pose=0){
+ function picture(id,style){
   if(!Object.hasOwn(looks,id))return '';
-  if(style==='date'&&date[id])return id+'-date'+(pose%3);
-  if(style==='day')return id+'-day'+(pose%count(id));
-  return regular(id)
+  return 'np80/'+id+'/'+(style==='day'?'alt':style==='date'?'casual':'hero')
  }
  function tickets(list){
   const p=list.find(p=>p.id==='ting'&&p.met);
   return [0,1].map(i=>p?.events.find(e=>e.id==='side604'+i)?.points||0)
  }
  function allowed(p,style,list){
-  return !!(p?.met&&Object.hasOwn(looks,p.id)&&(style==='base'||style==='day'||(style==='date'&&date[p.id]&&tickets(list).some(Boolean))))
+  return !!(p?.met&&Object.hasOwn(looks,p.id)&&(style==='base'||style==='day'||
+   style==='date'&&(!['sho','ting'].includes(p.id)||tickets(list).some(Boolean))))
  }
- // The profile is a device setting, independent of the three save slots.
- const prefKey=id=>'np.portrait.607.'+id;
+ const prefKey=id=>'np.portrait.80.'+id;
  const temp=new Map();
  function preference(p,list){
   let raw=temp.get(p.id);
   try{raw??=localStorage.getItem(prefKey(p.id))}catch{}
   const [style,n]=(raw||'').split('/');
-  if(!allowed(p,style,list)||!['0','1','2'].includes(n)||Number(n)>=count(p.id))return null;
-  return {style,n:+n}
+  return allowed(p,style,list)&&n==='0'?{style,n:0}:null
  }
  function chosen(p,list){
   const v=preference(p,list);
-  return v&&v.style!=='base'?file(picture(p.id,v.style,v.n)):p.portrait
+  return v?file(picture(p.id,v.style)):p.portrait
  }
  function savePortrait(id,style,n){
   const value=style+'/'+n;
   try{localStorage.setItem(prefKey(id),value);temp.delete(id);return true}
   catch{temp.set(id,value);return false}
  }
- // Restore a safe original when an optional costume is unavailable.
  function fallback(e){
-  const el=e.target;
-  if(!el?.dataset?.stock607)return;
-  const id=el.dataset.stock607;
+  const el=e.target,id=el?.dataset?.stock607;
+  if(!id||!Object.hasOwn(looks,id))return;
   delete el.dataset.stock607;
-  if(!Object.hasOwn(looks,id))return;
-  el.classList.remove('day607');el.classList.add('stock607');
-  el.src=file(id==='ken'?'ken43':id+'0')
- }
- // The protagonist and his friends change at scene boundaries, including
- // reaction shots. Keep rain gear, garage work and prop shots intact.
- function film(key,place,code){
-  if(!code)return '';
-  const id={X:'xiang',T:'ting',D:'de',W:'wen',Z:'zhuo',Q:'qing',L:'luo',S:'sen',M:'qian',J:'qiao',H:'xi',K:'jia',P:'pei'}[code[0]];
-  const n=+code.slice(1);
-  const set=({
-   23:'S',24:'XT',25:'J',27:'D',28:'D',29:'D',32:'JT',33:'P',34:'L',35:'Q',39:'XD'
-  })[key];
-  if(!set?.includes(code[0]))return '';
-  if(key===24&&place!=='s6'||key===39&&place!=='s1'||key>=27&&key<=29&&place!=='s5')return '';
-  const pose=id==='xiang'?([1,5].includes(n)?1:n===4?2:0):
-    id==='ting'?([0,1,5,6,8].includes(n)?1:[3,4,11].includes(n)?2:0):n===1?1:n===2&&count(id)>2?2:0;
-  return picture(id,'day',pose)
+  el.classList.add('stock607');
+  el.src=file(picture(id,'base'))
  }
  const prev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg>';
  const icon='<svg viewBox="0 0 32 26" aria-hidden="true"><path d="M12 6a4 4 0 1 1 5 3.8V12L30 21v1H2v-1l13-9h2"/></svg>';
@@ -119,7 +91,7 @@ const NightWardrobe607=(()=>{
   const event=id=>ting.events.find(e=>e.id===id)?.points;
   const score=event('side604'+pick);
   if(!score||!ting.met)return null;
-  const won=score===6,tea=event('promise34')===6,photo=event('promise34')===5;
+  const won=score===6;
   const script=[
    [1,0,0,'喂，阿翔。行過龍喇，呢度呀。'],
    [0,2,1,'頭先隔住塊玻璃，我淨係掛住搵件紅白褸。'],
@@ -134,23 +106,22 @@ const NightWardrobe607=(()=>{
    ]:[
     [1,2,1,won?'嗰日跟車跟得咁貼，今日點解行慢我成條街？':'個鬧鐘今日有冇響夠三次呀？'],
     [0,2,0,won?'行快兩步就到車站。我想同你行耐啲。':'八點鐘就醒咗。換咗三次衫。'],
-    [1,0,2,won?'咁你仲揀呢間？行兩步就到。':'我都係。最後揀返第一條裙。'],
+    [1,0,2,won?'咁你仲揀呢間？行兩步就到。':'我都係。最後揀返第一件。'],
     [0,1,1,won?'食完我哋行返去，唔搭車。':'咁啱嘅。我都係第一件。']
    ]));
-  script.push([1,0,0,photo?'一陣去晒相，我想加多張。':tea?'上次去川龍，你幫我留咗窗邊個位。':'你今日架車泊咗喺邊呀？'],
-   [0,0,0,photo?'仲差邊個未影呀？':tea?'今日你早到，輪到你幫我留。':'我搭巴士嚟㗎。你呢？'],
-   [1,1,1,photo?'我同你。今日部相機有得校十秒，唔准再匿喺後面。':tea?'下個禮拜我都幫你留。九點，唔好遲呀。':'我都冇揸車。咁啱喇，陪我行返去吖。']);
+  script.push([1,0,0,'你今日架車泊咗喺邊呀？'],[0,0,0,'我搭巴士嚟㗎。你呢？'],
+   [1,1,1,'我都冇揸車。咁啱喇，陪我行返去吖。']);
   return script
  }
  function episode(box,ting,pick,exit){
   const lines=story(ting,pick);
   if(!lines)return null;
   // Keep a short, tab-local bookmark, never advance a chapter or a race.
-  const key='np.sunday.607.'+[pick,...['side604'+pick,'promise34'].map(id=>ting.events.find(e=>e.id===id)?.points||0)].join('.');
+  const key='np.sunday.80.'+[pick,...['side604'+pick].map(id=>ting.events.find(e=>e.id===id)?.points||0)].join('.');
   let i=0;
   try{const n=Number(sessionStorage.getItem(key));if(Number.isInteger(n)&&n>=0&&n<lines.length)i=n}catch{}
   box.setAttribute('aria-label','星期日，九點');
-  box.innerHTML='<div class="morning607"><div class="sunPair607"><img data-stock607="xiang" alt="阿翔"><img data-stock607="ting" alt="阿婷"></div>'+
+  box.innerHTML='<div class="morning607"><div class="sunPair607"><img data-stock607="sho" alt="阿翔"><img data-stock607="ting" alt="阿婷"></div>'+
    '<header><button data-leave>'+prev+'返回</button><b>星期日，九點</b><small>荃灣　／　'+(pick?'早餐之約':'兩個人行')+'</small></header>'+
    '<button data-more aria-label="下一句"></button><button data-earlier>'+prev+'上一句</button>'+
    '<div class="sunText607" aria-live="polite"><b></b><p></p><div><i></i></div><small></small></div></div>';
@@ -160,9 +131,9 @@ const NightWardrobe607=(()=>{
    try{if(i===lines.length)sessionStorage.removeItem(key);else sessionStorage.setItem(key,String(i))}catch{}
    if(i===lines.length){exit();return}
    const [side,x,y,line]=lines[i];
-   stage.dataset.speaker=side?'ting':'xiang';
+   stage.dataset.speaker=side?'ting':'sho';
    stage.dataset.angle=([2,5,10].includes(i)?'close':'two');
-   for(const [k,id] of ['xiang','ting'].entries()){
+   for(const [k,id] of ['sho','ting'].entries()){
     const img=stage.querySelectorAll('img')[k],src=file(picture(id,'date',k?y:x));
     if(img.getAttribute('src')!==src){img.dataset.stock607=id;img.src=src}
    }
@@ -204,9 +175,9 @@ const NightWardrobe607=(()=>{
     const selected=current.style===style&&current.n===pose;
     const dateOpen=allowed(p,'date',list);
     const options=date[id]?['base','day','date']:['base','day'];
-    const canonical=style==='base',romance=style==='date',tall=three.includes(id);
+    const canonical=style==='base',romance=style==='date'&&['sho','ting'].includes(id);
     const title=s=>s==='date'?date[id][0]:card[+(s==='day')];
-    const tip=romance?date[id][1]:canonical?p.quote:card[3];
+    const tip=romance?date[id][1]:style==='day'?card[3]:p.quote;
     const bg=canonical?'set0':romance?'sunday607':card[2];
     const rows=options.map((s,i)=>{
      const locked=s==='date'&&!dateOpen;
@@ -215,25 +186,37 @@ const NightWardrobe607=(()=>{
       (locked?'':current.style===s?'<em>使用中</em>':'')+'</button>'
     }).join('');
     const glasses=dates.map((v,k)=>v?'<button data-episode="'+k+'">'+(k?'早餐之約':'兩個人行')+'　›</button>':'').join('');
-    const total=canonical?1:count(id);
+
     box.setAttribute('aria-label','人物衣櫥');
     box.innerHTML='<div class="room607" data-who="'+id+'" data-style="'+style+'">'+
      '<div class="portrait607'+(clear?' clear607':'')+'" style="background-image:url('+file(bg)+')">'+
-     '<button data-pose aria-label="切換表情" '+(canonical?'disabled':'')+'>'+pic(id,style,pose,canonical?(id==='ken'?'still607':'standard607'):tall?'long607':'')+'</button>'+
+     '<button data-sheet aria-label="查看原畫設定">'+pic(id,style,pose,'long607')+'</button>'+
      '<div class="voice607"><span>'+title(style)+'</span><p>「'+tip+'」</p></div>'+
      '<button class="detail607" data-detail aria-pressed="'+clear+'">'+(clear?'看介紹':'看全圖')+'</button>'+
-     (canonical?'':'<button data-pose class="pose607">表情　'+(pose+1)+' / '+total+'　›</button>')+'</div>'+
+     '<button data-sheet class="pose607">人物設定圖　›</button></div>'+
      '<header><button data-leave>'+prev+'羈絆</button><b>'+icon+'人物衣櫥</b></header>'+
      '<section class="rail607"><div class="who607"><button data-move="-1" aria-label="上一位" '+(cast.length<2?'disabled':'')+'>'+prev+'</button>'+
      '<div><h2>'+p.name+'</h2><small>'+(idx+1)+' / '+cast.length+'　'+p.role+'</small></div>'+
      '<button data-move="1" aria-label="下一位" '+(cast.length<2?'disabled':'')+'>'+prev+'</button></div>'+
      '<div class="rack607">'+rows+'</div>'+
-     '<div class="finish607">'+(romance?'<div>'+glasses+'</div>':'<small>'+(date[id]&&!dateOpen?'第一季 07 後完成阿婷支線':'劇情按場合換裝　·　人物照用於羈絆')+'</small>')+
+     '<div class="finish607">'+(romance?'<div>'+glasses+'</div>':'<small>'+(date[id]&&!dateOpen?'第 03 章後完成阿婷支線':'劇情按場合換裝　·　人物照用於羈絆')+'</small>')+
      '<button data-pin aria-pressed="'+selected+'">'+(selected?'✓　已用作人物照':'設為羈絆人物照')+'</button></div></section></div>';
     box.querySelector(focus)?.focus({preventScroll:true})
    }
    draw();
-   return {move,back(){if(player)player.back();else close()},click(d){
+   function hideSheet(){
+    const sheet=box.querySelector('.model80');
+    if(!sheet)return false;
+    sheet.remove();box.querySelector('.room607').inert=false;
+    box.querySelector('.pose607').focus({preventScroll:true});return true
+   }
+   return {move(delta){if(!box.querySelector('.model80'))move(delta)},back(){if(hideSheet())return;if(player)player.back();else close()},click(d){
+    if('sheet'in d){
+     if(hideSheet())return;
+     box.querySelector('.room607').inert=true;
+     box.insertAdjacentHTML('beforeend','<button data-sheet class="model80"><img src="'+file('np80/'+person.id+'/sheet')+'" alt="'+person.name+' 人物設定圖"><span>‹　返回衣櫥</span></button>');
+     box.querySelector('.model80').focus({preventScroll:true});return
+    }
     if(player)return player.click(d);
     if('leave'in d)return close();
     if('detail'in d){
@@ -244,16 +227,6 @@ const NightWardrobe607=(()=>{
     }
     if('move'in d)return move(+d.move);
     if('fit'in d)return choose(d.fit);
-    if('pose'in d&&style!=='base'){
-     pose=(pose+1)%count(person.id);
-     const img=box.querySelector('.portrait607 img');
-     img.dataset.stock607=person.id;
-     img.src=file(picture(person.id,style,pose));
-     box.querySelector('.pose607').textContent='表情　'+(pose+1)+' / '+count(person.id)+'　›';
-     const pinned=preference(person,list),same=pinned?.style===style&&pinned.n===pose;
-     const button=box.querySelector('[data-pin]');
-     button.setAttribute('aria-pressed',String(same));button.textContent=same?'✓　已用作人物照':'設為羈絆人物照';
-    }
     if('pin'in d){
      const saved=savePortrait(person.id,style,pose);draw('[data-pin]');
      if(!saved)box.querySelector('[data-pin]').textContent='已套用至本次遊戲'
@@ -264,5 +237,5 @@ const NightWardrobe607=(()=>{
    }}
   },()=>finish(person))
  }
- return {entry,open,back,sunday,chosen,fallback,film,story,tickets,picture,allowed}
+ return {entry,open,back,sunday,chosen,fallback,story,tickets,picture,allowed}
 })();

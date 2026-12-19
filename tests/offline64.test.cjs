@@ -9,12 +9,18 @@ function check(key){
  assert.ok(shell.has(key),'Not installed for first offline visit: '+key);
  assert.ok(fs.statSync(path.join(root,key.split('?')[0])).size>0,key)
 }
-test('Rival notes, driver challenges and career use the installed car URL with its original query',()=>{
- const cars=[...game.matchAll(/\brival(\d+):"(\.\/assets\/rival\d+\.webp[^"]*)"/g)];
- assert.equal(cars.length,10);
- for(const [,index,url] of cars){
-  assert.equal(url.split('?')[0],'./assets/rival'+index+'.webp');
-  check(url)
+test('Rival notes, driver challenges and career use the correct installed portrait for each rival',()=>{
+ const night=vm.runInNewContext(read('night80.js')+';Night80');
+ const portraits=[...game.matchAll(/\brival(\d+):"(\.\/assets\/[^"]+\.webp[^"]*)"/g)];
+ assert.equal(night.opponents.length,10);
+ assert.equal(portraits.length,10);
+ assert.equal(new Set(portraits.map(p=>p[1])).size,10);
+ for(const [,index,url] of portraits){
+  const id=night.opponents[index];
+  assert.ok(id,'invalid rival slot '+index);
+  assert.equal(url,night.portrait(id));
+  check(url);
+  check(night.portrait(id,true))
  }
 });
 test('Both directions of every timed route have an offline sector preview',()=>{
@@ -36,15 +42,21 @@ test('The scenic stop picker includes a thumbnail for each Tai Mo Shan stop',()=
  assert.equal(count,8);
  for(let i=0;i<count;i++)check('./assets/spot31-'+i+'.webp')
 });
-test('Every earned album portrait and print is available after offline save transfer',()=>{
- const src=read('bonds-data.js');
- const start=src.indexOf('const cast = ['),end=src.indexOf('const pathSlots =',start);
- assert.ok(start>=0&&end>start);
- const cast=vm.runInNewContext(src.slice(start,end)+';cast');
- assert.equal(cast.flatMap(p=>p[9]).length,47);
+test('All 14 album portraits, 47 prints and every layered costume are available on the first offline visit',()=>{
+ const [night,bonds]=vm.runInNewContext([read('night80.js'),read('bonds-data.js'),
+  ';[Night80,NightBonds]'].join('\n'));
+ night.connect({read:()=>({done:21})});
+ const cast=bonds.list({});
+ assert.equal(cast.length,14);
+ assert.equal(cast.flatMap(p=>p.art).length,47);
  for(const person of cast){
-  check('./assets/'+person[6]+'.webp');
-  for(const [,key] of person[9])check('./assets/'+key+'.webp')
+  assert.ok(person.met,person.id);
+  check(person.portrait);
+  for(const item of person.art){
+   assert.ok(item.open,item.title);
+   check(item.src);
+   item.layers.forEach(check)
+  }
+  for(const asset of ['hero','alt','casual','sheet','0','1'])check('./assets/np80/'+person.id+'/'+asset+'.webp')
  }
- for(const ending of [9,10,11])check('./assets/set'+ending+'.webp')
 });

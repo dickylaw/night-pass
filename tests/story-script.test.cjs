@@ -1,45 +1,57 @@
-// Run with node tests/story-script.test.cjs.
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const root = path.join(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'story-script.js'), 'utf8');
-const engine = fs.readFileSync(path.join(root, 'night.js'), 'utf8');
-const script = vm.runInNewContext(source + '\nNightScript');
-const pairs = vm.runInNewContext(
- source.replace('const dictionary = new Map(pairs);', 'return pairs; const dictionary = new Map(pairs);') + '\nNightScript'
-);
-const esc = text => JSON.stringify(text).replace(/[^\x00-\x7f]/g, c => '\\u' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0'));
-assert.equal(new Set(pairs.map(p=>p[0])).size, pairs.length, 'No ambiguous source keys');
-for (const [before, after] of pairs) {
- assert.ok(engine.includes(esc(before)) || engine.includes(JSON.stringify(before)), 'Missing source line: ' + before);
- assert.notEqual(before, after, 'Revision must change an actual line');
- assert.ok(after.length > 0 && !/[<>]/.test(after), 'No markup in dialogue');
-}
-const shots = [
- {image:17, who:'阿婷', words:'你架車仲滲唔滲水呀？', fx:'rain', weather:true},
- {image:1, id:'hello', prompt:'三年冇聯絡，你點應佢？', options:['你仲有我電話？','喂，邊位？']},
- {image:2, words:{k:'hello',a:'你張卡片仲攝喺我塊遮光板度。',b:'扮嘢。你唔係連我個電話都刪咗呀？'}},
- {image:17, words:['你一落車就走去車尾做乜呀？','係咪讓我呀？','啱啱嗰隻髮夾彎，你仲係行最入嗰條線。']},
- {image:10, words:{duo30:0,legacy30:['得，算你快。你係咪成晚冇瞓，淨係練嗰隻彎？','','']}},
- {image:21, action:'play', at:[43,52]},
-];
-const structure = rows => JSON.stringify(rows.map(({words,prompt,options,...rest})=>rest));
-const original = structure(shots);
-assert.equal(script.revise(shots), shots, 'Film keeps original frame references');
-assert.equal(structure(shots),original,'Frame positions, speaker, actions and IDs unchanged');
-assert.equal(shots[1].id,'hello');
-assert.equal(shots[1].options.length,2);
-assert.equal(shots[2].words.k,'hello');
-assert.equal(shots[3].words.length,3);
-assert.equal(shots[4].words.duo30,0);
-assert.equal(shots[4].words.legacy30.length,3);
-assert.match(shots[0].words,/德記/);
-const snapshot = JSON.stringify(shots);
-script.revise(shots);
-assert.equal(JSON.stringify(shots),snapshot,'Safe to resume/replay the same film');
-assert.match(script.spoken(shots[4],'爭咁少……德叔個盃冇咗喇。'),/爭咁少/);
-assert.match(script.spoken(shots[4],'並列第一呀！返去食飯啦，德叔等緊。'),/並列第一/);
-assert.match(script.spoken(shots[4],'係呀！快過東峰呀！'),/快過東峰/);
-console.log('PASS:',pairs.length,'source lines; choices, result variants, actions and replay identity');
+const test=require('node:test'),assert=require('node:assert/strict');
+const {game,film}=require('./story80-fixture.cjs');
+
+test('All choices require a valid answer even on skip, with no accidental changes to script IDs or source data',()=>{
+ for(const [n,part,options] of [[5,'post',['ken','tak']],[13,'post',['ting','man']],[20,'pre',['ting','man','snow','viv']]]){
+  for(const id of options){
+   const choices=Object.freeze({});
+   const f=film({n,part,choices});
+   const original=JSON.stringify(f.api.chapters);
+   f.cmd('skip');f.cmd('confirm');assert.equal(f.done,0);
+   const modal=f.find('aside');
+   assert.equal(modal.className,'s80choice');assert.equal(modal.hidden,false);
+   assert.deepEqual([...modal.innerHTML.matchAll(/data-s80id="(\w+)"/g)].map(m=>m[1]),options);
+   f.cmd('pick','bad');assert.deepEqual(f.picks,[]);
+   f.cmd('pick',id);assert.deepEqual(f.picks,[id]);assert.equal(modal.hidden,true);
+   if(n===5)assert.match(f.line(),id==='ken'?/一前一後/:/電話/);
+   if(n===13){
+    const follow=film({n:14,choices:{13:id}});
+    assert.match(follow.line(),id==='man'?/嘉雯報時/:/阿婷應承/);follow.dispose()
+   }
+   f.cmd('log');assert.match(modal.innerHTML,/對白回顧/);
+   f.cmd('close');f.cmd('skip');f.cmd('confirm');assert.equal(f.done,1);
+   assert.equal(JSON.stringify(f.api.chapters),original);assert.deepEqual(choices,{})
+  }
+ }
+});
+
+test('Each farewell shows exactly two personal shots, a matching illustration and no leaked dialogue in the recap',()=>{
+ const rows=game().night.chapters[20].pre;
+ for(const id of ['ting','man','snow','viv']){
+  const f=film({n:20});
+  while(f.shot()<4)f.cmd('next');
+  f.cmd('pick',id);
+  for(const row of rows.filter(r=>r.shot>=5&&r.shot<=12&&r.id===id)){
+   assert.equal(f.shot(),row.shot);assert.equal(f.line(),row.words);
+   assert.equal(f.find('.s80plate').dataset.photo,'np80/cg20'+id);f.cmd('next')
+  }
+  assert.equal(f.shot(),13);f.cmd('log');
+  for(const row of rows.slice(4,12))
+   assert.equal(f.find('aside').innerHTML.includes(row.words),row.id===id);
+  f.cmd('close');f.cmd('next');assert.equal(f.find('.s80who span').textContent,'08 / 08');
+  f.cmd('next');assert.equal(f.done,1);assert.equal(f.frames.length,8);
+  const resume=film({n:20,start:rows.findIndex(r=>r.id===id&&r.shot>=5),choices:{20:id}});
+  assert.equal(resume.line(),rows.find(r=>r.id===id&&r.shot>=5).words);
+  resume.cmd('prev');assert.equal(resume.shot(),4);resume.cmd('close');assert.equal(resume.shot(),3);
+  resume.dispose()
+ }
+});
+
+test('Live split is identical in the scene and recap. Invalid timing does not invent a margin',()=>{
+ for(const lead of [.001,12.3454,0,null,NaN]){
+  const f=film({n:6,part:'post',lead});
+  const expected=lead>0?lead.toFixed(3):'快過佢喇';
+  assert.ok(f.line().includes(expected));f.cmd('log');
+  assert.ok(f.find('aside').innerHTML.includes(f.line()));f.dispose()
+ }
+});

@@ -150,7 +150,7 @@ const NightTandem57=(()=>{
  function menu(state,auto,notice=''){
   const {plan,first,result:r}=state,swap=plan==='swap',pb=best(plan);
   const btn=(id,label,cls='')=>'<button data-a="td'+id+'" class="'+cls+'">'+label+'</button>';
-  const car=(id,name,t)=>'<div class="tdCar"><img alt="" src="./assets/model'+id+'.webp"><div><b>'+name+'</b><span>'+(t?secs(t):id?'後發 1.2 s':'領放')+'</span></div></div>';
+  const car=(id,name,t)=>'<div class="tdCar"><img alt="" src="./assets/np80/'+(id?'ting/0':'sho/1')+'.webp"><div><b>'+name+'</b><span>'+(t?secs(t):id?'後發 1.2 s':'領放')+'</span></div></div>';
   const podium=r?'<div class="tdScore"><strong>'+ranks[r.rank]+'</strong><b>'+secs(r.total)+'</b><small>碰撞 +'+r.hit*2+' s</small></div>':'';
   const options=r?'<div class="tdChecks">'+r.checks.map(({gap,ok},i)=>'<span class="'+(ok?'yes':'')+'">'+(ok?'✓ ':'× ')+names[i]+'<b>'+gapText(gap)+'</b></span>').join('')+'</div>':
    '<div class="tdPlans">'+btn('Follow','一前一後',!swap?'sel':'')+btn('Swap','交換領放',swap?'sel':'')+'</div>';
@@ -161,7 +161,7 @@ const NightTandem57=(()=>{
   return '<section class="td57 enter"><div class="tdTop">'+btn('Home','‹　首頁')+(r?btn('Plan','轉戰術','tdChange'):'')+'<span>大帽山　／　川龍下山　　1.00 KM × 2</span></div>'+
    '<div class="tdHero"><small>CHUEN LUNG　/　TANDEM</small><h1>川龍拍檔</h1><p>'+advice(state,auto)+'</p></div>'+
    '<div class="tdCard"><div class="tdHead"><b>'+(r?(swap?'交換領放':'一前一後')+'　'+r.n+' / 3':first?'第二轉　跟自己組隊':'第一轉　留下你的走線')+'</b><span>'+(r?'RESULT':first?'02 / 02':'01 / 02')+'</span></div>'+
-   '<div class="tdGrid">'+car(0,'阿翔　T24',first?.time)+car(1,'阿婷　T24 S',r?.time)+'</div>'+podium+options+
+   '<div class="tdGrid">'+car(0,'阿翔　T24',first?.time)+car(1,'阿婷　T25',r?.time)+'</div>'+podium+options+
    '<div class="tdRules">'+(r?'兩轉合計，已計入碰撞罰時，每次加 2 秒。':rules)+'<small>金牌　3 門 · 零碰撞 · 合計 ≤ 80 秒</small></div>'+
    '<div class="tdNote">'+note+'</div><div class="tdButtons">'+(first?btn('Start','重跑第一轉'):'')+
    btn(first?'Chase':'Start',(first?r?'再跑第二轉':'換阿婷出發':'阿翔出發')+'　›','go')+'</div></div></section>'

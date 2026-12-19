@@ -4,17 +4,17 @@ const NightSide604=(()=>{
 'use strict';
 
 const arcs=[
- {id:'ting',title:'星期日得唔得閒',venue:4,set:2,faces:[2,11,1,6],
+ {id:'ting',title:'星期日得唔得閒',venue:4,set:2,
   intro:[
-   [1,'你個鬧鐘響咗三次喇。趕住去邊呀？'],
-   [0,'冇。提自己有嘢要問你。'],
+   [1,'嗰晚喺深井，我畀你嗰罐檸茶呢？'],
+   [0,'飲晒喇。個拉環扣咗喺鎖匙度，提我問你樣嘢。'],
    [1,'問咩呀？'],
    [0,'你星期日……'],
-   [1,'阿翔，由山腳上到嚟，你淨係講咗呢四個字。']
+   [1,'阿翔，個鬧鐘響咗三次喇。你次次都剩係講呢四個字。']
   ],
   choices:[
    {label:'你帶路，我想跟你學入彎',goal:'follow',
-    reply:[[1,'約我教車呀？大帽山仲封緊路，而家咪得囉。'],[0,'學車就而家。星期日想約你去街。']],
+    reply:[[1,'約我教車呀？趁場地仲開緊，而家咪得囉。'],[0,'學車就而家。星期日想約你去街。']],
     good:[[1,'頭先跟得幾好喎。星期日幾點呀？'],[0,'九點。你想去邊？'],[1,'行吓囉。今次到我跟你行。']],
     bad:[[1,'一轉彎就跟甩咗。你諗緊乜呀？'],[0,'諗緊你肯唔肯同我去街。'],[1,'肯呀。仲使唔使我幫你校埋鬧鐘？']],
     keepsake:'星期日九點。今次兩個人都唔使戴頭盔。'},
@@ -24,47 +24,47 @@ const arcs=[
     bad:[[1,'你請喇。使唔使提你我食開乜？'],[0,'腸粉，甜醬、麻醬，唔要辣。'],[1,'咦，呢樣又唔使校鬧鐘嘅？']],
     keepsake:'嗰朝佢記得我食乜，反而唔記得叫自己嗰份。'}
   ]},
- {id:'wen',title:'最後一個名',venue:2,set:6,faces:[0,2,1,0],
+ {id:'ken',title:'夾喺櫃底嗰本簿',venue:2,set:0,
   intro:[
-   [1,'廿四號，你喺我張點名紙加咗邊個呀？'],
-   [0,'有個人成晚喺川龍，次次都漏咗佢。'],
-   [1,'卓仔？佢陪你試車，簽咗名㗎喇。'],
-   [0,'你呀。個個返到終點你都剔，邊個剔你嗰格？'],
-   [1,'……咁我揸咪報時間，最後嗰個名交畀你。']
+   [1,'把匙開到個櫃，最底嗰格都係拉唔郁。'],
+   [0,'等我嚟。你睇，後面夾住本簿。'],
+   [1,'川龍，落大雨。五年前，我喺呢頁畫咗條最快嘅線。'],
+   [0,'得半條咋喎。仲有半條呢？'],
+   [1,'嗰晚德叔叫我執包袱。支筆就擺咗喺度。']
   ],
   choices:[
-   {label:'穩穩陣陣，等你準時收咪',goal:'clean',
-    reply:[[1,'嗱，封路練習最後一節，唔好撞到要我寫報告呀。'],[0,'支筆借定畀我。一陣淨係要打個剔。']],
-    good:[[0,'車身冇花，報告慳返。嘉雯？'],[1,'到！……咦，你做乜唔剔？'],[0,'等你坐低飲啖茶先。你杯嘢啲冰都未溶。']],
-    bad:[[1,'支筆還返畀我，頭先撞嗰吓要記低。'],[0,'我陪你寫埋佢。嘉雯？'],[1,'到。你幫我攞住杯茶吖。']],
-    keepsake:'名單最尾嗰個剔，係廿四號幫我打嘅。'},
-   {label:'同卓仔一齊返，試吓你把口有幾快',goal:'photo',
-    reply:[[1,'兩架車隔廿米內，我一啖氣報晒兩個時間畀你聽。'],[0,'留返啖氣答到喎。']],
-    good:[[1,'兩個時間，一個字都冇甩。仲有邊個未到？'],[0,'川龍計時站，嘉雯！'],[1,'到！嘩，原來答到咁過癮㗎。']],
-    bad:[[1,'隔咁遠，中間夠我飲啖茶再報呀。'],[0,'飲完未呀？到你喇，嘉雯！'],[1,'到！差啲噴到成張紙都係。']],
-    keepsake:'支咪交咗畀阿翔三秒，成晚最大聲就係嗰三秒。'}
+   {label:'你帶路，我試吓喺後面爬你頭',goal:'catch',
+    reply:[[1,'你過到我，我照你條線畫。'],[0,'一言為定，健哥。']],
+    good:[[1,'你喺彎心放慢，我以為你放棄咗。'],[0,'出彎先有位過你吖嘛。'],[1,'借支藍筆嚟。今次畫埋你嗰條。']],
+    bad:[[1,'五年前嗰條線，你都過我唔到。'],[0,'你望吓右邊。'],[1,'……係喎，我見到你追上嚟，特登留咗個位。']],
+    keepsake:'事隔五年，同一頁終於畫齊兩架車。'},
+   {label:'留返半個車位，試吓零碰撞',goal:'clean',
+    reply:[[1,'好。你行先，我照計時。'],[0,'嗱，唔好又揀啲撞到甩鏡嘅位攝呀。']],
+    good:[[0,'兩邊倒後鏡都仲喺度。畀幾分？'],[1,'自己睇。'],[0,'咦，健哥，點解你又寫返「德記」喺度嘅？']],
+    bad:[[1,'掂到嗰吓，兩架車都窒咗一窒。'],[0,'呢度隻彎我成日睇錯。'],[1,'我都係。呢一頁，我哋留返聽晚再畫。']],
+    keepsake:'本簿攤開咗。簽名嗰行，德記，阿健。'}
   ]},
- {id:'zhuo',title:'兩份功課',venue:2,set:5,faces:[0,2,1,0],
+ {id:'man',title:'今次唔計秒',venue:8,set:2,
   intro:[
-   [1,'翔哥，川龍張路線圖，幫我印多份吖。'],
-   [0,'你兩個徒弟又爭嘢呀？'],
-   [1,'上次叫佢哋畫低我喺邊度收油，兩張一模一樣。'],
-   [0,'咁都好準吖。'],
-   [1,'連我個名都寫錯同一隻字呀！今次分開坐。']
+   [1,'廿四號。落完大帽山，仲肯單拖嚟見我。'],
+   [0,'你話隻錶壞咗，叫我帶電芯過嚟。'],
+   [1,'撳吓右邊粒掣，睇住支秒針。'],
+   [0,'行緊喎。你呃我？'],
+   [1,'想知冇人計時，你仲會唔會陪我跑。']
   ],
   choices:[
-   {label:'你帶頭，叫佢哋估我喺邊度過你',goal:'catch',
-    reply:[[1,'唔使估喇。兩個都話你過我唔到。'],[0,'睇嚟要教埋佢哋點擦鞋先得。']],
-    good:[[1,'兩個估錯晒，仲笑得咁開心。'],[0,'你睇，一個圈咗入彎，一個圈咗出彎。'],[1,'借支筆嚟。翔哥，你幾時開始諗住過我㗎？']],
-    bad:[[1,'守得住。睇嚟佢哋真係識貨喎。'],[0,'咁兩張咪都係白紙？'],[1,'你睇清楚，佢哋畫晒你下次可以過我嘅位呀。']],
-    keepsake:'嗰日收咗三份功課。多嗰份係卓仔交嘅。'},
-   {label:'我示範點留位，成程唔掂到嘢',goal:'clean',
-    reply:[[1,'咁我照跑㗎。唔會就住你嚟做戲。'],[0,'啱喇。叫佢哋畫低邊度要收油讓一讓。']],
-    good:[[0,'跑完冇穿冇爛，點解有張交白卷嘅？'],[1,'你反轉張紙睇吓。'],[0,'「師傅，你頭先有冇驚？」我都想知喎。']],
-    bad:[[1,'你掂到嘢嗰吓，兩個一齊舉手。'],[0,'想問我點解會撞？'],[1,'想問你肯唔肯播返嗰段畀佢哋睇。']],
-    keepsake:'張路線圖背脊，留咗條最難答嘅問題畀師傅。'}
+   {label:'你跟住我，兩架車都唔好整花',goal:'clean',
+    reply:[[1,'咁我會喺你塊鏡入面黐實你。'],[0,'睇路呀，黑影。']],
+    good:[[1,'冇花冇爛。咁近你都唔驚？'],[0,'你條錶帶鬆咗一格，我都睇得清楚。'],[1,'下次想睇，就行近啲。']],
+    bad:[[1,'聽到嗰吓未？今晚唔計秒，計你欠我幾多罐蠟。'],[0,'一罐夠唔夠？'],[1,'要埋你對手。邊個話我會自己打蠟？']],
+    keepsake:'車窗搖低，嘉雯把手腕伸了過來。真的鬆了一格。'},
+   {label:'並排返嚟，睇下邊個先忍唔住望錶',goal:'photo',
+    reply:[[1,'廿米之內。我數三聲，你唔准偷步。'],[0,'你又話唔計時？']],
+    good:[[1,'呢個距離，算唔算一齊？'],[0,'算。你一過線就揭起隻手，偷睇咗喎。'],[1,'我同你揮手呀，傻瓜。']],
+    bad:[[1,'隔咁遠，我揮手你都見唔到。'],[0,'我以為你睇緊錶咋。'],[1,'拆咗佢。再跑一次。']],
+    keepsake:'第一次過線，兩架車都冇人撳錶。'}
   ]},
- {id:'qiao',title:'畀阿媽睇嗰張',venue:9,set:7,faces:[0,1,1,0],
+ {id:'fish',title:'畀阿媽睇嗰張',venue:9,set:7,
   intro:[
    [1,'你睇唔睇到終點後面嗰部相機？我校咗連拍。'],
    [0,'淺水灣個海咁靚，你支鏡頭對住條白線嘅？'],
@@ -84,30 +84,30 @@ const arcs=[
     bad:[[1,'張相影到我喺前面，阿媽好滿意。'],[0,'有冇問起後面個高手呀？'],[1,'有呀。佢問你學咗幾耐。']],
     keepsake:'嗰位「高手」，阿媽話下次想見吓你。'}
   ]},
- {id:'jia',title:'爭一劃',venue:7,set:4,faces:[0,1,1,0],
+ {id:'snow',title:'開口十號',venue:7,set:4,
   intro:[
-   [1,'阿翔，你睇吓把士巴拿個柄。'],
-   [0,'個翔字爭一劃……我細個刻㗎。你喺邊度搵到？'],
-   [1,'你托我收好嗰個工具箱，最底嗰層。'],
-   [0,'畀我磨走佢啦，肉酸到。'],
-   [1,'我包咗三層報紙幫你留住，你話磨就磨呀？']
+   [1,'阿翔仔，識唔識數？我枱面有幾多把十號士巴拿？'],
+   [0,'兩把。左邊嗰把係我嘅，手柄有個翔字。'],
+   [1,'右邊嗰把呢？'],
+   [0,'……右邊都係翔？'],
+   [1,'嗰個係雪呀！葵涌成間廠，得你一個睇錯！']
   ],
   choices:[
-   {label:'照舊留低，連架車都唔整花',goal:'clean',
-    reply:[[1,'把士巴拿我幫你睇住。大潭道嗰程，架車靠你喇。'],[0,'好。返到嚟你慢慢驗。']],
-    good:[[1,'車身冇花，合格。咦，你又包多層紙？'],[0,'今次唔用報紙喇。'],[1,'龜背灣張成績表？呢層唔准拆呀。']],
-    bad:[[1,'頭先撞嗰度要唔要幫手睇吓？'],[0,'要呀。借把士巴拿嚟先。'],[1,'嗱，認住個錯字，用完唔好又擺錯箱。']],
-    keepsake:'第四層紙，寫住我哋喺龜背灣嗰日嘅時間。'},
-   {label:'跟你跑一段，返嚟補返一劃',goal:'follow',
-    reply:[[1,'跟得切我先講。支刻字筆仲喺我度。'],[0,'你連支筆都幫我留起咗？']],
-    good:[[1,'頭先跟得幾貼。嗱，支筆畀你。'],[0,'補好喇。仲有位，你都刻埋個名吖。'],[1,'琪字幾多劃呀？……唔准笑！']],
-    bad:[[0,'跟唔切你。個翔字又要等多陣喇。'],[1,'等咗咁多年，爭在嗰一陣咩？'],[0,'咁下次記住帶埋支筆嚟。']],
-    keepsake:'把士巴拿上面，一個翔字，一個琪字。'}
+   {label:'睇清楚先行，車身唔准有花痕',goal:'clean',
+    reply:[[1,'由你帶頭。路邊條欄，唔好當係白線呀。'],[0,'喂，我對眼好好㗎。']],
+    good:[[1,'毫髮無損，對眼合格。'],[0,'但係呢一撇……'],[1,'得啦得啦，陣間返去再刻過！']],
+    bad:[[1,'條欄都畀你簽埋名。'],[0,'我認錯喇。'],[1,'開車門啦，借把十號畀你整返好先。']],
+    keepsake:'藍雪把護目鏡拉低，重新刻了一個端正的雪字。'},
+   {label:'跟住你走，聽吓你副偈',goal:'follow',
+    reply:[[1,'跟到五秒，話我知邊度有雜聲。'],[0,'連你踩離合器都要數埋？']],
+    good:[[1,'你聽到啲乜？'],[0,'響咗兩吓，叮叮聲。'],[1,'醒喎，兩把士巴拿喺尾箱打交！']],
+    bad:[[0,'跟唔貼，淨係聽到你笑。'],[1,'隔咁遠都聽到？'],[0,'係呀，你一路都冇閂咪。']],
+    keepsake:'後來藍雪替兩把士巴拿，各自縫了一個布套。'}
   ]},
- {id:'pei',title:'門口嗰張櫈',venue:5,set:1,faces:[0,1,1,0],
+ {id:'bin',title:'門口嗰張櫈',venue:5,set:1,
   intro:[
-   [1,'阿翔，坐門口吖。你細個飲茶指定坐呢張櫈。'],
-   [0,'我知呀。阿爸話我鍾意睇車。'],
+   [1,'德叔話我返咗嚟，呢張櫈要物歸原主。'],
+   [0,'畀返我？阿爸話我細個坐喺度睇車。'],
    [1,'巴士、小巴、的士，幾多架過你都唔抬頭。'],
    [0,'咁我睇緊咩呀？'],
    [1,'荃灣山腳今日有節封路練習。陪我跑轉先。']
@@ -115,25 +115,23 @@ const arcs=[
   choices:[
    {label:'我跟你跑，你講埋下半截',goal:'follow',
     reply:[[1,'好，認住我架車。你細個認車叻過我。'],[0,'車牌都未睇清，邊有咁叻呀？']],
-    good:[[1,'頭先跟得咁實，仲使唔使睇車牌呀？'],[0,'聽到把聲就知係你喇。'],[1,'嗱，你細個就係咁。聽到你老竇架車就跳落櫈。']],
-    bad:[[1,'頭先跟甩咗，有冇聽到我架車把聲？'],[0,'淨係聽到自己嗰架。'],[1,'你細個隔住成間茶樓，都聽得出你老竇返嚟㗎。']],
+    good:[[1,'頭先跟得咁實，仲使唔使睇車牌呀？'],[0,'聽到把聲就知係你喇。'],[1,'嗱，你細個就係咁。聽到你阿爸架車就跳落櫈。']],
+    bad:[[1,'頭先跟甩咗，有冇聽到我架車把聲？'],[0,'淨係聽到自己嗰架。'],[1,'你細個隔住成間茶樓，都聽得出你阿爸返嚟㗎。']],
     keepsake:'成條街咁多架車，我淨係等緊一把聲。'},
    {label:'穩陣跑一轉，返嚟慢慢飲茶',goal:'clean',
-    reply:[[1,'你老竇以前都係咁講。估吓佢最怕整花乜？'],[0,'車頭個泵把？我今轉邊度都唔掂。']],
+    reply:[[1,'你阿爸以前都係咁講。估吓佢最怕整花乜？'],[0,'車頭個泵把？我今轉邊度都唔掂。']],
     good:[[1,'你架車就冇花。嗱，你摸吓張櫈底。'],[0,'咦，包咗兩截膠喉？'],[1,'你一見佢就跳落嚟。佢怕張櫈刮花你對腳呀。']],
     bad:[[0,'撞咗添。阿爸以前係咪好錫架車㗎？'],[1,'你睇吓櫈底嗰兩截膠喉，佢包㗎。'],[1,'你成日跳落櫈撲埋去，佢最怕刮花你對腳。']],
     keepsake:'櫈底兩截舊膠喉，原來都係阿爸嘅手工。'}
   ]}
 ];
 
-const doors={
- wen:['第一季 03 完賽','form'],ting:['第一季 07 完賽','final'],
- zhuo:['完成車會盃首戰','mo'],qiao:['跑完《開門嗰個》或《失焦》','25run','32run'],
- jia:['完成第三季《水壩嗰邊》','31run'],pei:['完成第三季《唔好郁》','33run']
-};
-arcs.sort((a,b)=>Object.keys(doors).indexOf(a.id)-Object.keys(doors).indexOf(b.id));
+// The race venue index also picks the matching rival in the sprint grid.
+const doors={ting:3,ken:5,man:7,snow:9,fish:10,bin:19};
+arcs.sort((a,b)=>doors[a.id]-doors[b.id]);
+const gate=id=>'完成第 '+String(doors[id]).padStart(2,'0')+' 章';
 const get=id=>arcs.find(a=>a.id===id);
-const ready=p=>!!p&&p.events.some(e=>doors[p.id]?.slice(1).includes(e.id));
+const ready=p=>!!p&&Object.hasOwn(doors,p.id)&&typeof Night80!=='undefined'&&Night80.state().done>=doors[p.id];
 const goals={
  follow:[0,'跟車','落後 3 至 32 米，累積跟車 5 秒'],
  catch:[0,'追越','從後追上，搶先過線'],
@@ -263,10 +261,14 @@ function hud(r){
 // catalogue. No strings from the imported save become markup or URLs.
 const button=(k,label,css='')=>'<button class="'+css+'" data-a="arc'+k+'">'+label+'</button>';
 const photo=(asset,css,cover='')=>'<img draggable="false" alt="" class="'+css+'" src="./assets/'+asset+'.webp" data-backup="'+cover+'">';
-const actor=(id,n,css)=>photo(id+n,css,id+'0');
-// The drive briefing keeps the uniform. The meeting, afterword and
-// keepsake have their own outfits and expressions.
-const casual=(id,n,css)=>photo(id+'-day'+n,css+' day607',id+'0');
+// The car, depot and after-hours outfits stay consistent through a scene.
+const figures={
+ sho:['hero','alt','casual'],ting:['hero','hero','casual'],ken:['casual','alt','hero'],
+ man:['hero','alt','casual'],snow:['alt','hero','casual'],fish:['hero','alt','casual'],bin:['alt','hero','casual']
+};
+const actor=(id,stage,css)=>photo('np80/'+id+'/'+figures[id][stage],css+' cast80','np80/'+id+'/hero');
+const happy={sho:1,ting:0,ken:1,man:0,snow:0,fish:0,bin:0};
+const reaction=(id,smile)=>photo('np80/'+id+'/'+(smile?happy[id]:1-happy[id]),'mood80');
 function fallback(e){
  const img=e.target;
  if(img.tagName!=='IMG'||!img.hasAttribute('data-backup'))return;
@@ -275,36 +277,21 @@ function fallback(e){
   img.classList.remove('day607');img.dataset.backup='';img.src='./assets/'+backup+'.webp'
  }else img.hidden=true
 }
-function echo(a,save){
- if(a.id==='ting'){
-  const prom=save.choices?.promise34;
-  if(prom===0)return '約定　／　返德記影全家福';
-  if(prom===1)return '約定　／　川龍飲頭啖茶';
-  return '第一季　／　德記雙人組'
- }
- return '同行　／　'+doors[a.id][0]
-}
 const unfinished={
  ting:['鬧鐘改咗名。下次響，記住直接問佢。','早餐到我請。佢仲記得我唔食辣。'],
- wen:['報告寫到最後一行，仲有個人陪我。','嗰晚差啲要重抄成張點名紙。'],
- zhuo:['兩個徒弟話，下次想睇翔哥點過師傅。','佢哋想睇多次嗰下，今次識得問點解。'],
- qiao:['兩張相，阿媽話留返個位畀下次。','阿媽問後面嗰個學咗幾耐車。'],
- jia:['有個錯字做記認，把士巴拿終於冇再擺錯箱。','下次見面，記住拎埋支刻字筆。'],
- pei:['喺茶樓聽到引擎聲，忽然好掛住阿爸。','嗰日淨係顧住睇架車，差啲睇漏櫈底。']
+ man:['原來佢一早帶咗打蠟布。','她解開了錶扣。我還沒熄匙。'],
+ ken:['呢個位，五年前阿健一定唔會讓。','本簿夾住支筆放返入櫃。聽晚繼續。'],
+ fish:['兩張相，阿媽話留返個位畀下次。','阿媽問後面嗰個學咗幾耐車。'],
+ snow:['把士巴拿有用，睇錯個名都有用。','藍雪關咪之前，又笑了一聲。'],
+ bin:['喺茶樓聽到引擎聲，忽然好掛住阿爸。','嗰日淨係顧住睇架車，差啲睇漏櫈底。']
 };
-// A brief cutaway is tied to a line, so a restored checkpoint keeps its shot.
-const inserts={wen:[3,'pass4'],ting:[3,'ins3'],zhuo:[2,'set5'],qiao:[0,'ins18'],jia:[2,'ins17'],pei:[1,'pass5']};
-function line604(a,d,text,save){
- if(d.phase!=='post')return text;
- if(d.last.won&&d.last.ms<5000&&d.frame===0){
-  if(a.id==='jia'&&d.pick===1)return '一心急就過咗你，個翔字又要等多陣喇。';
-  if(a.id==='pei'&&d.pick===0)return '一早衝咗去前面，有冇聽到我架車把聲？'
- }
- if(a.id!=='ting')return text;
- if(!d.pick&&d.frame===0&&d.last.ms<5000&&d.last.won)return '叫你跟我，又走咗去前面。心急問我嘢呀？';
- if(d.frame!==2||d.pick||d.last.ms<5000)return text;
- if(save.choices?.promise34===1)return '川龍吖。今次唔使留位，一齊行入去。';
- if(save.choices?.promise34===0)return '去晒相吖。今次影張得我哋兩個嘅。';
+// The flashback belongs to a saved frame, so resuming it never changes the shot.
+const inserts={man:[0,'np80/cg07'],ting:[0,'np80/cg03'],ken:[0,'np80/cg05'],fish:[0,'ins18'],snow:[0,'ins17'],bin:[1,'sunday607']};
+function line604(a,d,text){
+ if(d.phase!=='post'||d.frame!==0||!d.last.won||d.last.ms>=5000)return text;
+ if(a.id==='snow'&&d.pick===1)return '我一過你，淨係聽到你笑。';
+ if(a.id==='bin'&&d.pick===0)return '一早衝咗去前面，有冇聽到我架車把聲？';
+ if(a.id==='ting'&&!d.pick)return '叫你跟我，又走咗去前面。心急問我嘢呀？';
  return text
 }
 function mount(args){
@@ -322,9 +309,9 @@ function mount(args){
    const p=person(a),d=entry(a),locked=!open(a),total=d.best.filter(Boolean).length;
    const progress={intro:'續看',reply:'續看',grid:'待出發',post:'賽後'}[d.phase];
    const name=p.met?p.name:'未相識';
-   const line=locked?doors[a.id][0]:places[a.venue][2]+'　·　600 m';
+   const line=locked?gate(a.id):places[a.venue][2]+'　·　600 m';
    return '<button class="arcTile '+(locked?'locked':progress?'resume':'')+'" '+(locked?'disabled':'data-a="arcOpen'+i+'"')+'>'+
-    photo('set'+a.set,'arcBg')+(p.met?casual(a.id,0,'arcLead'):'')+
+    photo('set'+a.set,'arcBg')+(p.met?actor(a.id,0,'arcLead'):'')+
     '<em>0'+(i+1)+'　/　'+name+'</em><strong>'+(p.met?a.title:'未解鎖')+'</strong><small>'+line+'</small>'+
     '<i>'+(locked?'鎖定':progress||(!total?'開始　›':total+' / 2　↻'))+'</i></button>'
   }).join('');
@@ -332,12 +319,12 @@ function mount(args){
   const collected=arcs.filter(a=>open(a)&&entry(a).after614?.saved).length;
   const evening=button('Evenings','散場之後　'+collected+' / 6','show614');
   return header('人物羈絆','人物支線　'+n+' / 6',evening+action)+'<div class="arcGrid">'+tiles+'</div>'+
-   '<footer>'+(arcs.some(open)?'完賽留下手記　·　到「散場之後」赴約，收集信物':'跟主線相識，再約角色上路。完成第一季 03 即可赴約。')+'</footer>'
+   '<footer>'+(arcs.some(open)?'完賽留下手記　·　到「散場之後」赴約，收集信物':'跟主線相識，再約角色上路。完成第 03 章即可赴約。')+'</footer>'
  };
  const gallery=()=>{
   const tiles=arcs.map((a,i)=>{
    const d=entry(a),p=person(a);
-   return '<article><div><b>'+ (p.met?p.name:'未相識')+'</b><span>'+(open(a)?a.title:doors[a.id][0])+'</span></div>'+
+   return '<article><div><b>'+ (p.met?p.name:'未相識')+'</b><span>'+(open(a)?a.title:gate(a.id))+'</span></div>'+
     a.choices.map((c,j)=>{
      const run=open(a)&&d.best[j];
      return run?button('Card'+(i*2+j),'<b>'+c.label+'</b><span>'+(pass(c.goal,run)?'★ 達成':'已完賽')+'　›</span>','memo'):
@@ -356,19 +343,19 @@ function mount(args){
  const run=card==null?d.last:d.best[card],ok=pass(c.goal,run);
  const play=post?(ok?c.good:c.bad):reply?c.reply:a.intro;
  const [she,text]=play[d.frame]||[1,''];
- const backdrop=a.id==='ting'?'pass2':a.id==='wen'&&post?'set1':a.id==='pei'&&!post?'pass5':'set'+a.set;
- const bg=photo(backdrop,'arcBg'),face=a.faces[card!=null||post?(ok?2:3):reply||grid||pick?1:0];
+ const backdrop=a.id==='ting'?'pass2':a.id==='man'&&post?'set1':a.id==='bin'&&!post?'sunday607':'set'+a.set;
+ const bg=photo(backdrop,'arcBg');
  const title=p.name+'　／　'+a.title;
  if(card!=null&&run){
   return bg+header(album?'同行手記':'人物支線','同行手記',button('Replay',d.phase?'續看支線　›':'再選一次　›','gold'))+
-   '<article class="arcCard">'+casual(a.id,ok?1:0,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
+   '<article class="arcCard">'+actor(a.id,2,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
    '<p>'+(ok?c.keepsake:unfinished[a.id][card])+'</p><strong>'+(ok?'★ 達成':'已完賽')+'　'+gauge(c.goal,run)+'</strong><span>'+c.label+'　·　羈絆 '+(ok?'6':'3')+' 點</span></div>'+
    button('After',d.after614?.watch[card]?'續看散場之後　›':'散場之後　›','meet614')+
    (a.id==='ting'?button('Sunday','星期日，九點　›','gold sunday607'):'')+'</article>'
  }
- const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':echo(a,save))+'</small>');
+ const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':'同行　／　'+gate(a.id))+'</small>');
  if(grid){
-  return bg+actor(a.id,face,'arcDriver')+back+
+  return bg+actor(a.id,1,'arcDriver')+back+
    '<section class="arcBrief"><small>'+place+'　／　'+car+'</small><h1>'+goal[1]+'</h1><p>'+goal[2]+'</p><span>完賽得 3 點，達標共 6 點。每個選擇只計最佳成績。</span>'+
    '<div>'+button('Choose','重新選擇')+button('Drive','出發　›','gold')+'</div></section>'
  }
@@ -376,74 +363,62 @@ function mount(args){
  const response=post?'<div class="arcResult">'+(ok?'★ 達成':'未達標')+'　'+gauge(c.goal,run)+'　·　'+p.rank+' '+p.points+' / 100</div>':'';
  const talk=pick?'<section class="arcPicks"><b>阿翔，你點揀？</b><div>'+a.choices.map((v,j)=>
    button('Pick'+j,'<strong>'+v.label+'</strong><small>'+goals[v.goal][2]+'</small>')).join('')+'</div></section>':
-   '<section class="arcSpeech">'+response+'<div><b>'+(she?p.name:'阿翔')+'</b><small>'+ (post?'賽後':reply?'約定':'碰面')+'　'+(d.frame+1)+' / '+play.length+'</small></div>'+
-    '<p>'+line604(a,d,text,save)+'</p>'+(post&&last?button('Retry','再跑一次','reRun'):'')+
+   '<section class="arcSpeech">'+response+reaction(she?a.id:'sho',post?ok||d.frame===2:d.frame===1||reply)+'<div><b>'+(she?p.name:'阿翔')+'</b><small>'+ (post?'賽後':reply?'約定':'碰面')+'　'+(d.frame+1)+' / '+play.length+'</small></div>'+
+    '<p>'+line604(a,d,text)+'</p>'+(post&&last?button('Retry','再跑一次','reRun'):'')+
     button('Next',post&&last?'查看手記　›':last?reply?'準備出發　›':'選擇　›':'下一句　›','gold')+'</section>';
  const [frame,insert]=inserts[a.id];
  if(!pick&&d.phase==='intro'&&d.frame===frame)return bg+photo(insert,'arcCut')+back+talk;
- const react=['ting','qiao','jia','wen'].includes(a.id);
- const f=post?(ok?[1,0,1]:[react?2:0,0,1])[d.frame]:
-  pick?0:reply?(d.frame?1:0):a.id==='ting'?[2,0,2,0,1,1][d.frame]:
-  (react?[0,0,2,2,1,1]:[0,0,1,0,1,1])[d.frame];
- const x=post?(ok?[0,1,1]:[2,0,1])[d.frame]:[0,2,0,2,0,1][d.frame];
- return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+casual('xiang',x??0,'arcX')+
-  casual(a.id,f??0,'arcY')+'</div>'+back+talk
+ const pose=post?1:0;
+ return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+actor('sho',pose,'arcX')+
+  actor(a.id,pose,'arcY')+'</div>'+back+talk
 }
 
 const evenings={
-wen:{
- title:'尾車之後',place:'川龍',object:'紅帶手錶',
+man:{
+ title:'停咗未',place:'東涌',object:'紅帶手錶',
  open:[
-  '份報告簽好喇。咦，我隻錶仲計緊時。',
-  '冇報告寫，今晚可以早啲停錶喇。',
-  '你哋隔咁遠，杯茶飲完，隻錶仲行緊。',
-  '我一啖氣報晒兩個時間，你估隻錶停咗未？'
+  '帶咗蠟未？等你嗰陣，我整好咗隻錶。',
+  '唔使再望我隻手。我自己扣實咗。',
+  '隻錶擺咗喺車頭。呢次唔會睇錯喇啩。',
+  '嗰吓揮手，你欠我一個回禮。'
  ],
  lines:[
-  '尾車都返咗嚟，仲計緊邊個呀？',
-  '我囉。由尾車過線，到收咪、摺枱、鎖門。',
-  '晚晚都係我包尾。今晚有冇計快啲呀？'
+  '點解個秒針又唔郁？我真係帶咗電芯㗎。',
+  '我較返收到隻錶嗰一刻。跟住……唔想佢行。',
+  '你會較返啱佢，定照舊戴住？'
  ],
  answers:[
-  {label:'我摺枱，你收咪。',lines:[
-    '你識唔識摺㗎？枱底有粒掣……',
-    '撳住，向入推。搞掂，鎖門啦。',
-    '停錶！嘩，原來我趕得切尾班車㗎！'
-   ],note:'第一次趕得切尾班車，仲有時間揀個窗邊位。',radio:'廿四號，留力摺枱呀！'},
-  {label:'咁我陪你包尾囉。',lines:[
-    '你唔係約咗人食宵夜咩？',
-    '係呀。嗰個人戴住隻紅色錶，仲未收工。',
-    '……等我除低隻錶先。食嘢唔好催我。'
-   ],note:'隻錶擺咗喺糖罌隔籬。嗰餐食咗幾耐，真係唔知。',radio:'今晚食咩？過線先講。'}
+  {label:'等你想撳嗰日先郁。',lines:[
+    '我以為你會問我邊個送。','問咗你又唔講。','我阿哥。……再問落去我就走㗎喇。'
+   ],note:'收埋電芯嗰陣，佢講多咗一句。',radio:'今日個時間，由我揀。'},
+  {label:'我幫你較返快一分鐘。',lines:[
+    '快一分鐘有咩用？','下次你等人，佢可以早一分鐘到。','咁下次約你，我較快一個鐘。'
+   ],note:'我早咗一個鐘到。佢已經坐咗喺度。',radio:'廿四號，早到一分鐘呀。'}
  ]
 },
-zhuo:{
- title:'師傅份功課',place:'川龍',object:'走線簿',
+ken:{
+ title:'第二條線',place:'川龍',object:'走線簿',
  open:[
-  '嗰兩個仲畫緊你下次可以點過我呀。',
-  '你過我嗰吓，兩個徒弟畫咗兩個版本。',
-  '播到你撞嗰吓，兩個一齊嗌停。',
-  '問我驚唔驚嗰張紙，我黐咗落本簿度。'
+  '今次你過我唔到，下一次就難講。坐低睇吓。',
+  '頭先你出彎嗰吓，我畫咗喺右邊。',
+  '掂到嗰個位，我畫咗粒交叉。',
+  '你見到德記兩個字，唔使咁驚訝喎。'
  ],
  lines:[
-  '紅線、藍線……呢頁又係邊個畫㗎？',
-  '我。佢哋話師傅都要交功課，仲出埋題目。',
-  '「隔籬有架車，你仲行唔行到條紅線？」'
+  '健哥，點解最尾嗰頁係幅地圖？',
+  '五年嚟，每次跑完，我都畫條路返去。',
+  '有條線畫到德記門口，跟住呢？'
  ],
  answers:[
-  {label:'畫埋我架車落去吖。',lines:[
-    '吓？你擺架車喺度，我點行紅線呀？',
-    '你啱啱答咗佢哋喇。',
-    '係喎。成晚兩架車，我淨係畫咗自己。'
-   ],note:'翔哥畫咗個細方格，我成條紅線要畫過。',radio:'望到你個方格喇！'},
-  {label:'你揀藍線，我行紅線。',lines:[
-    '出彎嗰度兩條線會撞埋㗎喎。',
-    '咁我早啲收油，等你過咗先。',
-    '慢住，呢句你自己寫。聽日你同我一齊交。'
-   ],note:'交咗半頁功課，另外半頁有翔哥個簽名。',radio:'翔哥，今日你行邊條線？'}
+  {label:'畫埋你個工具櫃落去。',lines:[
+    '最入面，左手邊。','未入門就記得咁清楚？','我連邊個櫃桶要抬高半寸先開到都記得呀。'
+   ],note:'健哥在左手邊畫了個方格，沒有再補上鎖。',radio:'開櫃桶要抬高半寸呀！'},
+  {label:'到門口就得喇，我幫你開閘。',lines:[
+    '咁你咪晚晚要等我？','今晚你幫我開，聽晚到我。','……得。今晚我開。'
+   ],note:'輪到我返去嗰陣，德記道閘已經拉高咗。',radio:'返到嚟響兩聲號，我開閘。'}
  ]
 },
-pei:{
+bin:{
  title:'門口個位',place:'荃灣',object:'舊木櫈',
  open:[
   '頭先掛住聽車聲，而家考吓你眼力。',
@@ -452,12 +427,12 @@ pei:{
   '架車冇花。張櫈就畀你刮花晒喇。'
  ],
  lines:[
-  '櫈底兩截膠喉中間……有個「培」字？',
-  '你老竇怕你刮親腳，搵我張櫈嚟包膠喉。',
+  '櫈底兩截膠喉中間……有個「彬」字？',
+  '嗰年你阿爸話借張櫈，怕你刮親，仲包咗膠喉。',
   '借嚟畀你坐一朝咋。幾時還畀我呀？'
  ],
  answers:[
-  {label:'即刻還。培叔，請坐。',lines:[
+  {label:'即刻還。彬叔，請坐。',lines:[
     '咦，坐呢度望到成條街㗎喎。',
     '你自己張櫈，你唔知咩？',
     '嗰陣背脊向街，對住你餵粥㗎嘛。'
@@ -483,7 +458,7 @@ pei:{
    {label:'下次我買飛。你揀邊套？',lines:['仲有下次㗎？','你連下個星期嘅場次都圈埋喇。','……背面嗰套呀。前面嗰套我驚。'],
     note:'下星期嗰兩張飛，我又揀咗廿四、廿五。',radio:'下場戲你買飛，記住呀。'}
   ]},
- qiao:{title:'數到十先笑',place:'淺水灣海旁',object:'小喬的相機',
+ fish:{title:'數到十先笑',place:'淺水灣海旁',object:'小魚的菲林機',
   open:[
    '兩架車影唔到同一張，阿媽話佢有辦法。',
    '阿媽話，影到兩架車都唔算合照喎。',
@@ -495,23 +470,22 @@ pei:{
    {label:'攞住我杯雪糕，唔好畀佢溶。',lines:['喂，滴咗落你隻鞋度呀！','唔好郁。三、二……','咔嚓。慘喇，我笑到對眼都冇埋。'],
     note:'阿媽話就揀呢張。難得我笑成咁。',radio:'過線先食雪糕，今次我請！'},
    {label:'叫埋伯母，企喺我哋中間。',lines:['阿媽！借你十秒，過嚟吖！','攬住伯母，咪唔使諗對手擺邊囉。','哎呀，十秒咁快嘅？再影張，我未攬夠。'],
-    note:'同阿媽隔咗七年，終於又有張合照。',radio:'阿媽聽緊呀，同佢打招呼啦！'}
+    note:'張相貼咗喺油站收銀機旁邊，晚晚陪我開工。',radio:'阿媽聽緊呀，同佢打招呼啦！'}
   ]},
- jia:{title:'借到幾時',place:'德記車房',object:'舊士巴拿',
+ snow:{title:'借到幾時',place:'葵涌改裝廠',object:'十號士巴拿',
   open:[
    '嗰日你撞完車，借咗嗰把士巴拿。仲未還喎。',
-   '你張成績表包住把士巴拿，我點捨得拆呀？',
-   '上次跟唔足五秒，支刻字筆仲等緊你呀。',
-   '刻完個琪字，搵咗塊布抹咗成晚。'
+   '今次刻到咁深，唔好又認錯我把士巴拿呀。',
+   '頭先對講機漏咗嗰段笑聲，唔准錄低呀。',
+   '搞掂。兩個布套，咁就唔會再有雜聲喇。'
   ],
-  lines:['做乜擺晒啲工具出嚟？','舊舖聽日交鎖匙，得返呢箱未搬。','我喺新舖執咗個空櫃桶出嚟。你話寫邊個名好？'],
+  lines:['做乜擺晒啲工具出嚟？','我開多咗張工作枱，諗緊留個櫃桶畀邊個。','畀你揀，個櫃桶寫邊個名？'],
   answers:[
-   {label:'寫家琪。我要用，親自嚟借。',lines:['下一次你又借成年，我點算？','你行過嚟追我還囉。','得。我而家就過嚟。唔該幫我抬埋呢箱。'],
+   {label:'寫藍雪。我要用，親自嚟借。',lines:['下一次你借咗唔還，我點算？','你行過嚟追我還囉。','得。我而家就過嚟。唔該幫我抬埋呢箱。'],
     note:'借條第一行，阿翔寫咗「隨傳隨到」。',radio:'跑完唔好走呀，有箱嘢搬。'},
-   {label:'寫我哋兩個。鎖匙一人一條。',lines:['咁如果我夜晚趕住交車呢？','打畀我。我過嚟幫你，唔使自己捱。','好，今晚試吓。八點，唔好食飯住。'],
-    note:'櫃桶裏面，兩條鎖匙旁邊多咗兩對筷子。',radio:'今晚八點，新舖等你開飯。'}
+   {label:'寫我哋兩個。一人一條鎖匙。',lines:['咁如果我夜晚趕住交車呢？','打畀我。我過嚟幫你，唔使自己捱。','好，今晚試吓。八點，唔好食飯住。'],
+    note:'櫃桶裏面，兩條鎖匙旁邊多咗兩對筷子。',radio:'今晚八點，葵涌等你開飯。'}
   ]}
-
 };
 // R61.4. A card can have its own reading position without consuming a
 // second sprint or moving the driver's existing intro, grid or post-race save.
@@ -581,7 +555,7 @@ function mergeSide(a,here,there,base){
 
 // Hand-drawn story inserts. Each design is self-contained for offline play.
 function prop614(id){
- const type=['wen','ting','zhuo','qiao','jia','pei'].indexOf(id);
+ const type=['man','ting','ken','fish','snow','bin'].indexOf(id);
  if(type<0)return '';
  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
  let defs='',art='';
@@ -772,16 +746,16 @@ function prop614(id){
 }
 
 // Shot order, expression and object are determined by the saved line.
-const scenery614={wen:'pass4',ting:'set6',zhuo:'pass5',qiao:'pass1',jia:'set0',pei:'sunday607'};
-const accent614={wen:'#ffad93',ting:'#ffb9c6',zhuo:'#9adaf5',qiao:'#d4c0ff',jia:'#ffd683',pei:'#9ee6cf'};
+const scenery614={man:'set1',ting:'set6',ken:'pass5',fish:'pass1',snow:'set4',bin:'sunday607'};
+const accent614={man:'#ffad93',ting:'#ffb9c6',ken:'#9adaf5',fish:'#d4c0ff',snow:'#ffd683',bin:'#9ee6cf'};
 function shelf614(header,open,entry,person){
  const collected=arcs.filter(a=>open(a)&&entry(a).after614?.saved).length;
  const tiles=arcs.map((a,i)=>{
   const p=person(a),d=entry(a),e=evenings[a.id],ready=open(a)&&d.best.some(Boolean),last=ready&&d.after614?.saved;
   const unread=ready&&d.after614?.watch.find(Boolean);
-  const label=!open(a)?doors[a.id][0]:!ready?'先跑完一場支線':unread?'續看　'+(unread.at+1)+' / 8':last?e.object:'赴約　›';
+  const label=!open(a)?gate(a.id):!ready?'先跑完一場支線':unread?'續看　'+(unread.at+1)+' / 8':last?e.object:'赴約　›';
   const action=ready?'data-a="arcMeet'+i+'"':open(a)?'data-a="arcOpen'+i+'"':'disabled';
-  const art=last?prop614(a.id):p.met?casual(a.id,1,'arcLead'):'';
+  const art=last?prop614(a.id):p.met?actor(a.id,2,'arcLead'):'';
   return '<button class="box614 '+(ready?'free':'locked')+'" style="--ink614:'+accent614[a.id]+'" '+action+'>'+
    photo(scenery614[a.id],'arcBg')+art+'<em>0'+(i+1)+'　/　'+(p.met?p.name:'未相識')+'</em>'+
    '<strong>'+(ready?e.title:p.met?a.title:'未解鎖')+'</strong><small>'+label+'</small></button>'
@@ -795,14 +769,14 @@ function evening614(a,p,d,pick,header,after,fromCard){
  const object='<figure class="object614">'+prop614(id)+'<figcaption>'+e.object+'</figcaption></figure>';
  const bg=photo(scenery614[id],'arcBg');
  const tint=' style="--ink614:'+accent614[id]+'"';
- const portrait=(who,n,css)=>id==='ting'?photo(who+'-date'+n,css,who+'0'):casual(who,n,css);
+ const portrait=(id,css)=>actor(id,2,css);
  if((after==='kept'||after==='other')&&last){
   const other=after==='other'&&last.both;
   const reply=e.answers[other?1-last.answer:last.answer];
   const flip=last.both?button('Flip',other?'看最新一頁':'看另一頁'):'';
   const cue=other?'之前的回答　·　不影響下一場':'下次出車　「'+reply.radio+'」';
   return '<section class="film614 kept614"'+tint+'>'+bg+header(back,title,flip+button('After','重溫　›'))+
-   portrait(id,1,'solo614')+'<article>'+object+'<div><small>羈絆足跡　／　'+p.rank+'　'+p.points+' / 100</small>'+
+   portrait(id,'solo614')+'<article>'+object+'<div><small>羈絆足跡　／　'+p.rank+'　'+p.points+' / 100</small>'+
    '<h2>'+e.object+'</h2><q>'+reply.note+'</q>'+
    '<p>'+cue+'</p></div></article>'+
    '<footer>'+button('Change','換個回答')+button('Back',fromCard?'返回手記　›':'返回收藏　›','gold')+'</footer></section>'
@@ -812,9 +786,7 @@ function evening614(a,p,d,pick,header,after,fromCard){
  const side=i===1||i===6?'left':'right';
  const line=i===0?e.open[pick*2+Number(ok)]:i<=3?e.lines[i-1]:choice?e.lines[2]:e.answers[at.answer].lines[i-5];
  const angle=['near','wide','insert','reverse','ask','near','wide','close'][i];
- const mood=['zhuo','pei'].includes(id)?[0,0,1,0,0,1,0,1]:[ok?1:0,0,0,2,0,at.answer?2:0,0,1];
- const x=[0,2,0,0,1,2,1,1][i];
- const stage='<div class="actors614">'+portrait('xiang',x,'me614')+portrait(id,mood[i],'you614')+(i===2?object:'')+'</div>';
+ const stage='<div class="actors614">'+portrait('sho','me614')+portrait(id,'you614')+(i===2?object:'')+'</div>';
  const top=header(back,title,'<small>'+e.place+'　·　0'+(i+1)+' / 08</small>');
  const actions=choice?'<div class="options614">'+e.answers.map((v,j)=>button(j?'Alt':'Yes',v.label)).join('')+'</div>':
   button('More',i===7?(last?'記低回答　›':'收下信物　›'):i===3?'回答　›':'下一句　›','gold');

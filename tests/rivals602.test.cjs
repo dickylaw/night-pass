@@ -6,7 +6,8 @@ function part(from,to){
  assert.ok(a>=0&&b>a,from);
  return src.slice(a,b)
 }
-const key='np.rivals.602';
+const key='np.rivals.80';
+const game=new Function(require('node:fs').readFileSync(require('node:path').join(__dirname,'..','night80.js'),'utf8')+';return Night80')();
 function storage(){
  const data=new Map();
  return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}
@@ -37,7 +38,13 @@ test('all ten invitations use the correct rival, rolling grid and 600 m finish o
  for(const [id,d] of drivers.entries())for(const round of [0,1,2]){
   const {race:r,opt,road}=bout602(id,round,0,0,true);
   const {start,end}=r.call602;
+  const actor=game.opponents[id],car=game.vehicle(actor);
+  assert.equal(d.id80,actor);
+  assert.equal(d.name,game.roster[actor]);
   assert.equal(r.rival58,d.name);assert.equal(opt.rival,d.rival);
+  assert.equal(opt.rival,car.car);
+  assert.deepEqual(opt.rivalLook,car.look);
+  assert.equal(opt.driver30,d.name);
   assert.equal(road.route,venues602[id][0]);assert.equal(end-start,600);
   assert.ok(start>=0&&end<=road.length&&X2(road,start).w>3.5);
   assert.equal(Math.min(r.p.s,r.bot.s),start);
@@ -207,4 +214,18 @@ test('blocked access, quota failure and dropped writes can still finish a set in
   assert.equal(record(book,2,true).last.winSet,1);
   assert.equal(book.read().drivers[2].crowns,1)
  }
+});
+
+test('the new roster never inherits legacy invitations or overwrites its records',()=>{
+ const disk=storage(),old='np.rivals.602';
+ const book=memory602(()=>disk);
+ record(book,2,true);
+ const prior=disk.getItem(key);
+ disk.data.delete(key);
+ disk.setItem(old,prior);
+ const next=memory602(()=>disk);
+ assert.equal(next.read().drivers[2].games,0);
+ assert.equal(record(next,2,false).score,'L');
+ assert.equal(disk.getItem(old),prior);
+ assert.equal(memory602(()=>disk).read().drivers[2].score,'L')
 });

@@ -6,10 +6,13 @@ const night = fs.readFileSync('night.js', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
-test('R50 scenery survives the R54 cache release', () => {
-  assert.match(index, /衝線之後 · R79\.0/);
-  assert.match(index, /night\.js\?v=79\.0/);
-  assert.match(index, /NIGHT PASS　\/　R79\.0/);
+const version = readme.match(/^# 港山夜行.*R(\d+\.\d+)\s*$/m)?.[1];
+
+test('R50 scenery survives the current cache release', () => {
+  assert.ok(version && Number(version) >= 80);
+  assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
+  assert.ok(index.includes('night.js?v=' + version + '"'));
+  assert.ok(index.includes('NIGHT PASS　/　R' + version + '</small>'));
   assert.doesNotMatch(index, /(?:night|boot|story|bonds|saves|start|return|screens)[^"']*\?v=(?:50\.0|52\.0|52\.1|53\.0|54\.0)/);
 });
 
@@ -28,7 +31,7 @@ test('low-memory renderer keeps the campus frontage', () => {
 });
 
 test('release notes state the geometry and save boundaries', () => {
-  assert.match(readme, /^# 港山夜行.*R79\.0/m);
+  assert.ok(version && readme.startsWith('# 港山夜行') && readme.split('\n')[0].endsWith('R' + version));
   assert.match(readme, /## R50　紅磚校門/);
   assert.match(readme, /古物古蹟辦事處：香港三育書院/);
   assert.match(readme, /存檔鍵名、序章及羈絆資料均未改動/);

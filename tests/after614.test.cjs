@@ -2,10 +2,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=file=>fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
-const S=new Function(read('side-stories.js')+'\nreturn NightSide604')();
-const moduleWithStories=(file,name)=>new Function('NightSide604',read(file)+'\nreturn '+name)(S);
-const B=moduleWithStories('bonds-data.js','NightBonds');
-const Radio=moduleWithStories('race-radio.js','NightRadio606');
+const {S,B,N,Radio}=new Function(['night80','side-stories','bonds-data','race-radio'].map(n=>read(n+'.js')).join('\n')+
+  '\nreturn {S:NightSide604,B:NightBonds,N:Night80,Radio:NightRadio606}')();
+const chapter=(done,choices={},results={})=>N.connect({read:()=>({done,choices,results})});
+chapter(21);
 const pass={won:true,ms:5080,hits:0,cm:1550},miss={won:false,ms:4890,hits:1,cm:2010};
 const first={clears:Array.from({length:7},()=>({geo9Time:165})),end:true};
 const season=path=>({path,phase:'credit',album:[0],runs:path.map(()=>({win:true,time:154}))});
@@ -60,7 +60,7 @@ test('every personal card branches on its own goal, restores each shot, and driv
     assert.equal(radio.tick(5,''),msg);
     assert.equal(msg.id,id);
     assert.equal(msg.text,choice.radio);
-    assert.equal(msg.mood,['wen','jia','qiao'].includes(id)||id==='ting'&&answer?'wink':'laugh');
+    assert.equal(msg.mood,'laugh');
     calls.add(msg.text)
    }
   }
@@ -69,21 +69,23 @@ test('every personal card branches on its own goal, restores each shot, and driv
  assert.equal(calls.size,12)
 });
 test('a fresh save, an incomplete card and malformed bookmarks cannot unlock or skip an answer',()=>{
- const blank=row('wen',{}),bad={saved:{pick:1,answer:0},watch:[{at:7,answer:42},{at:3}]};
+ const blank=row('man',{}),bad={saved:{pick:1,answer:0},watch:[{at:7,answer:42},{at:3}]};
  assert.equal(S.afterStep(blank,0,'start'),blank);
- assert.deepEqual(row('wen',{after614:bad}),blank);
- const d=row('wen',{best:[miss,null],after614:bad});
+ assert.deepEqual(row('man',{after614:bad}),blank);
+ const d=row('man',{best:[miss,null],after614:bad});
  assert(!d.after614);
  assert.equal(S.afterStep(d,1,'start'),d);
+ chapter(-1);
  assert(!render(d,0,'shelf',B.list({})).includes('arcMeet'));
  assert(!render(d,0,'film',B.list({})).includes('film614'));
+ chapter(7);
  assert.equal(S.afterRadio(d),'');
- const safe=row('wen',{best:d.best,after614:{watch:[{at:4,answer:1}]}});
+ const safe=row('man',{best:d.best,after614:{watch:[{at:4,answer:1}]}});
  assert.deepEqual(safe.after614.watch,[{at:4,answer:null},null])
 });
 test('changing the answer keeps both notes, awards a single +2, and uses only a completed reply',()=>{
- const base=row('wen',{best:[miss,pass]});
- const who=d=>B.list({clears:first.clears.slice(0,3),side604:{wen:d}}).find(p=>p.id==='wen');
+ const base=row('man',{best:[miss,pass]});
+ const who=d=>B.list({clears:first.clears.slice(0,3),side604:{man:d}}).find(p=>p.id==='man');
  const firstReply=step(base,0,...ask,'yes',...finish);
  const active=step(firstReply,0,'change','alt');
  assert.equal(S.afterRadio(active),S.afterRadio(firstReply));
@@ -92,14 +94,14 @@ test('changing the answer keeps both notes, awards a single +2, and uses only a 
  assert.notEqual(S.afterRadio(second),S.afterRadio(firstReply));
  assert.deepEqual(replay,second);
  for(const d of [firstReply,active,second,replay]){
-  assert.equal(who(d).points,who(base).points+2);
-  assert.equal(who(d).events.filter(e=>e.id==='evening614').length,1);
-  assert.deepEqual(S.credit('wen',[],{wen:d}),[])
+  assert.equal(who(d).points,Math.min(100,who(base).points+2));
+  assert.deepEqual(who(d).events.filter(e=>e.id==='evening614').map(e=>e.points),[2]);
+  chapter(6);assert.deepEqual(S.credit('man',[],{man:d}),[]);chapter(7)
  }
  assert(!render(firstReply,0,'kept').includes('arcFlip'));
  assert(render(second,0,'kept').includes('arcFlip'));
- assert(render(second,0,'other').includes(S.evenings.wen.answers[0].note));
- assert(render(second,0,'kept').includes(S.evenings.wen.answers[1].note))
+ assert(render(second,0,'other').includes(S.evenings.man.answers[0].note));
+ assert(render(second,0,'kept').includes(S.evenings.man.answers[1].note))
 });
 test('concurrent readers preserve both card positions, best result and grid checkpoint across tabs',()=>{
  const base=row('ting',{best:[miss,pass]});

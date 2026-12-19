@@ -1,115 +1,66 @@
-const {test}=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.join(__dirname,'..');
-const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const code=['story-script.js','prologue.js','homecoming.js','wardrobe.js','story.js'].map(read).join('\n');
-const source=read('night.js');
-const a=source.indexOf('KA="\\u963F\\u7FD4",pA='),b=source.indexOf(',lp=[[w2(',a);
-assert.ok(a>0&&b>a);
-function script(reduced=false){
- return vm.runInNewContext(code+'\nconst '+source.slice(a,b)+'; [NightStory,NightPrologue,Je]',{
-  document:{createElement:()=>({dataset:{}})},window:{},matchMedia:()=>({matches:reduced})
- })
-}
+const test=require('node:test'),assert=require('node:assert/strict');
+const {film,game,root}=require('./story80-fixture.cjs'),fs=require('node:fs'),path=require('node:path');
 
-test('00 and 01 echo the chosen promise in their expressions without changing the programme or old saves',()=>{
- const [story,opening,season]=script();
- const choices=Object.freeze([{promise34:0},{promise34:1},{}].map(v=>Object.freeze(v)));
- const before=JSON.stringify([opening.reel,season]);
- for(const choice of choices){
-  const p=story.plan(opening.reel,'pre',opening.reel.pre,choice);
-  assert.equal(p.length,23);
-  assert.ok(!p[15].turn&&!p[15].listen);
-  assert.equal(p[16].after,choice.promise34===1?'X1':'X5');
-  assert.ok(p[16].turn&&p[3].turn);
-  const ch=opening.chapter(season[0],0,choice);
-  const cue=story.plan(ch,'post',ch.post,choice)[6];
-  assert.equal(cue.after,['X5','X1'][choice.promise34]||'X6');
-  assert.ok(cue.listen&&cue.single);
- }
- assert.equal(JSON.stringify([opening.reel,season]),before)
-});
-
-test('01–06 each have a speaker close-up with a separate, playable listener pose',()=>{
- const [story,,season]=script();
- const found=[];
- for(const [i,ch] of season.entries())for(const part of ['pre','post']){
-  const rows=ch[part];
-  const plan=story.plan(ch,part,rows);
-  for(const [j,shot] of plan.entries()){
-   if(!shot?.listen)continue;
-   assert.ok(shot.single&&!shot.phone&&!shot.radio);
-   assert.match(shot.after,/^[XT]\d+$/);
-   const expected=(shot.after[0]==='X'?'xiang':'ting')+shot.after.slice(1)+'.webp';
-   assert.ok(fs.existsSync(path.join(root,'assets',expected)));
-   assert.notEqual(rows[j].who,shot.after[0]==='X'?'阿翔':'阿婷');
-   found.push([i+1,part,j])
+test('Every solo, reverse angle and radio call has the correct speaker, listener and playable pose',()=>{
+ let pairs=0,solos=0,calls=0;
+ const cast={x:'sho',t:'ting',w:'man',z:'snow',v:'viv',f:'fish',l:'lam',d:'tak',k:'ken',h:'fire',j:'jason',b:'bin',y:'dad',r:'lei'};
+ for(const ch of game().night.chapters)for(const part of ['pre','post']){
+  if(!ch[part].length)continue;
+  const f=film({n:ch.n,part});
+  for(const d of ch[part]){
+   if(ch.n===20&&d.shot>=7&&d.shot<=12)continue;
+   assert.equal(f.shot(),d.shot);
+   const markup=f.find('.s80actors').innerHTML;
+   for(const [,asset] of markup.matchAll(/src="([^"]+)"/g))
+    assert.ok(fs.existsSync(path.join(root,asset)),asset);
+   if(/^\w{1,2}$/.test(d.stage)){
+    const faces=[...markup.matchAll(/np80\/(\w+)\/(hero|alt)\.webp/g)].map(x=>x[1]);
+    assert.deepEqual(faces,[...d.stage].map(k=>cast[k]));
+    if(d.stage.length===2)pairs++;else solos++;
+    if(d.mode!=='旁白')assert.ok(faces.includes(d.id))
+   }
+   if(d.stage.startsWith('~')){
+    calls++;assert.match(markup,/s80call/);
+    assert.match(markup,new RegExp('np80/'+d.id+'/[01]\\.webp'));
+    assert.ok(markup.includes(d.who))
+   }
+   if(ch.n===20&&d.shot===4)f.cmd('pick','ting');
+   else {f.cmd('next');if((ch.n===5&&d.shot===10)||(ch.n===13&&d.shot===14))f.cmd('pick',ch.n===5?'ken':'man')}
   }
+  assert.equal(f.done,1);assert.equal(f.keys.size,0)
  }
- assert.deepEqual(found,[[1,'post',6],[2,'pre',4],[3,'pre',2],[4,'pre',3],[5,'post',3],[6,'pre',4]])
+ assert(pairs>=80&&solos>=140&&calls>=15)
 });
 
-function rig(reduced){
- const [story,,season]=script(reduced),ch=season[4],row=ch.post[3],text={};
- const classes=new Set(['later29','left29']);
- const stage={classList:{add:(...keys)=>keys.forEach(k=>classes.add(k))}};
- const actor={complete:true,naturalWidth:0,parentElement:stage,classList:{
-  add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)
- }};
- const film={
-  classList:{add(){},remove(){},toggle(){}},dataset:{},style:{setProperty(){}},
-  setAttribute(){},removeAttribute(){},insertBefore(){},
-  querySelector(q){
-   if(q==='strong')return text;
-   if(q==='.later29')return classes.has('later29')?actor:null;
-   return film
-  }
- };
- const reel=story.mount(film,ch,'post',ch.post,false,{});
- const frame=reel.layers(3,row);
- assert.match(frame,/right29 active29[^>]*ting5\.webp/);
- assert.match(frame,/left29 later29[^>]*xiang6\.webp/);
- assert.doesNotMatch(frame,/xiang4\.webp/);
- reel.begin(3,row,row.words,false);
- return {classes,actor,reel,text,row}
-}
-
-test('CH05 waits for 等咗三年, honours immediate reveal and never cuts to an undecoded face',()=>{
- for(const reduced of [true,false]){
-  const {classes,actor,reel,text,row}=rig(reduced);
-  actor.naturalWidth=400;
-  reel.tick(.39);
-  assert.ok(!classes.has('reaction38'));
-  reel.tick(.42);
-  assert.equal(text.textContent,row.words);
-  assert.ok(classes.has('reply62')&&!classes.has('later29'))
- }
- const {classes,actor,reel,text,row}=rig(false);
- assert.ok(reel.reveal());
- assert.equal(text.textContent,row.words);
- assert.ok(!classes.has('reaction38'));
- actor.naturalWidth=400;
- reel.tick(1);
- assert.ok(classes.has('reaction38')&&classes.has('listening38'));
- assert.equal(reel.reveal(),false);
- const ready=rig(false);
- ready.actor.naturalWidth=400;
- ready.reel.reveal();
- assert.ok(ready.classes.has('reply62'))
+test('Reverse shot keeps both actors mounted and changes the focus from Sho to Tak',()=>{
+ const f=film({n:0,start:5}),actors=f.find('.s80actors');
+ assert.match(actors.innerHTML,/right speaking/);
+ const focus=[false,true];
+ const nodes=actors.children=focus.map((_,i)=>({classList:{toggle:(cls,state)=>{assert.equal(cls,'speaking');focus[i]=state}}}));
+ f.cmd('next');assert.equal(actors.children,nodes);assert.deepEqual(focus,[true,false]);
+ f.cmd('prev');assert.deepEqual(focus,[false,true]);f.dispose()
 });
 
-test('Split calls stay split, while the tape on side B changes listeners without replacing the recorded speakers',()=>{
- const [story,,season]=script();
- for(const hello of [0,1]){
-  const plan=story.plan(season[0],'pre',season[0].pre,{hello});
-  assert.ok(plan[15].phone&&!plan[15].turn&&!plan[15].reverse);
-  assert.equal(plan[15].after,hello?'X12':'X13')
+test('Typewriter reveal never skips the current line. Hidden tabs and disposal release all timers and listeners',()=>{
+ const f=film({n:0},false),words=f.api.chapters[0].pre[0].words;
+ assert.equal(f.timers.size,1);
+ for(const tick of f.timers)tick();
+ assert.equal(f.find('.s80dialog p').children[0].data,words[0]);
+ f.cmd('next');assert.equal(f.shot(),1);assert.equal(f.line(),words);assert.equal(f.timers.size,0);
+ f.cmd('next');assert.equal(f.shot(),2);
+ f.doc.hidden=true;f.keys.get('visibilitychange')();
+ assert.equal(f.timers.size,0);assert.equal(f.line(),f.api.chapters[0].pre[1].words);
+ f.doc.hidden=false;f.cmd('hide');f.cmd('next');assert.equal(f.shot(),2);
+ f.cmd('back');assert.equal(f.back,1);assert.equal(f.keys.size,0);
+ f.dispose();assert.equal(f.done,0);assert.deepEqual(f.fx.at(-1),['',0])
+});
+
+test('The blank contacts, two keys, restored photo and new family picture use distinct inserts',()=>{
+ for(const [n,part,shot,labels] of [[0,'pre',2,['阿媽','荃灣德記車房']],[14,'post',11,['24','C T','L B']],
+  [15,'pre',5,['dad','lam','bin','tak']],[21,'post',20,['fish','ken','sho','ting']]]){
+  const start=game().night.chapters[n][part].findIndex(d=>d.shot===shot);
+  const f=film({n,part,start});assert.equal(f.shot(),shot);
+  for(const label of labels)assert.ok(f.find('.s80actors').innerHTML.includes(label),label);
+  f.dispose()
  }
- const tape=season[5],post=story.plan(tape,'post',tape.post);
- assert.ok(post[3].tape&&post[4].tape&&post[4].turn);
- assert.equal(post[4].after,'D0');
- assert.ok(post[6].turn&&post[6].after==='X4');
- assert.match(tape.post[4].who,/錄音帶/);
- assert.equal(tape.post[6].who,'德叔')
 });

@@ -11,7 +11,7 @@ const make=new Function([
  'const '+section('_A=[{name:','],tn=')+'];',
  'const p0=[["T24",0,0,1],["T25",0,0,2]],r2=Array(13),W1={assist:true,plays:0,wins:0};',
  'let disk,paid=0,saved=0,alerted=0,Be=0,z1,O1,B0,e0,c0="career";',
- 'const localStorage={getItem:k=>k==="np.works.17"?disk:null};',
+ 'const localStorage={getItem:k=>k==="np.works.80"?disk:null};',
  'const N2=()=>({look:{},tune:0}),U3=x=>x,z3=x=>x;',
  'function TB(race){paid++;race.npClubReceipt={}}',
  'function K2(){saved++} function Et(){alerted++} function Ue(){} function _i(){} function ie(){} function zp(){}',

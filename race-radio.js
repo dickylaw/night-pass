@@ -1,64 +1,56 @@
-// 港山夜行 · Race radio. Everything runs on the race clock. Neither the
-// controller nor its transcript belongs to the save or the replay stream.
+// 港山夜行 · 行車通訊。Dialogue is local to the race clock and its replayable pause log.
 const NightRadio606=(()=>{
  'use strict';
  const people={
-  ting:'阿婷',qing:'晴姐',qiao:'小喬',jia:'家琪',wen:'嘉雯',xiang:'阿翔',de:'德叔',
-  zhuo:'卓仔',luo:'阿洛',sen:'森哥',qian:'阿謙',xi:'阿熙',pei:'培叔'
+  sho:'阿翔',ting:'阿婷',man:'嘉雯',snow:'藍雪',viv:'Vivienne',fish:'小魚',lam:'程若琳',
+  tak:'德叔',ken:'阿健',fire:'火雞哥',jason:'Jason',bin:'鬼手彬',dad:'陳永傑',lei:'雷震'
  };
  const ids=new Map(Object.entries(people).map(([k,v])=>[v,k]));
- // 阿健 can call in, but he is not a selectable opponent.
- people.ken='阿健';
- const guestRows=['qing','qiao','jia','wen'];
- const role={pair:'隊友',duel:'對手',desk:'場邊',home:'回程',crew:'德記',side:'同行',mail67:'連線'};
- // Lines are spoken by the other driver. Columns: grid, passed by player,
- // counter-pass, far in front of player, far behind player, close again.
+ for(const [label,id] of [['雷總','lei'],['阿雪','snow'],['琳姐','lam'],['沈詠詩','viv'],['彬叔','bin']])ids.set(label,id);
+ const role={pair:'隊友',duel:'對手',desk:'場邊',home:'回程',crew:'德記',side:'同行',mail67:'連線',signal:'截聽',echo:'舊錄音',self:'車內'};
+ // Grid, overtake, counter, extending the lead, falling back, rejoining.
  const calls={
   ting:['喂，今次我唔會讓你㗎。','吓，咁都攝到入嚟？','又見返我對尾燈喇。','追到我，先話你知個秘密。','喂！我連你盞尾燈都見唔到喇。','追返上嚟喇？頭先去咗邊呀？'],
-  qing:['陪我跑一轉，睇吓邊個先急。','過得靚！我記住呢條線喇。','嗱，呢個位畀我等到喇。','想我慢啲？叫聲姐嚟聽吓。','咁快就撇甩我？我唔制喎。','咁先有得鬥㗎嘛。'],
-  qiao:['講定先，輸嗰個揸機。','哎呀！頭先嗰吓應該影低。','好喇，依家影到我車尾喇。','離咁遠，點同你影合照呀？','架車細到一粒米咁，點影啫！','啱啱好，兩架都入晒鏡。'],
-  jia:['頭先嗰條線，我仲未試。','你偷學咗我嗰招呀？','你留嗰條罅，啱啱好。','追到我，今晚糖水我請。','喂，糖水舖未閂，唔使咁趕呀！','又一齊喇。睇吓邊個請。'],
-  zhuo:['今次你估我守邊邊？','得喎，連我都估錯。','你一郁，我就知有位。','我倒後鏡入面得條路咋喎。','你慢少少，我想睇清楚條線。','頭先嗰招，再試多次？'],
-  luo:['送開貨，呢條路我熟。','嘩，你仲趕過我交貨。','唔該借借，趕時間呀！','我去到都可以簽埋收貨喇。','邊個催你交貨呀？','啱喇，拍住行先有癮。'],
-  sen:['出彎嗰吓，望遠啲。','呢吓靚。入彎冇同我爭。','你收早咗少少，我過喇。','條路仲長，唔好心急。','你揀嗰條線，值得我試吓。','近返喇，留意出彎。'],
-  qian:['今次幾時收油？唔好話我知。','估唔到你今次咁遲收。','你喺呢度收油，我記得㗎。','我淨係聽到自己副偈咋。','聽唔到你副偈添，走咁遠。','聽到喇，仲係嗰把聲。'],
-  xi:['喂，你聽唔聽到我副偈？','嘩！頭先嗰聲係你？','哈哈，到我行先！','你有冇開咪？靜晒嘅？','見唔到你喇，等我追返先！','又聽到你把聲喇！'],
-  pei:['你行你條線，唔使就我。','有啲似你老竇當年喎。','仲未老到過唔到你吖。','慢慢嚟，培叔喺前面。','後生仔，真係追唔切你。','近返喇，咁先似樣。']
+  viv:['我想睇下，你幾時會出手。','靚。呢隻彎值得再睇一次。','我收返頭先借畀你個位。','我仲等緊你出手喎。','唔錯。連我都跟甩咗。','嗯，呢個距離先有意思。'],
+  fish:['講定先，輸嗰個揸機。','哎呀！頭先嗰吓應該影低。','好喇，依家影到我車尾喇。','離咁遠，點同你影合照呀？','架車細到一粒米咁，點影啫！','啱啱好，兩架都入晒鏡。'],
+  snow:['試完話我知，條尾穩唔穩。','偷師呀？識得提早補油喎。','佢哋話我淨係識整車㗎！','追得切，今晚宵夜我請。','等埋我呀，我都想睇吓你套避震！','呢個位，聽清楚副偈把聲未？'],
+  ken:['今日唔講師兄弟，過線先講。','得喎，連我都估錯。','你一郁，我就知有位。','我倒後鏡入面得條路咋喎。','行咁快，連條線都睇唔清。','頭先嗰招，再試多次？'],
+  fire:['兜一轉返嚟，仲趕得切落鑊！','喂喂喂，落單都冇咁快啦！','唔該借借，趕時間呀！','等你追到，碟河都凍晒喇。','哎吔，熄咗爐都未追得切！','啱喇，拍住行先有癮。'],
+  lei:['揀定想輸幾多未？','有兩下，難怪咁大口氣。','記住邊個話事。','你部車，原來得把聲。','睇下你仲有幾多本錢。','追到嚟又點？過到我先講。'],
+  man:['望住對尾燈。眨眼就冇。','估唔到你敢遲過我煞。','記住喇，呢度係我條線。','仲見唔見到我對燈呀？','好，等我睇下你守唔守得住。','聽到喇，仲係嗰把聲。'],
+  jason:['直路見。輸咗唔好話我靠馬力。','咩料？你架車改咗啲咩？','呢吓就叫馬力喇。','你個咪係咪都跟甩咗呀？','喂，等我追返先呀！','嚟喇，睇下邊個夠膽踩。'],
+  bin:['你行你條線，唔使就我。','嗰半拍，留得啱啱好。','聽到未？你收早咗。','抖啖氣，唔好淨係望我對燈。','後生仔，要追你都幾費神。','近返喇。依家試下聽胎聲。'],
+  lam:['杯冰未溶晒，我就返到去。','原來你識呢條線。','抱歉，夜渡要開門。','我慢慢等，夜仲長。','小心兜過龍，記住返嚟。','咁近，仲使乜開咪？']
  };
  const partners={
+  ken:['阿雪，收到廿四號啲數據未？','係喇師弟，帶我過埋下一隻彎。','到我行頭，睇清楚我幾時拖波。','阿翔，副偈有冇事？我等埋你。','夠喇，俾我追返上嚟睇吓條線。','好，呢個距離再試一次。'],
   ting:['廿四號，收唔收到我把聲？','好，你帶頭，我跟你。','我上咗嚟喇，跟住我。','阿翔，追返上嚟，仲差你呀！','等埋我呀！你應承過我㗎。','見返你喇。就咁一齊跑。'],
-  xiang:['廿五號，到你跟我喇。','跟到你喇，你帶頭。','到我帶喇，睇住我對尾燈。','阿婷，你仲喺唔喺度？','廿五號，留返個位畀我呀。','就係呢個距離，啱啱好。']
+  sho:['廿五號，到你跟我喇。','跟到你喇，你帶頭。','到我帶喇，睇住我對尾燈。','阿婷，你仲喺唔喺度？','廿五號，留返個位畀我呀。','就係呢個距離，啱啱好。']
  };
- // Words for the unnamed exhibition opponent come from the race desk.
+ // An anonymous exhibition driver never borrows a rival's identity.
  const desk=['兩架車都出咗閘喇。','過咗！而家你行頭。','佢過返你喇，仲有得追。','佢拉開咗。慢慢逐隻彎收窄。','嘩，後面嗰架越嚟越細喇。','睇到你哋兩架又黐返埋喇。'];
  const sideLines={
-  ting:['星期日嘅事，跑完先答你。','嗱，份早餐靠你喇。'],
-  wen:['支筆我擺低咗，唔好要我攞返。','我抖定啖氣，等你哋過線。'],
-  zhuo:['估到我守邊條線未？','我睇緊㗎，示範一次吖。'],
-  qiao:['阿媽話，兩架都要影到。','追到我先畀你揀相。'],
-  jia:['架車交返畀我嗰陣要靚㗎。','跟實呀，仲爭一劃咋。'],
-  pei:['你跟住我，等我慢慢講。','壺茶仲未焗好，唔使急。']
+  ting:['星期日嘅事，跑完先答你。','今次你帶我行吖。'],
+  man:['錶停咗，今日唔計時。','記得留半個車位畀我入鏡呀。'],
+  ken:['我畫低你條線，睇你點追。','望遠少少，唔好掂到條欄。'],
+  fish:['我阿媽話，兩架都要影到。','追到我先畀你揀相。'],
+  snow:['架車交返畀我嗰陣要靚㗎。','跟實呀，仲爭一劃咋。'],
+  bin:['你跟住我，等我慢慢講。','壺茶仲未焗好，唔使急。']
  };
- const season={
-  W01:'工位得一個，睇你點爭。',W02:'要我幫手？追到我先講。',W03:'等陣教班細路，你做示範吖。',W04:'你點入彎，班細路就點學。',W05:'今次唔講提示，自己揀。',W06:'我收咗工，今轉輪到你加班。',W07:'晨光對德記，等到今日喇。',
-  P01:'今次我自己嚟，你唔好讓我。',P02:'件工具我仲幫你收住㗎。',P03:'機就帶咗。你諗好點企未？',P04:'同你老竇跑過嗰轉，我仲記得。',P05:'等陣影相，預埋我呀。',P06:'你哋影相唔好漏咗我呀。',P07:'今次唔做拍檔。贏咗我先！'
- };
- // Each answer gets its own opening. The person who invited you can be
- // watching from the finish, even when a third driver is running the course.
- const promises73={
-  ting:['嗱，跟住我。兜遠少少，唔准投訴。','一陣入鏡，記住笑呀。','唔緊要，我陪你再跑。'],
-  wen:['廿四號，對錶。廿五秒見。','我慢慢點，你穩住個車速。','時間作廢，個約繼續。'],
-  ken:['卓仔行先，你追。我睇住㗎。','你帶頭，我撳錶。廿六秒。','撞咗唔計。張紙仲有位。'],
-  de:['你揸穩啲，畀我聽吓把聲。','試完車，返嚟幫我落閘。','花咗少少啫。返嚟睇吓。'],
-  zhuo:['你行先呀，佢哋喺度睇緊。','兩個徒弟想學跟車，教兩手吖。','啱喇，教埋佢哋點改。'],
-  luo:['慢慢嚟，尾箱張櫈未綁實。','拍埋啲，睇唔睇到我？','我有架生，收車幫你睇。'],
-  qing:['佢話會數住你跟咗幾多秒。','小老師撳咗錶喇，卅秒呀。','今次唔使扣分，畀你改正。'],
-  sen:['慢少少，試吓一路揸一路講。','好，畀我睇吓你條線。','記住呢度。返去一齊睇。'],
-  qian:['我追上嚟喇，你守唔守得住？','廿四秒，估中請你飲嘢。','呢個位我都記低咗。'],
-  qiao:['我校好部機喇，等埋我呀。','跟實啲，仲有一格菲林。','我收埋張相，唔畀人睇。'],
-  xi:['一人一邊，唔好攝出鏡呀。','頭排個位，追到我先講啦。','好彩仲未撳快門。'],
-  jia:['睇實我對尾燈，小心啲水呀。','我哋兩個都要入鏡㗎。','工具箱喺我度，一齊整。'],
-  pei:['阿翔，跟住我。腸粉未蒸好。','燒賣出籠喇，廿七秒夠唔夠？','下籠就到，唔好心急。']
+ const retry73={
+  ting:'唔緊要，我陪你再跑。',
+  man:'時間作廢，個約繼續。',
+  ken:'撞咗唔計。張紙仲有位。',
+  tak:'花咗少少啫。返嚟睇吓。',
+  fire:'我有架生，收車幫你睇。',
+  viv:'呢條線你仲有機會改。',
+  lei:'付出代價喇。再嚟。',
+  lam:'慢慢嚟，唔急住收舖。',
+  fish:'我收埋張相，唔畀人睇。',
+  jason:'好彩仲未到正賽。',
+  snow:'工具箱喺我度，一齊整。',
+  bin:'下籠就到，唔好心急。',
+  dad:'試多次，記得慢慢嚟。'
  };
  function advice73(m,delta){
   const [,,kind,n]=NightPromise73.slot(m.id,m.pick);
@@ -68,78 +60,177 @@ const NightRadio606=(()=>{
   if(kind==='pass'||kind==='lead')return delta>0?'守到尾呀，仲未過線。':'睇清楚先出，仲有機會。';
   return kind==='beat'?'記住，早到多過兩秒都唔計。':'記住睇時間，仲有半程。'
  }
- // Do not advance a story beat, award points, or infer a character from a car.
+ // The cast of each chapter is independent of the selectable VS car slots.
+ const opponents=['ting','man','ken','ting','man','ken','tak','man','jason','snow','ting','jason','viv','fire','viv','lam','bin','ken','ting','bin',null,'lei'];
+ function storyNumber(opt){
+  if(!['story','story80','drama'].includes(opt.mode))return null;
+  const n=opt.chapter80??opt.chapter;
+  return Number.isInteger(n)&&opponents[n]?n:null
+ }
  function profile(opt,r){
-  const {mode,chapter}=opt;
+  const {mode}=opt;
   if(opt.skip)return null;
   if(mode==='promise73'){
    const m=r.promise73;
-   if(!r.bot||!m||!Object.hasOwn(promises73,m.id)||!NightPromise73.slot(m.id,m.pick))return null;
-   return {id:m.id,kind:people[m.id]===r.rival58?'side':'desk'}
+   if(!r.bot||!m||!Object.hasOwn(retry73,m.id)||!NightPromise73.slot(m.id,m.pick))return null;
+   return {id:m.id,kind:m.id==='dad'?'echo':ids.get(r.rival58)===m.id?'side':'desk'}
   }
-  if(mode==='tandem57')return r.bot?{id:'xiang',kind:'pair'}:null;
-  if(mode==='story'){
-   if(chapter===7&&r.bot)return {id:'ting',kind:'pair'};
-   if([2,4,5].includes(chapter)&&r.bot)return {id:'ting',kind:'duel'};
-   if([1,3,6].includes(chapter))return {id:'de',kind:'crew'};
-   return null
+  if(mode==='tandem57')return r.bot?{id:'sho',kind:'pair'}:null;
+  const n=storyNumber(opt);
+  if(n!==null){
+   const id=n===14&&opt.leg80===1?'jason':opponents[n];
+   return {id,kind:n===0||n===10||n===17?'pair':!r.bot||n===6||n===18?'crew':'duel',n}
   }
-  if(!r.bot||!['duel','league','career','read58','side604','rivals602','drama'].includes(mode))return null;
+  if(!r.bot||!['duel','league','career','read58','side604','rivals602'].includes(mode))return null;
   const guest=r.side604?.ticket?.id;
-  if(guest&&Object.hasOwn(sideLines,guest))return {id:guest,kind:guest==='wen'?'desk':'side'};
+  if(guest&&Object.hasOwn(sideLines,guest))return {id:guest,kind:ids.get(r.rival58)===guest?'side':'desk'};
   const id=ids.get(r.rival58)||ids.get(opt.driver);
-  return id&&calls[id]?{id,kind:'duel'}:{id:'wen',kind:'desk'}
+  return id&&calls[id]?{id,kind:'duel'}:{id:'tak',kind:'desk'}
  }
- function storyLine(opt,r,who,mid,late){
-  const {chapter,mode,stage,promise,answer}=opt;
-  if(mode==='story'){
-   const line=({
-    1:[['de','聽唔聽到呀？支咪我整返好喇。'],['xiang','聽到。德叔，架車都仲得喎。'],['wen','廿四號，計時線喺前面。']],
-    2:[['ting','三年喇。仲認唔認得我把聲？'],['ting','呢段路，記唔記得我哋點練？'],['ting','喂，落到去有嘢同你講。']],
-    3:[['de','阿翔，部錄音機唔好漏低呀。'],['xiang','德叔，盒帶仲播唔播到？'],['de','返嚟先啦，等埋你一齊聽。']],
-    4:[['ting','雨聲咁大，聽唔聽到我？'],['ting','嗰張表仲喺我度。'],['ting','土地灣見。今次等你開口。']],
-    5:[['ting',answer===1?'喂，頭先嗰句我聽到㗎。':'你頭先係咪有嘢想問我？'],['ting','唔使估喇，跑完咪知囉。'],['ting','過咗線等埋我，唔准走呀。']],
-    6:[['de','自己人試路，唔使交時間畀我。'],['xiang','德叔，你仲揸住支咪呀？'],['de','等緊你食飯吖嘛，涼晒喇。']],
-    7:[['ting','廿四號，今日我哋一隊㗎。'],['de','兩架加埋先係德記，記住喇。'],['ting',promise===0?'過線等埋我，仲爭張相呀。':promise===1?'仲記得川龍嗰餐茶嘛？':'阿翔，過線等埋我呀。']]
-   })[chapter]?.[late?2:mid?1:0];
-   if(line)return {id:line[0],text:line[1]}
-  }
-  if(late||mid){
-   if(stage==='P07'&&late)return {id:'ting',text:'影相嗰陣，企我隔籬呀。'};
-   return null
-  }
+ function openingLine(r,who){
   const ticket=r.side604?.ticket;
   const memory=ticket?.after614&&ticket.id===who.id?NightSide604.afterRadio(ticket):'';
-  if(memory){
-   const wink=guestRows.includes(who.id)||who.id==='ting'&&ticket.after614.saved.answer===1;
-   return {id:who.id,text:memory,mood:wink?'wink':'laugh'}
-  }
-  return {id:who.id,text:sideLines[who.id]?.[ticket?.pick]||season[stage]||pool(who)[0]}
+  if(memory)return {id:who.id,text:memory,mood:'laugh'};
+  return {id:who.id,text:sideLines[who.id]?.[ticket?.pick]||pool(who)[0]}
  }
- const pool=who=>who.kind==='pair'?partners[who.id]:who.kind==='desk'?desk:calls[who.id];
+ const pool=who=>who.kind==='pair'?partners[who.id]:who.kind==='desk'||who.kind==='crew'?desk:calls[who.id];
+ // A trigger has a preferred point in the course and a short useful window.
+ // Outdated lines are dropped instead of queuing up at the next clear stretch.
+ function script80(opt,who){
+  const n=who.n;
+  if(n==null)return null;
+  const data=typeof Night80!=='undefined'?Night80.chapters[n]?.radio:null;
+  const first=opt.leg80===1;
+  const make=(id,words)=>({id,words,who:people[id]});
+  // The chapter 14 script starts with the handover. The first leg is Ting's.
+  let rows=data||[],marks=[0,.25,.50,.78],result=rows[4];
+  if(n===0){
+   rows=[make('ting','廿四號，試咪。見到我對尾燈就跟住嚟。'),make('tak','啱啱換咗迫力油，入彎前試清楚。')];
+   marks=[0,.46]
+  }else if(n===1)marks=[0,.12,.30,.48];
+  else if(n===5)marks=[0,.23,.44,.50,.85];
+  else if(n===10)marks=[0,.15,.34,.70];
+  else if(n===14&&first){
+   rows=[make('jason','廿五號，聽講大帽山係你主場。石澳呢？'),make('ting','開咗咪就聽清楚，呢把係廿五號嘅聲。'),make('man','阿婷，集中跑埋尾段，我幫你對錶！')];
+   marks=[0,.42,.79];result=null
+  }else if(n===21){
+   if(first){rows=rows.slice(0,2);marks=[0,.48]}
+   else {rows=opt.leg80===2?rows.slice(2):rows;marks=opt.leg80===2?[.13,.62,.90]:[0,.24,.48,.68,.90]}
+  }
+  // The selected farewell is personal, in addition to the scripted team channel.
+  if(n===21&&opt.leg80===2){
+   const id=typeof Night80!=='undefined'&&Night80.state?.().choices?.[20];
+   const echo={
+    ting:'手上面個御守扣實未？十隻燒鵝脾呀，唔准賴帳。',
+    man:'阿翔，仲欠我一場㗎。下次得我同你，咩都唔賭。',
+    snow:'喂靚仔，唔好刮花我架心血！兜風嗰轉，記住預我。',
+    viv:'中環張枱留咗畀你。我等你返嚟飲杯啡。'
+   };
+   if(Object.hasOwn(echo,id)){
+    marks.splice(1,0,.40);
+    rows.splice(1,0,make(id,echo[id]))
+   }
+  }
+  if(n===1||n===5||n===21)result=null;
+  let pending=0,warned=false;
+  function due(f,gap,remaining,p,near80){
+   if(n===1&&data?.[4]&&!warned&&p.hit>0){
+    warned=true;
+    return {...data[4],tag:'擦碰'}
+   }
+   while(pending<marks.length){
+    const i=pending,point=marks[i],line=rows[i];
+    const sprint=(n===14&&!first||n===21&&!first)&&i===marks.length-1;
+    if(sprint?(remaining>600||f<.70):f<point)return;
+    const last=(n===1&&i>=2||sprint) ? .98 : Math.min(.98,(marks[i+1]??.97)-.015);
+    if(!line||f>last){pending++;continue}
+    // Proximity and pass reactions are contingent on what actually happened.
+    if(n===1&&i===2&&Math.abs(gap)>50){
+     if(f<.48||gap<0)return;
+     pending++;continue
+    }
+    if(n===1&&i===3&&gap<=0)return;
+    if(n===5&&i===4&&(near80??0)<5)return;
+    const near=Math.abs(gap)<=25;
+    // Do not report a fabricated split, a leading car behind us or a fixed
+    // steering direction on a different bend of the same course.
+    let words=line.words;
+    if(n===5&&i===4&&gap<0)words='……你頭先，特登收油睇住我？';
+    if(n===1&&i===1&&gap>0)words='咁快就攝到上嚟？睇下你守唔守得住。';
+    if(n===2&&i===2&&gap>=0)words='就係咁！出彎拖返高轉，唔好畀佢追返。';
+    if(n===3&&i===1&&gap>0)words='喂！講明唔准讓賽㗎，等我追返上嚟！';
+    if(n===3&&i===3&&gap<0)words='仲差少少，頭先出彎早啲畀油就追到我。';
+    if(n===4&&i===1&&gap>=0)words='佢條胎未起溫，趁而家拉開啲！';
+    if(n===4&&i===3&&gap<0)words='條胎起溫，睇下我可唔可以搶到內線。';
+    if(n===5&&i===3&&(gap<0||gap>40))words='健哥收油！唔好踩死迫力，等個車尾定返！';
+    if(n===6&&i===1)words='窄彎早半拍收油，車頭入到彎心先好補油！';
+    if(n===6&&i===2)words='德叔一路望實隻錶，保持呢個節奏！';
+    if(n===7&&i===1)words='霧入面有落葉積水，急彎早少少收油！';
+    if(n===7&&i===3&&gap>0)words='嘉雯仲追緊你，守好條線，踩盡返嚟！';
+    if(n===8&&i===1&&gap>0)words='大潭水壩前面窄，佢架車闊，守住就得！';
+    if(n===8&&i===2&&(gap>0||!near))words=gap>0?'咩料？！部老車竟然喺我前面？':'直路就知邊個快喇！';
+    if(n===8&&i===3&&gap< -25)words='Jason，個彎未過晒，唔好咁快就鬆懈。';
+    if(n===9&&i===2)words='嘩，架廿四號出彎順咗好多喎！';
+    if(n===10&&i===2&&Math.abs(gap)>6){
+     if(f<.62)return;
+     words='哢嚓！影到喇，啲燈映落地，靚到癲呀！'
+    }
+    if(n===11&&i===1&&gap>0)words='就係咁！架車咬得好實，條線你揀！';
+    if(n===11&&i===2&&gap< -25)words='等我睇下你入彎有幾快！';
+    if(n===12&&i===1&&gap>0)words='佢車頭重，出彎嗰吓你仲有位拉開！';
+    if(n===13&&i===3&&gap>0)words='火雞哥，前面我幫你開路！';
+    if(n===14&&!first&&i===0){
+     const s=opt.margin80;
+     words=!Number.isFinite(s)||Math.abs(s)<.005?'石澳雨夜，最後呢棒靠你自己喇。':
+       s>0?'阿婷搶到 '+s.toFixed(2)+' 秒。呢一棒，你仲要贏埋我。':'Jason 搶到 '+Math.abs(s).toFixed(2)+' 秒。追得返先講。'
+    }
+    if(n===14&&!first&&i===2&&!near)words='……你過彎嗰吓，同陳永傑一樣癲。';
+    if(n===15&&i===2&&gap>0)words='琳姐條線好乾淨，出彎穩住個優勢！';
+    if(n===16&&i===1)words='入霧遇到急彎，唔好踩死迫力，輕點半下等車頭自己咬入去！';
+    if(n===16&&i===3&&(!near||gap>=0))words='咁大霧仲肯信自己對手，老陳真係生咗個好仔！';
+    if(n===17&&i===2)words='阿雪睇住你個波箱，我就試下封你條線！';
+    if(n===17&&i===3)words='胎溫啱啱好……呢個彎，穿得過！';
+    if(n===18&&i===2)words='阿翔！留神架黑車，佢想頂死你條線！';
+    if(n===18&&i===3&&gap<0)words='呢套雨胎咬得實，我仲追得返！';
+    if(n===19&&i===3&&gap<0)words='……哈哈哈哈！好！最後幾個彎，等你嚟！';
+    if(n===21&&line===data?.[3]&&gap>0)words='佢推頭喇！阿翔，守住個位！';
+    pending++;
+    return {...line,words,tag:i===0&&point===0?'起步':n===5&&i>1?'護航':sprint||point>=.7?'尾段':'途中'}
+   }
+  }
+  function finish(won,margin){
+   if(!won||!result)return null;
+   let text=result.words;
+   if(n===3)text='呼——今次算你贏啦！';
+   if(n===6)text=margin>=.005?'過線！仲剩 '+margin.toFixed(2)+' 秒呀！':'過線！達到德叔個要求喇！';
+   if(n===11)text='……頂！今次真係輸咗畀你！';
+   if(n===14)text=(margin>=.005?'……'+margin.toFixed(2)+' 秒。':'')+'呢條車匙，係時候返去佢真正主人手上。';
+   return {id:result.id,who:result.who||people[result.id],text}
+  }
+  return {due,finish,rows}
+ }
  // One sustained overlap and a reply for quick or repeated retakes.
  const exchanges={
   ting:['喂，望路呀，望住我做咩？','嘩，又畀你攝返上嚟添！','話咗出彎等你㗎啦。'],
-  qing:['估吓我今次會唔會轉線？','以為你會轉軚，估錯咗添。','你望嗰邊，我行呢邊。'],
-  qiao:['如果有人影到呢一幕就好喇。','喂，又要影你車尾呀？','今次到你幫我影車尾喇。'],
-  jia:['如果打和，邊個請糖水？','差啲以為今晚有人請添。','我行先喇，諗定食咩糖水啦！'],
-  zhuo:['我守實呢邊，睇你點過。','唉，顧住守呢邊，漏咗嗰邊。','攞返個位喇。再嚟吖！'],
-  luo:['咁近，落窗就傾到偈喇。','你仲心急過收貨嗰個。','借借，呢轉我行先！'],
-  sen:['唔使急，仲有幾隻彎。','好嘢，冇畀我抖氣。','就係等呢個位。'],
-  qian:['我等緊你郁，你又等緊我？','咦？頭先你唔係咁行㗎。','我估中喇！你真係留咗個位。'],
-  xi:['兩副偈一齊嗌，正呀！','又畀你搶咗風頭添。','聽清楚未？又到我行先！'],
-  pei:['拍住行，都幾考功夫㗎。','好快手喎，後生仔。','哈，畀我追返一鋪。']
+  viv:['估吓我今次會唔會轉線？','以為你會轉軚，估錯咗。','你望嗰邊，我行呢邊。'],
+  fish:['如果有人影到呢一幕就好喇。','喂，又要影你車尾呀？','今次到你幫我影車尾喇。'],
+  snow:['如果打和，邊個請宵夜？','差啲以為今晚有人請添。','我行先喇，諗定食咩糖水啦！'],
+  ken:['我守實呢邊，睇你點過。','唉，顧住守呢邊，漏咗嗰邊。','攞返個位喇。再嚟吖！'],
+  fire:['咁近，落窗就傾到偈喇。','你仲心急過收貨嗰個。','借借，呢轉我行先！'],
+  lei:['唔使急，仲有幾隻彎。','好嘢，冇畀我抖氣。','就係等呢個位。'],
+  man:['我等緊你郁，你又等緊我？','咦？頭先你唔係咁行㗎。','我估中喇！你真係留咗個位。'],
+  jason:['兩副偈一齊嗌，正呀！','又畀你搶咗風頭添。','聽清楚未？又到我行先！'],
+  bin:['拍住行，都幾考功夫㗎。','好快手喎，後生仔。','哈，畀我追返一鋪。']
  };
  const themes=['出發','超車','反超','拉開','追趕','接近'];
  function reply(who,opt,index,n){
   const id=who.id,team=who.kind==='pair';
+  if(team&&id==='ken')return partners.ken[index];
   if(team&&index===1)return id==='ting'?'好，你帶住我跑。':'阿婷，交畀你帶喇。';
   if(team&&index===2)return id==='ting'?'到我帶頭。跟實呀！':'我喺前面，跟返我。';
   if(id==='ting'&&!team){
    if(index===1)return ['吓，咁都攝到入嚟？','好靚呀呢吓！我再追過。','又嚟？我記住你喇！'][n%3];
    if(index===2)return ['又見返我對尾燈喇。','嗱，呢個位輪到我喇！','我過咗喇。追唔追到呀？'][n%3];
-   if(opt.chapter===4&&index===3)return '見唔見到我盞尾燈？雨大呀。';
-   if(opt.chapter===4&&index===4)return '喂，睇唔到你喇，應我一聲。';
    if(opt.mode==='side604'&&index===3)return '追唔到我，星期日點算呀？';
    if(opt.mode==='side604'&&index===4)return '你去咗買早餐呀？咁遠嘅。'
   }
@@ -147,14 +238,15 @@ const NightRadio606=(()=>{
  }
  function letter67(opt){
   const m=opt.mail67;
-  if(!m||!['story','drama','duel','league','career'].includes(opt.mode))return null;
-  if(typeof m.id!=='string'||m.id==='xiang'||!Object.hasOwn(people,m.id)||
+  if(!m||!['story','story80','drama','duel','league','career'].includes(opt.mode))return null;
+  if(typeof m.id!=='string'||m.id==='sho'||m.id==='dad'||!Object.hasOwn(people,m.id)||
      typeof m.text!=='string'||!m.text.trim())return null;
   return {id:m.id,text:m.text.trim(),mood:'laugh'}
  }
  function controller(opt,r){
   const who=profile(opt,r);
   if(!who)return null;
+  const script=script80(opt,who);
   let mail=letter67(opt);
   const team=who.kind==='pair',short=!!(r.call602||r.trial58),threshold=short?36:team?42:60;
   const end=r.call602?.end||r.trial58?.finish||opt.end;
@@ -168,7 +260,7 @@ const NightRadio606=(()=>{
   let gapCall=0;
   function say(id,text,tag,mood,now,duration=3.1,gapSide=0){
    gapCall=gapSide;
-   const kind=id===who.id?who.kind:tag==='來信'?'mail67':id==='wen'?'desk':'crew';
+   const kind=id===who.id?who.kind:tag==='來信'?'mail67':id==='sho'?'self':'crew';
    current={id,text,tag,mood,kind,at:now,until:now+duration};
    log.push(current);if(log.length>16)log.shift();
    next=current.until+(short?1.1:2.3);
@@ -195,7 +287,7 @@ const NightRadio606=(()=>{
    const gap=b?p.s-b.s:0,d=Math.abs(gap),lead=gap>0?1:-1;
    const fraction=(p.s-start)/Math.max(1,end-start);
    if(opt.mode==='promise73'){
-    const m=r.promise73,lines=promises73[who.id];
+    const m=r.promise73;
     // Keep the channel clear in a corner. A lost clean run has one
     // driver's reaction and never gets an erroneous success message.
     if((p.impact||0)>.02)blocked=now+1.2;
@@ -204,11 +296,11 @@ const NightRadio606=(()=>{
     if(p.hit){
      if(late)return current;
      late=true;
-     return say(who.id,lines[2],'再試','focus',now)
+     return say(who.id,retry73[who.id],'再試','focus',now)
     }
     if(!opening&&fraction>.01&&fraction<.26){
      opening=true;
-     return say(who.id,lines[m.pick],'約定','laugh',now,2.8)
+     return say(who.id,NightPromise73.slot(m.id,m.pick).radio,'約定','laugh',now,2.8)
     }
     if(now>=next&&!mid&&fraction>=.45&&fraction<=.74){
      mid=true;
@@ -216,7 +308,7 @@ const NightRadio606=(()=>{
     }
     return current
    }
-   if(b){
+   if(b&&who.kind!=='crew'){
     // Require clearance on both sides and a clean interval. Ignore the
     // millimetres of lead chatter during a side-by-side launch.
     if(p.impact>.02||b.impact>.02){
@@ -246,7 +338,7 @@ const NightRadio606=(()=>{
      current=null;next=now+.25
     }
    }
-   // The real CH07 tow or co-driver call interrupts incidental chat.
+   // A real co-driver call overrides incidental chat.
    if(team&&who.id==='ting'&&note&&note!==hook){
     hook=note;
     return say('ting',note,note.includes('急')?'報彎':'帶風',note.includes('急')?'focus':'laugh',now,note.includes('急')?1.8:2.4)
@@ -257,6 +349,20 @@ const NightRadio606=(()=>{
     if(current&&(current.tag==='報彎'||current.tag==='帶風'))current=null
    }
    if(now<blocked||now<1||fraction>.989)return current;
+   if(script&&p.s>start+1&&now>=next){
+    const v=script.due(fraction,gap,end-p.s,p,r.near80);
+    if(v){
+     const msg=say(v.id,v.words,v.tag,v.tag!=='護航'&&/[笑哈]|靚呀|燒鵝脾|兜風|飲杯啡/.test(v.words)?'laugh':'focus',
+      now,Math.max(2.8,Math.min(5.2,1.25+v.words.length*.102)));
+     msg.who=v.who||people[v.id];
+     if(v.who==='雷總手下')msg.kind='signal';
+     if(who.n===5&&v.id==='ken'&&v.tag==='護航')msg.kind='pair';
+     if(who.n===14&&opt.leg80===1&&v.id==='ting')msg.kind='self';
+     msg.scripted=true;
+     return msg
+    }
+   }
+   if(current?.scripted||script&&(who.n===5&&fraction>=.40||who.n===18))return current;
    if(b&&pass&&d>5.5&&now-pass.at>=.32&&(!current||now-current.at>2.15)){
     pass=null;closed=false;
     return event(lead===1?1:2,now)
@@ -269,17 +375,12 @@ const NightRadio606=(()=>{
     closed=false;
     return event(5,now)
    }
-   if(!opening&&p.s>start+1&&now>(short?1.15:2.55)){
+   if(!script&&!opening&&p.s>start+1&&now>(short?1.15:2.55)){
     opening=true;
     if(!log.length&&fraction<.24&&!wide){
-     const v=storyLine(opt,r,who,false,false);
+     const v=openingLine(r,who);
      if(v)return say(v.id,v.text,'起步',v.mood||'focus',now,short?2.6:3.1)
     }
-   }
-   if(now>=next&&fraction>=.46&&(!mid||!late&&fraction>=.84)){
-    mid=true;late=fraction>=.84;
-    const v=storyLine(opt,r,who,true,late);
-    if(v)return say(v.id,v.text,late?'尾段':'途中',late?'laugh':'focus',now)
    }
    // Give story cues and confirmed passes priority. No chatter
    // at launch, under hard braking or at the finish.
@@ -290,7 +391,7 @@ const NightRadio606=(()=>{
    }
    // Wait for a clear stretch after the grid exchange. This pending call
    // belongs to this run only and never changes the opponent or save.
-   if(mail&&opening&&now>=7&&now>=next&&!current&&!pass&&!note&&
+   if(mail&&(opening||script&&fraction>.08&&fraction<.17)&&now>=7&&now>=next&&!current&&!pass&&!note&&
       fraction<.84&&p.s>start+1&&(p.impact||0)<=.02&&
       (p.brake||0)<.3&&Math.abs(p.steer||0)<.72){
     const {id,text,mood}=mail;
@@ -299,38 +400,26 @@ const NightRadio606=(()=>{
    }
    return current
   }
-  return {tick,log,who}
+  return {tick,log,who,script}
  }
  const sessions=new WeakMap();
  let visible=true;
+ // The two expressions are ordered differently on each illustration sheet.
+ const seriousPose={sho:0,ting:1,man:1,snow:1,viv:1,fish:1,lam:1,tak:0,ken:0,fire:1,jason:0,bin:0,dad:1,lei:1};
  function portrait(msg){
-  const {id,mood}=msg,row=guestRows.indexOf(id);
-  if(id==='ken')return ['ken-day1',1,1,0];
-  if(id==='ting'&&mood!=='home')
-   return ['ting-radio',2,2,{wink:0,pout:1,focus:2,laugh:3}[mood]??2];
-  if(row>=0&&(mood==='wink'||mood==='pout'))return ['crew-radio',2,4,2*row+(mood==='pout'?1:0)];
-  const pose=msg.pose??(mood==='laugh'||mood==='wink'?1:0);
-  return [id+pose,1,1,0]
+  const id=Object.hasOwn(people,msg.id)?msg.id:'tak';
+  const focus=seriousPose[id],pose=msg.mood==='laugh'||msg.mood==='wink'?1-focus:focus;
+  return ['np80/'+id+'/'+pose,1,1,0]
  }
  function face(msg){
-  const [key,cols,rows,tile]=portrait(msg),box=document.createElement('span');
+  const box=document.createElement('span');
   box.className='face606';
   box.setAttribute('aria-hidden','true');
+  if(msg.kind==='signal'){box.textContent='…';return box}
   const img=document.createElement('img');
   img.alt='';img.draggable=false;
-  if(cols>1){
-   img.style.width=cols*100+'%';img.style.height=rows*100+'%';
-   img.style.transformOrigin=((tile%cols+.5)*100/cols)+'% '+((Math.floor(tile/cols)+.5)*100/rows)+'%';
-   img.style.left=-(tile%cols)*100+'%';img.style.top=-Math.floor(tile/cols)*100+'%'
-  }
-  img.onerror=()=>{
-   const fallback=msg.id==='ken'?'ken43':msg.id+'0';
-   if(img.src.endsWith('/'+fallback+'.webp')){
-    img.remove();box.textContent=people[msg.id].slice(-1);return
-   }
-   img.removeAttribute('style');img.src='./assets/'+fallback+'.webp'
-  };
-  box.append(img);img.src='./assets/'+key+'.webp';
+  img.onerror=()=>{img.remove();box.textContent=(msg.who||people[msg.id]||'…').slice(-1)};
+  box.append(img);img.src='./assets/'+portrait(msg)[0]+'.webp';
   return box
  }
  function paint(root,msg){
@@ -344,7 +433,7 @@ const NightRadio606=(()=>{
   card.dataset.mood=msg.mood;
   card.dataset.actor=msg.id;
   card.innerHTML='<div class="voice606"><div class="name606"><b></b><small></small><i aria-hidden="true"><em></em><em></em><em></em><em></em><em></em></i></div><span class="line606"></span></div>';
-  card.querySelector('b').textContent=people[msg.id];
+  card.querySelector('b').textContent=msg.who||people[msg.id];
   card.querySelector('small').textContent=role[msg.kind]+(msg.tag?'　/　'+msg.tag:'');
   card.querySelector('.line606').textContent=msg.text;
   card.prepend(face(msg));
@@ -354,16 +443,12 @@ const NightRadio606=(()=>{
   const session=controller(opt,r);
   if(!session)return;
   sessions.set(r,session);
-  // Decode the grid speaker and queued caller only during the countdown.
-  // Release these references with the race.
-  const id=session.who.id;
-  const keys=[portrait({id,mood:'focus'})[0]];
-  if(guestRows.includes(id))keys.push('crew-radio');
+  // Decode only this run's cast. A new bind replaces all elapsed cues and log.
+  const cast=new Set([session.who.id]);
+  for(const row of session.script?.rows||[])if(row.id&&people[row.id])cast.add(row.id);
   const mail=letter67(opt);
-  if(mail){
-   const key=portrait(mail)[0];
-   if(!keys.includes(key))keys.push(key)
-  }
+  if(mail)cast.add(mail.id);
+  const keys=[...cast].flatMap(id=>['focus','laugh'].map(mood=>portrait({id,mood})[0]));
   session.art=keys.map(key=>{
    const img=new Image();
    img.src='./assets/'+key+'.webp';
@@ -395,9 +480,11 @@ const NightRadio606=(()=>{
  }
  function home(node,line){
   if(!line)return paint(node,null);
-  const [at,name,text]=line,id=ids.get(name);
-  const pose={1980:0,2260:6,2380:2,2490:1,3100:11,3210:0,3340:6,3510:2,3600:5,3720:6,4250:4,4380:0,4500:2,4620:5,5140:2,5260:0,5360:6,5900:2,6040:4,6160:5,6820:6,6910:0,7050:8,7750:0}[at];
-  paint(node,{id,text,pose,kind:'home',mood:'home',tag:''})
+  const [,name,text]=line,id=ids.get(name)||'tak';
+  paint(node,{id,text,kind:'home',mood:'home',tag:''})
+ }
+ function finish80(r,won,marginSeconds){
+  return sessions.get(r)?.script?.finish(won,Number.isFinite(marginSeconds)?marginSeconds:0)??null
  }
  function transcript(r,layer,back){
   const session=sessions.get(r),panel=layer.querySelector('.panel');
@@ -412,7 +499,7 @@ const NightRadio606=(()=>{
    const copy=document.createElement('div');
    const who=document.createElement('b'),time=document.createElement('small');
    time.textContent=Math.floor(msg.at/60)+':'+String(Math.floor(msg.at%60)).padStart(2,'0')+'　'+role[msg.kind]+'　/　'+msg.tag;
-   who.textContent=people[msg.id];
+   who.textContent=msg.who||people[msg.id];
    copy.append(who,time,document.createElement('br'),document.createTextNode(msg.text));
    row.append(face(msg),copy);list.append(row)
   }
@@ -426,5 +513,5 @@ const NightRadio606=(()=>{
   if(b){b.textContent='行車對白　'+(visible?'開':'關');b.setAttribute('aria-pressed',String(visible))}
  }
  function toggle(layer){visible=!visible;button(layer)}
- return {bind,update,has:r=>sessions.has(r),home,transcript,toggle,controller,portrait};
+ return {bind,update,finish80,has:r=>sessions.has(r),home,transcript,toggle,controller,portrait};
 })();

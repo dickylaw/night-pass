@@ -31,8 +31,8 @@
  isolation:isolate
 }
 #game .face606 img{
- display:block;position:absolute;width:142%;height:142%;max-width:none;max-height:none;
- left:-21%;top:-4%;object-fit:cover;object-position:50% 0;transform:scale(1.007);transform-origin:center
+ display:block;position:absolute;width:106%;height:106%;max-width:none;max-height:none;
+ left:-3%;top:-3%;object-fit:cover;object-position:50% 0;transform:scale(1.007);transform-origin:center
 }
 #game .transmission606 .face606{
  margin-right:-.12rem;clip-path:polygon(13% 0,100% 0,87% 100%,0 100%)
@@ -43,8 +43,8 @@
 }
 #game .voice606{flex:1;min-width:0;padding:.94rem 2.6rem .96rem .9rem;text-align:left}
 #game .name606{display:flex;align-items:center;gap:1.12rem;color:var(--signal);line-height:1.22;margin-bottom:.43rem}
-#game .name606 b{font-size:max(12px,2.06rem);letter-spacing:.046em;font-weight:900}
-#game .name606 small{font-size:max(10px,1.35rem);color:#dce6f4;letter-spacing:.04em;font-weight:600;white-space:nowrap}
+#game .name606 b{white-space:nowrap;font-size:max(12px,2.06rem);letter-spacing:.046em;font-weight:900}
+#game .name606 small{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:max(10px,1.35rem);color:#dce6f4;letter-spacing:.04em;font-weight:600;white-space:nowrap}
 #game .line606{display:block;font-size:max(13px,2.16rem);font-weight:700;line-height:1.33;line-break:strict;text-wrap:pretty}
 #game .name606 i{display:flex;gap:max(1px,.22rem);align-items:center;margin-left:auto;height:1.83rem}
 #game .name606 em{height:36%;width:max(2px,.34rem);background:currentColor}
@@ -85,6 +85,12 @@
 }
 #game .driversEye .name606 b{white-space:nowrap}
 @media(max-width:619px) and (orientation:landscape),(max-height:619px) and (orientation:portrait){
- #game .driversEye .name606 i{display:none}
+ #game .name606 i{display:none}
  #game .driversEye .name606{gap:.5rem}
 }
+
+#game .transmission606[data-kind=signal]{--signal:#fca487;--tint:#421f24}
+#game .transmission606[data-kind=echo]{--signal:#ffdc99;--tint:#412e23}
+#game .transmission606[data-kind=echo] img{filter:sepia(.8)}
+#game .transmission606[data-kind=self]{--signal:#fff1ce;--tint:#553837}
+#game .race .name606 i{flex-shrink:0}

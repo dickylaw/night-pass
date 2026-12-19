@@ -17,7 +17,7 @@
 #road63 .progress63 i{display:block;background:linear-gradient(to right,#fe3020,#ffab57);height:100%;transform-origin:left;transform:scaleX(0)}
 #road63 button:focus-visible{outline:.32rem solid #ffcb62;outline-offset:.3rem}
 #road63 button:active{filter:brightness(1.3);transform:translateY(.18rem)}
-#road63.setup63,#road63.loading63,#road63.summary63{background:linear-gradient(96deg,#050b15f2,#07122279 51%,#060b17aa),linear-gradient(#060d19aa,transparent 34%,#050a15aa),#0e1721 url(./assets/drive28.webp) center 54%/cover}
+#road63.setup63,#road63.loading63,#road63.summary63{background:linear-gradient(96deg,#050b15f2,#07122279 51%,#060b17aa),linear-gradient(#060d19aa,transparent 34%,#050a15aa),#0e1721 url(./assets/np80/cg07.webp) center 54%/cover}
 #road63 header,#road63 footer{display:flex;align-items:center;padding:0 4%;gap:1.6rem;background:#080f1be6;border:solid #98adc833;border-width:0 0 1px;height:16%}
 #road63 header small,#road63 main small,#road63.loading63 small{font:800 1.54rem/1.35 Arial,sans-serif;letter-spacing:.15em;color:#f6b766}
 #road63 header small{margin-left:auto;color:#95a8bc}

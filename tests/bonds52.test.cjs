@@ -15,11 +15,11 @@ const helpers = vm.runInNewContext(
 );
 
 test('bond history distinguishes choices, results, meetings and story memories', () => {
-  assert.equal(helpers.eventKind52({id: 'promise34'}), '選擇');
-  assert.equal(helpers.eventKind52({id: 'rainRace'}), '賽果');
-  assert.equal(helpers.eventKind52({id: '31run'}), '賽果');
-  assert.equal(helpers.eventKind52({id: '31start'}), '相遇');
-  assert.equal(helpers.eventKind52({id: 'garage'}), '故事');
+  for (const [id,label] of Object.entries({
+    choice80_5:'選擇', choice80_20:'選擇', result80_13:'賽果',
+    story80_0:'CH.00', story80_21:'CH.21', 'story80_-1':'故事',
+    letter67:'來信', side6041:'支線', evening614:'信物'
+  })) assert.equal(helpers.eventKind52({id}), label);
 });
 
 test('four milestones show exact thresholds without changing relationship data', () => {
@@ -29,16 +29,16 @@ test('four milestones show exact thresholds without changing relationship data',
   for (const label of ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', '相識', '片段', '信任', '珍藏']) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(helpers.milestones52({id: 'xiang', points: 10, level: 1}), /啟程/);
+  assert.match(helpers.milestones52({id: 'sho', points: 10, level: 1}), /啟程/);
   assert.match(css, /\.kinMilestones52/);
   assert.match(css, /grid-template-columns:repeat\(4,1fr\)/);
 });
 
-test('R52.1 survives the R54 cache release and documents old-save preservation', () => {
-  assert.match(index, /衝線之後 · R79\.0/);
-  assert.ok((index.match(/v=79\.0/g) || []).length >= 10);
-  assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0)/);
-  assert.match(readme, /## R52\.1　阿婷羈絆分支/);
-  assert.match(readme, /## R52\.0　羈絆里程/);
-  assert.match(readme, /舊存檔會用原有資料即時重建同一進度/);
+test('R80 cache and documentation describe the new story and its separate saves', () => {
+  assert.match(index, /回程留燈 · R80\.0/);
+  assert.ok((index.match(/v=80\.0/g) || []).length >= 10);
+  assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0|79\.0)/);
+  assert.match(readme, /14 位角色.*47 個相簿項目/);
+  assert.match(readme, /羈絆.*來信/);
+  assert.match(readme, /舊版故事和車隊進度不會匯入/);
 });

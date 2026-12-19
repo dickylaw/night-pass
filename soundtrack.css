@@ -12,7 +12,7 @@
 #game .npOptions .npOption{gap:.7rem;padding-inline:1rem;white-space:nowrap}
 #game .npOptions .musicPause75{padding:0 .9rem}
 #game .songNote75{position:absolute;z-index:102;bottom:10%;left:50%;transform:translateX(-50%);background:#122636ed;color:#fff;padding:1.1rem 2.2rem;font-size:1.65rem;pointer-events:none;white-space:nowrap}
-#game .score75{position:absolute;inset:0;z-index:125;display:grid;place-items:center;background:linear-gradient(120deg,#03070cfa,#071324ee),url(./assets/hero.webp) 50%/cover;color:#f5f4ed;letter-spacing:.02em}
+#game .score75{position:absolute;inset:0;z-index:125;display:grid;place-items:center;background:linear-gradient(120deg,#03070cfa,#071324ee),url(./assets/np80/cg07.webp) 50%/cover;color:#f5f4ed;letter-spacing:.02em}
 .score75 button,.score75 input{pointer-events:auto;touch-action:manipulation;cursor:pointer}
 .score75 button{height:100%;padding:0 1.7rem;line-height:1.1;font-size:1.88rem;font-weight:750;background:#152435ed;border:1px solid #98b9d245;border-radius:.46rem;color:#ecf3f6;white-space:nowrap}
 .score75 button:active{filter:brightness(1.4)}

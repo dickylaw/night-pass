@@ -1,6 +1,36 @@
-# 港山夜行　｜　NIGHT PASS　·　R79.0
+# 港山夜行　｜　NIGHT PASS　·　R80.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=79.0)　·　[00 選章頁](https://dickylaw.github.io/night-pass/?v=79.0&chapter=00)　·　[直接播放序章](https://dickylaw.github.io/night-pass/?v=79.0&prologue=1)　·　[故事模式](https://dickylaw.github.io/night-pass/?v=79.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=79.0&hub=bonds)　·　[大帽山雙回合](https://dickylaw.github.io/night-pass/?v=79.0&drive=mo&relay=1)　·　[駕駛席](https://dickylaw.github.io/night-pass/?v=79.0&hub=seat)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=80.0)　·　[片頭](https://dickylaw.github.io/night-pass/?v=80.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=80.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=80.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=80.0&hub=career)
+
+## 回程留燈
+
+七年前，大帽山暴雨夜，廿四號返到荃灣，車上卻少了一個人。今晚德叔將紅色車匙交到阿翔手上。
+
+| 篇章 | 章節 | 怎樣玩 |
+| --- | --- | --- |
+| 回程留燈 | 00–07 | 從德記車房出發，跟着阿婷夜試，雨天護航，再接受德叔的限時考核。 |
+| 第二條匙 | 08–14 | 過海挑戰赤柱紅線。石澳接力先駕廿五號，交棒後換回廿四號。 |
+| 少咗邊個 | 15–21 | 到夜渡找回舊相，在決戰前選一個人道別，再上大帽山。 |
+
+- 主頁紅色按鈕接續最近的劇情、起點或第二棒。通關後可在選章頁重看或重跑。重看不會覆寫第一次的選擇。
+- 每章都有獨立插畫。第 20 章可跟阿婷、嘉雯、藍雪或 Vivienne 道別，四人各有一幕專屬插畫。首次選擇會留在羈絆和決戰通訊。
+- 石澳接力交棒後可從第二棒續玩。大帽山決戰的第二回合，雷震會延後煞車。重跑可刷新最佳時間，選章頁仍會保留首次通關的攻防紀錄。
+- 14 位角色、42 套衣着、47 個相簿項目，包括獨立插畫和人物分層場景。人物支線、羈絆、來信與收車之約隨主線及賽果開放。
+- 正式篇採用新存檔。舊版故事和車隊進度不會匯入。首次啟動會讀取原有駕駛、畫質與音樂偏好。遊戲內「存檔」可匯出新進度。
+- 故事賽指定歌曲，其他模式可自選、隨機或關閉。最後 500 米維持歌曲原速。
+- 第 13 章貨 Van 沿用 H16 底盤和操控。第 17、18 章以單一實體對手及多人通訊演出。第 2、5 章沿用現有荃錦公路與大埔滘賽段。
+
+### 驗證故事進度
+
+用 Node.js 執行 `node --test tests/*.test.cjs`。如已裝好 Playwright 和 Chromium，可執行 `node tools/check-story80.cjs --verbose`。這項測試由新存檔開始，分別開關損耗，用轉向、油門和煞車輸入跑完每段賽事。它會檢查通關、接力、護航和片尾的進度紀錄。模擬過程略過大部分畫格，不能用來推算手機幀率。
+
+### R80 故事專用路段
+
+青山公路－深井段 1.492 公里（海美灣至深井村，取西行車道及深井迴旋處）、新娘潭路 7.396 公里（大美督至鹿頸，起步避開路口首 30 米）及司徒拔道 4.072 公里（皇后大道東至山頂道，含港安醫院附近迴旋處，彎位略作平滑）。走線、巴士站、水塘界線和建築輪廓中心點來自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，使用 [Geofabrik 香港摘錄](https://download.geofabrik.de/asia/china/hong-kong.html)（2026-12-18）。衍生路網和地形資料 [road80.json](assets/road80.json) 包括所用路段的 OSM way IDs，衍生 OSM 資料按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。地形採用香港特別行政區政府[地政總署 5 米數碼地形模型](https://data.gov.hk/tc-data/dataset/hk-landsd-openmap-5m-grid-dtm)，按香港 1980 方格網 EPSG:2326 轉換，平滑後沿路每 2 米取樣。建築比例、路闊、樹木、店舖及賽事場景作遊戲化處理。部分高度按樓層估算，畫面並非現況測量，不供導航。
+
+## 歷代開發紀錄
+
+以下紀錄反映各版推出當日的設定。現行故事、角色及存檔以 R80 為準。
 
 ## R79.0　衝線之後
 

@@ -1,74 +1,60 @@
-const fs=require('fs'),vm=require('vm');
-const path=require('node:path'), assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const bundle=read('night.js');
-const prefix='const '+bundle.substring(bundle.indexOf('C0=(A,e=""'),bundle.indexOf(',qt=(A,e,t,i,o,a,s,r,n,l,g,B)'))+';';
-const get= bundle.substring(bundle.indexOf('function zB(A){'),bundle.indexOf('const j={open:f1,act:q')).replace('function zB(A){','function play(A){')+'return {K,T,store:d,watch:h=>H=h,record:v};}';
-let scope={W1:{car:8},U3:()=>({}),r2:Array(16).fill(['name']),_A:Array(16).fill({name:'Rival',rival:23}),vA:{},p0:Array(40).fill(['Car']),eA:x=>('0'+x).slice(-2),WA:x=>''+x};
-const [S,N,z,src,name]=vm.runInNewContext(read('story-script.js')+'\n'+read('prologue.js')+'\n'+read('story.js').replace('return {plan,mount,','return {url,name,plan,mount,')+'\n'+prefix+get+';[NightStory,NightScript,play,NightStory.url,NightStory.name]',scope);
-// Exercise the shipped chapter generators and save logic, including both routes.
-let reactions=0,ting=0,closeups=0;
-for(const photo of [false,true]){
- const {K,T,store}=z(photo);
- for(const win of [false,true])for(let k=0;k<10;k++){
-  const route=[0,win?(k===2?2:1):(k===1?1:2),3,win?(k===5?5:4):(k===4?4:5),6];
-  store.path=route;
-  store.runs=route.map(()=>({win,hits:0,clean:true,time:100}));
-  const ch=k<7?K(k,route.indexOf(k)):T(k-7);
-  for(const part of ['pre','post']){
-   N.revise(ch[part]);
-   const cues=S.plan(ch,part,ch[part],{reply:+win,face:+win});
-   for(const [j,fr] of ch[part].entries()){
-    const shot=cues[j],label=ch.title+' '+part+' '+j;
-    if(!shot?.left)continue;
-    for(const pose of [shot.left,shot.right,shot.after].filter(Boolean))
-     assert.ok(fs.existsSync(path.join(root,src(pose))),label+' '+pose);
-    if(!shot.after)continue;
-    assert.ok([shot.left[0],shot.right[0]].includes(shot.after[0]),label);
-    const listener=fr.who!==name(shot.after);
-    if(listener)assert.ok(!shot.single,label);
-    if(shot.cut)assert.ok(listener&&!shot.phone&&!shot.radio,label);
-    if(win&&listener){reactions++;if(shot.after.startsWith('T'))ting++;if(shot.cut)closeups++}
-   }
+const test=require('node:test'),assert=require('node:assert/strict');
+const {game}=require('./story80-fixture.cjs');
+
+test('One unbroken campaign advances only after the post-race scene, with a race-free farewell and one credits roll',()=>{
+ const g=game({done:-1}),choices={5:'tak',13:'man',20:'viv'};
+ for(let n=0;n<=21;n++){
+  g.night.resume();
+  assert.equal(g.scene.n,n);assert.equal(g.scene.part,'pre');
+  if(n!==20){
+   g.scene.onDone();assert.equal(g.screen,'brief');assert.doesNotMatch(g.html,/undefined/);
+   if(n===14||n===21){assert(g.finish());g.click('continue')}
+   assert(g.finish());assert.equal(g.save.done,n-1);assert.equal(g.save.checkpoint.part,'post');
+   g.click('continue');assert.equal(g.scene.part,'post')
   }
+  if(choices[n])g.scene.onChoice(choices[n]);
+  const scene=g.scene;
+  scene.onDone();assert.equal(g.save.done,n);assert.equal(g.save.checkpoint,null);
+  assert.equal(g.screen,n===21?'end':'story29');assert.equal(g.reports,n+1);
+  scene.onDone();assert.equal(g.reports,n+1)
  }
-}
-assert.ok(reactions>=40&&ting>=15&&closeups>=15);
-const run=win=>({win,hits:0,clean:true,time:100});
-const data=new Map();
-scope.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
-// The production seasonal writer now shares one verified persistence controller.
-scope.Ne=null;scope.j={};
-scope.safe47=vm.runInNewContext(read('saves.js')+'\nNightSave47.create({keys:["main","club","np.night-pass.wednesday.v1","np.night-pass.photo.v1"],validate:v=>v,base:()=>W1})',scope);
-scope.O1={car:8,drama:'P04'};scope.z1={p:{hit:0},time:95,won:true};
-let photo=z(true);
-Object.assign(photo.store,{phase:'race',path:[0,1,3],runs:[run(true),run(true)]});
-photo.record();
-photo=z(true);
-assert.equal(photo.store.runs[2].car38,8);
-scope.W1.car=0;
-scope.O1.car=0;scope.z1.time=110;photo.record();
-assert.equal(photo.store.runs[2].car38,8);
-function chapter(){
- const ch=photo.K(3,2);
- N.revise(ch.pre);N.revise(ch.post);
- return ch.pre[5].words+' '+ch.post[1].words;
-}
-assert.doesNotMatch(chapter(),/T24|阿爸嗰架車/);
-delete photo.store.runs[2].car38;
-assert.doesNotMatch(chapter(),/T24|阿爸嗰架車/);
-scope.z1.time=88;photo.record();
-scope.W1.car=8;
-assert.match(chapter(),/T24/);
-const cup=z(false);
-for(const first of [false,true])for(const final of [false,true]){
- for(const {store} of [photo,cup])
-  Object.assign(store,{path:[0,2,3,5,6],runs:[run(first),run(true),run(false),run(true),run(final)],dialogue30:{reply:+first,face:+final}});
- const ch=photo.K(6,4),last=cup.K(6,4);
- for(const scene of [ch,last]){N.revise(scene.pre);N.revise(scene.post)}
- assert.match(ch.pre[1].words,first?/會唔會/:/影到德叔/);
- assert.match(ch.post[4].words,final?/梳/:/馬騮/);
- assert.match(last.pre[5].words,first?/輸畀你/:/贏咗你/);
- assert.match(last.post[1].words,first?(final?/頭尾/:/輪到我/):(final?/今次你贏/:/我贏咗/));
-}
-console.log({reactions,ting,closeups});
+ assert.equal(g.races.length,23);assert.equal(Object.keys(g.save.results).length,21);
+ assert.deepEqual(g.save.choices,choices);assert.match(g.html,/第一部完/);
+ g.click('book');assert.equal(g.screen,'story29');assert.match(g.html,/重溫劇情/)
+});
+
+test('A failed leg cannot be rescued by an earlier lead. Restoring or retrying leg two keeps the right driver and cumulative time',()=>{
+ for(const n of [14,21]){
+  let g=game({done:n-1});g.night.resume();g.scene.onDone();
+  assert.equal(g.finish(0),false);assert.doesNotMatch(g.html,/data-np80="continue"/);
+  assert.equal(g.save.first,null);g.click('again');
+  assert(g.finish(12,83));assert.equal(g.opt.you80,n===14?'ting':'sho');
+  if(n===14)assert.ok(g.html.includes(g.night.chapters[n].relay.words));
+  assert.deepEqual(g.save.first,{n,time:83,lead:12});assert.equal(g.save.results[n],undefined);
+  g=game(g.save);g.night.resume();assert.match(g.html,/12\.00/);
+  assert.equal(g.finish(-.01),false);assert.equal(g.opt.leg80,2);
+  assert.equal(g.opt.you80,'sho');assert.equal(g.opt.opp80,n===14?'viv':'lei');
+  assert.equal(g.opt.reverse,n===14);assert.equal(g.save.first.lead,12);
+  g.click('again');assert(g.finish(2,85));assert.equal(g.save.first,null);
+  assert.deepEqual(g.save.results[n],{time:168,lead:14,best:168,won:true});
+  g=game(g.save);g.night.resume();assert.equal(g.scene.part,'post');
+  assert.equal(g.scene.lead,14);g.scene.onDone();assert.equal(g.save.done,n)
+ }
+});
+
+test('Watching earlier scenes is read-only. Reracing only improves the best time and keeps the live checkpoint',()=>{
+ const g=game({done:20,choices:{5:'tak',13:'man',20:'snow'},results:{14:{time:180,best:175,lead:1,won:true}},
+  checkpoint:{n:21,part:'grid',frame:0},first:{n:21,time:125,lead:2}});
+ const initial=g.night.state();
+ for(let n=0;n<=20;n++){
+  g.night.go(n);assert.equal(g.scene.part,'pre');g.scene.onChoice('ting');g.scene.onDone();
+  if(n!==20){assert.equal(g.scene.part,'post');g.scene.onChoice('ken');g.scene.onDone()}
+  assert.equal(g.screen,'story29');assert.equal(g.writes,0);assert.equal(g.races.length,0)
+ }
+ for(const time of [95,80,90]){
+  g.night.go(14,true,true);assert(g.finish(1,time));g.click('continue');assert(g.finish(1,time));g.click('continue');
+  g.scene.onDone();
+  initial.results[14].best=Math.min(initial.results[14].best,time*2);
+  assert.deepEqual(g.night.state(),initial);assert.equal(g.reports,0)
+ }
+});

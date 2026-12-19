@@ -7,9 +7,9 @@ const html=read('index.html'),manifest=JSON.parse(read('manifest.webmanifest')),
 
 assert.match(html,/rel="manifest" href="\.\/manifest\.webmanifest"/);
 assert.match(html,/apple-touch-icon/);
-assert.match(html,/R79\.0/);
-assert.match(html,/src="\.\/tandem\.js\?v=79\.0" defer><\/script>\s*<script src="\.\/start\.js\?v=79\.0"/);
-assert.match(html,/href="\.\/screens\.css\?v=79\.0" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=79\.0" data-core>/);
+assert.match(html,/R80\.0/);
+assert.match(html,/src="\.\/tandem\.js\?v=80\.0" defer><\/script>\s*<script src="\.\/start\.js\?v=80\.0"/);
+assert.match(html,/href="\.\/screens\.css\?v=80\.0" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=80\.0" data-core>/);
 assert.equal(manifest.start_url,'./?source=pwa');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
@@ -18,12 +18,12 @@ assert(manifest.icons.some(icon=>icon.sizes==='192x192'&&icon.purpose==='any'));
 assert(manifest.icons.some(icon=>icon.sizes==='512x512'&&icon.purpose==='maskable'));
 for(const icon of manifest.icons)assert(fs.existsSync(path.join(root,icon.src)));
 assert.match(sw,/request\.mode==='navigate'/);
-for(const asset of ['logo.webp','xiang0.webp','ting0.webp'])assert(sw.includes(asset),asset);
+for(const asset of ['logo.webp','np80/cg07.webp','np80/','sho','ting'])assert(sw.includes(asset),asset);
 assert.match(sw,/caches\.match\('\.\/index\.html'\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'79\.0'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=79\.0'/);
+assert.match(pwa,/version:'80\.0'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=80\.0'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

@@ -38,7 +38,7 @@
 .bkNumbers small{font-size:1.55rem;margin-top:.21rem}
 .bkNumbers div:first-child b{color:var(--gold)}
 .dek603 aside{position:absolute;inset:76% 53.5% 4.8% 4.6%;gap:1rem}
-.dek603 aside img{align-self:end;height:126%;width:19%;object-fit:cover;object-position:50% top;mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}
+.dek603 aside img{align-self:center;flex:0 0 auto;width:18.5%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center top;border:.12rem solid #ffcf8f85;border-radius:.42rem;box-shadow:0 .4rem 1.4rem #02081080;pointer-events:none}
 .dek603 aside b{font-size:1.75rem;color:var(--gold);letter-spacing:.11em}
 .dek603 aside p{font-size:1.74rem;font-weight:550;line-height:1.43;margin:.28rem 0 0}
 .dek603 main{position:absolute;inset:18.6% 4.55% 5.2% 49.7%;display:grid;grid-template-rows:16% 63% 17%;row-gap:2%}

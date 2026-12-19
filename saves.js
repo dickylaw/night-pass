@@ -1,7 +1,7 @@
 // Keep a failed write in memory. The active slots remain the source of truth
 // for other tabs. An export is allowed to include this tab's pending changes.
 const NightSave47 = (() => {
- const previous='np.story.previous47';
+ const previous='np.story.previous80';
  const format='night-pass/save/1';
  const unpack=raw=>raw===null?null:JSON.parse(raw);
  // Export only known durable records. In particular, never walk np.* as a
@@ -14,10 +14,10 @@ const NightSave47 = (() => {
  const only=(x,names)=>obj(x)&&Object.keys(x).every(k=>names.includes(k));
  const ghost71=/^np\.g20\.(?:[0-9]|1[0-2])(?:\.[01]){4}$/;
  const split71=/^np\.split1\.(?:[0-9]|1[0-2])\.[01]\.[01]\.\d{1,2}(?:\.(?:\d|[12]\d)\.(?:\d|T\d{4}(?:G[0-4]{5})?(?:P[0-3]\d\d)?(?:F[0-4]{5})?)\.[01](?:\.sim14)?)?$/;
- const line71=/^np\.rival\.14\.(?:\d|[12]\d)\.(?:\d|1[0-2])(?:\.[01]){3}(?:\.driver58\.\d)?(?:\.weather58)?$/;
- const portrait71=/^np\.portrait\.607\.(?:xiang|ting|wen|de|ken|zhuo|luo|qing|sen|qian|qiao|xi|jia|pei)$/;
- const fixed71=new Set(['np.g20.enable','np.localVoice.30','np.reading.29','np.rivals.602',
-  'np.duel.22','np.trials.43','np.friends.laps.v20','np.tandem57.run','np.tandem57.follow','np.tandem57.swap']);
+ const line71=/^np\.rival\.80\.(?:\d|[12]\d)\.(?:\d|1[0-5])(?:\.[01]){3}(?:\.driver58\.\d)?(?:\.weather58)?$/;
+ const portrait71=/^np\.portrait\.80\.(?:sho|ting|man|snow|viv|fish|lam|tak|ken|fire|jason|bin|dad|lei)$/;
+ const fixed71=new Set(['np.g20.enable','np.localVoice.30','np.reading.29','np.rivals.80',
+  'np.duel.22','np.trials.80','np.friends.laps.v20','np.tandem57.run','np.tandem57.follow','np.tandem57.swap']);
  function known71(k){
   return typeof k==='string'&&k.length<=100&&(fixed71.has(k)||ghost71.test(k)||
    split71.test(k)||line71.test(k)||portrait71.test(k)||custom71.has(k))
@@ -59,12 +59,12 @@ const NightSave47 = (() => {
   const x=JSON.parse(raw);
   if(!safeData71(x))return false;
   if(custom71.has(k))return (obj(x)||Array.isArray(x))&&custom71.get(k)(x)===true;
-  if(k==='np.rivals.602')return rivals71(x);
+  if(k==='np.rivals.80')return rivals71(x);
   if(k==='np.friends.laps.v20')return list(x,100,friend71);
-  if(k==='np.trials.43')return list(x,240,r=>Array.isArray(r)&&r.length===2&&
+  if(k==='np.trials.80')return list(x,240,r=>Array.isArray(r)&&r.length===2&&
    typeof r[0]==='string'&&/^[0-9a-zA-Z.]{1,95}$/.test(r[0])&&Number.isFinite(r[1])&&r[1]>0);
   if(k==='np.duel.22')return obj(x)&&Object.entries(x).every(([id,t])=>
-   /^(?:\d|1[0-2])(?:\.[01]){5}$/.test(id)&&list(t,3,n=>Number.isFinite(n)&&n>=8&&n<=1200));
+   /^(?:\d|1[0-5])(?:\.[01]){5}$/.test(id)&&list(t,3,n=>Number.isFinite(n)&&n>=8&&n<=1200));
   if(k==='np.tandem57.run')return raw.length<180000&&hooks.tandem?.(x)===true;
   if(k==='np.tandem57.follow'||k==='np.tandem57.swap')return only(x,['rank','total'])&&
    [1,2,3].includes(x.rank)&&Number.isFinite(x.total)&&x.total>0&&x.total<=5000;
@@ -111,7 +111,7 @@ const NightSave47 = (() => {
    if(ghost71.test(k))ghosts++;
    if(split71.test(k)&&k.split('.').length>6)splits++;
    if(k==='np.friends.laps.v20')friends=JSON.parse(raw).length;
-   if(k==='np.rivals.602')rivals=JSON.parse(raw).drivers.reduce((n,d)=>n+d.games,0)
+   if(k==='np.rivals.80')rivals=JSON.parse(raw).drivers.reduce((n,d)=>n+d.games,0)
   }
   return [ghosts,splits,friends,rivals]
  }
@@ -121,7 +121,7 @@ const NightSave47 = (() => {
   // A backup should take the player to a different choice or scene, not
   // just to the previous frame of the same conversation.
   return JSON.stringify(slot===0?
-   [data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
+   [data.saga80?.done,data.saga80?.checkpoint?.part,data.saga80?.choices,data.saga80?.first,data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
     Object.entries(data.mail67?.rows||{}).map(([id,d])=>[id,d?.pick,d?.next?.route,d?.next?.result])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
@@ -214,7 +214,7 @@ const NightSave47 = (() => {
    validate(JSON.parse(JSON.stringify(current)));
    const main=current.slots[0],target=source.slots[0];
    const best=chapterBests(main.clears,main.pbStory64,target.clears,target.pbStory64);
-   for(const key of ['ch','end','clears','choices','mark30','team30','side604','mail67']){
+   for(const key of ['saga80','ch','end','clears','choices','mark30','team30','side604','mail67']){
     if(Object.hasOwn(target,key))main[key]=target[key];
     else delete main[key]
    }

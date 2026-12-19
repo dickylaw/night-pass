@@ -64,11 +64,14 @@ test('AI leaves contact room for a braking lead car in rain', () => {
   assert.equal(result.maximumBrake, 1);
 });
 
-test('R51.2 AI survives the R54 cache release', () => {
+test('R51.2 AI survives the current cache release', () => {
   assert.match(src, /React to a braking car ahead/);
   assert.match(src, /leadBrake=S0\(t\.brake\|\|0\)/);
-  assert.match(index, /衝線之後 · R79\.0/);
-  assert.ok((index.match(/v=79\.0/g) || []).length >= 10);
+  const version = readme.match(/^# 港山夜行.*R(\d+\.\d+)\s*$/m)?.[1];
+  assert.ok(version && Number(version) >= 80);
+  assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
+  const tags = [...index.matchAll(/\?v=([\d.]+)"/g)];
+  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|53\.0|54\.0)/);
   assert.match(readme, /48 組緊急煞停對照/);
   assert.match(readme, /沒有更改存檔鍵/);

@@ -2,8 +2,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
-const S=new Function(read('side-stories.js')+'\nreturn NightSide604')();
-const B=new Function('NightSide604',read('bonds-data.js')+'\nreturn NightBonds')(S);
+const {S,B,N,Radio}=new Function(['night80','side-stories','bonds-data','race-radio'].map(n=>read(n+'.js')).join('\n')+
+  '\nreturn {S:NightSide604,B:NightBonds,N:Night80,Radio:NightRadio606}')();
+const chapter=(done,choices={},results={})=>N.connect({read:()=>({done,choices,results})});
+chapter(21);
 const first=(n,end=false)=>({end,clears:Array.from({length:n},()=>({geo9Time:164}))});
 const season=(path,done=false)=>({path,phase:done?'credit':'after',album:done?[0]:[],
  runs:path.map(()=>({win:false,time:186}))});
@@ -19,22 +21,15 @@ function grid(a,i){
  return reload(d)
 }
 
-test('gates use completed routes and archived meetings, never the mere presence of later saves',()=>{
- const second=season([0,2,3,5,6],true),third=season([0,1,3]);
- assert.deepEqual(unlocked(first(2),second,third),[]);
- assert.deepEqual(unlocked(first(3)),['wen']);
- assert.deepEqual(unlocked(first(7),second,third),['ting','wen']);
- const legacy=first(7,true);
- assert.deepEqual(unlocked(legacy,season([0]),third),['ting','wen','zhuo']);
- assert.deepEqual(unlocked(legacy,second,third),['jia','pei','qiao','ting','wen','zhuo']);
- const restart={...season([]),album:[0],seen29:true,phase:'before'};
- assert(!unlocked(legacy,restart).includes('qiao'));
- assert(unlocked(legacy,{...restart,trail45:B.trail(second)}).includes('qiao'));
- const alt=season([0,1,3,4,6],true);
- assert(!unlocked(legacy,alt,season([0,1])).includes('qiao'));
- assert(unlocked(legacy,alt,season([0,2])).includes('qiao'));
- const pending={...season([0]),path:[0,1],phase:'race'};
- assert(!unlocked(legacy,alt,pending).includes('jia'))
+test('side trips require a completed chapter. Legacy slots and current checkpoints cannot unlock them',()=>{
+ const gates={ting:3,ken:5,man:7,snow:9,fish:10,bin:19};
+ const legacy=season([0,1,2,3,4,5,6],true);
+ for(let done=-1;done<=21;done++){
+  N.connect({read:()=>({done,checkpoint:{n:done+1,part:'pre',frame:2}})});
+  const ids=Object.keys(gates).filter(id=>gates[id]<=done).sort();
+  assert.deepEqual(unlocked(first(7,true),legacy,legacy),ids);
+  assert.deepEqual(unlocked({}),ids)
+ }
 });
 
 test('every choice needs an explicit answer and resumes on its own reply, grid and aftermath',()=>{
@@ -86,7 +81,7 @@ function finish(d,ok){
  return post
 }
 test('freeze the first finish gap, ignore wall time and never award a stopped or unfinished run',()=>{
- const a=S.get('qiao'),i=a.choices.findIndex(c=>c.goal==='photo');
+ const a=S.get('fish'),i=a.choices.findIndex(c=>c.goal==='photo');
  const r={time:0,done:false,won:false,p:{s:0,v:0,hit:0},bot:{s:12,finishTime:null},
   side604:{goal:'photo',ticket:grid(a,i),at:0,follow:0}};
  r.time=10;S.observe(r);assert.equal(r.side604.follow,0);
@@ -102,30 +97,30 @@ test('freeze the first finish gap, ignore wall time and never award a stopped or
 });
 
 test('a replay can improve a memory once, with both branches retained across tabs and no extra points',()=>{
- const a=S.get('wen'),d=grid(a,0),loss=finish(d,false);
+ chapter(7);const a=S.get('man'),d=grid(a,0),loss=finish(d,false);
  const people=side604=>B.list({...first(3),side604});
- const wen=side=>people(side).find(p=>p.id==='wen');
- const base={wen:loss},win=finish(S.step(loss,'retry'),true);
+ const man=side=>people(side).find(p=>p.id==='man');
+ const base={man:loss},win=finish(S.step(loss,'retry'),true);
  const slower=finish(S.step(win,'retry'),false);
- assert.equal(wen(base).points,wen().points+3);
- assert.equal(wen({wen:win}).points,wen().points+6);
- assert.deepEqual(wen({wen:slower}),wen({wen:win}));
- const branch={wen:finish(grid(a,1),true)},other={wen:win,ting:finish(grid(S.get('ting'),0),true)};
+ assert.equal(man(base).points,man().points+3);
+ assert.equal(man({man:win}).points,man().points+6);
+ assert.deepEqual(man({man:slower}),man({man:win}));
+ const branch={man:finish(grid(a,1),true)},other={man:win,ting:finish(grid(S.get('ting'),0),true)};
  for(const merged of [S.merge(branch,other,base),S.merge(other,branch,base)]){
-  assert.equal(wen(merged).points,wen().points+12);
-  assert.equal(wen(merged).events.filter(e=>e.id.startsWith('side604')).length,2);
-  assert.equal(people(merged).find(p=>p.id==='ting').points,people().find(p=>p.id==='ting').points);
+  assert.equal(man(merged).points,Math.min(100,man().points+12));
+  assert.deepEqual(man(merged).events.filter(e=>e.id.startsWith('side604')).map(e=>e.points),[6,6]);
+  assert.equal(people(merged).find(p=>p.id==='ting').points,Math.min(100,people().find(p=>p.id==='ting').points+6));
   assert.deepEqual(merged.ting.best,other.ting.best);
   assert.deepEqual(S.merge(base,merged,base),merged)
  }
  const old=first(7,true),photos=B.list(old).flatMap(p=>p.art.filter(q=>q.open).map(q=>q.src));
  const after=B.list({...old,side604:other}).flatMap(p=>p.art.filter(q=>q.open).map(q=>q.src));
- assert(photos.includes('./assets/ting53.webp'));assert(photos.every(p=>after.includes(p)))
+ assert(photos.includes('./assets/np80/cg03.webp'));assert(photos.every(p=>after.includes(p)))
 });
 
 test('invalid imported records do not create a keepsake or skip to a result',()=>{
  const d={phase:'post',last:{won:true},best:[{won:true,ms:5010,cm:-1,hits:0},null]};
- assert.deepEqual(S.normalise({wen:d,unknown:d}),{});
+ assert.deepEqual(S.normalise({man:d,unknown:d}),{});
  assert.deepEqual(S.normalise({ting:{phase:'post',pick:0,best:[],last:null}}),{});
  assert.deepEqual(S.normalise(null),{})
 });
@@ -146,7 +141,7 @@ const {bout602,j6,z6,X2}=new Function('W1','NightSide604',
  'return {bout602,j6,z6,X2}')({sim14:false},S);
 
 test('all twelve branches can be earned in a stock car on the actual 600 m routes',()=>{
- const level={follow:2,lead:3,catch:4,clean:1,photo:2};
+ const level={follow:2,lead:4,catch:4,clean:1,photo:2};
  for(const a of S.arcs)for(const [i,{goal}] of a.choices.entries()){
   const {race:r,road,opt}=bout602(a.venue,S.goals[goal][0],0,0,true);
   assert.equal(r.call602.end-r.call602.start,600);
@@ -167,7 +162,7 @@ test('all twelve branches can be earned in a stock car on the actual 600 m route
 // At 30 Hz this car has already coasted inside 20 m by the end of the
 // frame. It was still over 20 m behind when the camera actually fired.
 test('close photos use the finish instant, independent of the last render frame',()=>{
- const a=S.get('qiao'),pick=a.choices.findIndex(c=>c.goal==='photo');
+ const a=S.get('fish'),pick=a.choices.findIndex(c=>c.goal==='photo');
  const {race:r,road,opt}=bout602(a.venue,2,0,0,true);
  r.side604={goal:'photo',follow:0,at:0,ticket:grid(a,pick)};
  const pilot=j6(road,r.p,2,opt.rain);
@@ -184,26 +179,27 @@ test('close photos use the finish instant, independent of the last render frame'
  assert(result.cm>2000);assert(!S.pass('photo',result))
 });
 
-test('the current team result changes both conversations without reducing the historical bond',()=>{
- const ui=read('bonds.js'),vignette=new Function(ui.slice(ui.indexOf('function vignette('),ui.indexOf('function perform('))+'return vignette')();
- const v=first(7,true);v.choices={rain:1};v.clears[6].won45=true;
- for(const [won,tie,ting,ken] of [[true,false,'德記勝出','反超東峰'],[false,false,'一起完賽','跑完約戰'],[true,true,'追平東峰','平手'],[undefined,false,'一起完賽','跑完約戰']]){
-  v.clears[6].won=won;v.team30=tie?{xiang:94,ting:93,goal:187}:null;
-  const people=B.list(v),find=id=>people.find(p=>p.id===id);
-  assert(vignette(find('ting')).echo.includes(ting));
-  assert(vignette(find('ken')).echo.includes(ken));
-  assert.equal(find('ting').events.find(e=>e.id==='final').points,15);
-  assert(find('ting').art.at(-1).open)
+test('a deep bay duel awards a result bonus only when the red car really finishes ahead',()=>{
+ const ting=lead=>{
+  chapter(3,{},{3:{time:76,lead,won:true}});
+  return B.list().find(p=>p.id==='ting')
+ };
+ for(const lead of [-2,0,.001,.1]){
+  const p=ting(lead);
+  assert.equal(p.points,ting(0).points+(lead>0?3:0));
+  assert.equal(p.events.some(e=>e.id==='result80_3'),lead>0);
+  assert.deepEqual(p.art,ting(0).art);
  }
 });
 
-test('Ting remembers an actual promise after the follow run and never assigns one to a legacy save',()=>{
- const state=first(7,true),a=S.get('ting');
- const post=finish(grid(a,0),true);
- state.side604={ting:{...post,frame:2}};
- for(const [promise,expected] of [[0,'晒相'],[1,'川龍'],[undefined,'跟你行']]){
-  state.choices={promise34:promise};
-  const html=S.mount({save:state,people:B.list(state),id:'ting',places:{4:[0,490,'大帽山道']}});
-  assert(html.includes(expected))
+test('a new outing cannot overwrite the first farewell or claim a second one',()=>{
+ const run=finish(grid(S.get('ting'),0),true);
+ for(const id of ['ting','man','snow','viv']){
+  chapter(20,{20:id});
+  const save={side604:{ting:run},choices:{promise34:1}};
+  const cast=B.list(save);
+  assert.deepEqual(cast.filter(p=>p.events.some(e=>e.id==='choice80_20')).map(p=>p.id),[id]);
+  assert.equal(cast.find(p=>p.id==='ting').events.filter(e=>e.id==='side6040').length,1);
+  assert.equal(N.state().choices[20],id)
  }
 });

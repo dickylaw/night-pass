@@ -13,6 +13,7 @@ const game=new Function('localStorage','W1',
  {getItem:()=>null,setItem:(k,v)=>writes.push(k)},{sim14:false});
 const drivers=Object.keys(game.Hh),road=game.l3(0,false);
 assert.equal(drivers.length,10);
+assert.deepEqual(drivers,['火雞哥','Vivienne','阿健','雷震','阿婷','鬼手彬','Jason','藍雪','嘉雯','小魚']);
 const approach={s:3842,delta:18,v:20,closing:1,gas:.36,duration:5};
 const corner={s:3725,delta:-12,v:20,pilot:true,duration:3};
 const exit={s:4070,delta:-15,v:25,pilot:true,duration:4};
@@ -49,9 +50,9 @@ test('one same-car approach distinguishes a feint, a direct attack and a patient
  const legacy=drivers.map(name=>scene(name,approach,{legacy:true}));
  assert.equal(legacy.filter(r=>r.flip).length,7);
  const drivers58=drivers.map(name=>scene(name,approach));
- assert.deepEqual(drivers58.filter(r=>r.flip).map(r=>r.driver30),['晴姐']);
- assert.ok(drivers58.find(r=>r.driver30==='培叔').first.time>1);
- assert.ok(drivers58.find(r=>r.driver30==='阿熙').first.time<.1);
+ assert.deepEqual(drivers58.filter(r=>r.flip).map(r=>r.driver30),['Vivienne']);
+ assert.ok(drivers58.find(r=>r.driver30==='鬼手彬').first.time>1);
+ assert.ok(drivers58.find(r=>r.driver30==='Jason').first.time<.1);
  assert.equal(drivers.map(name=>scene(name,corner,{legacy:true})).filter(r=>r.cover).length,10)
 });
 test('360 short encounters, including stops and overlap, are clean across 30, 60 and 120 Hz',()=>{
@@ -63,9 +64,9 @@ test('360 short encounters, including stops and overlap, are clean across 30, 60
   for(const setup of [approach,corner,exit,stop,slow,overlap]){
    const rows=drivers.map(name=>scene(name,setup,{hz,wet}));count+=rows.length;
    assert.equal(rows.filter(r=>r.hits).length,0,JSON.stringify({hz,wet,setup,rows}));
-   if(setup===approach)assert.deepEqual(rows.filter(r=>r.flip).map(r=>r.driver30),['晴姐']);
+   if(setup===approach)assert.deepEqual(rows.filter(r=>r.flip).map(r=>r.driver30),['Vivienne']);
    if(setup===corner||setup===exit){
-    assert.ok(rows.find(r=>r.driver30==='卓仔').cover);
+    assert.ok(rows.find(r=>r.driver30==='阿健').cover);
     assert.equal(rows.find(r=>r.driver30==='阿婷').cover,null);
     assert.equal(rows.filter(r=>r.cover).length,wet?4:3)
    }
@@ -104,9 +105,9 @@ test('all twenty starts finish and admit a clean win without touching story, PB 
 });
 test('reader studies rematches only for that practice role',()=>{
  const one={practice:true},two={practice:true};
- practice('阿謙',false,one);
+ practice('嘉雯',false,one);
  assert.equal(one.memo.n,1);assert.equal(one.memo.path.length,24);
- assert.equal(practice('阿謙',false,one).bot.reads14,1);
+ assert.equal(practice('嘉雯',false,one).bot.reads14,1);
  assert.equal(one.memo.n,2);assert.equal(two.memo,undefined);
  practice('阿婷',true,two);assert.equal(two.memo,undefined)
 });

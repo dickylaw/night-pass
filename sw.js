@@ -1,4 +1,4 @@
-const VERSION='79.0';
+const VERSION='80.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const MUSIC75='night-pass-music-75';
@@ -6,22 +6,13 @@ const CORE=[
  './manifest.webmanifest','./np.svg',
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
- './icons/apple-touch-icon.png','./assets/hero.webp','./assets/logo.webp',
- // The wardrobe can be opened directly from a cold start. Include the
- // room behind it, the relationship tabs and Ting's keepsake sequence.
- ...['set0','set1','set2','set3','set4','set5','set6','set7','pass5',
-     'pass1','pass4','ins17','ins18','pei1','zhuo1','de1','pass2','ins3','ting11','ting8','ins1','ting45','ting53'].map(id=>'./assets/'+id+'.webp'),
- // Complete the 23 mandatory prologue shots, then the three seasons'
- // dialogue layers and alternate endings. Keep videos on demand.
- ...['prologue34-0','prologue34-1','prologue34-2','frame0','frame5','frame14','frame31',
-     'pass3','pass6','ting1','ting2','ting4','ting9','ting10',
-     'xiang1','xiang2','xiang3','xiang5','xiang7','xiang9',
-     'frame9','frame12','frame13','frame16','frame19','frame20','frame21','frame22','frame23','frame25',
-     'ins0','ins2','ins4','ins7','ins8','ins9','ins10','ins11','ins12','ins13','ins14',
-     'de2','wen2','ting3','ting5','ting7','ting12','ting13','ting14',
-     'xiang4','xiang6','xiang10','xiang11','xiang12','xiang13','xiang14','garage44','family44','tea44',
-     'pass0','pass7','ins5','ins6','ins16','ins19','set8','set9','set10','set11','set12','set14','set15',
-     'luo1','qian1','qing1','qing2','xiang8','zhuo2','jia1','wen1','xi1'].map(id=>'./assets/'+id+'.webp'),
+ './icons/apple-touch-icon.png','./assets/np80/cg07.webp','./assets/logo.webp',
+ ...['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei']
+   .flatMap(id=>['0','1','hero','alt','casual','sheet'].map(a=>'./assets/np80/'+id+'/'+a+'.webp')),
+ ...[...Array.from({length:22},(_,n)=>'cg'+String(n).padStart(2,'0')).filter(id=>id!=='cg07'),
+     'cg20ting','cg20man','cg20snow','cg20viv','core','team'].map(a=>'./assets/np80/'+a+'.webp'),
+ ...['set0','set1','set2','set3','set4','set5','set6','set7','set13','set15','garage44','frame23','frame31','ins7','ins10','ins17','ins18',
+     'pass0','pass1','pass2','pass3','pass4','pass5','pass6','pass7'].map(id=>'./assets/'+id+'.webp'),
  // Both renderers share these road textures. Route 5 uses the upper
  // Tai Mo Shan card. Car IDs 0–9 use the original versioned preview URLs.
  ...['trees','sky0','sky1','sky2','sky3','terrain0','terrain1','terrain2','terrain3','drive28']
@@ -31,25 +22,16 @@ const CORE=[
  ...Array.from({length:30},(_,n)=>'./assets/model'+n+'.webp'+(n<10?'?v=32.0':'')),
  // Install the exact URLs requested by the rival notes, cups and tour.
  // Sector cards cover both directions, including the short upper road (5).
- ...Array.from({length:10},(_,n)=>'./assets/rival'+n+'.webp?v=32.0'),
+
  ...Array.from({length:13},(_,n)=>'./assets/sector'+n)
    .flatMap(stem=>[stem+'f.webp',stem+'r.webp']),
  // Cold-start scenic stops and earned album photos can be opened without
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
- ...['sen1','qiao1','wen45','jia45','qing45','qiao45'].map(id=>'./assets/'+id+'.webp'),
- './assets/spots68.webp?v=79.0','./assets/sunday607.webp','./assets/ken43.webp','./assets/ting6.webp',
- ...['sen','qian','xi','luo','qing','xiang','ting','jia','pei','wen','de','zhuo','qiao','ken']
-   .flatMap(id=>[0,1].map(n=>'./assets/'+id+'-day'+n+'.webp')),
- ...['xiang','ting','jia','qiao','qing','wen'].map(id=>'./assets/'+id+'-day2.webp'),
- ...['xiang','ting'].flatMap(id=>[0,1,2].map(n=>'./assets/'+id+'-date'+n+'.webp')),
- './assets/ting-radio.webp','./assets/crew-radio.webp',
- ...['qing','luo','sen','xi','qian'].map(id=>`./assets/${id}0.webp`),
- './assets/meeting43.webp','./assets/model0.webp','./assets/model1.webp',
- './assets/xiang0.webp','./assets/ting0.webp','./assets/zhuo0.webp','./assets/jia0.webp','./assets/pei0.webp','./assets/qiao0.webp','./assets/wen0.webp','./assets/de0.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','story-script','prologue','homecoming','story','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
+ './assets/spots68.webp?v=80.0','./assets/sunday607.webp','./assets/model0.webp','./assets/model1.webp','./assets/workshop.webp','./assets/race.ttf',
+ ...['boot','pwa','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
+ ...['night','story','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 

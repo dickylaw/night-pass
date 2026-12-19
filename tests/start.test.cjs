@@ -1,37 +1,60 @@
-// The primary button may route through an existing checkpoint, never own it.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const read=name=>fs.readFileSync(path.join(__dirname,'..',name+'.js'),'utf8');
-const [H,P,S]=vm.runInNewContext(['homecoming','prologue','start'].map(read).join('\n')+'\n[NightHomecoming,NightPrologue,NightStart47]');
-const first=(count,mark,second,third)=>S.next({intro:P.entry(count,mark),mark,count,
- titles:Array.from({length:7},(_,n)=>'章節'+(n+1)),stops:H.stops,second,third});
-assert.equal(first(0).number,'00');
-assert.match(S.button(first(0)),/data-a="continueStory"/);
-for(let frame=0;frame<P.reel.pre.length;frame++){
- const ct=first(0,Object.freeze({index:0,part:'prologue',frame}));
- assert.equal(ct.number,'00');
- assert.equal(ct.label,'繼續序章');
- assert(ct.detail.includes((frame+1)+' / 23'))
-}
-for(let n=0;n<7;n++){
- for(const part of ['pre','grid','post']){
-  const cp=first(n+Number(part==='post'),Object.freeze({part,index:n,frame:0}));
-  assert.equal(cp.number,'0'+(n+1));
-  if(part==='grid')assert.equal(cp.label,'前往起點')
+const test=require('node:test'),assert=require('node:assert/strict');
+const {game}=require('./story80-fixture.cjs');
+
+test('Primary card is a pure read and plays the opening only on a fresh launch',()=>{
+ const g=game(),card=g.start.next();
+ assert.deepEqual(card,{number:'00',season:1,label:'開始故事',detail:'兩格空白'});
+ assert.match(g.start.button(card),/data-a="continueStory".*開始故事 兩格空白 第 00 章/);
+ for(const mode of ['start','resume'])for(const reduce of [true,false])for(const data of [true,false])
+  assert.equal(g.opening.automatic(card,{mode},reduce,data),mode==='start'&&!reduce&&!data);
+ assert.equal(g.writes,0);
+ assert.deepEqual(g.save,{});
+ g.night.resume();
+ assert.equal(g.scene.n,0);assert.equal(g.scene.part,'pre');assert.equal(g.scene.start,0)
+});
+
+test('Every saved frame, briefing and season resolves to the correct card without overwriting the save',()=>{
+ const g=game();
+ for(const ch of g.night.chapters){
+  const n=ch.n;
+  for(const part of ['pre','grid','post']){
+   if(n===20&&part!=='pre')continue;
+   const length=part==='grid'?1:ch[part].length;
+   for(let frame=0;frame<length;frame++){
+    const checkpoint={n,part,frame};
+    g.save={done:n-1,checkpoint};
+    const card=g.start.next();
+    assert.deepEqual(card,{number:String(n).padStart(2,'0'),season:ch.season,detail:ch.title,
+     label:part==='grid'?'前往起點':'繼續故事'});
+    assert.ok(g.start.button(card).includes(ch.title));
+    assert.deepEqual(g.save,{done:n-1,checkpoint});
+   }
+  }
  }
-}
-for(const [frame,[,name]] of H.stops.entries()){
- const cp=first(1,{part:'return43',frame,index:0});
- assert.equal(cp.number,'01');
- assert(cp.detail.includes(name))
-}
-const before=Object.freeze({phase:'before',path:[0]});
-const done=Object.freeze({phase:'credit',path:[0,1,3,5,6]});
-const active=Object.freeze({...before,mark30:{index:1,frame:4}});
-assert.equal(first(7).label,'繼續結局');
-assert.equal(first(7,null,before).season,2);
-assert.equal(first(7,null,active,before).season,2);
-assert.equal(first(7,null,done,before).season,3);
-assert.equal(first(7,null,done,active).season,3);
-assert.equal(first(7,null,active,done).season,2);
-assert.equal(first(7,null,done,done).season,0);
-console.log('PASS: home, 23 prologue frames, seven chapters, eight road checkpoints, two later seasons');
+ assert.equal(g.writes,0);
+ g.save={done:21};
+ assert.equal(g.start.next().label,'重溫故事');
+ g.night.resume();assert.equal(g.screen,'story29');assert.match(g.html,/重溫劇情/);
+ assert.equal(g.writes,0)
+});
+
+test('Locked tabs, chapter buttons and direct entry cannot jump over an unfinished chapter',()=>{
+ for(let done=-1;done<21;done++){
+  const g=game({done});g.night.book();
+  const html=g.html;
+  for(const [i,n] of [0,8,15].entries()){
+   const tag=html.match(new RegExp('data-np80="s'+i+'"[^>]*>'))[0];
+   assert.equal(tag.includes('disabled'),n>done+1);
+   if(n>done+1){g.click('s'+i);assert.equal(g.html,html)}
+  }
+  for(const [,n,flags] of html.matchAll(/data-np80="c(\d+)"([^>]*)>/g)){
+   assert.equal(flags.includes('disabled'),+n>done+1);
+   assert.equal(flags.includes('aria-pressed'),+n===done+1);
+  }
+  for(const bad of [done+2,-1,'0',.5,null,999]){
+   g.night.go(bad);assert.equal(g.screen,'story29');assert.equal(g.night.playing,false)
+  }
+  g.click('go',false);assert.equal(g.writes,0);
+  g.click('go');assert.equal(g.scene.n,done+1)
+ }
+});

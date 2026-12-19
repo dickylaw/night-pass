@@ -9,123 +9,161 @@ const NightStart47=(()=>{
   card.querySelector('[role=status]').textContent='未能載入完整遊戲。';
   retry.addEventListener('click',e=>{e.preventDefault();location.reload()})
  }
- const two=n=>String(n).padStart(2,'0');
- const card=(season,number,label,detail)=>({season,number,label,detail});
- function next({intro,mark,count,titles,stops,second,third}){
-  if(!second){
-   if(intro.required){
-    const resumable=intro.mode==='resume';
-    return card(1,'00',resumable?'繼續序章':'開始故事',
-     resumable?'兩格空白　'+intro.counter:'序章　兩格空白')
-   }
-   const idx=mark?.index??Math.min(count,titles.length-1);
-   const chapter=two(idx+1);
-   if(mark?.part==='return43')return card(1,chapter,'繼續回程','大帽山　'+stops[mark.frame][1]);
-   const end=count===titles.length;
-   const action=mark?.part==='grid'?'前往起點':end?'繼續結局':
-    mark?.part==='post'?'繼續賽後':'繼續故事';
-   return card(1,chapter,action,'第一季　'+titles[idx])
-  }
-  // Previous versions store seasons separately without timestamps. Continue
-  // an active run ahead of untouched or completed seasons. Prefer the later
-  // unlocked story when both runs are in progress.
-  const active=s=>s&&s.phase!=='credit';
-  const started=s=>s.mark30||s.phase!=='before'||s.path.length>1;
-  const s=active(third)&&(started(third)||!active(second))?third:active(second)?second:null;
-  if(!s)return card(0,'03','重溫故事','三季完成　選擇章節');
-  const season=s===second?2:3,stage=season===2?'第二季':'第三季';
-  const label=({race:'前往起點',choose:'繼續選擇',after:'繼續賽後',epilogue:'繼續結局'})[s.phase]
-    ||(started(s)?'繼續故事':'開始故事');
-  return card(season,two(s.path.length),label,stage+'　'+
-   (s.phase==='epilogue'?'結局':!started(s)?(season===2?'第二條匙':'少咗邊個'):'第 '+s.path.length+' 場'))
- }
  function button({season,number,label,detail}){
-  const key=season===1?'CH':season?'RD':'S';
-  const tag=season===1?'第 '+number+' 章':season?'第 '+number+' 場':'';
+  const key=season?'CH':'S';
+  const tag='第 '+number+' 章';
   return '<button data-a="continueStory" class="next47" aria-label="'+label+' '+detail+' '+tag+'">'+
    '<span class="ticket47 en"><small>'+key+'</small>'+number+'</span>'+
    '<span class="title47"><b>'+label+'</b><small>'+detail+'</small></span>'+
    '<span class="go47" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button>'
  }
- return {next,button}
+ return {next:()=>Night80.card(),button}
 })();
 
-// No request for the film until the player starts it. Replay doesn't own a
-// checkpoint. The normal story dispatcher re-reads progress when we finish.
+// The opening owns no story state. Four stills, ten bars at the original
+// tempo. The visual clock also runs when audio is muted, blocked or offline.
 const NightOpening48=(()=>{
+ const beat=60/155, duration=40*beat;
+ const cuts=[
+  [0,'cg00','德叔','天光前要同我泊返入嚟。','德叔把紅車匙遞給阿翔。'],
+  [8,'cg03','阿婷','我只係驚……德叔已經等咗七年。','阿婷在深井海旁遞出一罐檸茶。'],
+  [16,'cg01','嘉雯','贏埋我，帶你過海。','嘉雯向廿四號下戰書。'],
+  [22,'cg07','阿翔','今晚，落埋荃灣。','紅黑雙車穿過大帽山雨霧。'],
+  [30,'cg07','','回程留燈','港山夜行']
+ ];
  function automatic(card,intro,reduce,saveData){
   return card.season===1&&card.number==='00'&&intro.mode==='start'&&!reduce&&!saveData
  }
- function show({first,poster,volume,muted,onExit}){
-  const el=document.createElement('section'),focus=document.activeElement;
-  el.id='opening48';
+ function show({first,poster,volume=1,muted=false,onExit}){
+  const game=document.getElementById('game'),focus=document.activeElement,inert=game.inert;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el=document.createElement('section');
+  el.id='opening48';el.className='opening80';
   el.setAttribute('role','dialog');
   el.setAttribute('aria-modal','true');
-  el.setAttribute('aria-label','港山夜行　片頭《半秒》');
-  el.innerHTML='<video preload="none" playsinline disablepictureinpicture aria-label="德記錄音帶、儀錶、阿翔與阿婷、紅黑雙車夜跑山路。純音樂，無對白。"></video>'+
-   '<div class="opPoster"><img src="./assets/logo.webp" alt="港山夜行"><button class="opStart">▶　播放片頭</button><span>半秒　/　00:16</span></div>'+
-   '<span role="status"></span><button class="opExit">'+(first?'略過片頭 ›':'返回首頁')+'</button>'+
-   '<div class="opBar"><button class="opToggle" aria-label="暫停">Ⅱ</button>'+
-   '<input type="range" aria-label="片頭進度" min="0" max="16" value="0" step="0.05">'+
-   '<button class="opMute"></button></div>';
-  const pick=s=>el.querySelector(s),film=pick('video'),msg=pick('[role=status]'),
-   toggle=pick('.opToggle'),sound=pick('.opMute'),slider=pick('input'),
-   start=pick('.opStart'),exit=pick('.opExit'),game=document.getElementById('game');
-  let closed=false,waiting=0,idle=0,loaded=false;
-  const clear=()=>{clearTimeout(waiting);waiting=0;msg.textContent=''};
-  function close(){
-   if(closed)return;
-   closed=true;
-   document.removeEventListener('visibilitychange',hidden);
-   window.removeEventListener('keydown',keys,true);
-   clear();clearTimeout(idle);
-   film.pause();film.removeAttribute('src');film.load();
-   el.remove();game.inert=false;
-   if(focus?.isConnected)focus.focus({preventScroll:true});
-   onExit()
+  el.setAttribute('aria-label','港山夜行　片頭《回程留燈》');
+  el.tabIndex=-1;
+  el.innerHTML=`
+   <div class="opScreen80">
+    <div class="opFrames80" aria-hidden="true"></div>
+    <div class="opWords80" aria-hidden="true"><small></small><strong></strong></div>
+    <div class="opTitle80" aria-hidden="true"><small>NIGHT PASS</small><b>港山夜行</b><em>回程留燈</em></div>
+    <span class="opReader80" aria-live="polite"></span>
+   </div>
+   <button class="opExit">${first?'略過片頭':'返回首頁'} <span aria-hidden="true">›</span></button>
+   <button class="opStart" hidden>▶　播放片頭</button>
+   <div class="opBar">
+    <button class="opToggle" aria-label="暫停">Ⅱ</button>
+    <button class="opRewind80" aria-label="從頭播放">↺</button>
+    <input type="range" aria-label="片頭進度" min="0" max="${duration}" step="0.01" value="0">
+    <button class="opMute"></button>
+   </div>`;
+  const pick=s=>el.querySelector(s);
+  const frames=pick('.opFrames80'),words=pick('.opWords80'),title=pick('.opTitle80'),
+   reader=pick('.opReader80'),exit=pick('.opExit'),start=pick('.opStart'),
+   toggle=pick('.opToggle'),sound=pick('.opMute'),slider=pick('input');
+  const music=new Audio(),images=new Map(),ready=new Set(),level=Math.min(1,Math.max(0,volume));
+  let closed=false,playing=false,onCover=!!poster,silent=!!muted||!level;
+  let at=0,anchor=0,raf=0,idle=0,shot=-1,token=0;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  function load(key){
+   if(images.has(key))return;
+   const img=document.createElement('img');
+   img.alt='';img.decoding='async';img.draggable=false;
+   images.set(key,img);frames.append(img);
+   const reveal=()=>{if(!closed&&img.naturalWidth){ready.add(key);paint()}};
+   img.onload=()=>{if(img.decode)img.decode().then(reveal,reveal);else reveal()};
+   img.onerror=()=>{if(!closed){img.remove();load('core');paint()}}
+   img.src='./assets/np80/'+key+'.webp'
+  }
+  function paint(){
+   const now=at/beat;
+   let index=cuts.length-1;
+   while(!onCover&&index>0&&now<cuts[index][0])index--;
+   const [from,key,name,line,description]=cuts[index];
+   const before=now-from,after=(cuts[index+1]?.[0]??40)-now;
+   if(index!==shot){
+    shot=index;
+    words.firstElementChild.textContent=name;
+    words.lastElementChild.textContent=line;
+    reader.textContent=description+' '+name+' '+line;
+   }
+   let prior=index-1;
+   while(prior>=0&&!ready.has(cuts[prior][1]))prior--;
+   const prev=cuts[prior]?.[1]||'core';
+   const visible=onCover?'core':ready.has(key)?key:prev;
+   const fade=onCover||reduced||visible===prev?1:clamp(before/(index===2 ? .45 : 1.15));
+   for(const [k,img] of images){
+    img.style.opacity=k===visible?fade:k===prev&&fade<1?1:0;
+    img.style.zIndex=k===visible?'1':'0';
+   }
+   const strength=onCover||reduced?1:Math.min(clamp((before-.4)/.86),clamp((after-.18)/.76));
+   words.style.opacity=name?strength:0;
+   title.style.opacity=name?0:strength;
+   frames.style.opacity=onCover||reduced?1:clamp(40-now);
+   if(!slider.matches(':active'))slider.value=at;
+   if(!silent)music.volume=(level||.6)*.55*clamp((duration-at)/1.35)
   }
   function controls(){
    el.classList.remove('quiet');
    clearTimeout(idle);
-   if(!film.paused&&!waiting)idle=setTimeout(()=>el.classList.add('quiet'),1850)
+   if(playing&&!reduced)idle=setTimeout(()=>el.classList.add('quiet'),2000)
   }
-  function updateSound(){
-   sound.textContent=film.muted?'開聲':'靜音';
-   sound.setAttribute('aria-label',film.muted?'開啟片頭聲音':'暫停片頭聲音')
+  function soundLabel(){
+   sound.textContent=silent?'開聲':'靜音';
+   sound.setAttribute('aria-label',silent?'開啟片頭聲音':'暫停片頭聲音')
   }
-  function error(){
-   if(closed||!loaded)return;
-   clear();loaded=false;
-   film.pause();
-   if(first)return close();
-   el.classList.add('cover48');
-   start.textContent='↻　重新播放';
-   msg.textContent='未能播放片頭，請稍後再試。';
-   start.focus()
-  }
-  function waitingForData(){
-   if(closed||!loaded)return;
-   clear();
-   msg.textContent='正在載入片頭…';
-   waiting=setTimeout(error,8000)
-  }
-  function paused(){
-   clear();controls();
-   toggle.textContent='▶';
-   toggle.setAttribute('aria-label','播放');
-  }
-  function play(){
-   el.classList.remove('cover48');
-   if(!loaded){loaded=true;film.src='./assets/opening48.mp4'}
-   waitingForData();
-   film.play().catch(err=>{
-    if(closed||err.name==='AbortError')return;
-    if(err.name!=='NotAllowedError')return error();
-    paused();el.classList.add('cover48');start.focus()
+  function sync(){
+   const id=++token;
+   if(silent||!playing){music.pause();return}
+   if(!music.getAttribute('src'))music.src='./assets/music/ride-the-silver-line.mp3';
+   try{music.currentTime=at}catch{}
+   music.play().catch(()=>{
+    if(closed||id!==token)return;
+    silent=true;soundLabel()
    })
   }
-  function togglePlay(){if(film.paused)play();else film.pause()}
-  function hidden(){if(document.hidden)film.pause()}
+  function close(){
+   if(closed)return;
+   closed=true;++token;
+   document.removeEventListener('visibilitychange',hidden);
+   window.removeEventListener('keydown',keys,true);
+   window.removeEventListener('pagehide',pause);
+   cancelAnimationFrame(raf);clearTimeout(idle);
+   music.pause();music.removeAttribute('src');music.load();
+   for(const img of images.values())img.onload=img.onerror=null;
+   el.remove();game.inert=inert;
+   if(focus?.isConnected)focus.focus({preventScroll:true});
+   onExit()
+  }
+  function tick(){
+   if(!playing||closed)return;
+   at=Math.max(0,(performance.now()-anchor)/1000);
+   if(at>=duration)return close();
+   paint();raf=requestAnimationFrame(tick)
+  }
+  function play(){
+   if(closed||playing)return;
+   onCover=false;playing=true;
+   el.classList.remove('cover48');start.hidden=true;
+   toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','暫停');
+   if(at>=duration)at=0;
+   anchor=performance.now()-at*1000;
+   for(const c of cuts)load(c[1]);
+   controls();paint();sync();raf=requestAnimationFrame(tick)
+  }
+  function pause(){
+   if(!playing||closed)return;
+   playing=false;cancelAnimationFrame(raf);
+   toggle.textContent='▶';toggle.setAttribute('aria-label','播放');
+   controls();sync()
+  }
+  function seek(t){
+   at=Math.max(0,Math.min(duration,t));anchor=performance.now()-at*1000;
+   controls();paint();sync()
+  }
+  function togglePlay(){if(playing)pause();else play()}
+  function hidden(){if(document.hidden)pause()}
   function keys(e){
    if(e.code==='Space'&&e.target.matches?.('button:focus-visible'))return;
    if(e.code==='Escape'||e.code==='Space'){
@@ -134,48 +172,29 @@ const NightOpening48=(()=>{
    }else if(e.key==='Tab'){
     controls();
     const items=[...el.querySelectorAll('button,input:enabled')].filter(b=>b.offsetWidth);
-    if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
-    else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
+    if(e.shiftKey&&(document.activeElement===items[0]||document.activeElement===el)){
+     e.preventDefault();items[items.length-1].focus()
+    }else if(!e.shiftKey&&document.activeElement===items[items.length-1]){
+     e.preventDefault();items[0].focus()
+    }
    }
   }
-  film.volume=volume;film.muted=muted||!volume;
-  updateSound();
-  film.addEventListener('ended',close);
-  film.addEventListener('error',error);
-  film.addEventListener('waiting',()=>{if(!film.paused)waitingForData()});
-  film.addEventListener('playing',()=>{
-   clear();controls();toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','暫停')
-  });
-  film.addEventListener('pause',paused);
-  // Some static servers don't support byte ranges. Never rewind to zero
-  // when a viewer drags the slider on a non-seekable connection.
-  slider.disabled=true;
-  function syncProgress(){
-   const ranges=film.seekable;
-   slider.disabled=!ranges.length||ranges.end(ranges.length-1)<=0;
-   if(!slider.matches(':active'))slider.value=film.currentTime
-  }
-  for(const event of ['loadedmetadata','timeupdate','progress'])film.addEventListener(event,syncProgress);
-  slider.oninput=()=>{
-   const ranges=film.seekable,target=+slider.value;
-   for(let i=0;i<ranges.length;i++){
-    if(target>=ranges.start(i)&&target<=ranges.end(i)){film.currentTime=target;break}
-   }
-   controls()
-  };
-  start.onclick=()=>{exit.focus();play()};
-  sound.onclick=()=>{if(!volume)film.volume=1;film.muted=!film.muted;updateSound()};
+  soundLabel();
+  slider.oninput=()=>seek(+slider.value);
+  start.onclick=()=>{el.focus();play()};
+  sound.onclick=()=>{silent=!silent;soundLabel();paint();sync()};
   toggle.onclick=togglePlay;exit.onclick=close;
-  film.onclick=()=>el.classList.contains('quiet')?controls():togglePlay();
+  pick('.opRewind80').onclick=()=>{seek(0);play()};
+  pick('.opScreen80').onclick=()=>{if(!el.classList.contains('quiet'))togglePlay()};
   el.onpointermove=e=>{if(e.pointerType==='mouse')controls()};
   el.onclick=e=>{e.stopPropagation();if(!closed)controls()};
   el.onfocusin=controls;
   document.addEventListener('visibilitychange',hidden);
   window.addEventListener('keydown',keys,true);
-  document.body.append(el);
-  game.inert=true;
-  if(poster){el.classList.add('cover48');start.focus()}
-  else{exit.focus();play()}
+  window.addEventListener('pagehide',pause);
+  document.body.append(el);game.inert=true;
+  if(poster){load('core');el.classList.add('cover48');start.hidden=false;paint();start.focus()}
+  else{el.focus();play()}
   return close
  }
  return {automatic,show}
@@ -223,7 +242,7 @@ const NightMenu65=(()=>{
  function panel(mode,car,classic,rival,face,online){
   const garage=mode==='motor65';
   const cards=garage?[
-   ['garage','選車改裝',car,'frame12','01'],
+   ['garage','選車改裝',car,'workshop','01'],
    ['cabin','3D 駕駛席','坐進車廂看內裝','drive28','02'],
    ['book603','德記車歷','戰績、里數及工單','ins17','03'],
    ['classic','山路經典','查看 '+classic,'model5','04']

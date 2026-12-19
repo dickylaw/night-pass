@@ -44,7 +44,7 @@ test('a visible repeat is read, the other entry works and either defence can be 
   const alternate=run(driver,{...session},hz,-side);
   assert(alternate.won&&alternate.read59.trick);
   assert.equal(alternate.read59.reply,undefined);
-  const wait=['阿婷','培叔','晴姐','家琪','森哥'].includes(driver);
+  const wait=['阿婷','鬼手彬','Vivienne','藍雪','雷震'].includes(driver);
   const answer=run(driver,session,hz,side,wait?1.4:8);
   assert(answer.won);
   assert.equal(answer.read59.trick.reply,wait?'wait':'cover');
@@ -76,7 +76,7 @@ test('review positions and speaker cues refer to the current run, including an u
 });
 
 test('incomplete, bruised, unsuccessful, team, story and unrelated sessions never receive a new note',()=>{
- const series={practice:true},race=run('卓仔',series,60,1,.94,6);
+ const series={practice:true},race=run('阿健',series,60,1,.94,6);
  assert(race.read59.trick&&!race.done);
  assert.equal(series.reads60,undefined);
  const clean={...race,done:true,won:true};

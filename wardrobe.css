@@ -81,8 +81,8 @@
 #look607 .sunPair607{position:absolute;inset:0;overflow:hidden;background:linear-gradient(0deg,#150f165e,transparent 62%,#171827ab)}
 #look607 .sunPair607 img{position:absolute;width:45%;height:111%;top:11.2%;left:3%;object-fit:contain;object-position:center top;filter:drop-shadow(.5rem 1rem 1.5rem #26141a99);transition:filter .27s,left .32s,height .32s,opacity .22s}
 #look607 .sunPair607 img+img{left:52%;height:107%;top:13%}
-#look607 :is([data-speaker=ting] img:first-child,[data-speaker=xiang] img:last-child){filter:brightness(.75) saturate(.83)}
-#look607 :is([data-angle=close][data-speaker=ting] img:first-child,[data-angle=close][data-speaker=xiang] img:last-child){opacity:0}
+#look607 :is([data-speaker=ting] img:first-child,[data-speaker=sho] img:last-child){filter:brightness(.75) saturate(.83)}
+#look607 :is([data-angle=close][data-speaker=ting] img:first-child,[data-angle=close][data-speaker=sho] img:last-child){opacity:0}
 #look607 [data-angle=close][data-speaker=ting] img:last-child{left:36%;height:132%;width:54%;top:8%}
 #look607 [data-more]{position:absolute;inset:0;height:100%;width:100%;border:0;background:transparent}
 #look607 .sunText607{position:absolute;bottom:4%;left:6%;right:6%;padding:2.35rem 3rem 3.4rem;pointer-events:none;background:linear-gradient(100deg,#141827f5,#161c2aeb);border:1px solid #fff1c949;border-left:.52rem solid #ffb07d;box-shadow:0 .8rem 2rem #150e1177}
@@ -112,7 +112,7 @@
 #look607 .clear607 .voice607,#look607 .clear607:after,#look607 .room607:has(.clear607) header b{visibility:hidden}
 #look607 .clear607 img:not(.still607){height:99%;width:98%;top:1%;object-position:50% 100%}
 #look607 .clear607 .pose607,#look607 .clear607 .detail607{bottom:3%}
-#look607 [data-angle=close][data-speaker=xiang] img:first-child{left:8%;height:133%;width:54%;top:8%}
+#look607 [data-angle=close][data-speaker=sho] img:first-child{left:8%;height:133%;width:54%;top:8%}
 @container wardrobe (max-aspect-ratio: 3/2){
  #look607 .detail607{bottom:21%}
  #look607 .voice607{right:18%}
@@ -126,3 +126,11 @@
 @container (max-aspect-ratio:1.24){
  .stage29:not(.single29):not([data-focus]) .actor29.day607{height:80%;top:24%}
 }
+#look607 button.model80{position:absolute;z-index:9;inset:0;width:100%;height:100%;border:none;background:#121d28}
+#look607 .model80 img{width:100%;height:100%;object-fit:contain}
+#look607 .model80 span{position:absolute;left:2%;top:3%;background:#06101cce;color:#fff6df;padding:.65rem 1.3rem;border-radius:.5rem}
+#look607 .portrait607 img.long607{height:132%;width:100%;top:8%;object-position:center top}
+#look607 .clear607 img.long607{height:98%;top:1%;object-fit:contain}
+#look607 [data-fit] img.swatch607{object-position:50% 0;object-fit:cover}
+#look607 .sunPair607 img,#look607 .sunPair607 img+img{height:177%;object-fit:cover;object-position:center top}
+#look607 .sunPair607 img+img{transform:scaleX(-1)}

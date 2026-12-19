@@ -37,16 +37,17 @@ test('all ten rivals can be drawn either way at 30, 60 and 120 Hz',()=>{
 });
 test('natural drift without countersteering never earns a feint',()=>{
  for(const hz of [30,60,120])for(const side of [0,-1,1]){
-  const {race:r}=fight58(road,'卓仔',false,{practice:true},true,true);
+  const {race:r}=fight58(road,'阿健',false,{practice:true},true,true);
   for(let f=0;f<hz*7;f++)r.step(1/hz,{throttle:1,steer:f/hz>=.15&&f/hz<.3?side:0,brake:0,hand:false});
   assert.equal(r.read59.trick,undefined)
  }
 });
+// Preserve the original script reactions as regression fixtures. The live story tests below use Night80.
 const [story,script]=vm.runInNewContext(['prologue.js','story-script.js','story.js'].map(source).join('\n')+';[NightStory,NightScript]');
 const sheet=title=>Object.freeze({title,post:Object.freeze(Array.from({length:14},()=>Object.freeze({words:'原句',who:'阿婷',image:2})))});
 test('CH05 loss while out of touch, physical drafting and collision get distinct reactions without changing checkpoint IDs',()=>{
  const ch=sheet('副駕嗰條毛巾');
- for(const move59 of [null,{},'not a code','<b>','__proto__'])assert.equal(story.after59(ch,{won:true,move59}),ch);
+ for(const move59 of [null,{},['left'],'not a code','<b>','__proto__'])assert.equal(story.after59(ch,{won:true,move59}),ch);
  const take=move59=>story.after59(ch,{won:false,move59});
  const run=take('clean'),draft=take('draft'),hit=take('hit');
  assert.match(run.post[0].words,/終點等你/);
@@ -76,27 +77,86 @@ test('CH07 keeps the podium, meal and photo, recording only physical tow and no 
   assert.equal(scene.post[7],ch.post[7])
  }
 });
-test('the seasonal script uses the retained run after a slower retry, a reload and a watch-only replay',()=>{
- const saved=new Map();
- const scope={W1:{car:0},U3:()=>({}),_A:Array(10).fill({name:'卓仔',rival:1}),p0:[['T24'],['T24 S']],
-  eA:n=>('0'+n).slice(-2),WA:String,r2:Array(16).fill(['路']),vA:{},moment59,NightStory:story,
-  localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},Ne:null,j:{}};
- scope.safe47=vm.runInNewContext(source('saves.js')+';NightSave47.create({keys:["main","club","np.night-pass.wednesday.v1","np.night-pass.photo.v1"],validate:v=>v,base:()=>W1})',scope);
- const build=vm.runInNewContext('const '+part('C0=(A,e=""',',qt=(A,e,t,i,o,a,s,r,n,l,g,B)')+';'+
-  part('function zB(A){','const j={open:f1,act:q')+'return {store:d,save:v,chapter:()=>K(0,0),watch:()=>H=true}};zB',scope);
- for(const photo of [false,true]){
-  let s=build(photo);s.store.phase='race';scope.O1={drama:photo?'P01':'W01',car:0};
-  scope.z1={won:true,time:98,p:{hit:0},read59:{trick:{side:-1}}};s.save();
-  s=build(photo);
-  const words=s.chapter().post[1].words;
-  assert.match(words,/左/);
-  scope.z1={won:false,time:155,p:{hit:1},read59:{}};s.save();
-  s=build(photo);
-  assert.equal(s.store.runs[0].time,98);
-  assert.equal(s.store.runs[0].move59,'left');
-  assert.equal(s.chapter().post[1].words,words);
-  const snapshot=JSON.stringify([...saved]);s.watch();
-  assert.notEqual(s.chapter().post[1].words,words);
-  assert.equal(JSON.stringify([...saved]),snapshot)
+
+// Exercise the new story engine and real storage manager. The small view
+// adapter supplies the same button events and scene transitions as the DOM.
+const createStory=new Function(['scenes80','night80','songs','race-radio','saves']
+ .map(id=>source(id+'.js')).join('\n')+'\nreturn {game:Night80,save:NightSave47}');
+const keys=['np.night-pass.80','np.works.80','np.night-pass.80.reserve2','np.night-pass.80.reserve3'];
+function loadStory(disk){
+ const {game,save}=createStory();
+ const store={
+  get length(){return disk.size},key:i=>[...disk.keys()][i],
+  getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v)
+ };
+ const manager=save.create({keys,base:()=>({}),read:()=>store,validate:pack=>pack});
+ const api={game,manager};
+ game.connect({
+  read:()=>JSON.parse(store.getItem(keys[0])).saga80,
+  write:s=>assert.ok(manager.write(0,JSON.stringify({saga80:s}),store.getItem(keys[0]),()=>{})),
+  enter(){},tap(){},report(){},people:()=>[],time:String,auto:()=>false,
+  road:()=>({length:4000}),run:scene=>{api.scene=scene},move:moment59,
+  race:opt=>{api.options=opt},
+  view(screen,html){
+   api.screen=screen;api.html=html;
+   return {querySelector:()=>null,addEventListener(type,fn){
+    assert.equal(type,'click');
+    api.click=cmd=>{
+     assert.ok(html.includes('data-np80="'+cmd+'"'),cmd);
+     const button={isConnected:true,dataset:{np80:cmd}};
+     fn({target:{closest:()=>button},stopPropagation(){}})
+    }
+   }}
+  }
+ });
+ return api
+}
+function finishRace(api,time,margin,side){
+ api.click('drive');
+ const race={time,done:true,won:margin>0,p:{hit:0},bot:{hit:0},otherTime:()=>time+margin,
+  read59:{trick:{side}}};
+ assert.equal(moment59(race),side<0?'left':'right');
+ api.game.finish(race,api.options);
+ assert.equal(api.screen,'finish');
+ assert.equal(race.won,margin>0)
+}
+test('seasons 2 and 3 retain the original feint across retries, reloads, backups and watch-only replays',()=>{
+ for(const [n,side,move,word] of [[8,-1,'left','左'],[16,1,'right','右']]){
+  const disk=new Map([[keys[0],JSON.stringify({saga80:{done:n-1,choices:{5:'tak'}}})]]);
+  let api=loadStory(disk);
+  api.game.go(n);
+  assert.equal(api.scene.part,'pre');api.scene.onDone();
+  assert.equal(api.screen,'brief');
+  finishRace(api,98,2,side);
+  api=loadStory(disk);
+  api.game.resume();
+  assert.equal(api.scene.part,'post');assert.equal(api.scene.lead,2);
+  api.scene.onDone();
+  assert.equal(api.game.state().done,n);
+  const record=()=>api.game.state().results[n];
+  assert.equal(record().move59,move);
+  for(const [time,margin,best] of [[155,-5,98],[132,2,98],[92,4,92]]){
+   api.game.book(n);api.click('race');
+   finishRace(api,time,margin,-side);
+   api=loadStory(disk);
+   assert.equal(record().time,98);assert.equal(record().lead,2);
+   assert.equal(record().move59,move);assert.equal(record().best,best);
+   assert.deepEqual(api.manager.backup().slots[0].saga80.results[n],record())
+  }
+  const snapshot=JSON.stringify([...disk]);
+  api.game.book(n);assert.ok(api.html.includes('首戰 '+word+'邊虛招'),api.html);
+  api.click('go');assert.equal(api.scene.part,'pre');
+  api.scene.onDone();assert.equal(api.scene.part,'post');
+  assert.equal(api.scene.lead,2);api.scene.onDone();
+  assert.equal(api.screen,'story29');
+  assert.equal(JSON.stringify([...disk]),snapshot)
+ }
+});
+test('unrecognised move codes cannot change the visible record or be rendered as markup',()=>{
+ const {game}=createStory();
+ for(const move59 of [null,{},['left'],'not a code','<b>','__proto__','constructor']){
+  const {results}=game.normalize({done:8,results:{8:{time:98,lead:2,won:true,move59}}});
+  assert.equal(results[8].time,98);
+  assert.ok(!Object.hasOwn(results[8],'move59'))
  }
 });

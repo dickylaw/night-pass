@@ -370,3 +370,42 @@
 #promise73 footer strong{font-size:1.8rem;color:#ffda92}
 #promise73 .advance73{position:absolute;inset:13% 0 0;width:100%;height:87%;background:transparent;border:none;z-index:1}
 #bonds45 .kinTrail45 button.trail73{flex:none;min-height:4.5rem;margin:.15rem 0 .55rem;border-radius:.35rem;background:linear-gradient(100deg,#663128,#311e26);border:1px solid #e6b77877;color:#ffe2a7;font-size:1.72rem}
+
+/* Character room — full figures in the booklet, tightly framed faces on nodes. */
+#bonds45 .kinScene45 img.face45{right:-2%;top:3%;height:240%;width:54%;object-fit:cover;object-position:center top;mask-image:none;transform:none}
+#bonds45 .kinFace45 img.face45,.kinCue45 img.face45{transform-origin:50% 0;transform:scale(2.1);object-position:50% top}
+#bonds45 .kinId45 small{font-size:1.48rem;white-space:nowrap}
+#bonds45 .kinId45 h2{letter-spacing:.03em}
+#bonds45 .kinNode45 b{letter-spacing:0}
+#bonds45 .kinPhotos45 button:disabled{display:flex;gap:.4rem;font-size:1.58rem;align-items:center;justify-content:center}
+#bonds45 .kinPhotos45 button:enabled b{overflow:hidden;text-overflow:ellipsis;text-align:center;left:0}
+#bonds45 .duoPair45 img{width:44%;height:150%;top:12%;object-fit:cover;object-position:center top;mask-image:none}
+#bonds45 .duoPair45 img.other45{right:4%;left:auto}
+#bonds45 .duoPair45 img.player45{left:4%}
+#bonds45 .duoPair45 img.dad{filter:sepia(.45) contrast(.84)}
+#bonds45 .duoPair45.speaking45 img.player45,#bonds45 .duoPair45:not(.speaking45) img.other45{filter:brightness(.6) saturate(.8)}
+#bonds45 .frame80{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;isolation:isolate}
+#bonds45 :is(.kinPhotos45,.pic46) .frame80{z-index:-1}
+#bonds45 .frame80 .set80{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
+#bonds45 .frame80:not(.cast0) .set80{filter:brightness(.83) saturate(.91) blur(.11rem);transform:scale(1.02)}
+#bonds45 .frame80 .actors80{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;z-index:1}
+#bonds45 .frame80 .actors80 img{position:relative;inset:auto;flex:none;width:51%;height:169%;top:7%;object-fit:contain;object-position:50% top;margin:0 -6%;filter:drop-shadow(0 .32rem .65rem #04162da6)}
+#bonds45 .frame80.cast1 .actors80 img{width:77%;height:187%;margin-left:18%}
+#bonds45 .frame80.cast3 .actors80 img{width:42%;height:149%;margin:0 -4.8%;top:9%}
+#bonds45 .frame80.cast4 .actors80 img{width:36%;height:136%;margin:0 -5%;top:9%}
+#bonds45 .frame80.cast5 .actors80 img{width:29%;height:117%;margin:0 -4.9%;top:8%}
+#bonds45 .frame80:not(.cast0):after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(15deg,#090c20a8,transparent 38%),linear-gradient(-25deg,transparent 68%,#ffd4a518)}
+#bonds45 .frame80.archive80{filter:sepia(.67) contrast(.93)}
+#bonds45 .kinView45{container-type:size}
+#bonds45 .kinView45 .frame80{inset:0;margin:auto;width:min(100cqw,177.778cqh);height:min(56.25cqw,100cqh)}
+#bonds45 .kinView45 .frame80.cast0 .set80{object-fit:contain}
+#bonds45 .kinHead45 [data-shelf]:disabled{opacity:.52}
+#promise73 aside img{height:178%;width:100%;object-fit:cover;object-position:50% top}
+#promise73 .pair73 img{height:170%;object-fit:cover;object-position:center top}
+#mail67 .avatar67 img.face67{transform:none}
+#mail67 .stand67 img.face67{height:165%;width:100%;left:0;top:5%;object-position:center top}
+#bonds45 .kinFace45 img.mug80,.kinCue45 img.mug80{transform:none;object-position:center}
+#bonds45 .kinDuet45.cg80 .duoPair45 img{display:none}
+#bonds45 .kinDuet45.cg80 .duoBackdrop45{filter:none}
+#game .bondHome46 img,#game .bondHome46 img+img{height:75%;width:auto;min-width:0;aspect-ratio:1;bottom:12.5%;object-fit:cover;border:1px solid #d9ae7c;background:#1d3143;border-radius:50%;left:.2rem}
+#game .bondHome46 img+img{left:3.42rem}

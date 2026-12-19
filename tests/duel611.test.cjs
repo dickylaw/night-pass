@@ -67,7 +67,8 @@ test('A car that is already back alongside overrides a stale pass confirmation',
  assert.equal(show(),'左側有車')
 });
 
-const radio=new Function(read('race-radio.js')+';return NightRadio606')();
+const {radio,story}=new Function(read('scenes80.js')+'\n'+read('night80.js')+'\n'+read('race-radio.js')+
+ ';return {radio:NightRadio606,story:Night80}')();
 function duel(name,options={}){
  const r={p:{v:23,s:100,x:-1.4,brake:0,steer:0},bot:{v:24,s:101,x:1.4},rival58:name};
  const audio=radio.controller({mode:'duel',end:1000,...options},r);
@@ -75,7 +76,8 @@ function duel(name,options={}){
 }
 test('Ten distinct side-by-side calls, only once per duel and only after sustained overlap',()=>{
  const lines=new Set();
- for(const name of ['阿婷','晴姐','小喬','家琪','卓仔','阿洛','森哥','阿謙','阿熙','培叔']){
+ for(const id of story.opponents){
+  const name=story.roster[id];
   const {r,at,audio}=duel(name);
   at(2.6,12);
   at(8.2,1);
@@ -84,6 +86,7 @@ test('Ten distinct side-by-side calls, only once per duel and only after sustain
   assert.equal(at(9.6,1),null);
   r.p.brake=0;
   const line=at(9.8,1);
+  assert.equal(line.id,id);
   assert.equal(line.id,audio.who.id);
   assert.equal(line.tag,'並排');
   lines.add(line.text);
@@ -94,7 +97,8 @@ test('Ten distinct side-by-side calls, only once per duel and only after sustain
  assert.equal(lines.size,10)
 });
 test('Counter-pass banter varies even after a long chase and does not fire on contact',()=>{
- for(const name of ['培叔','阿熙','阿婷']){
+ for(const id of story.opponents){
+  const name=story.roster[id];
   const {r,at}=duel(name);
   at(.5,10);at(2.6,10);at(6,-10);
   const first=at(6.4,-10);
@@ -102,6 +106,7 @@ test('Counter-pass banter varies even after a long chase and does not fire on co
   assert.equal(at(30.4,10).tag,'超車');
   at(45,-10);
   const again=at(45.4,-10);
+  assert.equal(first.id,id);assert.equal(again.id,id);
   assert.equal(first.tag,'反超');
   assert.equal(again.tag,'反超');
   assert.notEqual(again.text,first.text);
@@ -110,8 +115,8 @@ test('Counter-pass banter varies even after a long chase and does not fire on co
   assert.equal(at(52.4,10),null)
  }
 });
-test('CH07 team directions keep priority over competitive chatter',()=>{
- const {at,audio}=duel('阿婷',{mode:'story',chapter:7});
+test('CH00 team directions keep priority over competitive chatter',()=>{
+ const {at,audio}=duel('阿婷',{mode:'story',chapter80:0});
  at(2.6,1);at(8.2,1);
  assert.equal(at(9,1,'跟實我呀！').tag,'帶風');
  assert(!audio.log.some(l=>l.tag==='並排'))

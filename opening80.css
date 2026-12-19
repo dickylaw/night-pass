@@ -1,0 +1,193 @@
+/* 《回程留燈》 • scope the player independently of the scaled race canvas. */
+#opening48.opening80 {
+ --op-gap:max(10px,3vmin);
+ --op-cue:#ffca83;
+ position:fixed;
+ inset:0;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ outline:0;
+ isolation:isolate;
+ z-index:99999;
+ background:#040811;
+ color:#fff9ea;
+ font:700 clamp(13px,2.3vmin,18px)/1.25 system-ui,sans-serif;
+}
+#opening48.opening80 .opScreen80 {
+ position:relative;
+ width:min(100vw,201vh);
+ height:min(100vh,65vw);
+ isolation:isolate;
+ overflow:hidden;
+ background:linear-gradient(152deg,#101f2b,#03060b);
+}
+#opening48.opening80 .opFrames80,
+#opening48.opening80 .opFrames80 img,
+#opening48.opening80 .opScreen80::after {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+#opening48.opening80 .opFrames80 {isolation:isolate}
+#opening48.opening80 .opFrames80 img {object-fit:cover;opacity:0}
+#opening48.opening80 .opScreen80::after {
+ content:'';
+ background:linear-gradient(180deg,#02081459,transparent 23%,transparent 51%,#03081244 66%,#030811ed 100%);
+}
+#opening48.opening80 .opWords80 {
+ position:absolute;
+ z-index:2;
+ left:8%;
+ right:4%;
+ bottom:19%;
+ font:600 clamp(17px,min(4.45vh,3vw),58px)/1.4 "Songti TC","PMingLiU","Noto Serif CJK HK",serif;
+ text-shadow:0 1px 3px #010311,0 2px 16px #000,0 4px 26px #000;
+ letter-spacing:.075em;
+ opacity:0;
+}
+#opening48.opening80 .opWords80 small {
+ display:flex;
+ align-items:center;
+ gap:.62em;
+ margin-bottom:.42em;
+ font:700 .58em/1.4 system-ui,sans-serif;
+ letter-spacing:.35em;
+ color:var(--op-cue);
+}
+#opening48.opening80 .opWords80 small::before {
+ content:'';
+ width:1.9em;
+ height:2px;
+ background:currentColor;
+ box-shadow:0 1px 7px #000b;
+}
+#opening48.opening80 .opWords80 strong {font-weight:inherit}
+#opening48.opening80 .opTitle80 {
+ position:absolute;
+ inset:0;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ gap:.09em;
+ padding-bottom:3%;
+ background:linear-gradient(100deg,#070e17a1,#02061287 65%,#0107127a);
+ text-shadow:0 .04em .1em #030812bd;
+ font-size:clamp(48px,min(14vh,10vw),158px);
+ line-height:1.2;
+ opacity:0;
+}
+#opening48.opening80 .opTitle80 small {
+ padding-left:.65em;
+ font:800 max(11px,.155em)/1.4 system-ui,sans-serif;
+ letter-spacing:.65em;
+ color:var(--op-cue);
+}
+#opening48.opening80 .opTitle80 b {
+ font-weight:950;
+ letter-spacing:.06em;
+ padding-left:.06em;
+ transform:skewX(-9deg);
+ text-shadow:.025em .032em #ab2a21,0 .05em .34em #020408;
+}
+#opening48.opening80 .opTitle80 em {
+ display:flex;
+ align-items:center;
+ gap:1.02em;
+ font:600 .33em/1.6 "Songti TC","PMingLiU","Noto Serif CJK HK",serif;
+ letter-spacing:.5em;
+ padding-left:.5em;
+}
+#opening48.opening80 .opTitle80 em::before,
+#opening48.opening80 .opTitle80 em::after {
+ content:'';
+ height:1px;
+ width:1.75em;
+ background:var(--op-cue);
+}
+#opening48.opening80 .opTitle80 em::before {margin-left:-.5em}
+#opening48.opening80 .opTitle80 em::after {margin-left:-.5em}
+#opening48.opening80 .opReader80 {
+ position:absolute;
+ width:1px;
+ height:1px;
+ clip-path:inset(50%);
+ overflow:hidden;
+}
+#opening48.opening80 button {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:.32em;
+ letter-spacing:.1em;
+ font:inherit;
+ min-width:44px;
+ min-height:42px;
+ padding:0 .92em;
+ color:#fffbf6;
+ border:1px solid #fff7e866;
+ border-radius:4px;
+ background:#080f1ca3;
+ text-shadow:0 1px 3px #000;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+#opening48.opening80 button[hidden],
+#opening48.opening80.cover48 .opBar {display:none}
+#opening48.opening80 button:focus-visible,
+#opening48.opening80 button:active {background:#a41e1b;outline:2px solid white;outline-offset:2px}
+#opening48.opening80 .opExit {
+ position:absolute;
+ top:max(var(--op-gap),env(safe-area-inset-top));
+ right:max(var(--op-gap),env(safe-area-inset-right));
+ transition:opacity .25s;
+}
+#opening48.opening80 .opExit span {font-size:1.5em;color:var(--op-cue)}
+#opening48.opening80 .opStart {
+ position:absolute;
+ top:76%;
+ transform:translateY(-50%) skew(-6deg);
+ box-shadow:0 5px 28px #11060266;
+ padding-inline:1.55em;
+ border:0;
+ background:linear-gradient(135deg,#dd3e27,#ad1322);
+}
+#opening48.opening80 .opBar {
+ position:absolute;
+ bottom:max(var(--op-gap),env(safe-area-inset-bottom));
+ left:max(var(--op-gap),env(safe-area-inset-left));
+ right:max(var(--op-gap),env(safe-area-inset-right));
+ display:flex;
+ align-items:center;
+ gap:clamp(4px,1.1vw,16px);
+ transition:opacity .22s;
+}
+#opening48.opening80 .opBar input {
+ appearance:auto;
+ flex:1;
+ min-width:45px;
+ padding:0;
+ height:35px;
+ accent-color:var(--op-cue);
+ cursor:pointer;
+}
+#opening48.opening80 .opBar .opRewind80,
+#opening48.opening80 .opBar .opToggle {
+ width:44px;
+ padding:0;
+ font:700 19px/1 Arial,sans-serif;
+}
+#opening48.opening80 .opBar .opRewind80 {font-size:24px}
+#opening48.opening80.quiet .opBar:not(:focus-within) {opacity:0;pointer-events:none}
+#opening48.opening80.quiet .opExit:not(:focus-visible) {opacity:.65}
+@media (max-aspect-ratio: 1/1) {
+ #opening48.opening80 .opWords80 {font-size:4vw;bottom:9%}
+ #opening48.opening80 .opStart {top:calc(50% + 42vw)}
+}
+@media (prefers-reduced-motion:reduce) {
+ #opening48.opening80 .opExit,#opening48.opening80 .opBar {transition:none}
+}

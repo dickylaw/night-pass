@@ -24,18 +24,18 @@ const tandem={plan:'follow',time:40,hit:0,gates:[9.6,16.8,32],
 const split='np.split1.12.0.1.3.28.T1120G21213P121F41230.1.sim14';
 const extras={
  'np.clean.69':'{"medals":4}','np.g20.enable':'0',[ghostKey]:ghost.o1(lap),
- 'np.reading.29':'manual','np.localVoice.30':'yes','np.portrait.607.ting':'date/2',
+ 'np.reading.29':'manual','np.localVoice.30':'yes','np.portrait.80.ting':'date/2',
  'np.split1.12.0.1.3':'0',[split]:JSON.stringify({ms:10000,t:Array.from({length:101},(_,i)=>i*100)}),
  'np.tandem57.run':JSON.stringify(tandem),'np.tandem57.swap':'{"rank":2,"total":87}',
- 'np.rivals.602':JSON.stringify({v:1,next:0,from:null,drivers:[
+ 'np.rivals.80':JSON.stringify({v:1,next:0,from:null,drivers:[
   {games:2,wins:1,sets:0,crowns:0,score:'LW',last:null,notes:[{key:'call.12.0.2',side:0,draft:false,reads60:[]}]}]}),
- 'np.rival.14.25.0.0.0.1.driver58.9.weather58':JSON.stringify({n:21,path:Array(24).fill(.929)}),
- 'np.duel.22':'{"12.0.1.0.1.0":[43,41,53]}',
- 'np.friends.laps.v20':JSON.stringify([friend]),'np.trials.43':'[[".sim141.0.0.1.0.2.0.T0101F11322",61.44]]'
+ 'np.rival.80.25.15.0.0.1.driver58.9.weather58':JSON.stringify({n:21,path:Array(24).fill(.929)}),
+ 'np.duel.22':'{"12.0.1.0.1.0":[43,41,53],"15.0.1.0.1.0":[135]}',
+ 'np.friends.laps.v20':JSON.stringify([friend]),'np.trials.80':'[[".sim141.0.0.1.0.2.0.T0101F11322",61.44]]'
 };
 const keys=['main','career','second','third'],undo='np.import.undo21',ignore={
- 'np.story.previous47':'auto','np.works.prev21':'career','np.sunday.607.1.2.0':'4',
- 'np.socket.id':'ephemeral','account':'other site','np.invalid':'unknown', [undo]:'last undo'
+ 'np.story.previous80':'auto','np.works.prev80':'career','np.sunday.607.1.2.0':'4',
+ 'np.rival.14.25.0.0.0.1.driver58.9.weather58':'old line','np.socket.id':'ephemeral','account':'other site','np.invalid':'unknown', [undo]:'last undo'
 };
 const format='night-pass/save/1',v2='night-pass/save/2';
 function fixture(items={},n=1){
@@ -65,11 +65,11 @@ test('Portable save includes only durable records and works with a validator reg
  assert.deepEqual(Object.fromEntries(pack.records),extras);
  assert.deepEqual(save.summary71(pack.records),[1,1,1,2]);
  assert.deepEqual(first.writes,[]);
- assert.throws(()=>save.register71('np.story.previous47',()=>true));
+ assert.throws(()=>save.register71('np.story.previous80',()=>true));
  assert.throws(()=>save.register71('np.g20.enable',()=>true))
 });
 test('Fresh device preview is read-only, replacement clears old extras, undo and redo restore both scopes',()=>{
- const old={'np.portrait.607.de':'day/1','np.g20.enable':'1'},target=fixture(old,4);
+ const old={'np.portrait.80.tak':'day/1','np.g20.enable':'1'},target=fixture(old,4);
  const preview=target.manager.decode71(JSON.stringify(pack));
  assert.deepEqual(target.writes,[]);
  target.apply(preview);
@@ -94,8 +94,8 @@ test('Legacy file or main-only restore never changes extra records, even after u
  assert.deepEqual(Object.fromEntries(f.manager.snapshot71()),extras)
 });
 test('Storage failure at any changed key recovers the prior slots, auxiliary values and prior undo',()=>{
- const start={'np.g20.enable':'1','np.portrait.607.wen':'base/0'};
- for(const k of [undo,'main',...Object.keys(extras),'np.portrait.607.wen']){
+ const start={'np.g20.enable':'1','np.portrait.80.man':'base/0'};
+ for(const k of [undo,'main',...Object.keys(extras),'np.portrait.80.man']){
   const f=fixture(start,5),was=new Map(f.rows);
   const set=f.store.setItem,del=f.store.removeItem;
   f.store.setItem=(id,v)=>{if(id===k)throw Error('quota');set(id,v)};
@@ -119,11 +119,11 @@ test('Changed checksum, excessive payload, legacy smuggling and malformed input 
   assert.throws(()=>f.manager.decode71(text))
  }
  // Direct calls also revalidate records independently of the file checksum.
- for(const row of [['account','1'],['np.story.previous47','{}'],['np.clean.69','{"medals":-1}'],
+ for(const row of [['account','1'],['np.story.previous80','{}'],['np.clean.69','{"medals":-1}'],
   ['np.clean.69','{"medals":3,"__proto__":{}}'],[ghostKey,'broken'],['np.g20.0.0.0.1.1',extras[ghostKey]],
   ['np.tandem57.run','{"frames":[]}'],[split,'{"ms":100,"t":[2,1]}'],['np.split1.12.0.1.3','4'],
-  ['np.rivals.602','{"v":2}'],['np.portrait.607.ting','<img>'],
-  ['np.friends.laps.v20',JSON.stringify([{...friend,ms:-1}])],['np.trials.43','[["x",-1]]']]){
+  ['np.rivals.80','{"v":2}'],['np.portrait.80.ting','<img>'],
+  ['np.friends.laps.v20',JSON.stringify([{...friend,ms:-1}])],['np.trials.80','[["x",-1]]']]){
   assert.throws(()=>f.apply({...pack,records:[row]}),row[0])
  }
  assert.throws(()=>f.apply({...pack,records:[pack.records[0],pack.records[0]]}));
