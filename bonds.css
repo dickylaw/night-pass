@@ -406,6 +406,6 @@
 #mail67 .stand67 img.face67{height:165%;width:100%;left:0;top:5%;object-position:center top}
 #bonds45 .kinFace45 img.mug80,.kinCue45 img.mug80{transform:none;object-position:center}
 #bonds45 .kinDuet45.cg80 .duoPair45 img{display:none}
-#bonds45 .kinDuet45.cg80 .duoBackdrop45{filter:none}
+#bonds45 .kinDuet45.cg80 .duoBackdrop45{filter:none;background-size:contain;background-repeat:no-repeat;background-color:#090e16}
 #game .bondHome46 img,#game .bondHome46 img+img{height:75%;width:auto;min-width:0;aspect-ratio:1;bottom:12.5%;object-fit:cover;border:1px solid #d9ae7c;background:#1d3143;border-radius:50%;left:.2rem}
 #game .bondHome46 img+img{left:3.42rem}

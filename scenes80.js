@@ -9,7 +9,7 @@ const Scenes80=(()=>{
     {"shot":2,"id":"sho","who":"阿翔","words":"老豆走咗之後，第一格我寫咗阿媽；第二格，我偷偷寫咗荃灣德記車房個號碼。","bg":"frame31","stage":"book2","mode":"旁白"},
     {"shot":3,"id":"sho","who":"阿翔","words":"放學落大雨，冇帶遮。德記道閘永遠留半個人位，入面有盞黃燈。","bg":"set4","stage":"-","mode":"旁白"},
     {"shot":4,"id":"tak","who":"德叔","words":"企喺門口做乜？對鞋濕晒就唔好踩入我塊油地。洗咗手先，開飯喇。","bg":"set0","stage":"d"},
-    {"shot":5,"id":"sho","who":"阿翔","words":"最入面嗰個位，七年冇泊過客車。白布下面，係老豆架『廿四號』。","bg":"set0","stage":"-","mode":"旁白"},
+    {"shot":5,"id":"sho","who":"阿翔","words":"最入面嗰個位，七年冇泊過客車。塊白布一揭開，就見到老豆架『廿四號』。","bg":"set0","stage":"-","mode":"旁白"},
     {"shot":6,"id":"sho","who":"阿翔","words":"德叔，今日換晒條新皮帶，係咪可以著車聽下聲？","bg":"set0","stage":"dx"},
     {"shot":7,"id":"tak","who":"德叔","words":"聽聲？你連離合器個咬合點都未摸熟，著咩車？呢架嘢唔係玩具。","bg":"set0","stage":"dx"},
     {"shot":8,"id":"ting","who":"阿婷","words":"師傅——！我買咗深井燒鵝脾返嚟呀，仲熱㗎！","bg":"set4","stage":"t"},
@@ -22,7 +22,7 @@ const Scenes80=(()=>{
     {"shot":15,"id":"sho","who":"阿翔","words":"放心，我唔會整花你塊招牌。","bg":"cg00","stage":"-","print":"廿四號"},
     {"shot":16,"id":"sho","who":"阿翔","words":"隔咗七年，廿四號再著車。我終於明，點解老豆當年唔肯收油。","bg":"pass4","stage":"-","mode":"旁白"},
     {"shot":17,"id":"ting","who":"阿婷","words":"喂，收到未？條路仲有啲濕，胎又未暖。頭兩個彎跟住我對尾燈落！","bg":"pass3","stage":"~t","mode":"對講機"},
-    {"shot":18,"id":"sho","who":"阿翔","words":"收到。廿五號，你唔好轉個頭就畀我超咗車。","bg":"pass3","stage":"x"},
+    {"shot":18,"id":"sho","who":"阿翔","words":"收到。廿五號，你唔好轉個頭就畀我超咗車。","bg":"pass3","stage":"~x","mode":"對講機"},
     {"shot":19,"id":"ting","who":"阿婷","words":"口氣咁大？等你過到頭兩個髮夾彎先講啦——三、二、一，行！","bg":"pass3","stage":"~t","mode":"對講機"}
    ],
    post:[
@@ -196,7 +196,7 @@ const Scenes80=(()=>{
     {"shot":10,"id":"tak","who":"德叔","words":"過到海唔好輸畀港島啲二世祖，失禮德記。","bg":"set7","stage":"dx"},
     {"shot":11,"id":"tak","who":"德叔","words":"仲有……如果真係見到『第二條匙』，唔好一個人硬衝。記得打電話返嚟。","bg":"set7","stage":"d"},
     {"shot":12,"id":"sho","who":"阿翔","words":"我電話緊急聯絡人嗰欄，永遠都係德記個號碼。","bg":"set7","stage":"x"},
-    {"shot":13,"id":"ting","who":"阿婷","words":"企定唔好郁！影張相紀念廿四號正式出師——三、二、一！","bg":"set7","stage":"trio","print":"師徒合照"},
+    {"shot":13,"id":"ting","who":"阿婷","words":"企定唔好郁！影張相紀念廿四號正式出師——三、二、一！","bg":"set7","stage":"mentor","print":"師徒合照"},
     {"shot":14,"id":"tak","who":"德叔","words":"喂！影乜鬼呀，快啲去食沙嗲牛麵啦！","bg":"set7","stage":"-"},
     {"shot":15,"id":"sho","who":"阿翔","words":"當晚，嘉雯傳嚟訊息：『大帽山全段，驟雨。贏埋我，帶你過海。』","bg":"pass6","stage":"-","mode":"旁白"}
    ],
@@ -299,23 +299,23 @@ const Scenes80=(()=>{
   },
   {"n":10,"season":2,"title":"菲林裡嘅尾燈","place":"新娘潭・油站","summary":"一卷舊菲林，換一張紅白兩道尾燈的合照。",
    pre:[
-    {"shot":1,"id":"sho","who":"阿翔","words":"新娘潭落住雨。油站玻璃窗後面，有個着衛衣嘅女仔，頸掛住部舊菲林機。","bg":"set4","stage":"-","mode":"旁白"},
+    {"shot":1,"id":"sho","who":"阿翔","words":"新娘潭落住雨。油站玻璃窗後面，有個着衛衣嘅女仔，頸掛住部舊菲林機。","bg":"station80","stage":"-","mode":"旁白"},
     {"shot":2,"id":"fish","who":"小魚","words":"等等！唔好熄燈！……咔嚓！廿四號？對尾燈同七年前張相一模一樣呀！","bg":"cg10","stage":"-","print":"深夜油站少女"},
-    {"shot":3,"id":"ting","who":"阿婷","words":"你係小魚？藍雪介紹我哋嚟搵你嘅。","bg":"set4","stage":"ft"},
-    {"shot":4,"id":"fish","who":"小魚","words":"我返咗兩年夜更，晚晚影車燈。嗰卷舊菲林，係我表哥七年前喺大帽山執到嘅。","bg":"set4","stage":"f"},
-    {"shot":5,"id":"sho","who":"阿翔","words":"可以畀我睇下？","bg":"set4","stage":"fx"},
-    {"shot":6,"id":"fish","who":"小魚","words":"得呀！幫我試張長曝光先。廿四同廿五號，喺新娘潭並排入彎，得唔得？","bg":"set4","stage":"f"},
-    {"shot":7,"id":"ting","who":"阿婷","words":"正好試下阿雪幫你改完之後嘅雨戰表現！而且小魚影嘅相，聽講係全港夜山最靚㗎！","bg":"set4","stage":"tx"},
-    {"shot":8,"id":"sho","who":"阿翔","words":"好，小魚你企穩喺護欄後面，唔好淋親。","bg":"set4","stage":"x"}
+    {"shot":3,"id":"ting","who":"阿婷","words":"你係小魚？藍雪介紹我哋嚟搵你嘅。","bg":"station80","stage":"ft"},
+    {"shot":4,"id":"fish","who":"小魚","words":"我返咗兩年夜更，晚晚影車燈。嗰卷舊菲林，係我表哥七年前喺大帽山執到嘅。","bg":"station80","stage":"f"},
+    {"shot":5,"id":"sho","who":"阿翔","words":"可以畀我睇下？","bg":"station80","stage":"fx"},
+    {"shot":6,"id":"fish","who":"小魚","words":"得呀！幫我試張長曝光先。廿四同廿五號，喺新娘潭並排入彎，得唔得？","bg":"station80","stage":"f"},
+    {"shot":7,"id":"ting","who":"阿婷","words":"正好試下阿雪幫你改完之後嘅雨戰表現！而且小魚影嘅相，聽講係全港夜山最靚㗎！","bg":"station80","stage":"tx"},
+    {"shot":8,"id":"sho","who":"阿翔","words":"好，小魚你企穩喺護欄後面，唔好淋親。","bg":"station80","stage":"x"}
    ],
    post:[
-    {"shot":9,"id":"fish","who":"小魚","words":"睇呢張，七年前大帽山。跟住廿四號嗰架黑車後面，仲有架灰車冇開燈。","bg":"set15","stage":"-","print":"七年前舊菲林"},
-    {"shot":10,"id":"sho","who":"阿翔","words":"唔開燈喺暴雨落山……就係嘉雯講嗰架神秘灰車？","bg":"pass7","stage":"-"},
-    {"shot":11,"id":"fish","who":"小魚","words":"開賽前十分鐘，你老豆去買水。呢個人踎喺右後轆隔籬，睇唔睇到隻金錶？","bg":"set15","stage":"-"},
-    {"shot":12,"id":"ting","who":"阿婷","words":"果然有人喺條胎度做手腳！太無恥喇！","bg":"set1","stage":"t"},
-    {"shot":13,"id":"sho","who":"阿翔","words":"小魚，多謝你。呢幾張相好重要。","bg":"set1","stage":"fx"},
-    {"shot":14,"id":"fish","who":"小魚","words":"呢張送畀你同阿婷姐！以後你每贏一條山路，可唔可以留張相畀我？","bg":"cg10","stage":"-","print":"尾燈光軌"},
-    {"shot":15,"id":"sho","who":"阿翔","words":"一言為定。你本相簿，我幫你填滿佢。","bg":"set1","stage":"fx"},
+    {"shot":9,"id":"fish","who":"小魚","words":"睇呢張，七年前大帽山。跟住廿四號嗰架黑車後面，仲有架灰車冇開燈。","bg":"cg10film","stage":"-","print":"七年前舊菲林"},
+    {"shot":10,"id":"sho","who":"阿翔","words":"唔開燈喺暴雨落山……就係嘉雯講嗰架神秘灰車？","bg":"cg10film","stage":"-"},
+    {"shot":11,"id":"fish","who":"小魚","words":"開賽前十分鐘，你老豆去買水。呢個人踎喺右後轆隔籬，睇唔睇到隻金錶？","bg":"cg10film","stage":"-"},
+    {"shot":12,"id":"ting","who":"阿婷","words":"果然有人喺條胎度做手腳！太無恥喇！","bg":"station80","stage":"t"},
+    {"shot":13,"id":"sho","who":"阿翔","words":"小魚，多謝你。呢幾張相好重要。","bg":"station80","stage":"fx"},
+    {"shot":14,"id":"fish","who":"小魚","words":"呢張送畀你同阿婷姐！以後你每贏一條山路，可唔可以留張相畀我？","bg":"cg10gift","stage":"-","print":"尾燈光軌"},
+    {"shot":15,"id":"sho","who":"阿翔","words":"一言為定。你本相簿，我幫你填滿佢。","bg":"station80","stage":"fx"},
     {"shot":16,"id":"sho","who":"阿翔","words":"有咗證據，就唔再係估估下。下一個目標——石澳道，先過 Jason 嗰關。","bg":"pass7","stage":"-","mode":"旁白"}
    ],
    radio:[
@@ -443,14 +443,14 @@ const Scenes80=(()=>{
   },
   {"n":15,"season":3,"title":"夜渡唔賣酒","place":"中環・夜渡","summary":"夜渡鐵門後，藏着那張舊相的另一半。",
    pre:[
-    {"shot":1,"id":"sho","who":"阿翔","words":"拎住黑金卡推開鐵門。夜渡冇酒，得一排舊引擎，同埋成牆山路相。","bg":"set4","stage":"-","mode":"旁白","print":"中環暗巷"},
+    {"shot":1,"id":"sho","who":"阿翔","words":"拎住黑金卡推開鐵門。夜渡冇酒，得一排舊引擎，同埋成牆山路相。","bg":"nightclub80","stage":"-","mode":"旁白","print":"中環暗巷"},
     {"shot":2,"id":"lam","who":"琳姐","words":"七年冇見過呢把紅色車匙……你對眼同你老豆後生嗰陣一模一樣。","bg":"cg15","stage":"-","print":"夜渡女主人"},
-    {"shot":3,"id":"sho","who":"阿翔","words":"琳姐。匙柄上面嘅 C、T、L、B——L 係你，咁 B 係邊個？","bg":"pass5","stage":"lx"},
-    {"shot":4,"id":"lam","who":"琳姐","words":"德叔留咗左半張，我留右半張。老陳、阿德、我，仲有飛鵝山嘅鬼手彬。","bg":"pass5","stage":"l"},
+    {"shot":3,"id":"sho","who":"阿翔","words":"琳姐。匙柄上面嘅 C、T、L、B——L 係你，咁 B 係邊個？","bg":"nightclub80","stage":"lx"},
+    {"shot":4,"id":"lam","who":"琳姐","words":"德叔留咗左半張，我留右半張。老陳、阿德、我，仲有飛鵝山嘅鬼手彬。","bg":"nightclub80","stage":"l"},
     {"shot":5,"id":"ting","who":"阿婷","words":"原來師傅後生嗰陣有咁多拍檔……點解佢從來唔提？","bg":"set15","stage":"old","print":"完整合照"},
-    {"shot":6,"id":"lam","who":"琳姐","words":"嗰晚阿彬做前導，半路畀人截住。老陳冇返嚟，佢就怪足自己七年。","bg":"pass5","stage":"l"},
-    {"shot":7,"id":"lam","who":"琳姐","words":"想阿彬出嚟指證雷總，過咗我呢關先。今晚司徒拔道，乾地。","bg":"pass5","stage":"l"},
-    {"shot":8,"id":"sho","who":"阿翔","words":"請指教，琳姐。","bg":"pass5","stage":"x"}
+    {"shot":6,"id":"lam","who":"琳姐","words":"嗰晚阿彬做前導，半路畀人截住。老陳冇返嚟，佢就怪足自己七年。","bg":"nightclub80","stage":"l"},
+    {"shot":7,"id":"lam","who":"琳姐","words":"想阿彬出嚟指證雷總，過咗我呢關先。今晚司徒拔道，乾地。","bg":"nightclub80","stage":"l"},
+    {"shot":8,"id":"sho","who":"阿翔","words":"請指教，琳姐。","bg":"nightclub80","stage":"x"}
    ],
    post:[
     {"shot":9,"id":"lam","who":"琳姐","words":"輸畀廿四號，我好耐冇試過咁開心。","bg":"pass0","stage":"l"},
@@ -531,7 +531,7 @@ const Scenes80=(()=>{
    pre:[
     {"shot":1,"id":"sho","who":"阿翔","words":"雷總從來唔信一對一公平鬥車。未到大帽山，佢班打手已經喺新娘潭等緊我。","bg":"pass3","stage":"-","mode":"旁白"},
     {"shot":2,"id":"lei","who":"雷總","words":"陳家個細路，聽講你搵返第二條匙，仲拉埋沈詠詩同鬼手彬？幾有本事。","bg":"pass3","stage":"~r","mode":"對講機"},
-    {"shot":3,"id":"sho","who":"阿翔","words":"雷震，七年前喺大帽山郁我老豆條胎嘅人，係咪你？","bg":"pass3","stage":"x"},
+    {"shot":3,"id":"sho","who":"阿翔","words":"雷震，七年前喺大帽山郁我老豆條胎嘅人，係咪你？","bg":"pass3","stage":"~x","mode":"對講機"},
     {"shot":4,"id":"lei","who":"雷總","words":"冇證據唔好亂講。聽晚大帽山見。前提係，你今晚出得返新娘潭。","bg":"pass3","stage":"~r","mode":"對講機"},
     {"shot":5,"id":"man","who":"嘉雯","words":"想二打一？問過港島黑影未？","bg":"pass3","stage":"~w","mode":"對講機"},
     {"shot":6,"id":"ting","who":"阿婷","words":"阿翔，後面嗰架交畀我同嘉雯卡住，你直衝過線，唔好畀佢哋撞到廿四號！","bg":"pass3","stage":"~t","mode":"對講機"},
@@ -628,7 +628,7 @@ const Scenes80=(()=>{
     {"shot":19,"id":"sho","who":"阿翔","words":"老豆去咗邊，我仲未知。但係手冊嗰兩格，我由細到大都冇填錯。","bg":"ins10","stage":"keys","mode":"旁白"},
     {"shot":20,"id":"sho","who":"阿翔","words":"小魚，少咗你呀。部機擺喺工具櫃，較十秒。……今次，齊人。","bg":"set0","stage":"family"},
     {"shot":21,"id":"ting","who":"阿婷","words":"喂！新任全港夜山王，今晚唔計輸贏，敢唔敢再同廿五號跑一轉大帽山？","bg":"set2","stage":"~t","mode":"對講機"},
-    {"shot":22,"id":"sho","who":"阿翔","words":"奉陪到底。","bg":"frame23","stage":"-"}
+    {"shot":22,"id":"sho","who":"阿翔","words":"奉陪到底。","bg":"cg21end","stage":"-"}
    ],
    radio:[
     {"id":"lei","who":"雷總","words":"八百匹四驅加主動空力，你架老街跑憑咩喺暴雨同我鬥？！","cue":"第一回合起跑"},
@@ -673,7 +673,9 @@ const Scenes80=(()=>{
   20:{shot:4,part:'pre',ask:'臨上山之前，你想同邊個講幾句？',options:[
    ['ting','阿婷'],['man','嘉雯'],['snow','藍雪'],['viv','Vivienne']]}
  };
- const img=(file,cls='')=>'<img alt="" draggable="false" class="'+cls+'" src="./assets/'+file+'.webp">';
+ // Stable logical names for bookmarks, with fresh URLs for revised R80 art.
+ const art=file=>'./assets/'+file+'.webp'+(/^np80\/cg(?:01|02|04|06|1[0-6]|20ting)$/.test(file)?'?v=80.1':'');
+ const img=(file,cls='')=>'<img alt="" draggable="false" class="'+cls+'" src="'+art(file)+'">';
  const sprite=(id,type='hero')=>'np80/'+id+'/'+type;
  const plate=d=>/^(?:cg|team|core)/.test(d.bg)?'np80/'+d.bg:d.bg;
  const pair=n=>String(n).padStart(2,'0');
@@ -685,19 +687,19 @@ const Scenes80=(()=>{
   }
   if(stage==='keys')return '<div class="s80keys">'+['24','C T<br>L B'].map(l=>'<div><b>'+l+'</b><i></i></div>').join('')+'</div>';
   const rows={
-   old:['德記車房　・　七年前',['tak','dad','lam','bin']],
+   old:['德記車房　・　七年前',['dad','tak','lam','bin']],
    family:['德記車房　・　今朝',['bin','lam','ken','tak','sho','ting','fish','man','viv','snow']],
-   trio:['鹿頸　・　廿四號出師',['tak','sho','ting']]
+   mentor:['鹿頸　・　廿四號出師',['tak','sho']]
   };
   if(!rows[stage])return '';
   const [label,actors]=rows[stage];
   return '<figure class="s80photo s80'+stage+'"><div>'+actors.map((id,i)=>
-   '<span style="--place:'+((i+.5)*100/actors.length)+'%;--offset:'+(i%3===0?3:i%3===1?0:5)+'%">'+img(sprite(id,stage==='trio'&&id!=='ting'?'alt':'hero'))+'</span>').join('')+
+   '<span style="--place:'+((i+.5)*100/actors.length)+'%;--offset:'+(i%3===0?3:i%3===1?0:5)+'%">'+img(sprite(id,stage==='mentor'?'alt':'hero'))+'</span>').join('')+
    '</div><figcaption>'+label+'</figcaption></figure>'
  };
  function pose(id,n,d){
-  const day=n===4||n===6||(n===17&&d.shot>=5);
-  return day&&['sho','man','tak','ken'].includes(id)||n===9&&d.shot<7&&id==='snow'||n===15&&d.shot>8&&id==='lam'||n===16&&d.shot>=9&&id==='bin'?'alt':'hero'
+  const day=(n===4&&id!=='man')||n===6||(n===17&&d.shot>=5);
+  return day&&['sho','man','tak','ken'].includes(id)||n===15&&d.shot>8&&id==='lam'||n===16&&d.shot>=9&&id==='bin'?'alt':'hero'
  }
  function expression(id,line){
   const bright=/！哈|哈哈|嘻|得喎|多謝|幾好|贏喇|去食|好叻|靚呀|正合|恭喜|加油|燒鵝|有料|收工|影張/.test(line);
@@ -788,6 +790,7 @@ const Scenes80=(()=>{
    const photo=plate(d);
    if(bg.dataset.photo!==photo){
     bg.dataset.photo=photo;
+    bg.style.setProperty('--still',photo.startsWith('np80/')?'url("'+art(photo)+'")':'none');
     bg.innerHTML=img(photo);
     bg.querySelector('img').onerror=e=>{
      if(e.target.dataset.fallback)return;
@@ -795,7 +798,7 @@ const Scenes80=(()=>{
     }
    }
    root.classList.toggle('s80CG',photo.startsWith('np80/'));
-   root.classList.toggle('s80insert',['keys','book','book2','trio','family','old'].includes(d.stage));
+   root.classList.toggle('s80insert',['keys','book','book2','mentor','family','old'].includes(d.stage));
    root.classList.toggle('s80dawn',n===4||n===6||d.mode==='七年前'||n===17&&d.shot>=5);
    root.dataset.shot=d.shot;
    root.style.setProperty('--s80ink',colors[d.id]);
@@ -838,7 +841,7 @@ const Scenes80=(()=>{
    const cue=clips[n]?.[d.shot]||(d.stage.startsWith('~')?'radio':'');
    if(cue)fx(cue,Math.min(6,Math.max(1.3,chars.length*.105)));
    const upcoming=frames[i+1];
-   if(upcoming&&plate(upcoming)!==photo){const image=new Image();image.src='./assets/'+plate(upcoming)+'.webp'}
+   if(upcoming&&plate(upcoming)!==photo){const image=new Image();image.src=art(plate(upcoming))}
    if(goingToPick&&n===20)open('choice');
   }
   function open(what){
@@ -943,5 +946,5 @@ const Scenes80=(()=>{
   show(Number.isInteger(start)&&start>=0&&start<frames.length?start:0);
   return dispose
  }
- return {chapters,play}
+ return {chapters,play,art}
 })();

@@ -74,7 +74,7 @@ const NightOpening48=(()=>{
    const reveal=()=>{if(!closed&&img.naturalWidth){ready.add(key);paint()}};
    img.onload=()=>{if(img.decode)img.decode().then(reveal,reveal);else reveal()};
    img.onerror=()=>{if(!closed){img.remove();load('core');paint()}}
-   img.src='./assets/np80/'+key+'.webp'
+   img.src=Scenes80.art('np80/'+key)
   }
   function paint(){
    const now=at/beat;

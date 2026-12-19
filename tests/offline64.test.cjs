@@ -43,7 +43,7 @@ test('The scenic stop picker includes a thumbnail for each Tai Mo Shan stop',()=
  for(let i=0;i<count;i++)check('./assets/spot31-'+i+'.webp')
 });
 test('All 14 album portraits, 47 prints and every layered costume are available on the first offline visit',()=>{
- const [night,bonds]=vm.runInNewContext([read('night80.js'),read('bonds-data.js'),
+ const [night,bonds]=vm.runInNewContext([read('scenes80.js'),read('night80.js'),read('bonds-data.js'),
   ';[Night80,NightBonds]'].join('\n'));
  night.connect({read:()=>({done:21})});
  const cast=bonds.list({});

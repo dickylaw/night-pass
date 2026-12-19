@@ -10,8 +10,8 @@ const shell=new Set(core);
 const game=read('night.js');
 // Expose the real per-shot render helpers in this VM only. This exercises both
 // layered staging and full-bleed art without installing a browser or DOM shim.
-const scenes=read('scenes80.js').replace('return {chapters,play}',
- 'return {chapters,play,questions,blocking,plate,img,sprite}');
+const scenes=read('scenes80.js').replace('return {chapters,play,art}',
+ 'return {chapters,play,art,questions,blocking,plate,img,sprite}');
 const opening=read('start.js').replace('return {automatic,show}','return {automatic,show,cuts}');
 const [story,intro,night,radio]=vm.runInNewContext([scenes,opening,read('night80.js'),read('race-radio.js'),
  ';[Scenes80,NightOpening48,Night80,NightRadio606]'].join('\n'));
@@ -39,7 +39,7 @@ test('The offline shell has no duplicate cache keys, missing files or eagerly fe
 });
 test('Cold start has the opening, fallback poster and all 23 prologue shots',()=>{
  assert.ok(intro.cuts.length>=4);
- for(const key of ['core',...intro.cuts.map(c=>c[1])])assert.ok(shell.has('./assets/np80/'+key+'.webp'),key);
+ for(const key of ['core',...intro.cuts.map(c=>c[1])])assert.ok(shell.has(story.art('np80/'+key)),key);
  assert.equal(check(story.chapters[0]),23)
 });
 test('Every story checkpoint, branch, special insert, radio and relay cut is installed',()=>{
@@ -56,7 +56,7 @@ test('Every story checkpoint, branch, special insert, radio and relay cut is ins
  for(const [n,q] of Object.entries(story.questions)){
   for(const [id] of q.options){
    checkMarkup(story.img(story.sprite(id,'1')),'choice '+n);
-   if(n==='20')assert.ok(shell.has('./assets/np80/cg20'+id+'.webp'),id)
+   if(n==='20')assert.ok(shell.has(story.art('np80/cg20'+id)),id)
   }
  }
  for(const css of ['scenes80.css','night80.css','opening80.css']){

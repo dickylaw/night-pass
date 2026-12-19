@@ -7,7 +7,7 @@ const Night80=(()=>{
   ['阿翔','阿婷','嘉雯','藍雪','Vivienne','小魚','程若琳','德叔','阿健','火雞哥','Jason','鬼手彬','陳永傑','雷震'][i]]));
  const opponents=['fire','viv','ken','lei','ting','bin','jason','snow','man','fish'];
  const faces={sho:0,ting:1,man:0,snow:1,viv:0,fish:0,lam:0,tak:0,ken:0,fire:0,jason:0,bin:0,dad:0,lei:0};
- const root='./assets/np80/',pic=name=>root+name+'.webp';
+ const root='./assets/np80/',pic=name=>typeof Scenes80!=='undefined'&&Scenes80.art?Scenes80.art('np80/'+name):root+name+'.webp';
  const portrait=(id,alt=false)=>pic(id+'/'+(faces[id]^Number(alt)));
  const names=['回程留燈','第二條匙','少咗邊個'];
  const pad=n=>String(n).padStart(2,'0'),season=n=>n<8?0:n<15?1:2,span=[[0,7],[8,14],[15,21]];

@@ -69,7 +69,7 @@ for(let n=0;n<=21;n++){
 }
 assert(previous.every(p=>p.level===4&&!p.next));
 assert.equal(previous.flatMap(p=>p.art).length,47);
-for(const file of pictures)assert(fs.statSync(path.join(root,file)).size>1000,file);
+for(const file of pictures)assert(fs.statSync(path.join(root,file.split('?')[0])).size>1000,file);
 
 // Meeting a race objective in second place never grants a first-place bonus.
 for(const [n,id] of [[1,'man'],[3,'ting'],[10,'fish'],[13,'fire']]){

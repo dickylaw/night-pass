@@ -1,6 +1,10 @@
-# 港山夜行　｜　NIGHT PASS　·　R80.0
+# 港山夜行　｜　NIGHT PASS　·　R80.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=80.0)　·　[片頭](https://dickylaw.github.io/night-pass/?v=80.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=80.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=80.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=80.0&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=80.1)　·　[片頭](https://dickylaw.github.io/night-pass/?v=80.1&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=80.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=80.1&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=80.1&hub=career)
+
+## R80.1 插畫修訂
+
+嘉雯降窗應戰，阿婷的白車、阿健的銀箭、Jason 的超跑和 Vivienne 的暗紅 GT-R 已更新。第 10 章可看清小魚拍下的舊菲林和即影即有，第 15 章按對白順序揭曉舊相。點「隱藏」可看完整構圖，輕觸畫面返回。沿用 R80.0 的進度和羈絆。
 
 ## 回程留燈
 

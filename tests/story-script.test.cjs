@@ -55,3 +55,33 @@ test('Live split is identical in the scene and recap. Invalid timing does not in
   assert.ok(f.find('aside').innerHTML.includes(f.line()));f.dispose()
  }
 });
+
+test('R80.1 separates physical evidence from the souvenir and keeps the same shot on rewind',()=>{
+ const f=film({n:10,part:'post'});
+ const photo=()=>f.find('.s80plate').dataset.photo;
+ assert.equal(f.shot(),9);assert.equal(photo(),'np80/cg10film');
+ f.cmd('next');f.cmd('next');assert.equal(f.shot(),11);assert.equal(photo(),'np80/cg10film');
+ assert.match(f.line(),/金錶/);
+ for(let i=0;i<3;i++)f.cmd('next');
+ assert.equal(photo(),'np80/cg10gift');
+ f.cmd('prev');assert.equal(photo(),'station80');
+ f.cmd('next');assert.equal(photo(),'np80/cg10gift');
+ const {chapters,art}=f.api;
+ assert.equal(chapters[0].post.find(d=>d.shot===22).bg,chapters[1].pre[1].bg);
+ assert.equal(art('np80/cg01'),'./assets/np80/cg01.webp?v=80.1');
+ assert.equal(chapters[15].pre[1].bg,'cg15');
+ assert.equal(chapters[15].pre.find(d=>d.stage==='old').shot,5);
+ assert.equal(chapters[21].post.at(-1).bg,'cg21end');
+ f.dispose()
+});
+
+test('Only radio overlays appear in the cockpit and the photographer is outside the mentor shot',()=>{
+ const f=film({n:6,part:'post',start:5});
+ assert.equal(f.shot(),13);
+ const actors=f.find('.s80actors').innerHTML;
+ assert.match(actors,/tak\/alt\.webp/);assert.match(actors,/sho\/alt\.webp/);assert.doesNotMatch(actors,/ting\//);
+ for(const ch of f.api.chapters)for(const shot of [...ch.pre,...ch.post]){
+  if(shot.bg==='pass3')assert.match(shot.stage,/^(?:-|~[a-z])$/,ch.n+' / '+shot.shot);
+ }
+ f.dispose()
+});

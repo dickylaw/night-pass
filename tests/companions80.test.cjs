@@ -132,7 +132,11 @@ test('all 47 album entries under the 14 assigned names use the current cast, 21 
    for(const a of p.art){
     assert.equal(a.open,n>=a.chapter);
     if(!a.open){assert.equal(a.src,'');assert.deepEqual(a.layers,[]);continue}
-    for(const url of [a.src,...a.layers])assert.ok(fs.existsSync(path.resolve(__dirname,'..',url)),url);
+    for(const url of [a.src,...a.layers]){
+     const [file,...query]=url.split('?');
+     if(query.length)assert.deepEqual(query,['v=80.1']);
+     assert.ok(fs.existsSync(path.resolve(__dirname,'..',file)),url);
+    }
     for(const src of a.layers)assert.match(src,/^\.\/assets\/np80\/[a-z]+\/(hero|alt|casual)\.webp$/);
     keys.add(a.title)
    }

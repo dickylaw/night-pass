@@ -78,11 +78,20 @@
 .scene80 .s80photo{position:absolute;top:12%;left:50%;width:min(89cqh,80cqw);padding:1.45cqh;background:#f9efdf;transform:translateX(-50%) rotate(-3deg);box-shadow:0 1.2cqh 5cqh #0009;animation:s80fade .55s ease-out}
 .scene80 .s80photo>div{position:relative;height:44cqh;overflow:hidden;background:#373632 url(./assets/set0.webp) center 42%/cover}
 .scene80 .s80photo.s80old>div{filter:sepia(.8) contrast(.95)}
-.scene80 .s80old>div:after{position:absolute;content:'';inset:0;background:#ffedccba;clip-path:polygon(70% 0,71% 10%,68% 22%,71% 34%,69.2% 38%,72% 49%,71% 60%,72.5% 68%,70% 74%,71% 84%,69% 96%,69% 100%,69.8% 100%,69.5% 96%,71.5% 84%,70.7% 74%,73.1% 68%,71.5% 60%,72.4% 49%,70% 38%,71.5% 34%,68.5% 22%,71.4% 10%,70.8% 0)}
+.scene80 .s80old>div:after{position:absolute;content:'';inset:0;background:#ffedccba;clip-path:polygon(50% 0,51% 10%,48% 22%,51% 34%,49.2% 38%,52% 49%,51% 60%,52.5% 68%,50% 74%,51% 84%,49% 96%,49% 100%,49.8% 100%,49.5% 96%,51.5% 84%,50.7% 74%,53.1% 68%,51.5% 60%,52.4% 49%,50% 38%,51.5% 34%,48.5% 22%,51.4% 10%,50.8% 0)}
+/* Leave room for the red key at the edge of both copies of the old print. */
+.scene80 .s80photo.s80old span{height:169%}
+.scene80 .s80old span:first-child{left:19%}
+.scene80 .s80old span:last-child{left:86%}
+#bonds45 .frame80.cast4.archive80 .actors80 img:first-child{left:6%}
 .scene80 .s80photo.s80family{width:min(147cqh,84cqw);transform:translateX(-50%) rotate(2deg)}
-.scene80 .s80trio>div{background-image:url(./assets/set7.webp)}
+.scene80 .s80mentor>div{background-image:url(./assets/set7.webp)}
+.scene80 .s80mentor span:first-child{left:31%}
+.scene80 .s80mentor span:last-child{left:69%}
 .scene80 .s80photo span{position:absolute;height:193%;left:var(--place);top:var(--offset);transform:translateX(-50%);filter:drop-shadow(0 0 .5cqh #090c17aa)}
 .scene80 .s80family span{height:min(138%,34cqw)}
+.scene80 .s80family span:first-child{left:7%}
+.scene80 .s80family span:last-child{left:92%}
 .scene80 .s80family span:nth-child(odd){top:21%;z-index:1}
 .scene80 .s80photo span img{height:100%}
 .scene80 .s80photo figcaption{font:bold 2.75cqh/1.8 serif;color:#303642;letter-spacing:.2em;padding-left:1cqh}
@@ -128,3 +137,19 @@
  .scene80 .s80book em{font-size:3.5cqw}
  .scene80 .s80book strong{font-size:3.8cqw}
 }
+
+/* Preserve the illustration on folded and extra-wide screens. A soft
+   extension fills any margins without stretching people or the road. */
+.scene80.s80CG .s80plate{display:grid;place-items:center;background:#070d14}
+.scene80.s80CG .s80plate:before{content:"";position:absolute;inset:-6%;background:var(--still) center/cover;filter:blur(2.3cqh) brightness(.46)}
+.scene80.s80CG .s80plate img{position:relative;width:min(100cqw,198cqh);height:min(100cqh,64cqw);object-position:50% 0;animation:s80fade .32s ease-out both}
+.scene80.s80CG:not(.s80hide) .s80plate[data-photo="np80/cg10film"] img{height:min(85cqh,64cqw);top:-6cqh;object-position:center bottom}
+.scene80.s80CG .s80plate[data-photo="np80/cg21end"] img{object-position:50% 73%}
+.scene80.s80CG .s80plate[data-photo="np80/cg10film"]:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#05090fc4 54%);transition:opacity .32s}
+.scene80.s80CG[data-shot="11"] .s80plate[data-photo="np80/cg10film"]:after{opacity:0}
+.scene80.s80CG.s80hide .s80plate img{object-fit:contain;width:100%;height:100%;object-position:50% 50%;animation:none}
+.scene80.s80CG.s80hide .s80plate:after{display:none}
+@container (max-aspect-ratio: 8/5){
+ .scene80.s80CG:not(.s80hide) .s80plate img{top:max(-6cqh,32cqw - 50cqh)}
+}
+@media (prefers-reduced-motion:reduce){.scene80.s80CG .s80plate img{animation:none}}

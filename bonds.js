@@ -83,7 +83,7 @@ const BondRoom45 = (() => {
    lam:['無冰','set6','今次你想飲咩？','水，唔該。','你老豆以前都係咁答。','佢會唔會都坐呢個位？'],
    bin:['耳仔','set2','閉埋眼，你聽到咩？','風聲，樹葉，仲有水滴落鐵。','開眼啦。','彬叔，你架車有條喉漏水。'],
    dad:['筆記邊角','set15','落雨，早半拍鬆油。','呢行字我細個睇過。','收車之前，記住打個電話。','仲有一行……買包糖返去畀阿翔。'],
-   lei:['一格','pass3','你以為贏咗一隻彎就贏晒？','前面仲有好多隻。','你老豆以前都係咁答。','我估，你同好多人都講過呢句。']
+   lei:['一格','set2','你以為贏咗一隻彎就贏晒？','前面仲有好多隻。','你老豆以前都係咁答。','我估，你同好多人都講過呢句。']
   };
   if(p.id==='bin'&&p.level===4&&NightBonds.progress().done>=19)lines.bin=['七年','np80/cg19','老德，對唔住，遲到咗七年。','師傅問你罐茶夠唔夠沖多次。','佢唔係飲開普洱咩？','佢想你聽日再嚟。'];
   const [title,place,...script]=lines[p.id];
@@ -125,7 +125,7 @@ const BondRoom45 = (() => {
   if(cut.coda){
    const later=frame>=4,backdrop=later?'np80/cg20'+id:place;
    scene.classList.toggle('cg80',later);
-   scene.querySelector('.duoBackdrop45').style.backgroundImage='url(./assets/'+backdrop+'.webp)';
+   scene.querySelector('.duoBackdrop45').style.backgroundImage='url('+Scenes80.art(backdrop)+')';
    scene.querySelector('.duoTitle45 strong').textContent=later?cut.coda[0]:title;
    scene.querySelector('.duoEcho53').textContent=later?'CH.20　／　道別':echo
   }

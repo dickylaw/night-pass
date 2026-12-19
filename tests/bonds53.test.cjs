@@ -65,11 +65,11 @@ test('existing CH.07 progress opens all five photos, the CH.20 farewell stays se
   }
 });
 
-test('R80.0 release includes the new gallery and the three story arcs', () => {
-  assert.match(index, /回程留燈 · R80\.0/);
-  assert.ok((index.match(/v=80\.0/g) || []).length >= 10);
+test('R80.1 release includes the new gallery and the three story arcs', () => {
+  assert.match(index, /回程留燈 · R80\.1/);
+  assert.ok((index.match(/v=80\.1/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0|79\.0)/);
-  assert.match(readme, /^# 港山夜行.*R80\.0/m);
+  assert.match(readme, /^# 港山夜行.*R80\.1/m);
   assert.match(readme, /47 個相簿項目/);
   for(const name of ['回程留燈','第二條匙','少咗邊個'])assert.ok(readme.includes(name));
 });
