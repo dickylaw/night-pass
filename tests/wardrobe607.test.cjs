@@ -95,8 +95,8 @@ test('portrait preferences leave dialogue outfits, driver uniforms and keepsake 
   }
   const first=view('reply'),second=view('reply',1);
   for(const html of [first,second]){
-   assert(html.includes('np80/sho/hero.webp'));
-   assert(html.includes('np80/'+id+'/'+({ken:'casual',snow:'alt',bin:'alt'}[id]||'hero')+'.webp'));
+   assert(html.includes('np80/dialogue/sho/hero.webp'));
+   assert(html.includes('np80/dialogue/'+id+'/'+({ken:'casual',snow:'alt',bin:'alt'}[id]||'hero')+'.webp'));
    assert.match(html,/class="mood80"/)
   }
   assert(view('grid').includes('np80/'+id+'/'+(['ting','snow','bin'].includes(id)?'hero':'alt')+'.webp'));
@@ -125,4 +125,30 @@ test('back returns from Sunday to the same open keepsake before leaving the albu
  const back=vm.runInNewContext(src+';'+name,ctx);
  back();assert.deepEqual(calls,['sunday']);
  back();assert.deepEqual(calls,['sunday','sunday','card'])
+});
+
+test('The full-length view shows one unlocked look only, even with a stale portrait choice',()=>{
+ const key='np.portrait.80.sho',saved=new Map([[key,'date/0']]);
+ const detail={classList:{toggle(){}},setAttribute(){},focus(){},querySelector(){return detail}};
+ const box={setAttribute(){},addEventListener(){},querySelector(){return detail}};
+ const host={after(){box.isConnected=true}};
+ const wardrobe=vm.runInNewContext(read('wardrobe.js')+';NightWardrobe607',{
+  document:{createElement:()=>box},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}
+ });
+ const click=dataset=>box.onclick({target:{closest:()=>({dataset})},stopPropagation(){}});
+ const list=B.list(slot(-1,[]));
+ wardrobe.open(host,list,who(list,'sho'));
+ assert.doesNotMatch(box.innerHTML,/data-sheet|人物設定圖|原畫設定|\/sheet\.webp|\/casual\.webp|深藍飛行褸/);
+ assert.match(box.innerHTML,/data-fit="date"[^>]*disabled/);
+ assert.match(box.innerHTML,/data-detail[^>]*><img[^>]*\/sho\/alt\.webp/);
+ click({detail:''});assert.equal(detail.textContent,'看介紹');
+ click({fit:'date'});click({pin:''});
+ assert.equal(saved.get(key),'day/0');
+ assert.doesNotMatch(box.innerHTML,/\/casual\.webp/);
+ const unlocked=B.list(slot(3,[success,null]));
+ wardrobe.open(host,unlocked,who(unlocked,'sho'));
+ click({fit:'date'});click({pin:''});
+ assert.equal(saved.get(key),'date/0');
+ assert.match(box.innerHTML,/\/sho\/casual\.webp/);
+ assert.doesNotMatch(box.innerHTML,/data-sheet|\/sheet\.webp/);
 });

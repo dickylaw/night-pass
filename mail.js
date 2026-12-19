@@ -285,7 +285,7 @@ const MailView67=(()=>{
  function face(p,answer,small=false){
   const id=art(p.id),glad=smiles.has(id)?1:0;
   const frame=small?(received(p)?glad:1-glad):answer?'alt':'hero';
-  return '<img class="face67" alt="" draggable="false" src="./assets/np80/'+id+'/'+frame+'.webp">'
+  return '<img class="face67" alt="" draggable="false" src="./assets/np80/'+(small?'':'dialogue/')+id+'/'+frame+'.webp">'
  }
  function inbox(items,selected){
   const at=items.indexOf(selected),n=5,i=Math.floor(at/n),pages=Math.ceil(items.length/n);

@@ -1,4 +1,4 @@
-const VERSION='80.1';
+const VERSION='80.2';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const MUSIC75='night-pass-music-75';
@@ -8,7 +8,11 @@ const CORE=[
  './icons/maskable-192.png','./icons/maskable-512.png',
  './icons/apple-touch-icon.png','./assets/np80/cg07.webp','./assets/logo.webp',
  ...['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei']
-   .flatMap(id=>['0','1','hero','alt','casual','sheet'].map(a=>'./assets/np80/'+id+'/'+a+'.webp')),
+   .flatMap(id=>[
+     ...['0','1','hero','alt','casual'].map(a=>'./assets/np80/'+id+'/'+a+'.webp'),
+     ...['hero','alt'].map(a=>'./assets/np80/dialogue/'+id+'/'+a+'.webp')
+   ]),
+ ...['sho','ting','man','snow','fish','ken','bin'].map(id=>'./assets/np80/dialogue/'+id+'/casual.webp'),
  ...[...Array.from({length:22},(_,n)=>'cg'+String(n).padStart(2,'0')).filter(id=>id!=='cg07'),
      'cg10film','cg10gift','cg21end','cg20ting','cg20man','cg20snow','cg20viv','core','team'].map(a=>'./assets/np80/'+a+'.webp'+(/^cg(?:01|02|04|06|1[0-6]|20ting)$/.test(a)?'?v=80.1':'')),
  ...['station80','nightclub80','set0','set1','set2','set3','set4','set5','set6','set7','set13','set15','garage44','frame23','frame31','ins7','ins10','ins17','ins18',

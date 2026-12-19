@@ -379,9 +379,10 @@
 #bonds45 .kinNode45 b{letter-spacing:0}
 #bonds45 .kinPhotos45 button:disabled{display:flex;gap:.4rem;font-size:1.58rem;align-items:center;justify-content:center}
 #bonds45 .kinPhotos45 button:enabled b{overflow:hidden;text-overflow:ellipsis;text-align:center;left:0}
-#bonds45 .duoPair45 img{width:44%;height:150%;top:12%;object-fit:cover;object-position:center top;mask-image:none}
+#bonds45 .duoPair45 img{width:46%;height:92%;top:13%;object-fit:contain;object-position:center top;mask-image:none}
 #bonds45 .duoPair45 img.other45{right:4%;left:auto}
-#bonds45 .duoPair45 img.player45{left:4%}
+#bonds45 .duoPair45 img.player45{left:4%;scale:-1 1}
+#bonds45 .duoPair45.speaking45 img.player45{scale:-.958 .958}
 #bonds45 .duoPair45 img.dad{filter:sepia(.45) contrast(.84)}
 #bonds45 .duoPair45.speaking45 img.player45,#bonds45 .duoPair45:not(.speaking45) img.other45{filter:brightness(.6) saturate(.8)}
 #bonds45 .frame80{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;isolation:isolate}
@@ -401,9 +402,13 @@
 #bonds45 .kinView45 .frame80.cast0 .set80{object-fit:contain}
 #bonds45 .kinHead45 [data-shelf]:disabled{opacity:.52}
 #promise73 aside img{height:178%;width:100%;object-fit:cover;object-position:50% top}
-#promise73 .pair73 img{height:170%;object-fit:cover;object-position:center top}
+#promise73 .pair73 img{height:auto;max-height:108%;align-self:flex-start;object-fit:contain;object-position:center top;mask-image:linear-gradient(#000 78%,transparent)}
+#promise73 .pair73 img:first-child:not([src$="/casual.webp"]){scale:-1 1}
 #mail67 .avatar67 img.face67{transform:none}
-#mail67 .stand67 img.face67{height:165%;width:100%;left:0;top:5%;object-position:center top}
+#mail67 .stand67 img.face67{height:96%;width:100%;left:0;top:5%;object-fit:contain;object-position:center top;mask-image:linear-gradient(#000 78%,transparent)}
+@container (max-aspect-ratio: 3/2){
+ #mail67 .stand67 img.face67{object-fit:cover}
+}
 #bonds45 .kinFace45 img.mug80,.kinCue45 img.mug80{transform:none;object-position:center}
 #bonds45 .kinDuet45.cg80 .duoPair45 img{display:none}
 #bonds45 .kinDuet45.cg80 .duoBackdrop45{filter:none;background-size:contain;background-repeat:no-repeat;background-color:#090e16}

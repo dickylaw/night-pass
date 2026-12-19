@@ -1,5 +1,5 @@
-// Each costume follows the artwork sheet from left to right. The chosen
-// portrait is local to the character room and never changes a race costume.
+// The wardrobe shows only unlocked looks. A pinned portrait is local
+// to the character room and never changes a race costume.
 const NightWardrobe607=(()=>{
  'use strict';
  const looks={
@@ -25,6 +25,8 @@ const NightWardrobe607=(()=>{
   if(!Object.hasOwn(looks,id))return '';
   return 'np80/'+id+'/'+(style==='day'?'alt':style==='date'?'casual':'hero')
  }
+ // Only use the close-ups on dialogue screens, never on a wardrobe card.
+ const dialogue=(id,style)=>picture(id,style).replace('np80/','np80/dialogue/');
  function tickets(list){
   const p=list.find(p=>p.id==='ting'&&p.met);
   return [0,1].map(i=>p?.events.find(e=>e.id==='side604'+i)?.points||0)
@@ -130,11 +132,11 @@ const NightWardrobe607=(()=>{
    i=Math.max(0,i+delta);
    try{if(i===lines.length)sessionStorage.removeItem(key);else sessionStorage.setItem(key,String(i))}catch{}
    if(i===lines.length){exit();return}
-   const [side,x,y,line]=lines[i];
+   const [side,,,line]=lines[i];
    stage.dataset.speaker=side?'ting':'sho';
    stage.dataset.angle=([2,5,10].includes(i)?'close':'two');
    for(const [k,id] of ['sho','ting'].entries()){
-    const img=stage.querySelectorAll('img')[k],src=file(picture(id,'date',k?y:x));
+    const img=stage.querySelectorAll('img')[k],src=file(dialogue(id,'date'));
     if(img.getAttribute('src')!==src){img.dataset.stock607=id;img.src=src}
    }
    stage.querySelector('.sunText607 b').textContent=side?'阿婷':'阿翔';
@@ -180,7 +182,7 @@ const NightWardrobe607=(()=>{
     const tip=romance?date[id][1]:style==='day'?card[3]:p.quote;
     const bg=canonical?'set0':romance?'sunday607':card[2];
     const rows=options.map((s,i)=>{
-     const locked=s==='date'&&!dateOpen;
+     const locked=!allowed(p,s,list);
      return '<button data-fit="'+s+'" aria-pressed="'+(s===style)+'" '+(locked?'disabled':'')+'>'+
       (locked?'<i>◇</i>':pic(id,s,0,'swatch607'))+'<span><b>'+names[i]+'</b><small>'+(locked?'阿婷支線完賽解鎖':title(s))+'</small></span>'+
       (locked?'':current.style===s?'<em>使用中</em>':'')+'</button>'
@@ -190,10 +192,9 @@ const NightWardrobe607=(()=>{
     box.setAttribute('aria-label','人物衣櫥');
     box.innerHTML='<div class="room607" data-who="'+id+'" data-style="'+style+'">'+
      '<div class="portrait607'+(clear?' clear607':'')+'" style="background-image:url('+file(bg)+')">'+
-     '<button data-sheet aria-label="查看原畫設定">'+pic(id,style,pose,'long607')+'</button>'+
-     '<div class="voice607"><span>'+title(style)+'</span><p>「'+tip+'」</p></div>'+
-     '<button class="detail607" data-detail aria-pressed="'+clear+'">'+(clear?'看介紹':'看全圖')+'</button>'+
-     '<button data-sheet class="pose607">人物設定圖　›</button></div>'+
+     '<button data-detail aria-pressed="'+clear+'">'+pic(id,style,pose,'long607')+
+      '<span class="detail607">'+(clear?'看介紹':'看全圖')+'</span></button>'+
+     '<div class="voice607"><span>'+title(style)+'</span><p>「'+tip+'」</p></div></div>'+
      '<header><button data-leave>'+prev+'羈絆</button><b>'+icon+'人物衣櫥</b></header>'+
      '<section class="rail607"><div class="who607"><button data-move="-1" aria-label="上一位" '+(cast.length<2?'disabled':'')+'>'+prev+'</button>'+
      '<div><h2>'+p.name+'</h2><small>'+(idx+1)+' / '+cast.length+'　'+p.role+'</small></div>'+
@@ -204,30 +205,18 @@ const NightWardrobe607=(()=>{
     box.querySelector(focus)?.focus({preventScroll:true})
    }
    draw();
-   function hideSheet(){
-    const sheet=box.querySelector('.model80');
-    if(!sheet)return false;
-    sheet.remove();box.querySelector('.room607').inert=false;
-    box.querySelector('.pose607').focus({preventScroll:true});return true
-   }
-   return {move(delta){if(!box.querySelector('.model80'))move(delta)},back(){if(hideSheet())return;if(player)player.back();else close()},click(d){
-    if('sheet'in d){
-     if(hideSheet())return;
-     box.querySelector('.room607').inert=true;
-     box.insertAdjacentHTML('beforeend','<button data-sheet class="model80"><img src="'+file('np80/'+person.id+'/sheet')+'" alt="'+person.name+' 人物設定圖"><span>‹　返回衣櫥</span></button>');
-     box.querySelector('.model80').focus({preventScroll:true});return
-    }
+   return {move,back(){if(player)player.back();else close()},click(d){
     if(player)return player.click(d);
     if('leave'in d)return close();
     if('detail'in d){
      clear=!clear;
      const b=box.querySelector('[data-detail]');
      box.querySelector('.portrait607').classList.toggle('clear607',clear);
-     b.setAttribute('aria-pressed',String(clear));b.textContent=clear?'看介紹':'看全圖';return
+     b.setAttribute('aria-pressed',String(clear));b.querySelector('.detail607').textContent=clear?'看介紹':'看全圖';return
     }
     if('move'in d)return move(+d.move);
     if('fit'in d)return choose(d.fit);
-    if('pin'in d){
+    if('pin'in d&&allowed(person,style,list)){
      const saved=savePortrait(person.id,style,pose);draw('[data-pin]');
      if(!saved)box.querySelector('[data-pin]').textContent='已套用至本次遊戲'
     }
@@ -237,5 +226,5 @@ const NightWardrobe607=(()=>{
    }}
   },()=>finish(person))
  }
- return {entry,open,back,sunday,chosen,fallback,story,tickets,picture,allowed}
+ return {entry,open,back,sunday,chosen,fallback,story,tickets,picture,dialogue,allowed}
 })();

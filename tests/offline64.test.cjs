@@ -57,6 +57,21 @@ test('All 14 album portraits, 47 prints and every layered costume are available 
    check(item.src);
    item.layers.forEach(check)
   }
-  for(const asset of ['hero','alt','casual','sheet','0','1'])check('./assets/np80/'+person.id+'/'+asset+'.webp')
+  for(const asset of ['hero','alt','casual','0','1'])check('./assets/np80/'+person.id+'/'+asset+'.webp')
+ }
+});
+
+test('Each dialogue portrait is a transparent high resolution close-up cached without reference sheets',()=>{
+ const voices=[...shell].filter(k=>k.startsWith('./assets/np80/dialogue/'));
+ assert.equal(voices.length,35);
+ assert.equal([...shell].filter(k=>k.endsWith('/sheet.webp')).length,0);
+ for(const key of voices){
+  check(key);
+  check(key.replace('/dialogue/','/'));
+  const data=fs.readFileSync(path.join(root,key));
+  assert.equal(data.toString('ascii',8,16),'WEBPVP8X');
+  assert.ok(data.includes(Buffer.from('ALPH')),key);
+  assert.ok(data.readUIntLE(24,3)+1>=600,key);
+  assert.ok(data.readUIntLE(27,3)+1>=960,key)
  }
 });

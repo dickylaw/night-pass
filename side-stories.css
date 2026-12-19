@@ -132,7 +132,7 @@
 #arcs604 .actors614 .you614{right:0}
 #arcs604 :is(.right:not(.ask) .me614,.left .you614){filter:brightness(.7) saturate(.75);height:105%;top:12%}
 #arcs604 .near .you614{height:145%;right:7%;top:6%}
-#arcs604 .near .me614{left:-10%;filter:brightness(.5) blur(.22rem)}
+#arcs604 .near .me614{left:-10%;filter:brightness(.55)}
 #arcs604 :is(.close,.reverse) .you614{height:161%;width:75%;right:12%;top:3%}
 #arcs604 :is(.close,.reverse,.insert) .me614{display:none}
 #arcs604 .reverse .you614{right:1%}
@@ -192,21 +192,22 @@
 }
 @keyframes arrive614{from{opacity:.75;translate:0 .5rem}}
 @keyframes reveal614{from{opacity:0;scale:.94;rotate:-3deg}}
-/* The new character sheets are 1:2 full-length, framed to the waist for speech. */
+/* Cards retain the full figure. Speech uses dedicated waist-up art. */
 #arcs604 .arcGrid .arcLead.cast80{height:238%;right:-6%;top:1%;filter:drop-shadow(-1rem .3rem 1.2rem #040a1559)}
 #arcs604 .arcGrid .locked .arcLead.cast80{filter:saturate(.36);opacity:.65}
-#arcs604 .arcPair img.cast80{height:159%;width:46%;object-position:center top;top:17%;bottom:auto;max-width:none}
-#arcs604 .arcPair .cast80.arcX{left:4%}
+#arcs604 .arcPair img.cast80{height:auto;width:46%;object-position:center top;top:17%;bottom:auto;max-width:none;max-height:87%;mask-image:linear-gradient(#000 80%,transparent)}
+#arcs604 .arcPair .cast80.arcX{left:4%;scale:-1 1}
+#arcs604 .actors614 .me614[src$="/sho/hero.webp"]{scale:-1 1}
 #arcs604 .arcPair .cast80.arcY{right:4%}
-#arcs604 .left .cast80.arcX,#arcs604 .right .cast80.arcY{height:180%;top:14%}
-#arcs604 .arcPair.pair .cast80{height:148%}
+#arcs604 .arcPair.left .cast80.arcX,#arcs604 .arcPair.right .cast80.arcY{height:auto;max-height:94%;top:14%}
+#arcs604 .arcPair.pair .cast80{height:auto;max-height:86%}
 #arcs604 .arcDriver.cast80,#arcs604 .arcPrint.cast80,#arcs604 .kept614 .solo614.cast80{height:164%;width:45%;object-position:center top;top:14%;right:0}
 #arcs604 .arcSpeech{padding-left:14.5rem}
 #arcs604 .arcSpeech .mood80{left:1.35rem;top:1.15rem;width:11.15rem;height:11.15rem;object-fit:cover;border-radius:.35rem;border:1px solid #ffe4ab57;background:#0a1422}
 #arcs604 .arcSpeech p{text-wrap:pretty;line-break:strict}
-#arcs604 .film614 .actors614 img.cast80{height:166%;top:13%;object-position:center top}
-#arcs604 .film614.near .actors614 .you614.cast80{height:196%;right:5%}
-#arcs604 .film614:is(.close,.reverse) .actors614 .you614.cast80{height:219%}
+#arcs604 .film614 .actors614 img.cast80{height:92%;top:15%;object-position:center top}
+#arcs604 .film614.near .actors614 .you614.cast80{height:106%;right:5%}
+#arcs604 .film614:is(.close,.reverse) .actors614 .you614.cast80{height:120%}
 #arcs604 .film614.insert .actors614 .you614.cast80{right:0}
 @container story604 (max-aspect-ratio: 17/10){
  #arcs604 .arcGrid .arcLead.cast80{right:-14%;height:214%}

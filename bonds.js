@@ -135,7 +135,7 @@ const BondRoom45 = (() => {
   for(const [selector,k] of [['.player45','sho'],['.other45',id]]){
    const img=scene.querySelector(selector);
    img.dataset.stock607=k;
-   img.src='./assets/'+NightWardrobe607.picture(k,k==='sho'?'base':'day')+'.webp'
+   img.src='./assets/'+NightWardrobe607.dialogue(k,k==='sho'?'base':'day')+'.webp'
   }
   scene.querySelector('[data-prev]').disabled=frame===0;
   const last=frame===script.length-1,end=last?(cut.close?'珍藏相片':'返回圖鑑'):'下一句';
@@ -472,7 +472,7 @@ const NightPromise73=(()=>{
   return p.events.some(e=>e.id==='choice80_20')?'仲記得出發嗰晚，你同我講嘅嘢。':''
  }
  const btn=(key,label,css='')=>'<button data-a="pact'+key+'" class="'+css+'">'+label+'</button>';
- const img=(id,style,pose)=>'<img draggable="false" alt="" src="./assets/'+NightWardrobe607.picture(id,style,pose)+'.webp" data-stock607="'+id+'">';
+ const img=(id,style,pose,talking=false)=>'<img draggable="false" alt="" src="./assets/'+(talking?NightWardrobe607.dialogue(id,style):NightWardrobe607.picture(id,style,pose))+'.webp" data-stock607="'+id+'">';
  function scene(p,branch,frame,both,looks,saved){
   const [,place,,extra]=book[p.id],name=branch[4],lines=branch[5].concat(both?extra:[]);
   frame=Math.min(Math.max(frame,0),lines.length-1);
@@ -480,7 +480,7 @@ const NightPromise73=(()=>{
   const style=p.id==='ting'&&looks?'date':'day';
   const heading=p.id==='dad'?'舊錄音　／　回憶':p.id==='lei'?'重播對決':'收車夜話';
   return '<div class="cut73" style="--scene:url(./assets/'+place+'.webp)">'+
-   '<div class="pair73 '+(frame%2?'me':'you')+'">'+img('sho',style,pose)+img(p.id,style,pose)+'</div>'+
+   '<div class="pair73 '+(frame%2?'me':'you')+'">'+img('sho',style,pose,true)+img(p.id,style,pose,true)+'</div>'+
    '<header>'+btn('Back','‹　收車之約')+'<b>'+name+'</b><em>'+(frame>=4?'兩約達成　／　尾聲':heading)+'</em></header>'+
    '<footer>'+(frame?btn('Prev','‹　上一句'):'<span></span>')+'<b>'+who+'</b><small>'+(frame+1)+'　／　'+lines.length+'</small>'+
    '<p aria-live="polite">'+lines[frame]+'</p><strong>'+(frame===lines.length-1?'收好紀念物':'下一句')+'　›</strong></footer>'+

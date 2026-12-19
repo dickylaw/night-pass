@@ -14,7 +14,7 @@ test('Every solo, reverse angle and radio call has the correct speaker, listener
    for(const [,asset] of markup.matchAll(/src="([^"]+)"/g))
     assert.ok(fs.existsSync(path.join(root,asset)),asset);
    if(/^\w{1,2}$/.test(d.stage)){
-    const faces=[...markup.matchAll(/np80\/(\w+)\/(hero|alt)\.webp/g)].map(x=>x[1]);
+    const faces=[...markup.matchAll(/np80\/dialogue\/(\w+)\/(hero|alt)\.webp/g)].map(x=>x[1]);
     assert.deepEqual(faces,[...d.stage].map(k=>cast[k]));
     if(d.stage.length===2)pairs++;else solos++;
     if(d.mode!=='旁白')assert.ok(faces.includes(d.id))
@@ -63,4 +63,20 @@ test('The blank contacts, two keys, restored photo and new family picture use di
   for(const label of labels)assert.ok(f.find('.s80actors').innerHTML.includes(label),label);
   f.dispose()
  }
+});
+
+test('An interrupted close-up download falls back once to the same outfit, without replacing gallery images',()=>{
+ const vm=require('node:vm');
+ let onError,events=0;
+ const document={addEventListener(type,fn,capture){
+  if(type==='error'&&capture)onError=fn
+ }};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'scenes80.js'),'utf8'),{document});
+ for(const look of ['hero','alt','casual']){
+  const src='./assets/np80/dialogue/ting/'+look+'.webp';
+  const target={tagName:'IMG',src,getAttribute(name){return this[name]}};
+  for(let n=0;n<2;n++)onError({target,stopPropagation(){events++}});
+  assert.equal(target.src,'./assets/np80/ting/'+look+'.webp')
+ }
+ assert.equal(events,3);
 });

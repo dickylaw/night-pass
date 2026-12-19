@@ -675,6 +675,14 @@ const Scenes80=(()=>{
  };
  // Stable logical names for bookmarks, with fresh URLs for revised R80 art.
  const art=file=>'./assets/'+file+'.webp'+(/^np80\/cg(?:01|02|04|06|1[0-6]|20ting)$/.test(file)?'?v=80.1':'');
+ // All dialogue screens share a single fallback to the same outfit. The
+ // costume cutouts are cached independently so an interrupted update is safe.
+ globalThis.document?.addEventListener?.('error',e=>{
+  const el=e.target,src=el?.tagName==='IMG'&&el.getAttribute('src');
+  if(!src||!src.startsWith('./assets/np80/dialogue/'))return;
+  e.stopPropagation();
+  el.src=src.replace('/dialogue/','/');
+ },true);
  const img=(file,cls='')=>'<img alt="" draggable="false" class="'+cls+'" src="'+art(file)+'">';
  const sprite=(id,type='hero')=>'np80/'+id+'/'+type;
  const plate=d=>/^(?:cg|team|core)/.test(d.bg)?'np80/'+d.bg:d.bg;
@@ -718,7 +726,7 @@ const Scenes80=(()=>{
    const side=solo?'solo':i?'right':'left';
    const turn=['sho','ting','man','bin','fish','jason','lei','viv'].includes(id)?side==='left':side==='right';
    const outfit=pose(id,n,d);
-   return '<div class="s80person '+side+(lead?' speaking':'')+(turn?' flip':'')+(d.mode==='七年前'?' memory':'')+'">'+img(sprite(id,outfit))+'</div>'
+   return '<div class="s80person '+side+(lead?' speaking':'')+(turn?' flip':'')+(d.mode==='七年前'?' memory':'')+'">'+img(sprite('dialogue/'+id,outfit))+'</div>'
   }).join('')
  }
  // Scripted cut points are stable even if the player skips, revisits a
@@ -805,10 +813,11 @@ const Scenes80=(()=>{
    // Keep listeners mounted across a reverse shot; just shift the pool of light.
    const block=blocking(n,d);
    const pairShot=/^[a-z]{2}$/.test(d.stage)&&d.stage!=='old';
-   if(pairShot&&actors.dataset.stage===d.stage){
+   const stage=pairShot?d.stage+':'+Array.from(d.stage,s=>pose(cast[s],n,d)).join('/')+':'+(d.mode==='七年前'):d.stage;
+   if(pairShot&&actors.dataset.stage===stage){
     Array.from(actors.children).forEach((actor,side)=>actor.classList.toggle('speaking',cast[d.stage[side]]===d.id))
    }else actors.innerHTML=block;
-   actors.dataset.stage=d.stage;
+   actors.dataset.stage=stage;
    find('.s80who b').textContent=d.who;
    find('.s80who small').textContent=debut[n+'.'+d.shot]||d.mode||'';
    const timeline=n===20&&!selected?frames.filter(d=>d.shot<=6||d.shot>12):frames.filter(allowed);

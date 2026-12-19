@@ -165,13 +165,13 @@ test('the selected CH20 farewell extends just that person’s vignette, never pr
  }
 });
 
-test('42 costume cutouts and 14 sheets match the new cast. Sunday needs a completed outing',()=>{
+test('42 individual costume cutouts, no sheets exposing future looks. Sunday needs a completed outing',()=>{
  const w=new Function(fs.readFileSync(path.resolve(__dirname,'../wardrobe.js'),'utf8')+';return NightWardrobe607')();
  chapter(21);
  const people=bonds.list({}),outfits=new Set();
  for(const p of people){
   const folder=path.resolve(__dirname,'../assets/np80/'+p.id);
-  assert.ok(fs.existsSync(path.join(folder,'sheet.webp')));
+  assert.ok(!fs.existsSync(path.join(folder,'sheet.webp')));
   for(const style of ['base','day','date']){
    const file=w.picture(p.id,style);
    assert.equal(w.allowed(p,style,people),style!=='date'||!['sho','ting'].includes(p.id));

@@ -1,6 +1,10 @@
-# 港山夜行　｜　NIGHT PASS　·　R80.1
+# 港山夜行　｜　NIGHT PASS　·　R80.2
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=80.1)　·　[片頭](https://dickylaw.github.io/night-pass/?v=80.1&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=80.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=80.1&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=80.1&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=80.2)　·　[片頭](https://dickylaw.github.io/night-pass/?v=80.2&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=80.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=80.2&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=80.2&hub=career)
+
+## R80.2 對話立繪與衣櫥
+
+14 位角色在主線、人物支線、羈絆、收車之約和車手來信使用 35 款專用半身立繪。衣櫥的「看全圖」只會放大當前已解鎖的造型。阿翔與阿婷的星期日便服仍要完成阿婷其中一條支線才會出現。沿用 R80 的存檔。
 
 ## R80.1 插畫修訂
 

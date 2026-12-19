@@ -15,13 +15,14 @@
 .scene80.s80insert .s80plate img{filter:brightness(.61) blur(.4cqh)}
 .scene80 .s80stage{background:linear-gradient(120deg,#30211c,#0d202e)}
 .scene80 .s80edge{background:linear-gradient(180deg,#05080eb3 0,transparent 19%,transparent 50%,#0609124c 65%,#040913df 84%,#040913f8 100%),linear-gradient(90deg,#07091744,transparent 18%,transparent 82%,#08091142)}
-.scene80 .s80person{height:min(173cqh,100cqw);width:min(86.5cqh,50cqw);position:absolute;transform-origin:50% 16%;top:8cqh;left:25%;transform:translateX(-50%) scale(.95);transition:transform .32s ease-out,filter .28s;filter:brightness(.66) saturate(.76);animation:s80fade .25s ease-out both}
-.scene80 .s80person.right{left:75%}
-.scene80 .s80person.solo{height:min(215cqh,135cqw);width:min(107.5cqh,67.5cqw);left:50%;top:3.8cqh}
-.scene80 .s80person img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(-.15cqh 0 .27cqh #ffdaab7d) drop-shadow(.8cqh 1cqh 1.35cqh #040b15a8);animation:s80breathe 5s ease-in-out infinite;transform-origin:50% 65%}
+/* Waist-up artwork. Keep its native proportions on both the cover screen
+   and the wider inner display. Fade the waist if it ends above the dialogue. */
+.scene80 .s80person{height:93cqh;width:50%;position:absolute;top:11cqh;left:0;transform-origin:50% 16%;transform:scale(.95);transition:transform .32s ease-out,filter .28s;filter:brightness(.66) saturate(.76);animation:s80fade .25s ease-out both}
+.scene80 .s80person.right{left:50%}
+.scene80 .s80person.solo{height:109cqh;width:100%;top:4cqh}
+.scene80 .s80person img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center top;mask-image:linear-gradient(#000 76%,transparent);filter:drop-shadow(.6cqh .5cqh 1.25cqh #070c16a8)}
 .scene80 .s80person.flip img{scale:-1 1}
-.scene80 .s80person.speaking{transform:translateX(-50%);filter:brightness(.99) saturate(1.06)}
-.scene80 .s80person.speaking img{filter:drop-shadow(-.28cqh 0 .24cqh #ffd294ae) drop-shadow(.6cqh .2cqh 1.35cqh #070c16a8)}
+.scene80 .s80person.speaking{transform:none;filter:none}
 .scene80.s80dawn .s80actors{background:linear-gradient(110deg,#ed9d431f,transparent)}
 .scene80 .s80person.memory{filter:sepia(.47) brightness(1.1)}
 .scene80 .s80actors:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#ff933916,transparent 40%,#206bc819);mix-blend-mode:soft-light}
@@ -115,7 +116,7 @@
  .scene80 nav button{min-width:9cqw;font-size:2.36cqw}
  .scene80 .s80head strong{font-size:2.45cqw}
  .scene80 .s80person{top:13%}
- .scene80 .s80person.solo{top:9%}
+ .scene80 .s80person.solo{top:11%}
  .scene80 .s80dialog{left:6cqw;width:88cqw}
  .scene80 .s80dialog p{font-size:3cqw;max-width:82cqw}
  .scene80 .s80dialog p.long{font-size:2.54cqw}
@@ -126,11 +127,8 @@
 @keyframes s80fade{from{opacity:.12}to{opacity:1}}
 @keyframes s80next{0%,100%{translate:0}50%{translate:.6cqh}}
 @keyframes s80signal{to{transform:scaleY(.28)}}
-@keyframes s80breathe{0%,100%{transform:translateY(.1%)}50%{transform:translateY(-.3%)}}
 @media (prefers-reduced-motion:reduce){.scene80 *{animation:none!important;transition:none!important}}
 .scene80 .s80book>div small{position:static;letter-spacing:.14em;padding-left:2cqh;color:#2f4278;font-size:2.45cqh;transform:rotate(-2deg);white-space:nowrap}
-.scene80 .s80person:not(.solo){transition:transform .32s ease-out,filter .32s ease-out}
-.scene80 .s80person.flip img{transform-origin:50% 65%}
 .scene80 .s80actor {pointer-events:none}
 @container (max-aspect-ratio: 7/5){
  .scene80 .s80book>div small{font-size:2cqw;padding-left:1cqw;letter-spacing:.09em}

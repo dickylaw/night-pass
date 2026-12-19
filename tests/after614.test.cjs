@@ -24,6 +24,36 @@ function step(d,card,...actions){
 }
 const ask=['start','next','next','next','next'];
 const finish=['next','next','next'];
+test('The after-hours shelf and other outings respect the Sunday unlock, including imported results',()=>{
+ const man=step(row('man',{best:[miss,null]}),0,'start');
+ const view=(best,after)=>{
+  const save={side604:{man,ting:{best}}};
+  return S.mount({id:'man',card:0,places,after,save,people:B.list(save)})
+ };
+ chapter(0);
+ assert.doesNotMatch(view([pass,null],'shelf'),/ting\/casual/);
+ chapter(21);
+ for(const best of [[],[{won:true},null]]){
+  assert.match(view(best,'shelf'),/ting\/hero/);
+  assert.doesNotMatch(view(best,'shelf'),/ting\/casual/);
+  assert.match(view(best,'film'),/sho\/hero/);
+  assert.doesNotMatch(view(best,'film'),/sho\/casual/)
+ }
+ for(const best of [[miss,null],[null,pass]]){
+  assert.match(view(best,'shelf'),/ting\/casual/);
+  assert.match(view(best,'film'),/sho\/casual/)
+ }
+});
+test('Story album outfits match each chapter and do not preview the Sunday costumes',()=>{
+ chapter(21);
+ for(const best of [[],[miss,null]]){
+  const prints=B.list({side604:{ting:{best}}}).flatMap(p=>p.art);
+  const layers=title=>prints.find(a=>a.title===title).layers.join(' ');
+  assert.match(layers('鹿頸晨光'),/sho\/alt/);
+  for(const title of ['雨夜線報','飛鵝濃霧'])assert.match(layers(title),/sho\/hero/);
+  assert.doesNotMatch(prints.flatMap(a=>a.layers).join(' '),/(?:sho|ting)\/casual/)
+ }
+});
 test('every personal card branches on its own goal, restores each shot, and drives the next radio call',()=>{
  const lines=new Set(),calls=new Set();
  for(const {id,choices} of S.arcs){
