@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {game,film,read}=require('./story80-fixture.cjs');
+const {game,film,read,slice}=require('./story80-fixture.cjs');
 const road={length:1000};
 function start(n,data={},overrides){
  const g=game({done:n-1,...data},overrides);
@@ -24,36 +24,34 @@ test('First drive explains each throttle mode and the grid uses the full-resolut
  }
 });
 
-test('The escort stopwatch cannot round a loss into five seconds',()=>{
+test('CH05 cannot bank five seconds or recover a lost lead at the finish',()=>{
  const g=start(5);
- const r={time:12,near80:4.96,p:{s:530},bot:{s:580}};
- g.night.observe(r,road,g.opt);
- assert.match(g.goal.textContent,/4\.9 \/ 5\.0 秒/);
- finish(g,{near80:r.near80});assert.match(g.html,/4\.960 \/ 5 秒　尚欠 0\.040 秒/);
+ assert.equal(finish(g,{near80:60,lead:3}).won,false);
  assert.doesNotMatch(g.html,/護航成功|data-np80="continue"/);
- const exact=start(5);
- const good={time:0,p:{s:460,v:12},bot:{s:505,v:12}};
- for(let i=0;i<=300;i++){
-  good.time=i/60;exact.night.observe(good,road,exact.opt)
- }
- assert.equal(good.near80,5);assert.match(exact.goal.textContent,/護航成功/);
+ const k=start(5);
+ assert.equal(finish(k,{lead:3,escort91:{complete:false,loss:'far',lostAt:2240}}).won,false);
+ assert.match(k.html,/拋離超過 45 米.*2240 米/);
+ assert.equal(k.save.checkpoint.part,'grid');
+ assert.equal(k.save.results[5],undefined);
 });
 
-test('CH05 counts time only while both cars move at 18 km/h or more before the line',()=>{
- const g=start(5),r={time:0,p:{s:974,v:0},bot:{s:931,v:12}};
- function watch(frames){
-  for(let i=0;i<frames;i++){r.time+=1/60;g.night.observe(r,road,g.opt)}
- }
- watch(340);
- assert.match(g.goal.textContent,/18 km\/h/);
- assert.equal(r.near80||0,0);
- r.p.v=5;r.bot.v=4.99;watch(80);assert.equal(r.near80||0,0);
- r.bot.v=5;watch(121);assert.ok(Math.abs(r.near80-2)<1e-9);
- r.p.v=0;watch(120);r.p.v=6;watch(61);assert.ok(Math.abs(r.near80-3)<1e-9);
- r.bot.s=1000;r.bot.finishTime=r.time;watch(340);
- assert.match(g.goal.textContent,/護航結束/);
- assert.ok(Math.abs(r.near80-3)<1e-9);
- assert.equal(finish(g,{near80:r.near80}).won,false)
+test('CH05 uses clipped physics ticks at the wet patch and finish, independent of rendering',()=>{
+ const src=read('night.js'),api=new Function(slice(src,'function escortStep91(', 'function fo(A,')+';return escortStep91')();
+ const track=()=>({start:440}),step=(run,p0,b0,p1,b1)=>api(run,p0,b0,p1,b1,1000);
+ const ok=track();step(ok,200,0,420,350);assert.equal(ok.active,undefined);
+ step(ok,420,350,460,440); // gap at first crossing is exactly 45
+ assert.ok(ok.active);assert.equal(ok.loss,undefined);
+ step(ok,460,440,980,960);assert.equal(ok.complete,undefined);
+ step(ok,980,960,1020,960); // legal at 1000, illegal after the finish
+ assert.equal(ok.complete,true);assert.equal(ok.gap,40);
+ const late=track();step(late,420,400,460,500);assert.equal(late.loss,'behind');
+ const caught=track();step(caught,440,418,600,600);assert.equal(caught.loss,'behind');
+ step(caught,600,600,1000,987);assert.ok(!caught.complete);assert.equal(caught.lostAt,160);
+ const wide=track();step(wide,439,392,441,395);assert.equal(wide.loss,'far');
+ const short=track();step(short,440,420,999,953.99);assert.equal(short.loss,'far');
+ const tied=track();step(tied,998,997,1002,1003);assert.equal(tied.loss,'behind');
+ const g=start(5);assert.equal(finish(g,{lead:1,escort91:ok}).won,true);
+ assert.match(g.html,/全段護航成功/);
 });
 
 test('CH01 and CH13 interpolate the shared split and give an exact deficit at the line',()=>{
@@ -170,7 +168,7 @@ test('Choices affect the next race HUD and relay handover',()=>{
  for(const id of ['ken','tak']){
   const g=start(6,{choices:{5:id}});
   g.night.observe({p:{s:42},time:2},{length:4200},g.opt);
-  assert.match(g.goal.textContent,id==='ken'?/阿健　需平均 76 km\/h/:/德叔　較均速/)
+  assert.match(g.goal.textContent,id==='ken'?/阿健　需平均 87 km\/h/:/德叔　較均速/)
  }
  for(const id of ['ting','man']){
   const g=start(14,{choices:{13:id}});

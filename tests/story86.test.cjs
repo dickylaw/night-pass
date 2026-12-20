@@ -129,5 +129,5 @@ test('Only 24 has the new chassis and intercooler, starting on their test drives
   assert.equal(p.chassis88,chassis);assert.equal(p.power88,power)
  }
  assert.match(start(9).html,/跟手/);assert.match(start(17).html,/轉波/);
- assert.match(start(5).html,/18 km\/h/)
+ assert.match(start(5).html,/領先 45 米內直至衝線/)
 });

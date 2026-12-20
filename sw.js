@@ -1,8 +1,9 @@
-const VERSION='90.0';
+const VERSION='91.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const MUSIC75='night-pass-music-75';
 const CORE=[
+ ...['reveal', 'promise', 'morning', 'open', 'fix', 'mentor', 'twentyfive', 'supper', 'radio', 'shutter', 'shadow', 'duel', 'rain', 'engine', 'flag', 'test', 'harbour', 'key', 'van', 'euro', 'respect', 'old', 'alley', 'mist', 'notes', 'torch', 'finish', 'ting', 'man', 'snow', 'viv', 'fish', 'lam'].map(id=>'./assets/np91/'+id+'.webp'),
  './manifest.webmanifest','./np.svg',
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
@@ -65,11 +66,11 @@ function twin90(url){
  const key='./'+url.slice(scope.length);
  return aliases90.get(key)||twins90.get(key)
 }
-// Only carry artwork from the known R85 installer, never the runtime cache,
+// Only carry artwork from known R85 and R90 installers, never the runtime cache,
 // scripts, mutable backgrounds or another site's cache on the same origin.
 // The R80/R85 packs have immutable names. Revised plates have versioned URLs.
 async function carry90(previous,cache,url){
- if(!previous||!/^\.\/assets\/(?:np8[05]\/|[^?]+\.webp\?v=)/.test(url))return false;
+ if(!previous||!/^\.\/assets\/(?:np(?:8[05]|90)\/|[^?]+\.webp\?v=)/.test(url))return false;
  try{
   const item=await previous.match(url);
   if(item?.status!==200||item.type!=='basic'||item.url!==new URL(url,self.registration.scope).href||
@@ -114,7 +115,9 @@ async function installShell(){
  for(let i=0;i<essential.length;i+=8)await cache.addAll(essential.slice(i,i+8));
  let previous;
  try{
-  if((await caches.keys()).includes('night-pass-85.0'))previous=await caches.open('night-pass-85.0')
+  const known=await caches.keys();
+  const last=['night-pass-90.0','night-pass-85.0'].find(k=>known.includes(k));
+  if(last)previous=await caches.open(last)
  }catch{}
  await load71(cache,shell90.filter(art71),previous);
  await cache.put('./index.html',page.clone());

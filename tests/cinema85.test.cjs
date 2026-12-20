@@ -91,7 +91,8 @@ test('The actual attempt controls close finishes, escort advice and all three ph
   h.play(plan(n),result);
   await Promise.resolve();const html=h.node.innerHTML;h.next();h.clear();return html
  }
- assert.match(await line(5,{passed:false,near:4.999,lead:4}),/五秒/);
+ assert.match(await line(5,{passed:false,escortLoss:'far',lead:4}),/甩咗健哥/);
+ assert.match(await line(5,{passed:false,escortLoss:'behind',lead:4}),/守唔住/);
  assert.match(await line(1,{passed:true,lead:-3}),/三秒之內/);
  assert.match(await line(3,{passed:false,lead:-.02}),/差少少/);
  assert.match(await line(3,{passed:false,lead:-2,hits:1}),/再撞/);

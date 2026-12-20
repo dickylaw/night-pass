@@ -33,7 +33,7 @@ const context={
  self,caches,location:{origin:'https://dickylaw.github.io'},URL,
  fetch:async (request,options)=>{
   if(!online)throw Error('offline');
-  if(keyOf(request)===keyOf('./index.html?v=90.0')){
+  if(keyOf(request)===keyOf('./index.html?v=91.0')){
    assert.equal(options.cache,'reload');
    return response(`<script src="./night.js?v=${htmlVersion}"></script>`)
   }
@@ -58,13 +58,13 @@ async function routed(request){
  await assert.rejects(lifecycle('install'),/version differ/);
  assert(!skipped);
  assert(stores.has('night-pass-74.0'));
- assert(!stores.has('night-pass-90.0'));
- htmlVersion='90.0';
+ assert(!stores.has('night-pass-91.0'));
+ htmlVersion='91.0';
  await lifecycle('install');
  assert(skipped);
- assert(stores.has('night-pass-90.0'));
- const shell=stores.get('night-pass-90.0');
- for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/np85/icons/bin-smile.webp','./assets/np85/icons/ken-smile.webp','./assets/np85/icons/tak-serious.webp','./assets/workshop.webp','./side-stories.js?v=90.0','./side-stories.css?v=90.0','./wardrobe.js?v=90.0','./wardrobe.css?v=90.0','./assets/sunday607.webp','./assets/np80/ting/casual.webp','./assets/np80/fish/alt.webp','./race-radio.js?v=90.0','./race-radio.css?v=90.0','./assets/np85/icons/ting-smile.webp','./assets/np80/core.webp','./garage-book.js?v=90.0','./garage-book.css?v=90.0','./night.js?v=90.0','./pwa.js?v=90.0','./tandem.js?v=90.0','./tandem.css?v=90.0','./finish-replay.js?v=90.0','./finish-replay.css?v=90.0','./road-test.js?v=90.0','./road-test.css?v=90.0',
+ assert(stores.has('night-pass-91.0'));
+ const shell=stores.get('night-pass-91.0');
+ for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/np85/icons/bin-smile.webp','./assets/np85/icons/ken-smile.webp','./assets/np85/icons/tak-serious.webp','./assets/workshop.webp','./side-stories.js?v=91.0','./side-stories.css?v=91.0','./wardrobe.js?v=91.0','./wardrobe.css?v=91.0','./assets/sunday607.webp','./assets/np80/ting/casual.webp','./assets/np80/fish/alt.webp','./race-radio.js?v=91.0','./race-radio.css?v=91.0','./assets/np85/icons/ting-smile.webp','./assets/np80/core.webp','./garage-book.js?v=91.0','./garage-book.css?v=91.0','./night.js?v=91.0','./pwa.js?v=91.0','./tandem.js?v=91.0','./tandem.css?v=91.0','./finish-replay.js?v=91.0','./finish-replay.css?v=91.0','./road-test.js?v=91.0','./road-test.css?v=91.0',
   './assets/np80/cg07.webp','./assets/logo.webp','./assets/np85/icons/sho-serious.webp','./assets/np85/icons/ting-serious.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set('night-pass-54.1',new Map());
@@ -146,7 +146,7 @@ async function routed(request){
  assert(stores.has('unrelated-cache'));
 
  const gallery=keyOf('./compare.html?view=8');
- const runtime=await caches.open('night-pass-runtime-90.0');
+ const runtime=await caches.open('night-pass-runtime-91.0');
  await routed({method:'GET',mode:'navigate',url:gallery});
  assert.equal(await runtime.match('./index.html'),undefined);
  assert.equal((await runtime.match('./compare.html')).body,gallery);
@@ -162,9 +162,9 @@ async function routed(request){
  }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
- assert.equal(navigation.value.body,'<script src="./night.js?v=90.0"></script>');
+ assert.equal(navigation.value.body,'<script src="./night.js?v=91.0"></script>');
  assert.equal(shell.get(keyOf('./')).body,navigation.value.body);
- for(const path of ['./night.js?v=90.0','./tandem.js?v=90.0','./tandem.css?v=90.0','./finish-replay.js?v=90.0','./finish-replay.css?v=90.0','./road-test.js?v=90.0','./road-test.css?v=90.0']){
+ for(const path of ['./night.js?v=91.0','./tandem.js?v=91.0','./tandem.css?v=91.0','./finish-replay.js?v=91.0','./finish-replay.css?v=91.0','./road-test.js?v=91.0','./road-test.css?v=91.0']){
   const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
   assert(core.called);
   assert.equal(core.value.body,keyOf(path));

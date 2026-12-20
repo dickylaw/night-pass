@@ -1,6 +1,13 @@
-# 港山夜行　｜　NIGHT PASS　·　R90.0
+# 港山夜行　｜　NIGHT PASS　·　R91.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=90.0)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=90.0&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=90.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=90.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=90.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=90.0&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=91.0)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=91.0&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=91.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=91.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=91.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=91.0&hub=career)
+
+## R91.0　跟住我對尾燈
+
+- 故事模式加強對手過彎、出彎及制動。第 1、13、18 章對手分別先行 28、44、30 米。第 6 章限時 1 分 40 秒，第 17 章要領先阿健過線。第 5 章全段領航規則見下方。
+- 深井、新娘潭和司徒拔道兩個方向均補回終點後的 320 米路面、護欄及路燈。計時線、原有里數和成績不變。
+- 圖鑑原有的 47 格現在全部使用獨立插畫。當中 27 張換上新畫，原本的章節、服裝及羈絆條件沿用。
+- 在「人物羈絆 → 相片圖鑑 → 約會別冊」翻閱六張限定寫真。完成角色的私人約會後即可收藏，約會結算頁也可直接看。已完成的約會可沿用，無需重玩。別冊不重複計算手帳的約會目標。
 
 ## R90.0　天光返德記
 
@@ -24,7 +31,7 @@
 
 ### 兩個山路目標
 
-- 第 5 章進入護航區後，與阿健保持相距 45 米內，兩車均須在過線前以至少 18 km/h 行駛，累積足 5 秒。差少許時，成績頁會列出尚欠的時間。
+- 第 5 章大埔滘。進入積水區前先帶頭，從頭車抵達 44% 處起，全程保持領先阿健 45 米內直至衝線。被追平或拋離超過 45 米會暫停，可立即重試，亦可繼續練習。
 - 第 10 章駛進影相區後，跟阿婷並排，兩車均保持時速 18 公里以上，左右相隔至少 1.6 米，前後相距 6 米內即可入鏡。前後相距 3 米內連續 1 秒可得限定相片「並肩一秒」。錯過快門仍可繼續主線。
 
 ## R81–R85　並肩一秒

@@ -141,3 +141,6 @@
  #date84 article,#date84 .line84>span,#date84 .grid84{animation:appear84 .15s ease-out}
  @keyframes appear84{from{opacity:.4}to{opacity:1}}
 }
+#date84 header button.foil91{background:linear-gradient(110deg,#f6d294,#ffeac8);border-color:#ffebb9;color:#231713}
+#date84[data-screen84=memory] header{padding-inline:2.6cqw}
+#date84[data-screen84=memory] header button{padding-inline:1.4cqw}

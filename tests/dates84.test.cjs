@@ -120,3 +120,47 @@ test('a paused date can resume or change the choice without writing, and post-CH
  assert.equal(progress.writes,1);
  hit('hide');assert(D.back());assert.equal(box.dataset.screen84,'memory')
 });
+test('R91 album contains 47 independent prints and a sealed six-print supplement',()=>{
+ const {D,list,progress}=room();
+ const prints=list.flatMap(p=>p.art);
+ assert.equal(prints.length,47);
+ const art=prints.map(a=>a.src.split('?')[0]);
+ assert.equal(new Set(art).size,47);
+ assert.equal(art.filter(u=>u.includes('/np91/')).length,27);
+ for (const row of prints) {
+  assert(row.open&&row.src&&row.title);
+  assert.deepEqual(row.layers,[]);
+  assert.match(row.src,/^\.\/assets\/np(?:80|85|91)\//)
+ }
+ for(const id of ids){
+  const p=list.find(p=>p.id===id);
+  assert.equal(D.special91(p,list),null);
+  progress.rows[id]=0;
+  assert.equal(D.special91({...p,level:3},list),null);
+  assert.equal(D.special91({...p,wardrobe81:{date:false}},list),null);
+  const q=D.special91(p,list);
+  assert(q.title&&q.caption&&!q.layers.length);
+  assert.equal(q.src,'./assets/np91/'+id+'.webp');
+  progress.rows[id]=1;
+  assert.deepEqual(D.special91(p,list),q);
+  art.push(q.src);
+ }
+ assert.equal(new Set(art).size,53);
+ for(const url of art){
+  const data=fs.readFileSync(path.join(root,url));
+  assert.equal(data.subarray(8,12).toString(),'WEBP');
+  assert(data.length>50000)
+ }
+ assert.equal(progress.writes,0)
+});
+test('R91 extra photos reveal on completion, hide and restore without changing the first choice',()=>{
+ const {D,box,hit,open,lines,progress}=room();
+ assert(open('ting'));hit('start');lines();hit('pick0');
+ assert.doesNotMatch(box.innerHTML,/np91\/|限定寫真/);
+ lines();assert.match(box.innerHTML,/限定寫真/);
+ hit('swap');assert.match(box.innerHTML,/np91\/ting.webp/);
+ hit('hide');assert.match(box.innerHTML,/np91\/ting.webp/);
+ assert(D.back());assert.match(box.innerHTML,/np91\/ting.webp/);
+ hit('swap');assert.match(box.innerHTML,/np85\/date-ting.webp/);
+ assert.deepEqual(progress.rows,{ting:0});assert.equal(progress.writes,1);
+});

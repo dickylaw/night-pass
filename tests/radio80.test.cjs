@@ -14,7 +14,7 @@ function series(n,leg80,duration=160,s=5700){
   r.p.s=s*f;
   if(r.bot)r.bot.s=r.p.s+(f<.48?10:-11);
   if(n===1&&f>.76&&f<.8)r.p.hit=1;
-  if(n===5&&f>.44)r.near80=(f-.44)*duration;
+  if(n===5&&f>=.44){r.bot.s=r.p.s-18;r.escort91={active:true}}
   let e=c.tick(i/10);
   if(e){assert.ok(e.id);assert.ok(e.text);assert.match(radio.portrait(e)[0],new RegExp('^np85/mood/'+e.id+'-'));assert.equal(c.tick(i/10),e)}
  }
@@ -113,14 +113,17 @@ test('a clean race does not trigger CH01 collision dialogue',()=>{
  assert.ok(!c.log.some(m=>m.text.includes('入彎角度')));
 });
 
-test('escort thanks require five seconds of actual support',()=>{
- const near=(v)=>{
-  const r={p:{s:4300},bot:{s:4290},near80:v};
+test('Ken only asks for the final tow when the escort is still intact',()=>{
+ const call=(escort91,gap=10)=>{
+  const r={p:{s:4300},bot:{s:4300-gap},escort91};
   const c=radio.controller({mode:'story',chapter80:5,end:5000},r);
   return c.tick(160)
  };
- assert.equal(near(4.9),null);
- assert.equal(near(5).id,'ken')
+ assert.equal(call({active:true,loss:'behind'}),null);
+ assert.equal(call({active:true,loss:'far'}),null);
+ assert.equal(call({active:true},-1),null);
+ assert.equal(call({active:true},46),null);
+ assert.equal(call({active:true}).id,'ken')
 });
 
 test('Ken changes from a rival to an escort partner, then returns as a test teammate',()=>{

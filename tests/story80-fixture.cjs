@@ -27,9 +27,9 @@ function game(initial={},overrides={}){
   const b={dataset:{np80:cmd},isConnected:connected,disabled:tag[0].includes('disabled')};
   ctx.listener({target:{closest:()=>b},stopPropagation(){}});
  };
- ctx.finish=(lead=1,time=100,near80=5)=>{
+ ctx.finish=(lead=1,time=100,escort91={complete:true,gap:20})=>{
   ctx.click('drive');
-  const r={time,bot:ctx.opt.ai?{}:null,otherTime:()=>time+lead,near80};
+  const r={time,bot:ctx.opt.ai?{}:null,otherTime:()=>time+lead,escort91};
   ctx.night.finish(r,ctx.opt);
   return r.won
  };

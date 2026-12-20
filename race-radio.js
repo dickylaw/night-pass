@@ -149,7 +149,7 @@ const NightRadio606=(()=>{
   }
   if(n===1||n===5||n===21)result=null;
   let pending=0,warned=false;
-  function due(f,gap,remaining,p,near80,photo83,braking){
+  function due(f,gap,remaining,p,escort91,photo83,braking){
    if(n===1&&data?.[4]&&!warned&&p.hit>0){
     warned=true;
     return {...data[4],tag:'擦碰'}
@@ -167,12 +167,14 @@ const NightRadio606=(()=>{
      pending++;continue
     }
     if(n===1&&i===3&&gap<=0)return;
-    if(n===5&&i===4&&(near80??0)<5)return;
+    if(n===5&&i>=3&&escort91?.loss)return;
+    if(n===5&&i===4&&(!escort91?.active||gap<=0||gap>45))return;
     const near=Math.abs(gap)<=25;
     // Do not report a fabricated split, a leading car behind us or a fixed
     // steering direction on a different bend of the same course.
     let words=line.words;
-    if(n===5&&i===4&&gap<0)words='……你頭先，特登收油睇住我？';
+    if(n===5&&i===1&&gap>34)words='喂！唔好甩低我！前面就係積水彎呀！';
+    if(n===5&&i===4)words='仲見到你對尾燈，帶埋我過終點呀！';
     if(n===1&&i===1&&gap>0)words='咁快就攝到上嚟？睇下你守唔守得住。';
     if(n===2&&i===2&&gap>=0)words='就係咁！出彎拖返高轉，唔好畀佢追返。';
     if(n===3&&i===1&&gap>0)words='喂！講明唔准讓賽㗎，等我追返上嚟！';
@@ -372,7 +374,7 @@ const NightRadio606=(()=>{
    if(now<blocked||now<1||fraction>.989)return current;
    const busy=(p.brake||0)>=.3||Math.abs(p.steer||0)>=.72;
    if(script&&p.s>start+1&&now>=next){
-    const v=script.due(fraction,gap,end-p.s,p,r.near80,r.photo83,busy);
+    const v=script.due(fraction,gap,end-p.s,p,r.escort91,r.photo83,busy);
     if(v){
      const msg=say(v.id,v.words,v.tag,v.tag!=='護航'&&/[笑哈]|靚呀|燒鵝脾|兜風|飲杯啡/.test(v.words)?'laugh':'focus',
       now,Math.max(2.8,Math.min(5.2,1.25+v.words.length*.102)));

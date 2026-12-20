@@ -62,7 +62,7 @@ const NightJournal90=(()=>{
    const p=byId(id),available=NightDates84.ready(p,people),ok=available&&Object.hasOwn(dates,id);
    const target=available?'赴約並選擇你的回應，留下專屬相片':p.level<4?
     '羈絆 Ⅳ　'+p.points+' / 90　·　解鎖第三套造型':id==='ting'&&p.wardrobe81.date?'解鎖阿翔第三套造型':p.wardrobe81.dateHint;
-   return {...person(p,'date'),ok,available,title:portrait(p),...(available?{cta:'前往約會'}:{}),hint:ok?'已留下一張專屬相片':p.met?target:p.next,
+   return {...person(p,'date'),ok,available,title:portrait(p),...(available?{cta:'前往約會'}:{}),hint:ok?'已收藏約會照及限定寫真　·　相片圖鑑 → 約會別冊':p.met?target:p.next,
     ...(ok?{image:asset('np85/date-'+id),actor:null,canView:true,cta:'重溫約會'}:{})}
   }));
   add('bonds','最高羈絆',people.filter(p=>p.id!=='sho').map(p=>({

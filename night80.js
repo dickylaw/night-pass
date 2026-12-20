@@ -177,12 +177,14 @@ const Night80=(()=>{
   const el=host.view('end','<section class="np80 credits80" style="--art:url('+pic('cg20')+')"><div class="info80"><small>NIGHT PASS　 /　第一部完</small><h1>返嚟就好。</h1><p>德記車房　·　清晨 05:45</p><footer>'+button('home','主頁')+button('book','重溫故事','class="hot80"')+'</footer></div></section>');
   bind(el,k=>k==='home'?host.home():book(21))
  }
+ const chase91={1:28,13:44,18:30};
  function plan(n,first=null){
   const [route,rev,dawn,rain,base,ai]=roads[n],driver=n===14&&first?'viv':base;
   const id=n===14&&!first?'ting':'sho',leg=first?2:1;
   const rival=vehicle(driver),own=vehicle(id);
   if(n===18){rival.car=8;rival.look.plate='IC 18'}
-  return {chapter80:n,leg80:leg,kind26:n===21&&first?'lastDescent80':'',margin80:first?.lead||0,route,reverse:first&&double(n)?!rev:!!rev,day:!!dawn,rain:!!rain,ai,
+  return {chapter80:n,leg80:leg,kind26:n===21&&first?'lastDescent80':'',margin80:first?.lead||0,route,reverse:first&&double(n)?!rev:!!rev,day:!!dawn,rain:!!rain,ai:driver==='jason'?3:ai,
+    gridLead91:chase91[n]||0,
     chassis88:n>=9&&id==='sho',power88:n>=17&&id==='sho',
     driver30:n===18?'攔截車':roster[driver],opp80:driver,you80:id,...own,tune:n>=7?1:0,rival:rival.car,rivalLook:rival.look,
     tactics58:ai?{story:true}:null,title:chapters[n].title,drama:trackCode(n)}
@@ -190,7 +192,7 @@ const Night80=(()=>{
  function objective(n){
   if(n===0)return '跟阿婷跑到終點。左手輕按轉向，鬆手回正。'+(host.auto()?'自動加速，按右邊踏板下半部煞車。':'右手上推加速，下拉煞車。');
   if(n===10)return '影相區同阿婷並排，前後相距 6 米內入鏡。3 米內維持 1 秒得完美合照。完賽即可。';
-  return ({1:'緊隨嘉雯，落後不超過 3 秒或率先衝線。',5:'護航區內，兩車過線前均須達 18 km/h，相距 45 米內累計 5 秒。',6:'在德叔的限時內完成鹿頸路。',9:'試新底盤，在清水灣道率先衝線。',13:'追上火雞哥，落後不超過 3 秒或率先衝線。',14:'石澳接力，兩棒都要率先衝線。',17:'試新波箱和中冷，完成東涌道即可。',18:'擺脫追車，率先抵達終點。',21:'先上山，再下山。兩回合都要率先衝線。'})[n]||'率先衝過終點，繼續故事。'
+  return ({1:'嘉雯在前方 '+chase91[n]+' 米起步。衝線時最多落後 3 秒。',5:'入積水區前先帶頭。阿健甩尾後，保持領先 45 米內直至衝線。被追平或拋離太遠即失敗。',6:'在德叔的限時內完成鹿頸路。',9:'試新底盤，在清水灣道率先衝線。',13:'火雞哥在前方 '+chase91[n]+' 米起步。衝線時最多落後 3 秒。',14:'石澳接力，兩棒都要率先衝線。',17:'東涌道試車。用新波箱突破阿健的封線，率先衝線。',18:'攔截車在前方 '+chase91[n]+' 米起步。突破封鎖，率先衝線。',21:'先上山，再下山。兩回合都要率先衝線。'})[n]||'率先衝過終點，繼續故事。'
  }
  function briefing88(n,first,choices){
   const line=(id,words)=>'<div class="radio88"><img alt="" src="'+portrait(id)+'"><div><b>'+roster[id]+'</b>　'+words+'</div></div>';
@@ -212,7 +214,7 @@ const Night80=(()=>{
   memo('grid');const opt=plan(n,first);
   const desc=host.road(opt);
   if(n===6||n===14)opt.guide83=choices[n===6?5:13];
-  opt.limit80=n===6?Math.ceil(desc.length/21):0;
+  opt.limit80=n===6?Math.ceil(desc.length/24):0;
   const radio=briefing88(n,first,choices),summit=n===21&&first;
   const weather=n===21?(summit?'破曉 · 雨勢漸弱':'深夜 · 暴雨'):desc.date;
   const who=opt.opp80,leg=double(n)?'　／　第 '+opt.leg80+(n===14?' 棒':' 回合'):'';
@@ -271,6 +273,10 @@ const Night80=(()=>{
   const advice=gap>3?(p.s>bot.s?'等阿婷':'追近阿婷')+'　相距 '+Math.ceil(gap)+' m':!beside?'移到阿婷側邊':bot.s<start?'等阿婷入鏡':'穩住車速';
   text((r.photo83?'已入鏡':'影相區')+'　'+advice,!!r.photo83)
  }
+ function escortAdvice91(run){
+  return (run.loss==='far'?'拋離阿健超過 45 米':run.lostAt?'阿健追平了你':'進入積水區時未能帶頭')+
+   '<br>入積水區前先帶頭，保持約 20 米距離直到衝線。'
+ }
  function observe(r,road,opt){
   const el=document.getElementById('goal80');
   function text(label,ok=false){
@@ -309,25 +315,27 @@ const Night80=(()=>{
    return
   }
   if(n!==5)return;
-  if(r.p.s<.44*road.length)return text('護航區前　'+Math.ceil(.44*road.length-r.p.s)+' m');
-  if((r.near80||0)>=5)return text('護航成功　跑到終點',true);
-  // Only count an interval bounded by two valid observations. A parked car
-  // keeps its previous progress, and a finisher never becomes a stationary target.
-  const ended=r.done||r.p.s>=road.length||r.bot.s>=road.length||r.bot.finishTime!=null;
-  const moving=r.p.v>=5&&r.bot.v>=5;
-  const gap=Math.abs(r.p.s-r.bot.s);
-  const together=!ended&&moving&&gap<=45;
-  const dt=Math.min(.1,Math.max(0,r.time-(r.prev80??r.time)));
-  r.prev80=together?r.time:undefined;
-  if(together){
-   r.near80=(r.near80||0)+dt;
-   if(r.near80>=5-1e-9){
-    r.near80=5;
-    return text('護航成功　跑到終點',true)
-   }
+  const run=r.escort91;
+  const gap=r.p.s-r.bot.s;
+  const delta=Math.ceil(Math.abs(gap))+' m';
+  const hint=gap>=34?'收油等佢':gap<=0?'超前阿健':gap<10?'拉開少少':'守住車距';
+  const highlight=state=>{if(el&&el.dataset.escort!==state)el.dataset.escort=state};
+  if(run?.loss){
+   highlight('lost');
+   return text('護航失敗　'+(run.loss==='far'?'拋離過遠':'被追平')+'　／　練習中')
   }
-  const hint=ended?'護航結束':gap>45?(r.p.s>r.bot.s?'等一等阿健':'追近阿健'):!moving?'兩車須達 18 km/h':'護航中';
-  text(hint+'　'+tenths83(r.near80||0)+' / 5.0 秒',together)
+  if(run?.complete)return text('護航成功　領先 '+Math.ceil(run.gap)+' m',true);
+  highlight(gap>=34||gap<10?'warn':'on');
+  if(el?.style){
+   const pos=Math.round(Math.max(0,Math.min(45,gap))*100/45)+'%';
+   if(el.style.getPropertyValue('--lead91')!==pos)el.style.setProperty('--lead91',pos)
+  }
+  if(!run?.active){
+   const left=Math.ceil((run?.start??.44*road.length)-Math.max(r.p.s,r.bot.s));
+   const advice=gap>=34?'等阿健　+':gap<0?'追前 ':gap===0?'先帶頭':'領先 ';
+   return text('距護航 '+Math.max(0,left)+' m　'+advice+(gap?delta:''),gap>=10&&gap<34)
+  }
+  text('護航　領先 '+delta+'　'+hint,gap>=10&&gap<34)
  }
  function outcome83(n,r,opt,opp,lead,passed){
   if(n===10){
@@ -335,9 +343,9 @@ const Night80=(()=>{
    return photoLabels[grade]+'　／　'+(best>grade?'相簿保留'+photoLabels[best]:grade===2?'並排滿 1 秒':grade?'並排 3 米內滿 1 秒可升級':'下次試試並排入鏡')
   }
   if(n===5){
-   if(passed)return '護航 5.0 / 5.0 秒';
-   const ms=Math.max(1,Math.ceil((5-(r.near80||0))*1000-1e-7));
-   return '護航 '+((5000-ms)/1000).toFixed(3)+' / 5 秒　尚欠 '+(ms/1000).toFixed(3)+' 秒'
+   const run=r.escort91;
+   if(passed)return '全段護航成功　衝線領先 '+Math.ceil(run.gap)+' 米';
+   return (run?.loss==='far'?'拋離超過 45 米':'未能保持領先')+'　／　護送了 '+(run?.lostAt||0)+' 米'
   }
   if(n===1||n===13){
    const diff=Math.abs(lead);
@@ -350,7 +358,7 @@ const Night80=(()=>{
  function finish(r,opt){
   const a=active,{n,first}=a;
   const time=r.time,opp=r.bot?r.otherTime():opt.limit80;
-  const lead=opp-time,passed=[0,10,17].includes(n)||([1,13].includes(n)?lead>=-3:n===5?(r.near80||0)>=5:lead>0);
+  const lead=opp-time,passed=[0,10].includes(n)||([1,13].includes(n)?lead>=-3:n===5?!!(r.escort91?.complete&&!r.escort91.loss&&r.escort91.gap>0&&r.escort91.gap<=45&&lead>0):lead>0);
   const relay=double(n)&&!first;
   let line=NightRadio606.finish80(r,passed,lead);
   if(n===14&&relay&&passed){
@@ -406,9 +414,9 @@ const Night80=(()=>{
    }
    else if(k==='continue'&&passed){host.enter();relay?grid():scene('post')}
   });
-  host.film85?.(el,opt,null,{passed,lead,relay,near:r.near80||0,hits:r.p?.hit||0,photo:r.photo83||0});
+  host.film85?.(el,opt,null,{passed,lead,relay,escortLoss:r.escort91?.loss,hits:r.p?.hit||0,photo:r.photo83||0});
   return label
  }
- return {chapters,connect:api=>host=api,normalize,state,card,book,go,resume,grid,observe,finish,plan,roster,opponents,vehicle,portrait,trackCode,
+ return {chapters,escortAdvice91,connect:api=>host=api,normalize,state,card,book,go,resume,grid,observe,finish,plan,roster,opponents,vehicle,portrait,trackCode,
    get current(){return active?.n},get playing(){return !!active}}
 })();

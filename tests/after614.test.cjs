@@ -51,10 +51,13 @@ test('Story album outfits match each chapter and do not preview the Sunday costu
  for(const best of [[],[miss,null]]){
   const {promise73}=require('./bond-fixture81.cjs')(P,S);
   const prints=B.list({promise73,side604:{ting:{best}}}).flatMap(p=>p.art);
-  const layers=title=>prints.find(a=>a.title===title).layers.join(' ');
-  assert.match(layers('鹿頸晨光'),/sho\/alt/);
-  for(const title of ['雨夜線報','飛鵝濃霧'])assert.match(layers(title),/sho\/hero/);
-  assert.doesNotMatch(prints.flatMap(a=>a.layers).join(' '),/(?:sho|ting)\/casual/)
+  assert.equal(prints.length,47);
+  assert(prints.every(a=>a.layers.length===0));
+  const image=title=>prints.find(a=>a.title===title).src;
+  assert.match(image('鹿頸晨光'),/np91\/morning.webp$/);
+  assert.match(image('雨夜線報'),/np91\/van.webp$/);
+  assert.match(image('飛鵝濃霧'),/np91\/mist.webp$/);
+  assert.doesNotMatch(prints.map(a=>a.src).join(' '),/(?:sho|ting)\/casual/)
  }
 });
 test('every personal card branches on its own goal, restores each shot, and drives the next radio call',()=>{

@@ -55,6 +55,31 @@ test('CH21 plans a more aggressive second leg without raising the rival car’s 
   assert.deepEqual(start(21,1).bot.spec,start(21,2).bot.spec);
 });
 
+test('Only story pursuits use the advertised grid gap, at rest with an untouched race clock',()=>{
+  for (const [n,meters] of [[1,28],[13,44],[18,30]]) {
+    const g=game({done:n-1});
+    g.night.resume();g.scene.onDone();
+    assert.ok(g.html.includes(meters+' 米起步'));
+    const race=start(n);
+    assert.deepEqual([race.p.s,race.bot.s,race.bot.v,race.time],[0,meters,0,0]);
+    assert.equal(start(n,1,{race608:'duel'}).bot.s,0);
+  }
+  assert.equal(start(21,2,{gridLead91:30}).bot.s,0);
+  assert.equal(start(5).bot.s,0);
+});
+test('Story pace choices only change target driving, not the car; partners keep their own pace',()=>{
+  const unchanged={limit:140,grip:.808,power:.99,brake:8.1,delay:.175,read:.09};
+  for(const n of [5,10]) {
+    const p={...unchanged};
+    storyPace88(p,n,1);
+    assert.deepEqual(p,unchanged);
+  }
+  const early={},late={};
+  storyPace88(early,0,1);storyPace88(late,21,2);
+  assert.ok(late.read>early.read&&late.brake>early.brake&&late.delay<early.delay);
+  assert.deepEqual(start(8).bot.spec,start(8,1,{race608:'duel'}).bot.spec);
+  assert.equal(night.plan(8).ai,night.plan(11).ai);
+});
 test('The storm eases only on the return leg, both cars retain wet grip, replay follows position',()=>{
   const o=night.plan(21,{lead:1}),r=start(21,2);
   assert.equal(start(21,1).sky88,undefined);

@@ -83,6 +83,13 @@
 .fighterName .rivalShow{width:min(29%,12.2rem);border-radius:.5rem}
 #goal80{position:absolute;top:2%;left:50%;transform:translateX(-50%);padding:.5rem 1.15rem;background:#07111deb;color:#ffe4b5;text-shadow:0 1px 4px #000;font-size:1.76rem;line-height:1.3;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.035em;border-bottom:2px solid #ff9a48;pointer-events:none;white-space:nowrap}
 #goal80:empty{display:none}
+#goal80[data-escort]{font-size:min(1.74rem,2.25vmax);letter-spacing:.02em}
+#goal80[data-escort="warn"]{color:#ffdf94;border-color:#ffb53b;background:#2c1d09ed}
+#goal80[data-escort]:not([data-escort="lost"])::before,
+#goal80[data-escort]:not([data-escort="lost"])::after{content:"";position:absolute;bottom:-3px;pointer-events:none}
+#goal80[data-escort]:not([data-escort="lost"])::before{left:0;right:0;height:4px;background:linear-gradient(to right,#ce5031,#ffc354 15%,#4fe1ac 24%,#4fe1ac 72%,#ffc354 84%,#ce5031)}
+#goal80[data-escort]:not([data-escort="lost"])::after{left:var(--lead91,50%);transform:translateX(-50%);width:4px;height:9px;background:#fff;box-shadow:0 0 0 1px #000a}
+#goal80[data-escort="lost"]{color:#ffe3dc;border-color:#fb6756;background:#3e100fee}
 #goal80[data-ok="1"]{color:#a7ffdf;border-color:#64edad}
 /* During GO, keep the close-car warning below the objective, clear of both captions. */
 #app:has(#count:not(:empty)) #goal80:not(:empty)~#overtake:not(:empty){top:calc(2% + 3.7rem + 2px)}

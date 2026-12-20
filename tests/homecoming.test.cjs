@@ -15,22 +15,24 @@ test('Every pre- and post-race chapter restores the exact frame. Restart discard
 });
 
 test('The first ride, timed test, pursuit and escort use their actual goals including the boundary values',()=>{
- for(const [n,lead,time,near,expected] of [
-  [0,-30,100,0,true],[10,-30,100,0,true],[17,-30,100,0,true],
+ for(const [n,lead,time,escort,expected] of [
+  [0,-30,100,0,true],[10,-30,100,0,true],[17,-30,100,0,false],[17,0,100,0,false],[17,.001,100,0,true],
   [1,-3,90,0,true],[13,-3,100,0,true],[1,-3.001,100,0,false],[13,-3.001,100,0,false],
-  [5,2,100,4.999,false],[5,-2,100,5,true],[6,0,200,0,false],[6,0,199.999,0,true],
+  [5,2,100,{complete:false,loss:'behind'},false],[5,-2,100,{complete:true,gap:10},false],[5,2,100,{complete:true,gap:45},true],[6,0,175,0,false],[6,0,174.999,0,true],
   [7,0,100,0,false],[7,.001,100,0,true]]){
   const g=game({done:n-1});g.night.resume();g.scene.onDone();
-  assert.equal(g.finish(lead,time,near),expected,'CH '+n+' lead '+lead);
+  assert.equal(g.finish(lead,time,escort),expected,'CH '+n+' lead '+lead);
   assert.equal(g.save.checkpoint.part,expected?'post':'grid');
   assert.equal(Boolean(g.save.results[n]),expected)
  }
  const g=game({done:4});g.night.resume();g.scene.onDone();
- const r={time:10,p:{s:439,v:20},bot:{s:450,v:20}},tick=()=>{r.time+=.05;g.night.observe(r,{length:1000},{chapter80:5})};
- tick();assert.match(g.goal.textContent,/護航區前/);
- r.p.s=440;r.bot.s=486;for(let i=0;i<110;i++)tick();assert(!r.near80);
- r.bot.s=485;for(let i=0;i<103;i++)tick();
- assert(r.near80>=5);assert.match(g.goal.textContent,/護航成功/)
+ const r={time:10,p:{s:410,v:20},bot:{s:400,v:20},escort91:{start:440}};
+ const tick=()=>g.night.observe(r,{length:1000},{chapter80:5});
+ tick();assert.match(g.goal.textContent,/距護航 30 m/);
+ r.p.s=440;r.bot.s=420;r.escort91.active=true;
+ tick();assert.match(g.goal.textContent,/護航　領先 20 m/);
+ r.p.s=999;r.bot.s=962;tick();assert.match(g.goal.textContent,/收油/);
+ r.escort91.loss='behind';tick();assert.match(g.goal.textContent,/失敗/)
 });
 
 test('Release physics reaches the upper gate and full return under both wear settings',()=>{

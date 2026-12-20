@@ -230,6 +230,21 @@ const NightDates84=(()=>{
  function status(p,people){
   return !ready(p,people)?'locked':has(read(),p.id)?'kept':'ready'
  }
+ // These six plates belong to completed dates. Replaying, previewing,
+ // or importing an unmet choice must never expose a locked URL.
+ const plates91={
+  ting:['馬灣踏浪','平時成日追住我架車，今日落水追吓我吖！'],
+  man:['尾班天星','仲趕得切尾班船。不過，你想唔想陪我行多陣？'],
+  snow:['一比一','上次送你嗰架係一比六十四，今次呢身水就一比一喇！'],
+  viv:['留低個日落','叫我阿詩啦。呢個日落，我淨係想同你睇。'],
+  fish:['今次到你影','唔使睇住個觀景器啦。最後嗰朵煙花，陪我一齊睇。'],
+  lam:['打烊後的第一首歌','今晚唔收歌紙。你坐近啲，我彈畀你一個人聽。']
+ };
+ function special91(p,people){
+  if(status(p,people)!=='kept')return null;
+  const [title,caption]=plates91[p.id];
+  return {title,caption,src:'./assets/np91/'+p.id+'.webp',layers:[],open:true,limited:true,special91:true}
+ }
  const labels={locked:'約會條件',ready:'私人約會',kept:'約會相簿'};
  function entry(p,people){
   if(!eligible(p))return '';
@@ -247,7 +262,7 @@ const NightDates84=(()=>{
  const cg=id=>'./assets/np85/date-'+id+'.webp';
  const portrait=(id,look)=>'<img alt="" draggable="false" class="actor84 '+(id==='sho'?'sho84 '+look:'guest84')+
    '" src="./assets/np80/dialogue/'+id+'/'+look+'.webp">';
- const photo=id=>'<div class="still84" style="--cg:url('+cg(id)+')"><img draggable="false" src="'+cg(id)+'" alt="'+
+ const photo=(id,src=cg(id))=>'<div class="still84" style="--cg:url('+src+')"><img draggable="false" src="'+src+'" alt="'+
   book[id].name+' · '+book[id].place+'"></div>';
  const header=(title,extra='')=>'<header>'+button('back','‹　返回')+'<span>'+title+'</span>'+extra+'</header>';
  function open(root,people,chosen){
@@ -258,6 +273,7 @@ const NightDates84=(()=>{
   const id=p.id,story=book[id],canPlay=ready(p,people),wasInert=root.inert;
   const origin=document.activeElement,box=document.createElement('section');
   const save=read();
+  let special=false;
   let screen='',at=0,pick=null,filmId=id,displayed=null,fromShelf=false,hidden=false;
   box.id='date84';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
   box.setAttribute('aria-label','私人約會');box.tabIndex=-1;
@@ -353,29 +369,37 @@ const NightDates84=(()=>{
    }).join('');
    render('album',header('約會相簿　'+count())+'<div class="grid84">'+tiles+'</div>')
   }
-  function memory(key,album,ending=save[key]){
+  function memory(key,album,ending=save[key],showExtra=false){
    if(!shown(key))return;
    filmId=key;displayed=ending;fromShelf=album;
+   const plate=special91(find(key),people);
+   special=!!(showExtra&&plate);
+   if(special){
+    render('memory',photo(key,plate.src)+header('約會別冊',button('swap','約會原相')+button('hide','看全圖'))+
+     '<article><small>'+book[key].name+'　／　限定</small><h2>'+plate.title+'</h2><p>「'+plate.caption+'」</p><footer>'+
+     button('back',album?'返回相簿':'完成','hot84')+'</footer></article>',key);
+    return
+   }
    const a=book[key],kept=a.paths[save[key]],alt=ending!==save[key];
    const after=host.done()>=21;
    const heading=alt?'重溫 · '+a.paths[ending].keepsake+'　／　保留初次後記':a.name+'　／　'+a.place;
    const open=after?'後記　'+kept.keepsake:kept.keepsake;
    const body=after?kept.later:'「'+kept.answer+'」　完成 CH.21 後，返嚟睇埋我哋嘅後記。';
-   render('memory',photo(key)+header(a.title,button('hide','看全圖'))+
+   render('memory',photo(key)+header(a.title,(plate?button('swap','限定寫真','foil91'):'')+button('hide','看全圖'))+
     '<article><small>'+heading+'</small><h2>'+open+'</h2><p>'+body+'</p><footer>'+
     (album?'':button('shelf','約會相簿'))+button('back',album?'返回相簿':'完成','hot84')+'</footer></article>',key)
   }
   function toggle(){
    if(hidden){
     hidden=false;
-    if(screen==='play')play();else memory(filmId,fromShelf,displayed);
+    if(screen==='play')play();else memory(filmId,fromShelf,displayed,special);
     return
    }
    if(screen!=='memory'&&(screen!=='play'||pick===null))return;
    hidden=true;
    const key=screen==='play'?id:filmId;
    box.dataset.screen84='full';
-   box.innerHTML=button('hide',photo(key),'full84');
+   box.innerHTML=button('hide',photo(key,screen==='memory'&&special?special91(find(key),people)?.src:undefined),'full84');
    box.querySelector('button').setAttribute('aria-label','顯示文字');
    box.focus({preventScroll:true})
   }
@@ -385,6 +409,7 @@ const NightDates84=(()=>{
    if(what==='back')return goBack();
    if(what==='hide')return toggle();
    if(hidden)return;
+   if(screen==='memory'&&what==='swap')return memory(filmId,fromShelf,displayed,!special);
    if(screen==='invite'||screen==='memory'){
     if(what==='shelf')return shelf();
     if(canPlay&&screen==='invite'){
@@ -425,5 +450,5 @@ const NightDates84=(()=>{
   invite();
   return true
  }
- return {connect,normalise,entry,open,back,ready,ids:ids.slice()}
+ return {connect,normalise,entry,open,back,ready,special91,ids:ids.slice()}
 })();

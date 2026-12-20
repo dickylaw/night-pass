@@ -191,26 +191,41 @@ const BondRoom45 = (() => {
  function allPhotos(){
   return people.flatMap(p=>p.art.map((a,i)=>({a,p,i}))).filter(row=>row.a.open)
  }
+ function specialList91(){
+  if(typeof NightDates84==='undefined'||!NightDates84.special91)return [];
+  return NightDates84.ids.map(id=>{
+   const p=people.find(p=>p.id===id);
+   return {p,i:-1,a:NightDates84.special91(p,people)}
+  })
+ }
  function shelf(list,at=0){
   const unlocked=allPhotos();
   if(!list){
    filter46='all';focus46=chosen;
    list=unlocked
   }
-  if(!list.length)return;
+  const bonus=filter46==='date91',slots=specialList91(),earned=slots.filter(q=>q.a);
+  if(bonus)list=earned;
+  if(!list.length&&!bonus)return;
   collection=list;
-  const pages=Math.ceil(list.length/8);
+  const pages=Math.max(1,Math.ceil(list.length/8));
   shelfPage=(at+pages)%pages;
   const floor=shelfPage*8,privateCount=unlocked.filter(q=>q.a.level===4).length;
   mode='shelf';
   const button=(kind,title)=>'<button data-group="'+kind+'" aria-pressed="'+(kind===filter46)+'"'+(kind==='IV'&&!privateCount?' disabled':'')+'>'+title+'</button>';
-  const cards=list.slice(floor,floor+8).map(({p,a},j)=>
-    '<button class="pic46" data-pic="'+(floor+j)+'">'+print80(a)+'<small class="'+(a.limited?'limited53':'')+'">'+(a.level===4?'珍藏':'CH.'+String(a.chapter).padStart(2,'0'))+'</small><b>'+p.name+'　<span>'+a.title+'</span></b></button>').join('');
-  const hint=privateCount?'點相片放大　·　左右翻閱':'羈絆達到 90 點，解鎖人物珍藏';
-  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45"><button data-return>'+left+'羈絆</button><h1>相片圖鑑</h1><span>'+unlocked.length+' / '+people.reduce((n,p)=>n+p.art.length,0)+'</span>'+
-   '<nav class="filters46">'+button('all','已收藏')+button('IV','珍藏　'+privateCount)+'</nav></header>'+
-   '<section class="pins46">'+cards+(unlocked.length===1&&list[0].p.id==='sho'?'<aside><b>第一張相，係阿翔。</b><p>在荃灣德記車房，接過廿四號的車匙。</p></aside>':'')+'</section>'+
-   '<footer class="pages46"><span>'+hint+'</span><button data-turn="-1" aria-label="上一頁" '+(pages<2?'disabled':'')+'>'+left+'</button><b>'+(shelfPage+1)+' / '+pages+'</b><button data-turn="1" aria-label="下一頁" '+(pages<2?'disabled':'')+'>'+left+'</button></footer>'
+  const cards=(bonus?slots:list.slice(floor,floor+8)).map(({p,a},j)=>{
+   const name=p?.met?p.name:'未結識';
+   if(!a)return '<div class="unseen91">'+lock+'<b>'+name+'</b><span>完成私人約會</span></div>';
+   const pos=bonus?earned.findIndex(row=>row.p===p):floor+j;
+   const tag=bonus?'限定　0'+(j+1):a.level===4?'珍藏':'CH.'+String(a.chapter).padStart(2,'0');
+   return '<button class="pic46" data-pic="'+pos+'">'+print80(a)+'<small class="'+(a.limited?'limited53':'')+'">'+tag+'</small><b>'+p.name+'　<span>'+a.title+'</span></b></button>'
+  }).join('');
+  const hint=bonus?(earned.length?'點相片可看全圖，再點一下隱藏文字':'羈絆 Ⅳ 及第三套造型開放約會，赴約後收藏限定寫真'):privateCount?'點相片放大　·　左右翻閱':'羈絆達到 90 點，解鎖人物珍藏';
+  const tally=bonus?earned.length+' / 6':unlocked.length+' / '+people.reduce((n,p)=>n+p.art.length,0);
+  root.innerHTML='<div class="kinSky45"></div><header class="kinHead45 shelfHead91"><button data-return>'+left+'羈絆</button><h1>相片圖鑑</h1><span>'+tally+'</span>'+
+   '<nav class="filters46">'+button('all','已收藏')+button('IV','珍藏　'+privateCount)+(slots.length?button('date91','約會別冊　'+earned.length):'')+'</nav></header>'+
+   '<section class="pins46'+(bonus?' plates91':'')+'">'+cards+(!bonus&&filter46==='all'&&unlocked.length===1&&list[0].p.id==='sho'?'<aside><b>第一張相，係阿翔。</b><p>在荃灣德記車房，接過廿四號的車匙。</p></aside>':'')+'</section>'+
+   '<footer class="pages46"><span>'+hint+'</span>'+(bonus?'':'<button data-turn="-1" aria-label="上一頁" '+(pages<2?'disabled':'')+'>'+left+'</button><b>'+(shelfPage+1)+' / '+pages+'</b><button data-turn="1" aria-label="下一頁" '+(pages<2?'disabled':'')+'>'+left+'</button>')+'</footer>'
  }
  function showPic(n){
   const item=collection[n];
@@ -264,7 +279,7 @@ const BondRoom45 = (() => {
    '</ol><small>'+tip+'</small></div>'
  }
  function photo(n){
-  const a=chosen.art[n];
+  const a=n===-1?collection?.find(row=>row.p===chosen&&row.i===-1)?.a:chosen.art[n];
   if(!a?.open)return;
   index=n;mode='art';
   const count=collection?.length||openCount(chosen);

@@ -64,15 +64,15 @@ function runLeg({screen, race, road, options, sample, finish}, Night80, pace = 1
   }
   // Leave space for a side-by-side pass on the tightest courses.
   const offset = n === 21 && options.leg80 === 2 ? -1.5 :
-    n === 10 || (n === 14 && options.leg80 === 2) ? -1.2 :
-    [9, 16, 19].includes(n) ? 1.2 : 0;
+    [9, 10, 19].includes(n) || (n === 14 && options.leg80 === 2) ? -1.2 :
+    n === 16 ? 1.2 : 0;
   for (let frame = 0; frame < 60 * 600 && !race.done; frame++) {
     const pt = sample(road, player.s + player.v * .16), grip = player.w14.grip ?? 1;
     const turn = (.9 * pt.bend609 + .1 * pt.k) * player.v ** 2 / (player.spec.grip * grip)
       - .75 * (player.x - offset) - .13 * player.lateral;
     const j = Math.min(targets.length - 1, Math.round((player.s + player.v * .06) / 2));
     let speed = pace * targets[j] * Math.sqrt(grip);
-    if (n === 5 && (race.near80 || 0) < 5) {
+    if (n === 5) {
       const gap = player.s - race.bot.s;
       if (gap >= 22) speed = Math.min(speed, Math.max(5, race.bot.v - (gap - 22) / 7));
     }
@@ -97,7 +97,7 @@ function runLeg({screen, race, road, options, sample, finish}, Night80, pace = 1
     chassis: !!player.spec.chassis88, power: !!player.spec.power88,
     dawn: race.sky88?.dawn88, rain: race.sky88?.rain,
     rival: options.opp80, car: options.rival, tactic: options.kind26, lead, time: race.time, hits: player.hit, wear: !!player.w14.sim,
-    passed: race.won, photo: race.photo83, escort: race.near80, checkpoint: Night80.state().checkpoint
+    passed: race.won, photo: race.photo83, escort: race.escort91, checkpoint: Night80.state().checkpoint
   };
 }
 
@@ -167,7 +167,7 @@ async function checkProgress({mode,wear,state,skip,select,errors,race}) {
       assert.equal(r.checkpoint?.part, leg < legs ? 'grid' : 'post', label);
       if (n in newRoads) assert.equal(r.route, newRoads[n], label);
       if (n === 10) assert.equal(r.photo, 2, 'Perfect photo was not taken');
-      if (n === 5) assert.ok(r.escort >= 5, 'Escort target was not met');
+      if (n === 5) assert.ok(r.escort.complete && !r.escort.loss && r.escort.gap > 0 && r.escort.gap <= 45, 'Escort broken before the line');
       if (n === 14) assert.deepEqual([r.driver, r.rival], leg === 1 ? ['ting','jason'] : ['sho','viv'], label);
       if (n === 21) {
         assert.deepEqual([r.rival, r.car], ['lei', 16], label);

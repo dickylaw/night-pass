@@ -11,15 +11,16 @@ const init=new Function('localStorage','W1',
  part('var ho=','function tQ(')+';const '+part('V3=[[',',_A=[{name:')+
  ';var o5=[],Gi=[],zt=[],y7=[],'+part('r2=[[',',M4=')+',f9=[],r8=[],vA={};'+
  part('function rm(A,e)','var fc=()=>a3')+';'+
+ part('const storyRoadInfo80 =','function routeStops68(')+
  part('const exits79=[','var HD=class{')+
  'const C2=Math.PI,Q5=k4,ge=x0,de=x0,p7=Math.floor,C3=Math.cos,H2=Math.sin,bA=k4;'+
  part('function uA(A,e,','function _u(A)')+part('function p2(A,e,','var U7=')+
  ';return {l3,T6,finishRoad79,Xu,p2,uA}');
 const {l3,T6,finishRoad79,Xu,p2,uA}=init({getItem(){return null},setItem(){assert.fail('save')}},{sim14:false});
-const length=[8178,4046,3806,3774,4344,1976,7146,8408,4698,5646,4338,5552,2388];
+const length=[8178,4046,3806,3774,4344,1976,7146,8408,4698,5646,4338,5552,2388,1492,7396,4072];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const delta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
-test('all 26 official finish positions and original samples survive repeat rendering',()=>{
+test('all 32 official finish positions and original samples survive repeat rendering',()=>{
  assert.equal(T6.length,length.length);
  for(const [id,n] of length.entries())for(const reverse of [false,true]){
   const race=l3(id,reverse);
@@ -41,7 +42,7 @@ test('all 26 official finish positions and original samples survive repeat rende
  }
 });
 test('exit edges are continuous, correctly oriented, and free of folded road quads',()=>{
- for(let i=0;i<26;i++){
+ for(let i=0;i<length.length*2;i++){
   const race=l3(i>>1,!!(i&1));Xu(race);
   const track=finishRoad79(race),p=track.points,j=race.length/2;
   for(let k=j+1;k<p.length;k++){

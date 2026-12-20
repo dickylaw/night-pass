@@ -33,7 +33,7 @@ const NightCinema85=(()=>{
   16:['你老豆都係咁聽條胎把聲。','收細啲油，聽清楚。'],
   19:['今次，睇住你過線喇。','唔緊要。彬叔陪你再行。']
  };
- function reaction(opt,{passed,lead,near=0,hits=0,photo=0}){
+ function reaction(opt,{passed,lead,escortLoss,hits=0,photo=0}){
   const n=opt.chapter80,close=Math.abs(lead)<.25;
   const say=(id,mood,words)=>({id,mood,words});
   const rival=(mood,words)=>say(opt.opp80,mood,words);
@@ -43,7 +43,7 @@ const NightCinema85=(()=>{
    case 1:return !passed?rival('serious','過咗三秒。識掃地吖嘛？'):
     rival('smile',lead>0?'跑到我前面添。':'三秒之內。到你講規矩。');
    case 5:return passed?rival('worry','頭先，好彩你仲喺度。'):
-    say('sho','worry',near>=4?'爭少少就陪夠五秒。':lead>0?'我跑得太快，甩咗健哥。':'健哥，等埋我！');
+    say('sho','worry',escortLoss==='far'?'我跑得太快，甩咗健哥。':'我守唔住前面個位，健哥跟唔到我條線。');
    case 6:return passed?rival('serious','停錶。……再睇清楚先。'):
     rival('serious',close?'就爭嗰一丁點。再嚟。':'過鐘。下一轉，早啲煞。');
    case 10:return say('fish',photo===2?'blink':'smile',
@@ -53,7 +53,7 @@ const NightCinema85=(()=>{
    case 14:
     if(opt.leg80===1)return say('ting',passed?'smile':'serious',passed?'阿翔，到你接棒！':'呢一棒，我自己追返。');
     return passed?say('ting','blink','兩棒都贏晒，師傅！'):rival('serious','仲差一棒，條匙留喺我度。');
-   case 17:return hits?say('snow','worry','有碰過？等我睇吓個底。'):rival('smile','呢副波箱，啱你喇。');
+   case 17:return !passed?rival('serious','等車頭擰返直先俾盡油，再試！'):hits?say('snow','worry','有碰過？等我睇吓個底。'):rival('smile','呢副波箱，啱你喇。');
    case 18:return passed?say('ting','worry','阿翔？應我一聲呀！'):say('man','serious','佢封咗線，我再幫你擋。');
    case 21:
     if(!passed)return rival('serious',opt.leg80===1?'第一場都過唔到我。':'第二場，唔到你話事。');
