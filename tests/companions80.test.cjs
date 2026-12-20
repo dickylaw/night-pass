@@ -23,7 +23,7 @@ test('every companion and correspondent follows the completed chapter, never an 
   assert.equal(list.length,14);
   for(const p of list){
    assert.equal(side.ready(p),n>=gates[p.id],p.id+' @ '+n);
-   assert.equal(!!p.mail67,n>=mailbox[p.id],p.id+' @ '+n);
+   assert.equal(!!p.mail67,n>=mailbox[p.id]&&p.level>=2,p.id+' @ '+n);
   }
  }
  assert.equal(side.arcs.length,6);
@@ -42,7 +42,12 @@ test('twelve senders, both answers and all four racing outcomes survive normalis
   const ticket=mail.grid(bonds.list(save),'story',1);
   assert.ok(ticket.radio.text);
   const race={done:true,bot:result!=='finish',won:result==='good',teamDelta30:result==='tie'?0:1};
-  assert.equal(mail.finish(save,bonds.list(save),ticket,race).length,12);
+  assert.deepEqual(mail.finish(save,bonds.list(save),ticket,race),[ticket.radio.id]);
+  for(let i=1;i<12;i++){
+   const next=mail.grid(bonds.list(save),'story',1);
+   assert.deepEqual(mail.finish(save,bonds.list(save),next,race),[next.radio.id])
+  }
+  assert.equal(mail.grid(bonds.list(save),'story',1),null);
   assert.deepEqual(mail.finish(save,bonds.list(save),ticket,race),[]);
   save.mail67=mail.normalise(JSON.parse(JSON.stringify(save.mail67)));
   const items=mail.items(bonds.list(save),routes);
@@ -130,7 +135,8 @@ test('34 story photos and 13 personal keepsakes across the 47 current album entr
   for(const p of people){
    assert.equal(p.name,story.roster[p.id]);
    for(const a of p.art){
-    const dayLock=p.id==='snow'&&a.level===1&&n<10;
+    const dayLock=p.id==='snow'&&a.level===1&&n<14||
+     (p.id==='sho'&&a.chapter===4||p.id==='ken'&&a.chapter===2&&a.level===2)&&n<6;
     assert.equal(a.open,n>=a.chapter&&a.level!==4&&!dayLock);
     if(!a.open){assert.equal(a.src,'');assert.deepEqual(a.layers,[]);continue}
     for(const url of [a.src,...a.layers]){

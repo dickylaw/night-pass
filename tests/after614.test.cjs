@@ -39,13 +39,15 @@ test('The after-hours shelf and other outings respect the Sunday unlock, includi
   assert.match(view(best,'film'),/sho\/hero/);
   assert.doesNotMatch(view(best,'film'),/sho\/casual/)
  }
- for(const best of [[miss,null],[null,pass]]){
+ assert.doesNotMatch(view([miss,null],'shelf'),/ting\/casual/);
+ assert.doesNotMatch(view([miss,null],'film'),/sho\/casual/);
+ for(const best of [[pass,null],[null,pass]]){
   assert.match(view(best,'shelf'),/ting\/casual/);
   assert.match(view(best,'film'),/sho\/casual/)
  }
 });
 test('Story album outfits match each chapter and do not preview the Sunday costumes',()=>{
- chapter(21);
+ chapter(21,{},require('./bond-fixture81.cjs').clean87());
  for(const best of [[],[miss,null]]){
   const {promise73}=require('./bond-fixture81.cjs')(P,S);
   const prints=B.list({promise73,side604:{ting:{best}}}).flatMap(p=>p.art);

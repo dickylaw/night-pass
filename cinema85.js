@@ -10,6 +10,7 @@ const NightCinema85=(()=>{
  function sequence(opt,retry){
   const n=opt.chapter80;
   if(retry)return ['eyes'];
+  if(n===9||n===17)return ['workshop','belt','needle','eyes'];
   if(opt.you80==='ting')return ['white','eyes'];
   if(n===18||opt.leg80===2)return ['needle','eyes'];
   if(n===0||n===1||n===21)return ['door','belt','key','needle','eyes'];
@@ -18,7 +19,7 @@ const NightCinema85=(()=>{
   if(opt.rain)return ['door','key','needle','eyes'];
   return n%2?['belt','key','needle','eyes']:['key','needle','eyes']
  }
- const duration={door:680,white:970,belt:415,key:430,needle:855,eyes:1210};
+ const duration={workshop:2300,door:680,white:970,belt:415,key:430,needle:855,eyes:1210};
  const lines={
   2:['五年冇見，識得搶我條線喇。','我遲煞，你使乜跟埋嚟？'],
   3:['廿四號，我喺你後面呀。','睇清楚，呢對先係我嘅尾燈。'],
@@ -90,6 +91,14 @@ const NightCinema85=(()=>{
    '<div class="name85"><span>'+number+'</span><strong>'+label+'</strong></div></div>'
  }
  function shot(key,opt){
+  if(key==='workshop'){
+   const chassis=opt.chapter80===9;
+   return '<div class="cut85" data-cut="workshop">'+photo(Scenes80.art('np80/cg'+(chassis?'09':'17')))+
+    '<article class="setup88"><small>NP 0024　／　'+(chassis?'清水灣道':'東涌道')+'試車</small><strong>'+
+    (chassis?'新底盤':'新波箱　＋　中冷')+'</strong><div>'+
+    (chassis?'轉向反應　<b>＋6%</b>':'換檔時間　<b>82 ms</b>')+'</div><i></i><span>'+
+    (chassis?'入彎輕扭軚，試吓個車頭。':'出彎加油，留意轉波嗰一下。')+'</span></article></div>'
+  }
   const content=key==='eyes'?driver(opt.you80)+driver(opt.chapter80===18?'ic':opt.opp80,true):
    photo(Scenes80.art(key==='white'?'np80/cg14':'np85/cinema-'+key))+(key==='needle'?tachometer():'');
   return '<div class="cut85" data-cut="'+key+'">'+content+'</div>'
@@ -169,6 +178,7 @@ const NightCinema85=(()=>{
     if(i)frames[i-1].classList.remove('lit85');
     frames[i].classList.add('lit85');
     clock=setTimeout(()=>cut(i+1),retry?ms:duration[k]);
+    if(k==='workshop')sound('garage',2.2);
     if(k==='door'||k==='white')sound('impact',.4);
     if(k==='belt')sound('click',.36);
     if(k==='key')sound('ignition',(duration.key+duration.needle)/1000);

@@ -269,7 +269,8 @@ const figures={
 const actor=(id,stage,css,p)=>{
  const talking=['arcX','arcY','me614','you614'].includes(css);
  const costume=figures[id][stage];
- const look=id+'/'+(costume==='alt'&&p&&!p.wardrobe81.day?'hero':costume);
+ const gated=costume==='alt'&&!p?.wardrobe81?.day||costume==='casual'&&!p?.wardrobe81?.date;
+ const look=id+'/'+(gated?'hero':costume);
  return photo((talking?'np80/dialogue/':'np80/')+look,css+' cast80','np80/'+(talking?look:id+'/hero'))
 };
 const reaction=(id,smile)=>photo('np85/mood/'+id+'-'+(smile?'smile':'serious'),'mood80');
@@ -338,10 +339,10 @@ function mount(args){
   return header('人物支線','同行手記　'+count+' / 12','')+'<section class="arcShelf">'+tiles+'</section>'
  };
  if(album&&card==null)return gallery();
- const a=get(id);
+ const a=get(id),sho=person({id:'sho'});
  if(!a||!open(a))return board();
  const d=entry(a),p=person(a),c=a.choices[card??d.pick],goal=goals[c.goal],place=places[a.venue][2];
- if(after&&d.best[card])return evening614(a,p,d,card,header,after,fromCard,done(get('ting')));
+ if(after&&d.best[card])return evening614(a,p,d,card,header,after,fromCard,sho);
  const post=d.phase==='post',grid=d.phase==='grid',reply=d.phase==='reply';
  const pick=d.phase==='intro'&&d.frame===a.intro.length;
  const run=card==null?d.last:d.best[card],ok=pass(c.goal,run);
@@ -352,10 +353,10 @@ function mount(args){
  const title=p.name+'　／　'+a.title;
  if(card!=null&&run){
   return bg+header(album?'同行手記':'人物支線','同行手記',button('Replay',d.phase?'續看支線　›':'再選一次　›','gold'))+
-   '<article class="arcCard">'+actor(a.id,2,'arcPrint')+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
+   '<article class="arcCard">'+actor(a.id,2,'arcPrint',p)+'<div><small>最佳記錄　／　'+place+'　·　600 m</small><h1>'+title+'</h1>'+
    '<p>'+(ok?c.keepsake:unfinished[a.id][card])+'</p><strong>'+(ok?'★ 達成':'已完賽')+'　'+gauge(c.goal,run)+'</strong><span>'+c.label+'　·　羈絆 '+(ok?'6':'3')+' 點</span></div>'+
    button('After',d.after614?.watch[card]?'續看散場之後　›':'散場之後　›','meet614')+
-   (a.id==='ting'?button('Sunday','星期日，九點　›','gold sunday607'):'')+'</article>'
+   (a.id==='ting'&&p.wardrobe81?.date&&sho?.wardrobe81?.date?button('Sunday','星期日，九點　›','gold sunday607'):'')+'</article>'
  }
  const back=header('人物支線',title,'<small>'+(post?'賽後　／　'+place:grid?'封路練習　／　600 m':'同行　／　'+gate(a.id))+'</small>');
  if(grid){
@@ -373,7 +374,7 @@ function mount(args){
  const [frame,insert]=inserts[a.id];
  if(!pick&&d.phase==='intro'&&d.frame===frame)return bg+photo(insert,'arcCut')+back+talk;
  const pose=post?1:0;
- return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+actor('sho',pose,'arcX')+
+ return bg+'<div class="arcPair '+(pick?'pair':she?'right':'left')+'">'+actor('sho',pose,'arcX',sho)+
   actor(a.id,pose,'arcY',p)+'</div>'+back+talk
 }
 
@@ -767,14 +768,14 @@ function shelf614(header,open,entry,person){
  return header('人物支線','散場之後','<small>信物　'+collected+' / 6</small>')+
   '<section class="arcGrid collection614">'+tiles+'</section><footer>跑完人物支線即可赴約　·　每人首次收下信物，羈絆 +2</footer>'
 }
-function evening614(a,p,d,pick,header,after,fromCard,sundayUnlocked){
+function evening614(a,p,d,pick,header,after,fromCard,sho){
  const id=a.id,e=evenings[id],at=d.after614?.watch[pick],last=d.after614?.saved;
  const back=fromCard?'同行手記':'散場之後',title=p.name+'　／　'+e.title;
  const object='<figure class="object614">'+prop614(id)+'<figcaption>'+e.object+'</figcaption></figure>';
  const bg=photo(scenery614[id],'arcBg');
  const tint=' style="--ink614:'+accent614[id]+'"';
  // Other outings must not give away the jacket earned on Ting's Sunday route.
- const portrait=(id,css)=>actor(id,id==='sho'&&!sundayUnlocked?0:2,css);
+ const portrait=(id,css)=>actor(id,2,css,id==='sho'?sho:p);
  if((after==='kept'||after==='other')&&last){
   const other=after==='other'&&last.both;
   const reply=e.answers[other?1-last.answer:last.answer];

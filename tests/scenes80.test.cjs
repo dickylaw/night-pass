@@ -9,8 +9,8 @@ const night=new Function('Scenes80',source('night80')+';return Night80')({chapte
 const frames=ch=>[...ch.pre,...(ch.relay?[ch.relay]:[]),...ch.post];
 const dialogue=n=>frames(chapters[n]).map(d=>d.words).join(' ');
 
-test('The three seasons keep all 363 numbered shots in order, including the relay cut',()=>{
- const sizes=[23,18,16,16,16,16,15,18,16,16,16,15,16,15,18,16,16,15,15,15,14,22];
+test('The three seasons keep all 365 numbered shots in order, including the relay cut',()=>{
+ const sizes=[23,18,16,16,16,16,15,18,16,16,16,15,16,15,18,16,16,15,15,15,14,24];
  assert.equal(chapters.length,sizes.length);
  for(const [i,ch] of chapters.entries()){
   assert.equal(ch.n,i);
@@ -23,7 +23,7 @@ test('The three seasons keep all 363 numbered shots in order, including the rela
  assert.equal(chapters[0].post[0].shot,20);
  assert.equal(chapters[14].relay.shot,9);
  assert.equal(chapters[14].relay.id,'man');
- assert.equal(chapters.flatMap(frames).length,363);
+ assert.equal(chapters.flatMap(frames).length,365);
 });
 
 test('Dialogue fits the mobile script budget and every scene uses the current cast and assets',()=>{

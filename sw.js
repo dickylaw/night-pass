@@ -1,4 +1,4 @@
-const VERSION='85.0';
+const VERSION='90.0';
 const SHELL=`night-pass-${VERSION}`;
 const RUNTIME=`night-pass-runtime-${VERSION}`;
 const MUSIC75='night-pass-music-75';
@@ -7,6 +7,7 @@ const CORE=[
  './icons/icon-192.png','./icons/icon-512.png',
  './icons/maskable-192.png','./icons/maskable-512.png',
  './icons/apple-touch-icon.png','./assets/np80/cg07.webp','./assets/logo.webp',
+ './assets/np90/family.webp','./assets/np90/timer.webp','./assets/np90/dash.webp',
  ...['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei']
    .flatMap(id=>[
      ...['serious','smile'].map(a=>'./assets/np85/icons/'+id+'-'+a+'.webp'),
@@ -37,9 +38,9 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  './assets/spots68.webp?v=80.0','./assets/sunday607.webp','./assets/model0.webp','./assets/model1.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','acting82','dates84','cinema85','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
+ ...['boot','pwa','acting82','dates84','cinema85','ending89','journal90','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','dates84','cinema85','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
+ ...['night','story','dates84','cinema85','ending89','journal90','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)
 ];
 
@@ -47,13 +48,53 @@ const CORE=[
 // can replace the working shell. Artwork can be repaired independently.
 const pending71='./__missing-art-71';
 const art71=url=>/\.webp(?:\?|$)/.test(url)&&!/^\.\/assets\/(?:hero|logo|trees|sky\d|terrain\d|drive28)\./.test(url);
-async function load71(cache,urls){
+// CORE lists all URLs the game can use. Install just one copy per identical
+// pair. The tests compare the actual bytes on disk before every release.
+const twins90=new Map([
+ ...['sho','ting','man','snow','viv','fish','lam','tak','ken','fire','jason','bin','dad','lei'].map(id=>[
+  './assets/np80/dialogue/'+id+'/hero.webp',
+  './assets/np85/mood/'+id+(['sho','ting','snow','fish','fire','dad'].includes(id)?'-smile':'-serious')+'.webp'
+ ]),
+ ...[0,1].map(n=>['./assets/model'+n+'.webp?v=32.0','./assets/model'+n+'.webp'])
+]);
+const aliases90=new Map([...twins90].map(([one,two])=>[two,one]));
+const shell90=CORE.filter(url=>!aliases90.has(url));
+function twin90(url){
+ const scope=self.registration?.scope;
+ if(!scope||!url.startsWith(scope))return;
+ const key='./'+url.slice(scope.length);
+ return aliases90.get(key)||twins90.get(key)
+}
+// Only carry artwork from the known R85 installer, never the runtime cache,
+// scripts, mutable backgrounds or another site's cache on the same origin.
+// The R80/R85 packs have immutable names. Revised plates have versioned URLs.
+async function carry90(previous,cache,url){
+ if(!previous||!/^\.\/assets\/(?:np8[05]\/|[^?]+\.webp\?v=)/.test(url))return false;
+ try{
+  const item=await previous.match(url);
+  if(item?.status!==200||item.type!=='basic'||item.url!==new URL(url,self.registration.scope).href||
+   !/^image\/webp\b/i.test(item.headers.get('Content-Type')))return false;
+  const data=new DataView(await item.clone().arrayBuffer());
+  if(data.byteLength<20||data.getUint32(0)!==0x52494646||data.getUint32(8)!==0x57454250||
+   data.getUint32(4,true)+8!==data.byteLength)return false;
+  await cache.put(url,item);
+  return true
+ }catch{return false}
+}
+async function load71(cache,urls,previous){
  const missing=[];
  let first=0;
  async function next(){
   while(first<urls.length){
    const url=urls[first++];
-   try{await cache.addAll([url])}catch{missing.push(url)}
+   if(await carry90(previous,cache,url))continue;
+   try{await cache.addAll([url])}catch{
+    // A CDN may have one of the pair before the other. Both spellings
+    // remain routable. If both fail the repair queue carries one key.
+    const alt=twins90.get(url);
+    if(alt)try{await cache.addAll([alt]);continue}catch{}
+    missing.push(url)
+   }
   }
  }
  await Promise.all(Array.from({length:Math.min(6,urls.length)},next));
@@ -69,9 +110,13 @@ async function installShell(){
   throw Error('Offline page and game version differ')
  }
  const cache=await caches.open(SHELL);
- const essential=CORE.filter(u=>!art71(u));
+ const essential=shell90.filter(u=>!art71(u));
  for(let i=0;i<essential.length;i+=8)await cache.addAll(essential.slice(i,i+8));
- await load71(cache,CORE.filter(art71));
+ let previous;
+ try{
+  if((await caches.keys()).includes('night-pass-85.0'))previous=await caches.open('night-pass-85.0')
+ }catch{}
+ await load71(cache,shell90.filter(art71),previous);
  await cache.put('./index.html',page.clone());
  await cache.put('./',page);
  await self.skipWaiting()
@@ -92,7 +137,7 @@ async function repair71(){
  const cache=await caches.open(SHELL),entry=await cache.match(pending71);
  if(!entry)return;
  const keys=await entry.json();
- const left=await load71(cache,keys.filter(url=>CORE.includes(url)&&art71(url)));
+ const left=await load71(cache,keys.filter(url=>shell90.includes(url)&&art71(url)));
  const pages=await self.clients.matchAll({type:'window'});
  for(const page of pages)page.postMessage({type:'np-art71',left})
 }
@@ -124,6 +169,11 @@ async function navigation(request){
 async function asset(request){
  const cached=await caches.match(request);
  if(cached)return cached;
+ const alternate=twin90(request.url);
+ if(alternate){
+  const copy=await caches.match(alternate);
+  if(copy)return copy
+ }
  const response=await fetch(request);
  // Browsers reject status-206 responses in Cache Storage. Opening48.mp4 may
  // use byte ranges, so a cache miss must still return the playable response.

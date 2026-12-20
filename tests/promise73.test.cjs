@@ -7,7 +7,7 @@ const P=new Function('NightWardrobe607',read('bonds.js')+';return NightPromise73
 const {B,N}=new Function(read('night80.js')+'\n'+read('bonds-data.js')+
  '\nreturn {B:NightBonds,N:Night80}')();
 function cast(done,choices={}){
- N.connect({read:()=>({done,choices})});
+ N.connect({read:()=>({done,choices,results:require('./bond-fixture81.cjs').clean87(done)})});
  return B.list()
 }
 const people=cast(21);

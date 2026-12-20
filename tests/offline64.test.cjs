@@ -46,7 +46,7 @@ test('All 14 album portraits, 47 prints and every layered costume are available 
  const [night,bonds,promises,sides]=vm.runInNewContext([read('scenes80.js'),read('night80.js'),
   read('bonds-data.js'),read('bonds.js'),read('side-stories.js'),
   ';[Night80,NightBonds,NightPromise73,NightSide604]'].join('\n'));
- night.connect({read:()=>({done:21})});
+ night.connect({read:()=>({done:21,results:require('./bond-fixture81.cjs').clean87()})});
  const cast=bonds.list(require('./bond-fixture81.cjs')(promises,sides));
  assert.equal(cast.length,14);
  assert.equal(cast.flatMap(p=>p.art).length,47);

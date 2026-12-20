@@ -118,10 +118,12 @@ const NightSave47 = (() => {
  function milestone(slot,data){
   if(!data)return '';
   const m=data.mark30;
+  // Do not replace the previous checkpoint just for upgrading an R85 row.
+  const results=data.saga80&&typeof Night80!=='undefined'?Night80.normalize(data.saga80).results:data.saga80?.results;
   // A backup should take the player to a different choice or scene, not
   // just to the previous frame of the same conversation.
   return JSON.stringify(slot===0?
-   [data.saga80?.done,data.saga80?.checkpoint?.part,data.saga80?.choices,data.saga80?.first,data.saga80?.results,data.promise73,data.dates84,data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
+   [data.saga80?.done,data.saga80?.checkpoint?.part,data.saga80?.choices,data.saga80?.first,results,data.promise73,data.dates84,data.ch,data.end,data.choices,data.clears,m?.index,m?.part,Object.entries(data.side604||{}).map(([id,d])=>[id,d?.phase,d?.pick,d?.best,d?.after614?.saved]),
     Object.entries(data.mail67?.rows||{}).map(([id,d])=>[id,d?.pick,d?.next?.route,d?.next?.result])]:
    [data.path,data.phase,data.runs,data.ending,data.dialogue30,m?.index,m?.part])
  }
@@ -134,6 +136,69 @@ const NightSave47 = (() => {
    if(times.length)(result[i]??={})[key]=Math.min(...times)
   }
   return result
+ }
+ // R86. A trophy can improve a race the player has already cleared. It cannot
+ // create a result, confer a win, set a checkpoint or change the original race.
+ // Only store rows separately while a rewind puts their races out of reach.
+ function merge86(main,...other){
+  const pending={},valid=t=>Number.isFinite(t)&&t>0&&t<=7200;
+  for(let n=0;n<22;n++){
+   if(n===20)continue;
+   const award={};
+   for(const save of [main,...other]){
+    const race=save?.saga80?.results?.[n],cache=save?.trophy86?.[n];
+    for(const row of [cache,race]){
+     if(!row)continue;
+     const live=row===race;
+     if(live&&(race.won!==true||!valid(race.time)||!Number.isFinite(race.lead)||n>save.saga80.done+1))continue;
+     const best=valid(row.best)?row.best:Infinity;
+     if(!live&&!valid(best))continue;
+     award.best=Math.min(award.best??Infinity,best,live?row.time:Infinity);
+     if(row.clean83===true)award.clean83=true;
+     const photo=uint(row.photo83,2)?row.photo83:(live?1:0);
+     if(n===10)award.photo83=Math.max(award.photo83??0,photo);
+     // Decide before pooling best photos. A lead on a missed shot and a
+     // subsequent photo while behind never make a leading photograph.
+     const led=row.led86===true||(live&&row.led86===undefined&&row.lead>0);
+     award.led86=!!award.led86||led&&(n!==10||row.photo83>0&&photo>0)
+    }
+   }
+   if(!award.best)continue;
+   const row=main.saga80?.results?.[n];
+   if(row?.won===true&&n<=main.saga80.done+1)Object.assign(row,award);
+   else pending[n]=award
+  }
+  if(Object.keys(pending).length)main.trophy86=pending;
+  else delete main.trophy86;
+  return main
+ }
+ const people86=['side604','mail67','promise73','dates84','kept87'];
+ function changes86(left,right,roster){
+  const ids=Object.keys(roster);
+  const changed=(a,b)=>JSON.stringify(a??null)!==JSON.stringify(b??null);
+  const count=s=>[0,1].filter(i=>s?.[i]).length;
+  const tally=s=>[
+   (s.saga80?.done??-1)+1,
+   ids.reduce((sum,id)=>sum+count(s.side604?.[id]?.best),0),
+   ids.reduce((sum,id)=>sum+count(s.promise73?.[id]),0),
+   ids.filter(id=>uint(s.dates84?.[id],1)).length
+  ];
+  const a=tally(left),b=tally(right),notes=[];
+  const name=id=>Object.hasOwn(roster,id)?roster[id]:'未選';
+  for(const ch of [5,13,20]){
+   const x=left.saga80?.choices?.[ch],y=right.saga80?.choices?.[ch];
+   if(x!==y)notes.push('CH.'+String(ch).padStart(2,'0')+'　'+name(x)+' → '+name(y))
+  }
+  for(const [label,read] of [['支線',s=>s.side604],['約定',s=>s.promise73],['來信',s=>s.mail67?.rows]]){
+   const moved=ids.filter(id=>changed(read(left)?.[id],read(right)?.[id]));
+   if(moved.length)notes.push(label+'　'+moved.map(name).join('、'))
+  }
+  const answer=i=>uint(i,1)?'回應'+(i+1):'未收藏';
+  for(const id of ids){
+   const x=left.dates84?.[id],y=right.dates84?.[id];
+   if(x!==y)notes.push(name(id)+'約會　'+answer(x)+' → '+answer(y))
+  }
+  return {before:a,after:b,notes,people:people86.some(k=>changed(left[k],right[k]))}
  }
  function exact(store,key,raw){
   if(raw===null)store.removeItem(key);
@@ -205,19 +270,20 @@ const NightSave47 = (() => {
    notify(pending);
    return true
   }
-  // Project the first season's narrative keys onto the current local driver.
-  // Later seasons are complete, story-only slots. Take both from the same
-  // snapshot, including null, so a rewind never combines unrelated paths.
-  function storyPreview(pack){
+  // Keep the current garage, wallet and settings. Personal stories, promises,
+  // mail and dates must all come from the same snapshot for a given scope.
+  function storyPreview(pack,keepPeople=false){
    const source=validate(JSON.parse(JSON.stringify(pack)));
    const current=readSlots(false,true);
-   validate(JSON.parse(JSON.stringify(current)));
+   const local=validate(JSON.parse(JSON.stringify(current))).slots[0];
    const main=current.slots[0],target=source.slots[0];
    const best=chapterBests(main.clears,main.pbStory64,target.clears,target.pbStory64);
-   for(const key of ['saga80','ch','end','clears','choices','mark30','team30','side604','mail67','promise73','dates84']){
-    if(Object.hasOwn(target,key))main[key]=target[key];
+   for(const key of ['saga80','ch','end','clears','choices','mark30','team30',...people86]){
+    const from=keepPeople&&people86.includes(key)?local:target;
+    if(Object.hasOwn(from,key))main[key]=from[key];
     else delete main[key]
    }
+   if(main.saga80)merge86(main,local,target);
    if(Object.keys(best).length){
     main.pbStory64=best;
     for(const [i,record] of Object.entries(best)){
@@ -251,7 +317,7 @@ const NightSave47 = (() => {
   }
   // Commit the undo record first, then release superseded keys before
   // allocating new ones. Roll back only values still owned by this write.
-  function restore(snapshot,values,undoKey,storyOnly=false,records,snap71){
+  function restore(snapshot,values,undoKey,storyOnly=false,records,snap71,keepPeople=false){
    if(pending.size)throw Error('pending');
    const store=read(),undo=store.getItem(undoKey);
    const full=records!==undefined;
@@ -259,7 +325,7 @@ const NightSave47 = (() => {
    if(storyOnly){
     if(full)throw Error('wrong scope');
     beforePack.storyOnly64=true;
-    values=storyPreview({format,slots:values}).slots
+    values=storyPreview({format,slots:values},keepPeople).slots
    }
    const changes=[];
    keys.forEach((key,i)=>{
@@ -363,5 +429,5 @@ const NightSave47 = (() => {
   }
   return controller
  }
- return {create,connect,download,chapterBests,register71,summary71,limit71};
+ return {create,connect,download,chapterBests,merge86,changes86,register71,summary71,limit71};
 })();

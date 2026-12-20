@@ -3,7 +3,7 @@
 // Each actor tuple holds a cast ID and a costume (0 standard, 1 alternate, 2 casual).
 const NightBonds = (() => {
  const levels=[0,1,30,60,90];
- const ranks=['未相識','相識','熟絡','信任'];
+ const ranks=['未相識','初識','熟悉','信任'];
  const stage=n=>n>=90?4:n>=60?3:n>=30?2:n>0?1:0;
  const asset=k=>typeof Scenes80!=='undefined'&&Scenes80.art?Scenes80.art(k):'./assets/'+k+'.webp';
  const figure=(id,look=0)=>asset('np80/'+id+'/'+['hero','alt','casual'][look]);
@@ -122,7 +122,7 @@ const NightBonds = (() => {
  const value=ev=>Math.min(100,ev.reduce((n,e)=>n+e.points,0));
  const mark=n=>'CH.'+String(n).padStart(2,'0');
  const progress=()=>typeof Night80!=='undefined'?Night80.state():{done:-1};
- // Main-story memories sum to 60 per character. Distinct saved actions, not the
+ // A correspondent needs one personal achievement beyond the main story. Distinct saved actions, not the
  // number of attempts, determine all additional points. No editable XP counter.
  // Columns: second costume, invitation chapter, clean run for rank V, side story.
  const gates81={
@@ -130,6 +130,42 @@ const NightBonds = (() => {
   snow:[10,17,9,9],viv:[11,14,12],fire:[14,16,13],jason:[11,14,11],
   fish:[14,16,10,10],lam:[16,19,15],bin:[17,19,16,19],dad:[16,19,19],lei:[20,21,21]
  };
+ // Migrate once at the save boundary. A rewind must still meet chapter gates.
+ // Keep the old chapter ceiling and which side trips had actually been played,
+ // never images, free-form text, arbitrary score or a mutable rank.
+ function migrate87(first={}){
+  if(!first||typeof first!=='object')return {};
+  const prior=first.kept87!==undefined,kept=first.kept87||{};
+  const story=prior?null:first.saga80;
+  const done=prior?kept.done:story?.done;
+  if(!Number.isInteger(done)||done<0||done>21)return {};
+  const trips=prior?null:typeof NightSide604!=='undefined'?NightSide604.normalise(first.side604):{};
+  const side=cast.filter(([id])=>done>=gates81[id][3]&&(prior?
+   Array.isArray(kept.side)&&kept.side.includes(id):trips[id]?.best.some(Boolean))).map(([id])=>id);
+  const flash=done>=10&&(prior?kept.flash===true:story.results?.[10]?.lead>0&&!story.results[10].photo83);
+  return {done,side,...(flash?{flash:true}:{})}
+ }
+ // V keepsakes have their own four-line scenes. The two pledge receipts and
+ // the 47 story photographs remain separate, with their original totals.
+ const collection={
+  ting:['月曆上的圓圈','巴士飛','車飛背面畫咗兩個圈，一個係今日，一個係下個星期日。','阿翔，你仲留住張飛嘅？','上面有你寫低嘅時間。','嗰班車一早走咗喇。','我知。你行慢啲，我陪你等下班。'],
+  tak:['第一個開門的人','德記後門匙','門匙的膠套裏，夾着一張小學學生相。','喂，鐵閘升得咁慢嘅？','驚嘈醒你，特登用手推㗎。','使乜呀，我六點就醒咗喇。','師傅，得閒就坐低啦。今日我開舖。'],
+  man:['沒有秒數的早晨','空白計時紙','起點和終點都寫上「大帽山」，時間一欄留了白。','你估我哋今朝跑咗幾耐？','唔知。頭先掛住望層霧散。','平時你追到呢個位就會過我。','今日你笑緊，我想睇多陣。'],
+  ken:['隔籬個櫃','兩截粉筆','工具櫃裏有兩道粉筆線，一高一低，旁邊寫着師兄弟。','我將你啲架生搬咗過嚟。','又話一人一格？','你成日走過嚟借，行少幾步吖嘛。','好呀。咁聽日我落嚟，連早餐都擺埋一齊。'],
+  snow:['試車以外','第零張工單','工單的項目是「兜風」，工時一欄寫了「睇心情」。','你填漏咗樣嘢呀。','油壓、呔壓，都齊喎。','邊個揸，邊個揀歌？','你揸。等我搵返你上次哼嗰首。'],
+  viv:['放工之後','手寫咖啡單','背面有一行小字，「星期五，兩杯，唔外賣」。','阿翔，今日我冇帶電話。','公司啲人搵你點算？','我喺枱面留咗張紙，寫住出去開會。','咁我哋開耐啲。你杯啡我叫咗喇。'],
+  fire:['最後一碟','花邊碟','碟底有兩個細字「德記」，原來從沒收過按金。','嗌咗收檔喇，你又攞隻碟嚟？','師傅整多咗餸，叫我送返過嚟。','佢有冇話隻碟幾時要還？','聽晚囉。佢想食你炒嗰碟牛河。'],
+  fish:['第卅七格','試晒相紙','白邊多了一格，剛好放得下兩人等照片時的倒影。','卷菲林得三十六張，點解多咗一張？','舖頭個叔叔話，你等嗰陣好心急。','咁佢有冇影到隔籬嗰個？','有呀。嗰個人，成張相都望住你。'],
+  jason:['留一格位','德記泊車證','林家俊在背面畫了車房的泊位，末格留給廿五號。','咁窄，點泊兩架車呀？','軚擰盡，倒後少少。','你呢條線係咪畫錯咗？','冇錯。你泊埋啲，我哋先開到門落車食飯。'],
+  lam:['打烊前','夜渡留座牌','牌的兩面都寫着「有人」，其中一面是七年前的字跡。','以前你爸爸坐呢度，永遠背住門口。','佢唔使睇邊個嚟？','佢聽腳步聲就知道。你聽，出面係邊個？','德叔。聽到佢袋入面嗰串車匙。'],
+  bin:['門外的腳步','茶樓號碼紙','號碼紙上寫着「四位」，收起來時仍有淡淡茶香。','咦，茶都未沖，老德去咗邊？','佢話落去接你。','我行咗後樓梯上嚟。','咁我哋一齊行正門落去，等佢接一次。'],
+  dad:['寫在下一頁','筆記末頁','父親的鉛筆字下面，多了一行阿翔新寫的藍墨。','廿四號，左邊盞燈接觸不良。','執好咗喇，阿爸。','記住，天黑之前要試多次。','我試過喇。企喺德記門口，兩盞都睇到。'],
+  lei:['收線之後','無線電錄音帶','錄音最後是雨聲，沒有叫價，只有一聲收線。','贏咗呢場，你想開咩價？','呢段錄音，我又聽咗一次。','喂，廿四號，聽唔聽到？','聽到。嗰晚我冇答你，今日都一樣。']
+ };
+ function keepsake87(id){
+  const [title,item,text,...lines]=collection[id];
+  return {title,item,text,lines}
+ }
  function list(save={},second,third){
   const first=save||{},state=progress();
   const done=Number.isInteger(state.done)?Math.max(-1,Math.min(21,state.done)):-1;
@@ -141,22 +177,26 @@ const NightBonds = (() => {
   const sides=Object.fromEntries(cast.map(([id])=>[id,
    first.side604&&typeof NightSide604!=='undefined'?NightSide604.credit(id,[],first.side604):[]]));
   const finish=id=>sides[id].some(e=>e.id.startsWith('side604'));
-  const wardrobes=Object.fromEntries(cast.map(([id])=>{
-   const [dayAt,,,sideAt]=gates81[id],trip=id==='sho'?'ting':id;
-   const hasSide=sideAt!=null||id==='sho';
-   return [id,{day:done>=dayAt,dayHint:'完成 '+mark(dayAt),
-    date:hasSide?finish(trip):trials(id).some(Boolean),
-    dateHint:hasSide?(id==='sho'?'阿婷':'本人')+'支線完賽':'完成一次收車之約'}]
-  }));
-  return cast.map(([id,season,name,role,relation,final,bio,quote,history,prints])=>{
-   const events=history.filter(([n])=>n<=done).map(([n,points,label])=>({id:'story80_'+n,points,label}));
+  const kept=first.kept87?migrate87(first):{},old=kept.done??-1;
+  const wardrobes={},notes=[];
+  const sideWon=id=>sides[id].some(e=>e.id.startsWith('side604')&&e.points===6);
+  const rows=cast.map(([id,season,name,role,relation,final,bio,quote,history,prints])=>{
+   // 57 for correspondents. Preserve 60 for completed old routes and the
+   // father (recordings only), who cannot send a letter. No uncapped grinding.
+   const memories=history.map(([n,score,label],i)=>[n,score-(
+    i===history.length-1&&old<n&&!['sho','dad'].includes(id)?3:0),label]);
+   const events=memories.filter(([n])=>n<=done).map(([n,points,label])=>({id:'story80_'+n,points,label}));
    const met=events.length>0,show=v=>met?v:'';
-   const [,invitation,cleanAt,sideAt]=gates81[id],wardrobe81=wardrobes[id];
+   const [dayAt,invitation,cleanAt,sideAt]=gates81[id];
    for(const k of Object.keys(answers))if(met&&+k<=done&&state.choices?.[k]===id)
     events.push({id:'choice80_'+k,points:4,label:answers[k][id]});
    // Crossing first is an extra achievement on the paired and pursuit chapters.
    for(const [n,person,label] of [[1,'man','咬住黑影，更率先衝線'],[3,'ting','深井並肩，率先抵達'],[10,'fish','留下快門下的領先一刻'],[13,'fire','緊跟貨車，過線前趕上']]){
-    if(id===person&&met&&chapter(n)?.lead>0)events.push({id:'result80_'+n,points:3,label});
+    const r=chapter(n);
+    if(id===person&&met&&r?.won&&(r.led86??(r.lead>0&&(n!==10||r.photo83>0))))
+     events.push({id:'result80_'+n,points:3,label});
+    else if(id==='fish'&&n===10&&done>=10&&kept.flash)
+     events.push({id:'archive87',points:3,label:'新娘潭 · 舊旅程紀錄'});
    }
    const shot=chapter(10)?.photo83??1;
    if(id==='fish'&&shot===2)events.push({id:'photo83',points:6,label:'新娘潭完美合影'});
@@ -164,7 +204,7 @@ const NightBonds = (() => {
    if(clean)events.push({id:'clean81',points:3,label:mark(cleanAt)+' 零碰撞完賽'});
    if(met)events.push(...sides[id]);
    const letter=met&&mailbox&&id!=='sho'&&id!=='dad'&&NightMail67.offer(id,events,first,second,third,mailbox);
-   if(letter?.next)events.push({id:'letter67',points:2,label:'車手來信 · '+MailText67[id].title});
+   if(letter?.next)events.push({id:'letter67',points:3,label:'車手來信 · '+MailText67[id].title});
    const kept73=trials(id).filter(Boolean).length;
    // Respect validated keepsakes from the earlier balance, including a partial pair.
    const pactReady=invited(id)&&(value(events)>=60||kept73>0);
@@ -176,27 +216,21 @@ const NightBonds = (() => {
    }else trials(id).forEach((win,i)=>{
     if(win)events.push({id:'pact81_'+i,points:15,label:'收車之約 · '+NightPromise73.slot(id,i)[4]})
    });
-   const sideWin=sides[id].some(e=>e.id.startsWith('side604')&&e.points===6);
+   const sideWin=sideWon(id);
    const master81=kept73===2&&value(events)>=90&&(clean||sideWin);
-   if(master81)events.push({id:'master81',points:7,label:'兩約達成 · '+(sideWin?'支線達標':'零碰撞')});
-   const points=value(events),level=stage(points);
+   if(master81)events.push({id:'master81',points:10,label:'兩約達成 · '+(sideWin?'支線達標':'零碰撞')});
+   const points=value(events),level=stage(points),rank87=master81?5:level;
    const rank=level===4?final:({sho:['','啟程','接棒','並肩'],dad:['','舊相','筆跡','傳承'],lei:['','未交鋒','對峙','應戰']}[id]||ranks)[level];
-   const art=prints.map(([n,title,caption,file,...poses],i)=>{
-    const camera=id==='fish'&&i===2;
-    if(camera&&shot===0){
-     file='np85/rain';title='雨地倒影';caption='有時行開兩步，先影得到成條路嘅光。'
-    }else if(camera&&shot===2){file='np85/perfect';title='並肩一秒';caption='一秒都冇走開過，兩道光啱啱好。'}
-    // Evidence remains available when discovered. Keepsakes also require trust.
-    const precious=i===prints.length-1&&!camera;
-    const need=poses.find(([key,s])=>s&&!wardrobes[key][s===1?'day':'date']);
-    const lock=!met||done<n?mark(n):precious&&points<90?'羈絆 90':need?
-     (need[1]===1?mark(gates81[need[0]][0]):wardrobes[need[0]].dateHint):'';
-    const open=!lock;
-    return {chapter:n,level:precious?4:Math.min(i+1,3),open,lock,src:open?asset(file):'',
-     title:open?title:'',caption:open?caption:'',layers:open?poses.map(([k,s])=>figure(k,s)):[],
-     limited:camera&&shot===2,archive:id==='dad'||title==='完整合照'}
-   });
-   const upcoming=history.find(([n])=>n>done);
+   const trip=id==='sho'?'ting':id,hasSide=sideAt!=null||id==='sho';
+   const day=met&&done>=dayAt&&(level>=2||old>=dayAt);
+   const oldDate=hasSide?kept.side?.includes(trip)&&finish(trip):old>=invitation&&kept73>0;
+   const date=met&&!!(oldDate||day&&level>=3&&(hasSide?sideWon(trip):kept73>0));
+   const dayHint=done<dayAt?'Ⅱ 階 · '+mark(dayAt):'Ⅱ 階 · 30 點';
+   const task=hasSide?(id==='sho'?'阿婷':'本人')+'支線達標':'完成一次收車之約';
+   const dateHint=!day?'先解鎖第二套':level<3?'Ⅲ 階 · 60 點':task;
+   const wardrobe81=wardrobes[id]={day,date,dayHint,dateHint};
+   notes.push({prints,shot});
+   const upcoming=memories.find(([n])=>n>done);
    const story=upcoming?'完成 '+mark(upcoming[0])+' ＋'+upcoming[1]:'';
    const goal81=mark(cleanAt)+' 零碰撞'+(sideAt!=null?'或支線達標':'');
    const started=sides[id].filter(e=>e.id.startsWith('side604'));
@@ -208,14 +242,38 @@ const NightBonds = (() => {
     next=points>=60?'完成 '+mark(invitation)+' 開放收車之約':story;
     if(sideAt!=null&&done>=sideAt&&started.length<2)next+='　新支線達標 ＋6';
     else if(started.some(e=>e.points===3))next+='　支線補達標 ＋3';
-    else if(letter&&!letter.next)next+='　回信後完賽 ＋2'
-   }else if(kept73<2)next='收車之約 '+kept73+' / 2　每約 ＋15';
-   else if(points<90)next=story;
-   else if(!master81)next=goal81+'，升階 ＋7';
-   else if(!wardrobe81.date)next='完成本人支線，解鎖第三套造型';
+    else if(letter&&!letter.next)next+='　回信後完賽 ＋3';
+    if(!next&&!clean)next=mark(cleanAt)+' 零碰撞 ＋3'
+   }else if(kept73<2){
+    const reward=Math.min(15,100-points);
+    next='收車之約 '+kept73+' / 2　'+(reward?'下次達成 ＋'+reward:'分數已滿，尚欠'+(2-kept73)+'約升Ⅴ')
+   }else if(points<90)next=story||(!clean?goal81+' ＋3':'回信後完賽 ＋3');
+   else if(!master81)next=goal81+'，升至 Ⅴ 階';
+   else if(!wardrobe81.date)next='本人支線達標，解鎖第三套造型';
+   next=next.trim();
    return {id,name,season,role:show(role),relation:show(relation),bio:show(bio),quote:show(quote),portrait:show(figure(id)),
-    met,level,rank,points,max:100,...(letter?{mail67:letter}:{}),next,target:levels[level+1]||100,events,art,
+    met,level,rank,points,max:100,...(letter?{mail67:letter}:{}),next,target:levels[level+1]||100,events,rank87,collection87:master81?keepsake87(id):null,
     wardrobe81,kept73,pactReady,master81,goal81,invitation,cleanAt,sideAt}
+  });
+  // Resolve all cross-character layers only after every outfit has been gated.
+  return rows.map((p,k)=>{
+   const {id,met,points}=p,{prints,shot}=notes[k];
+   const art=prints.map(([n,title,caption,file,...poses],i)=>{
+    const camera=id==='fish'&&i===2;
+    if(camera&&shot===0){
+     file='np85/rain';title='雨地倒影';caption='有時行開兩步，先影得到成條路嘅光。'
+    }else if(camera&&shot===2){file='np85/perfect';title='並肩一秒';caption='一秒都冇走開過，兩道光啱啱好。'}
+    // Evidence remains available when discovered. Keepsakes also require trust.
+    const precious=i===prints.length-1&&!camera;
+    const need=poses.find(([key,s])=>s&&!wardrobes[key][s===1?'day':'date']);
+    const lock=!met||done<n?mark(n):precious&&points<90?'羈絆 90':need?
+     (need[1]===1?wardrobes[need[0]].dayHint:wardrobes[need[0]].dateHint):'';
+    const open=!lock;
+    return {chapter:n,level:precious?4:Math.min(i+1,3),open,lock,src:open?asset(file):'',
+     title:open?title:'',caption:open?caption:'',layers:open?poses.map(([k,s])=>figure(k,s)):[],
+     limited:camera&&shot===2,archive:id==='dad'||title==='完整合照'}
+   });
+   return {...p,art}
   })
  }
  function diff(before,after){
@@ -231,5 +289,5 @@ const NightBonds = (() => {
   return changes.sort((a,b)=>(b.level-b.from)-(a.level-a.from)||b.delta-a.delta)
  }
  // Legacy season slots have no bearing on this story's chapter log.
- return {list,diff,levels,progress,trail:()=>({met:0,clean:0,won:0,reply:0,face:0}),sanitizeTrail:()=>undefined};
+ return {list,diff,levels,progress,migrate87,trail:()=>({met:0,clean:0,won:0,reply:0,face:0}),sanitizeTrail:()=>undefined};
 })();

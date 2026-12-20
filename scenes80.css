@@ -85,15 +85,10 @@
 .scene80 .s80old span:first-child{left:19%}
 .scene80 .s80old span:last-child{left:86%}
 #bonds45 .frame80.cast4.archive80 .actors80 img:first-child{left:6%}
-.scene80 .s80photo.s80family{width:min(147cqh,84cqw);transform:translateX(-50%) rotate(2deg)}
 .scene80 .s80mentor>div{background-image:url(./assets/set7.webp)}
 .scene80 .s80mentor span:first-child{left:31%}
 .scene80 .s80mentor span:last-child{left:69%}
 .scene80 .s80photo span{position:absolute;height:193%;left:var(--place);top:var(--offset);transform:translateX(-50%);filter:drop-shadow(0 0 .5cqh #090c17aa)}
-.scene80 .s80family span{height:min(138%,34cqw)}
-.scene80 .s80family span:first-child{left:7%}
-.scene80 .s80family span:last-child{left:92%}
-.scene80 .s80family span:nth-child(odd){top:21%;z-index:1}
 .scene80 .s80photo span img{height:100%}
 .scene80 .s80photo figcaption{font:bold 2.75cqh/1.8 serif;color:#303642;letter-spacing:.2em;padding-left:1cqh}
 
@@ -120,8 +115,6 @@
  .scene80 .s80dialog{left:6cqw;width:88cqw}
  .scene80 .s80dialog p{font-size:3cqw;max-width:82cqw}
  .scene80 .s80dialog p.long{font-size:2.54cqw}
- .scene80 .s80family span{height:33cqw}
- .scene80 .s80family>div{height:30cqw}
 }
 @keyframes s80drift{from{transform:scale(1.082);opacity:.82}8%{opacity:1}to{transform:scale(1)}}
 @keyframes s80fade{from{opacity:.12}to{opacity:1}}
@@ -162,3 +155,16 @@
  .scene80.s80hide .s80person{animation-play-state:running,paused}
 }
 @keyframes s82breath{0%,100%{translate:0}47%{translate:0 -.37cqh}}
+/* Ten friends, three distinct camera states. Frame every face above the subtitle. */
+.scene80.s80CG:not(.s80hide) .s80plate[data-photo^="np90/"] img{top:-9.6cqh;width:100cqw;height:min(77cqh,56cqw);object-fit:contain;object-position:center}
+.scene80.s80CG .s80plate[data-photo="np90/family"]:after{content:"";position:absolute;inset:0;background:#fff8ed;opacity:0;animation:shutter89 .48s ease-out both}
+@keyframes shutter89{from{opacity:.94}to{opacity:0}}
+.scene80 .timer89{display:grid;place-items:center;position:absolute;left:8%;top:30%;width:14cqh;height:14cqh;border-radius:50%;background:#0e132099;color:white;border:.25cqh solid #fff9;font:600 7cqh/1 system-ui}
+.scene80 .timer89 i{grid-area:1/1;opacity:0;font-style:normal;animation:count89 .85s both}
+.scene80 .timer89 i:nth-child(2){animation-delay:.85s}
+.scene80 .timer89 i:last-child{animation:count89 .9s 1.7s backwards;opacity:1}
+@keyframes count89{0%{opacity:0}8%,94%{opacity:1}100%{opacity:0}}
+.scene80.s80hide .timer89{display:none}
+@media(prefers-reduced-motion:reduce){
+ .scene80 .timer89,.scene80.s80CG .s80plate[data-photo="np90/family"]:after{display:none}
+}

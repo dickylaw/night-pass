@@ -26,7 +26,7 @@ test('The first ride, timed test, pursuit and escort use their actual goals incl
   assert.equal(Boolean(g.save.results[n]),expected)
  }
  const g=game({done:4});g.night.resume();g.scene.onDone();
- const r={time:10,p:{s:439},bot:{s:450}},tick=()=>{r.time+=.05;g.night.observe(r,{length:1000},{chapter80:5})};
+ const r={time:10,p:{s:439,v:20},bot:{s:450,v:20}},tick=()=>{r.time+=.05;g.night.observe(r,{length:1000},{chapter80:5})};
  tick();assert.match(g.goal.textContent,/護航區前/);
  r.p.s=440;r.bot.s=486;for(let i=0;i<110;i++)tick();assert(!r.near80);
  r.bot.s=485;for(let i=0;i<103;i++)tick();

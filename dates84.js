@@ -292,7 +292,8 @@ const NightDates84=(()=>{
    const earned=shown(id);
    const hint=!canPlay?
     '<ul><li>'+(p.level>=4?'✓':'○')+'　羈絆 Ⅳ　'+Math.min(p.points,90)+' / 90</li>'+
-    '<li>'+(p.wardrobe81?.date?'✓':'○')+'　'+esc(p.wardrobe81?.dateHint)+'</li></ul>'+
+    '<li>'+(p.wardrobe81?.date?'✓':'○')+'　'+esc(p.wardrobe81?.date?'第三套造型已解鎖':p.wardrobe81?.dateHint)+'</li>'+
+    (id==='ting'&&!find('sho')?.wardrobe81?.date?'<li>○　阿翔　'+esc(find('sho')?.wardrobe81?.dateHint)+'</li>':'')+'</ul>'+
     (p.level<4&&p.next?'<p>'+esc(p.next)+'</p>':''):
     '<div class="place84">'+story.time+'　'+story.place+'</div><p>「'+story.invite+'」</p>';
    const resume=canPlay&&(at>0||pick!==null);
@@ -424,5 +425,5 @@ const NightDates84=(()=>{
   invite();
   return true
  }
- return {connect,normalise,entry,open,back}
+ return {connect,normalise,entry,open,back,ready,ids:ids.slice()}
 })();

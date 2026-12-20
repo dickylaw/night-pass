@@ -123,3 +123,13 @@
  .cine85 .words85 strong{font-size:5cqw}
 }
 @media (prefers-reduced-motion:reduce){.np80 .cine85 *,.np80 .cine85 ::before,.np80 .cine85 ::after{animation:none!important}}
+.cine85 [data-cut=workshop]:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050b14f7,#061224df 28%,#06122442 58%,transparent 86%)}
+.cine85 [data-cut=workshop]>img{object-position:center 38%}
+.cine85 .setup88{position:absolute;left:6%;top:50%;transform:translateY(-50%);z-index:1;display:grid;justify-items:start;gap:2.3cqh;width:auto;color:#fff7e8;text-align:left;padding:0;background:none;box-shadow:none}
+.cine85 .setup88 small{font:800 min(1.84cqw,3.5cqh) system-ui;letter-spacing:.08em;color:#ffc580}
+.cine85 .setup88 strong{font:900 min(4.1cqw,8cqh) system-ui}
+.cine85 .setup88 :is(span,div){font:650 min(2.2cqw,4.2cqh) system-ui}
+.cine85 .setup88 b{color:#82f5ed}
+.cine85 .setup88 i{display:block;width:31cqw;height:.65cqh;background:repeating-linear-gradient(110deg,#78dacc 0 2.5cqw,transparent 2.5cqw 2.85cqw)}
+.cine85 .lit85 .setup88 i{animation:meter88 1s ease-out both}
+@keyframes meter88{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

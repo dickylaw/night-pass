@@ -3,8 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const sources=['scenes80','night80','wardrobe','side-stories','mail','bonds-data','bonds']
  .map(f=>fs.readFileSync(path.resolve(__dirname,'..',f+'.js'),'utf8')).join('\n');
-const {B,N,S,P,W}=new Function(sources+
- '\nreturn {B:NightBonds,N:Night80,S:NightSide604,P:NightPromise73,W:NightWardrobe607}')();
+const {B,N,S,P,W,M}=new Function(sources+
+ '\nreturn {B:NightBonds,N:Night80,S:NightSide604,P:NightPromise73,W:NightWardrobe607,M:NightMail67}')();
 const full=()=>require('./bond-fixture81.cjs')(P,S);
 const race={won:true,time:82,lead:0},clean={...race,clean83:true};
 const who=(rows,id)=>rows.find(p=>p.id===id);
@@ -17,8 +17,8 @@ function play(done=21,save={},results={},choices={}){
 }
 test('story, broad route choices, race mastery and even a perfect CH10 picture do not replace personal effort',()=>{
  const plain=play();
- assert.deepEqual(plain.map(p=>p.points),Array(14).fill(60));
- assert.equal(plain.filter(P.ready).length,13);
+ assert.deepEqual(plain.map(p=>p.points),plain.map(p=>['sho','dad'].includes(p.id)?60:57));
+ assert.deepEqual(plain.filter(P.ready).map(p=>p.id),['dad']);
  assert.equal(plain.flatMap(p=>p.art.filter(a=>a.open)).length,34);
  for(const first of ['ken','tak'])for(const second of ['ting','man'])for(const ending of ['ting','man','snow','viv']){
   const choices={5:first,13:second,20:ending};
@@ -35,9 +35,16 @@ test('story, broad route choices, race mastery and even a perfect CH10 picture d
  }
 });
 test('all 13 contacts can reach III, earn two independent trophies, then reach V with their exact clean run',()=>{
- const {promise73}=full(),rows=play();
+ const {promise73}=full(),save={};
+ for(const id of M.ids){
+  assert(M.answer(save,play(21,save),id,0));
+  const list=play(21,save);
+  assert.deepEqual(M.finish(save,list,M.grid(list,'duel',1),{done:true,won:true,bot:{}}),[id])
+ }
+ const rows=play(21,save);
+ assert.equal(rows.filter(P.ready).length,13);
  for(const p of rows.filter(P.ready)){
-  const {id,cleanAt}=p,one={promise73:{[id]:[null,promise73[id][1]]}},two={promise73:{[id]:promise73[id]}};
+  const {id,cleanAt}=p,one={...save,promise73:{[id]:[null,promise73[id][1]]}},two={...save,promise73:{[id]:promise73[id]}};
   assert.notEqual(cleanAt,20);
   const halfway=play(21,one),q=who(halfway,id);
   assert.equal(q.points,75,id);assert.equal(q.kept73,1);assert.equal(q.level,3);
@@ -60,19 +67,20 @@ test('all six side stories grant a modest first finish, a one-time improvement a
  for(const {id} of S.arcs){
   const side={best:[miss,null]},slot={side604:{[id]:side}};
   const first=play(21,slot);
-  assert.equal(who(first,id).points,63);assert.equal(who(first,'sho').points,62);
-  assert.deepEqual(first.filter(p=>W.allowed(p,'date',first)).map(p=>p.id),id==='ting'?['sho','ting']:[id]);
+  assert.equal(who(first,id).points,60);assert.equal(who(first,'sho').points,62);
+  assert.deepEqual(first.filter(p=>W.allowed(p,'date',first)),[]);
   side.best[0]=clear.side604[id].best[0];
   const better=play(21,slot);
-  assert.equal(who(better,id).points,66);assert.equal(who(better,'sho').points,62);
+  assert.deepEqual(better.filter(p=>W.allowed(p,'date',better)).map(p=>p.id),id==='ting'?['sho','ting']:[id]);
+  assert.equal(who(better,id).points,63);assert.equal(who(better,'sho').points,62);
   assert.equal(B.diff(first,better).length,1);assert.equal(B.diff(first,better)[0].delta,3);
   side.after614={saved:{pick:0,answer:1,both:false}};
   const kept=play(21,slot);
-  assert.equal(who(kept,id).points,68);
+  assert.equal(who(kept,id).points,65);
   side.after614.saved.answer=0;
   assert.equal(B.diff(kept,play(21,slot)).length,0);
   side.best[1]=clear.side604[id].best[1];
-  assert.equal(who(play(21,slot),id).points,74);
+  assert.equal(who(play(21,slot),id).points,71);
   const passed=who(play(21,{...slot,promise73:{[id]:clear.promise73[id]}}),id);
   assert(passed.master81);assert.equal(passed.points,100)
  }
@@ -82,7 +90,7 @@ test('chapter gates reject orphaned saves and restore legitimate earlier keepsak
  const fresh=play(-1,{promise73,side604});
  assert(!fresh.some(p=>p.pactReady||p.kept73||p.wardrobe81.day||p.wardrobe81.date));
  assert.equal(who(fresh,'sho').points,5);
- for(const p of play().filter(P.ready)){
+ for(const p of play().filter(p=>P.ids.includes(p.id))){
   const {id,invitation}=p,one={promise73:{[id]:[promise73[id][0],null]}};
   assert.equal(who(play(invitation-1,one),id).kept73,0);
   const old=who(play(invitation,one),id);
@@ -97,19 +105,19 @@ test('chapter gates reject orphaned saves and restore legitimate earlier keepsak
 });
 test('a story response counts after the first race only, regardless of its result or read flag',()=>{
  const row={pick:0,at:3},slot={mail67:{rows:{ting:row}}};
- assert.equal(who(play(21,slot),'ting').points,60);
+ assert.equal(who(play(21,slot),'ting').points,57);
  row.next={mode:'story',route:3,result:'bad',read:false};
  const first=play(21,slot);
- assert.equal(who(first,'ting').points,62);
+ assert.equal(who(first,'ting').points,60);
  row.next.read=true;row.next.result='good';assert.equal(B.diff(first,play(21,slot)).length,0);
  assert(!who(play(2,slot),'ting').events.find(e=>e.id==='letter67'))
 });
 test('all 42 looks and 47 photos are earned without choice dependencies, with no locked art leaking through layers',()=>{
  const day={sho:0,tak:3,ting:1,man:4,ken:5,snow:10,viv:11,fire:14,jason:11,fish:14,lam:16,bin:17,dad:16,lei:20};
  for(let n=-1;n<=21;n++)for(const save of [{},{promise73:full().promise73},full()]){
-  const rows=play(n,save);
+  const rows=play(n,save,require('./bond-fixture81.cjs').clean87(n));
   for(const p of rows){
-   assert.equal(W.allowed(p,'day',rows),n>=day[p.id],p.id+' @ '+n);
+   assert.equal(W.allowed(p,'day',rows),n>=day[p.id]&&p.level>=2,p.id+' @ '+n);
    if(n===21&&save.side604){
     for(const kind of ['base','day','date'])assert.ok(W.allowed(p,kind,rows),p.id+' '+kind);
     assert(p.art.every(a=>a.open),p.id);
@@ -127,11 +135,11 @@ test('all 42 looks and 47 photos are earned without choice dependencies, with no
    }
   }
  }
- const snow=who(play(21,{promise73:full().promise73}),'snow');
- assert.equal(snow.points,90);assert(!snow.art.at(-1).open);assert.match(snow.art.at(-1).lock,/支線/);
- const all=play(21,full()).flatMap(p=>p.art);
+ const snow=who(play(21,{promise73:full().promise73},{9:clean}),'snow');
+ assert.equal(snow.points,100);assert(!snow.art.at(-1).open);assert.match(snow.art.at(-1).lock,/支線/);
+ const all=play(21,full(),require('./bond-fixture81.cjs').clean87()).flatMap(p=>p.art);
  assert.equal(new Set(all.map(a=>a.title)).size,47);assert.equal(all.filter(a=>a.level===4).length,13);
- assert.equal(who(play(21,full()),'ting').art.at(-1).title,'回程留燈')
+ assert.equal(who(play(21,full(),require('./bond-fixture81.cjs').clean87()),'ting').art.at(-1).title,'回程留燈')
 });
 test('CH10 imperfect captures preserve evidence, recover on a retry and never duplicate the perfect bonus',()=>{
  const photo=(n,grade)=>play(n,{}, {10:{...race,photo83:grade}});

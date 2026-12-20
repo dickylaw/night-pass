@@ -1,7 +1,7 @@
 // 港山夜行 · 同行者。The room is a read-only projection of the live chapter journal.
 const BondRoom45 = (() => {
  const waiting67=list=>list.filter(p=>p.mail67&&(p.mail67.pick===null||p.mail67.unread)).length;
- const stages=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'], season=['','第一季','第二季','第三季'];
+ const stages=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], season=['','第一季','第二季','第三季'];
  const scenes=[0,2,4,1];
  const link='<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="8" cy="13" r="6"/><circle cx="24" cy="13" r="6"/><path d="M8 13h16"/></svg>';
  const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M12 14v4"/></svg>';
@@ -99,11 +99,17 @@ const BondRoom45 = (() => {
   return '<span class="frame80 cast'+a.layers.length+' '+(a.archive?'archive80':'')+'"><img class="set80" alt="'+a.title+'" draggable="false" src="'+a.src+'">'+
    (layers?'<span class="actors80">'+layers+'</span>':'')+'</span>'
  }
+ const extraLook=p=>p.wardrobe81.date&&['bin','fish','ken','lam','man','snow','ting','viv'].includes(p.id)?
+  'date':p.wardrobe81.day?'day':'base';
  function perform(frame=0){
-  const cut=vignette(chosen);
+  const gift=chosen.collection87;
+  const extra=mode==='bonus87'&&gift;
+  const cut=extra?{title:gift.title,place:NightPromise73.book[chosen.id][1],script:gift.lines,
+   echo:'Ⅴ　／　'+(chosen.id==='dad'?'後日談 · 舊筆記':chosen.id==='lei'?'後日談 · 錄音':'專屬後日談')}:vignette(chosen);
   if(!cut)return;
   const {script,title,place,echo}=cut;
   if(frame>=script.length){
+   if(extra)return keepsake();
    back();
    if(cut.close){hidden=false;photo(chosen.art.length-1)}
    return
@@ -112,7 +118,7 @@ const BondRoom45 = (() => {
   const actor=chosen.name,me=main().name;
   const steps=script.map((s,i)=>'<i class="'+(i<=frame?'on':'')+'"></i>').join('');
   const scene=(root.querySelector('.kinDuet45')||document.createElement('section'));
-  if(!frame&&mode!=='duet'){
+  if(!root.querySelector('.kinDuet45')){
    for(const el of root.children)el.inert=true;
    scene.className='kinDuet45'+(place.startsWith('np80/')?' cg80':'');scene.setAttribute('role','dialog');
    scene.innerHTML='<div class="duoBackdrop45" style="background-image:url(./assets/'+place+'.webp)"></div>'+
@@ -123,7 +129,7 @@ const BondRoom45 = (() => {
    root.appendChild(scene);
    scene.querySelector('[data-advance]').focus({preventScroll:true});
   }
-  mode='duet';index=frame;
+  mode=extra?'bonus87':'duet';index=frame;
   if(cut.coda){
    const later=frame>=4,backdrop=later?'np80/cg20'+id:place;
    scene.classList.toggle('cg80',later);
@@ -137,12 +143,28 @@ const BondRoom45 = (() => {
   for(const [selector,k] of [['.player45','sho'],['.other45',id]]){
    const img=scene.querySelector(selector);
    img.dataset.stock607=k;
-   img.src='./assets/'+NightWardrobe607.dialogue(k,k==='sho'||!chosen.wardrobe81.day?'base':'day')+'.webp'
+   img.src='./assets/'+NightWardrobe607.dialogue(k,k==='sho'?'base':extra?extraLook(chosen):chosen.wardrobe81.day?'day':'base')+'.webp'
   }
   scene.querySelector('[data-prev]').disabled=frame===0;
-  const last=frame===script.length-1,end=last?(cut.close?'珍藏相片':'返回圖鑑'):'下一句';
+  const last=frame===script.length-1,end=last?(extra?'查看收藏':cut.close?'珍藏相片':'返回圖鑑'):'下一句';
   scene.querySelector('[data-advance]').setAttribute('aria-label',end);
   scene.querySelector('.duoDialogue45').innerHTML='<b>'+(first?actor:me)+'</b><p>'+script[frame]+'</p><div>'+steps+'<span>'+end+'　›</span></div>'
+ }
+ function keepsake(){
+  const gift=chosen.collection87;
+  if(!gift)return;
+  const total=people.filter(p=>p.collection87).length;
+  root.querySelector('.kinDuet45')?.remove();
+  for(const el of root.children)el.inert=true;
+  mode='gift87';
+  const src=NightWardrobe607.dialogue(chosen.id,extraLook(chosen));
+  root.insertAdjacentHTML('beforeend','<section class="keeps87" role="dialog" aria-label="Ⅴ 階專屬收藏">'+
+   '<img alt="" data-stock607="'+chosen.id+'" src="./assets/'+src+'.webp">'+
+   '<article><small>Ⅴ　專屬收藏　'+total+' / 13</small><h2>'+gift.item+'</h2><p>'+gift.text+'</p>'+
+   '<b>'+chosen.name+'　／　'+NightPromise73.title(chosen.id,2)+'</b>'+
+   '<button data-epilogue87>▶　後日談 · '+gift.title+'</button></article>'+
+   '<button data-return>'+left+'人物羈絆</button></section>');
+  root.querySelector('[data-epilogue87]').focus({preventScroll:true})
  }
  function rank73(p){
   return p.master81?'Ⅴ　'+NightPromise73.title(p.id,p.kept73):stages[p.level]+'　'+p.rank
@@ -154,13 +176,14 @@ const BondRoom45 = (() => {
   const status='<div class="kinRank45"><b>'+rank73(p)+'</b><span>'+p.points+' <em>/ 100</em></span></div>'+points(p);
   const intro=p.met?'<button class="kinLevel45" data-trail>'+status+'<small>羈絆足跡　›</small></button>':'';
   const farewell=p.events.some(e=>e.id==='choice80_20')&&NightBonds.progress().done>=20;
-  const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:a.lock+' 解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?print80(a)+(a.limited?'<em class="limited53">限定</em>':'')+'<b>'+a.title+'</b>':lock+'<b>'+(a.lock.startsWith('CH.')?a.lock.slice(3):a.lock==='羈絆 90'?'Ⅳ':'支線')+'</b>')+'</button>').join('');
+  const cards=p.art.map((a,i)=>'<button data-art="'+i+'" aria-label="'+(a.open?a.title:a.lock+' 解鎖')+'" '+(a.open?'':'disabled')+'>'+(a.open?print80(a)+(a.limited?'<em class="limited53">限定</em>':'')+'<b>'+a.title+'</b>':lock+'<b>'+(a.lock.startsWith('CH.')?a.lock.slice(3):a.lock==='羈絆 90'?'Ⅳ':a.lock.includes('Ⅱ')?'Ⅱ':a.lock.includes('支線')?'支線':'衣櫥')+'</b>')+'</button>').join('');
   const date=p.met&&typeof NightDates84!=='undefined'?NightDates84.entry(p,people):'';
   return '<article class="bondDetail45 '+(p.met?'known':'secret')+'"><div class="kinScene45" style="background-image:url(./assets/set'+scenes[page]+'.webp)">'+
     (p.met?face(p,true):'<span>'+lock+'</span>')+'</div>'+who+intro+
     (p.met&&p.id!=='sho'?'<div class="kinActs81"><button class="kinPlay45" data-duet '+(p.level<2?'disabled':'')+'>'+(p.level<2?lock+'Ⅱ 階片段':farewell?'▶　片段與道別':'▶　羈絆片段')+'</button>'+date+'</div>':'')+
     '<div class="kinCopy45">'+(p.met?'<p>'+p.bio+'</p><q>'+p.quote+'</q>':'<h3>尚未結識</h3><p>'+p.next+'</p>')+'</div>'+
-    '<div class="kinPhotos45"><header>相簿　<span>'+openCount(p)+' / '+p.art.length+'</span><small>'+(p.met?(openCount(p)===p.art.length?'已收齊':p.art.find(a=>!a.open).lock+' 解鎖'):'結識後開放')+'</small></header><div>'+cards+'</div></div></article>'
+    '<div class="kinPhotos45"><header>相簿　<span>'+openCount(p)+' / '+p.art.length+'</span>'+
+     (p.collection87?'<button class="gift87" data-gift87>Ⅴ　後日談與收藏　›</button>':'')+'<small>'+(p.met?(openCount(p)===p.art.length?'已收齊':p.art.find(a=>!a.open).lock+' 解鎖'):'結識後開放')+'</small></header><div>'+cards+'</div></div></article>'
  }
  // One collection, independent of which relationship is selected.
  // All three seasons share the same gated entries as the portraits.
@@ -215,9 +238,11 @@ const BondRoom45 = (() => {
   return '故事'
  }
  function milestones52(p){
-  const labels=p.id==='sho'?['啟程','重返','並肩','旅程']:['相識','片段','信任','珍藏'];
-  return '<div class="kinMilestones52" aria-label="羈絆里程碑">'+[1,30,60,90].map((need,i)=>
-   '<div class="'+(p.points>=need?'done52':'')+(p.level===i+1?' current52':'')+'"><i>'+stages[i+1]+'</i><b>'+need+'</b><span>'+labels[i]+'</span></div>').join('')+'</div>'
+  const hero=p.id==='sho';
+  const labels=hero?['啟程','重返','並肩','旅程']:['初識','熟悉','信任','知己','羈絆'];
+  const rank=p.rank87??p.level;
+  return '<div class="kinMilestones52'+(hero?'':' five87')+'" aria-label="羈絆里程碑">'+labels.map((title,i)=>
+   '<div class="'+(rank>=i+1?'done52':'')+(rank===i+1?' current52':'')+'"><i>'+stages[i+1]+'</i><b>'+[1,30,60,90,'兩約'][i]+'</b><span>'+title+'</span></div>').join('')+'</div>'
  }
  function trail(){
   const p=chosen;
@@ -229,11 +254,13 @@ const BondRoom45 = (() => {
    '<button '+(canInvite?'data-pact73':'data-side')+' class="trail73">'+(p.next||'兩約達成　·　重溫尾聲')+'　›</button>':
    '<p class="kinNext52"><b>'+(p.next?'下一步':'里程完成')+'</b><span>'+(p.next||p.rank)+'</span></p>';
   const tip=p.id==='sho'?'每位車友首次支線完賽 ＋2，首次守約 ＋3。':
-   p.master81?'Ⅴ 階達成　·　每項只計一次，羈絆上限 100。':
-   'Ⅴ 階　90 點、兩約達成、'+p.goal81;
+   p.master81?'Ⅴ 階達成　·　返回人物頁查看專屬後日談與收藏。':
+   'Ⅴ 階　90 點、兩約達成、'+p.goal81+'。每項只計一次。';
   root.querySelector('.bondDetail45').innerHTML='<div class="kinTrail45"><header><button data-return>'+left+p.name+'</button><b>羈絆足跡</b></header>'+
    '<div class="kinRank45"><b>'+rank73(p)+'</b><span>'+p.points+' / 100</span></div>'+points(p)+
-   milestones52(p)+next+'<ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><em>'+eventKind52(e)+'</em><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
+   milestones52(p)+(p.id==='sho'?'':'<div class="guide87">Ⅱ　第二套'+(p.id==='dad'?'':'、來信')+
+    '　·　Ⅲ　'+(p.sideAt!=null?'支線達標':'首次守約')+'開第三套<br>Ⅳ　'+(p.art.some(a=>a.level===4)?'珍藏相片':'合影留念')+
+    (typeof NightDates84!=='undefined'&&NightDates84.ids.includes(p.id)?'、私人約會（需第三套）':'')+'　·　Ⅴ　後日談與收藏</div>')+next+'<ol tabindex="0">'+p.events.slice().reverse().map(e=>'<li><em>'+eventKind52(e)+'</em><span>'+e.label+'</span><b>+'+e.points+'</b></li>').join('')+
    '</ol><small>'+tip+'</small></div>'
  }
  function photo(n){
@@ -257,7 +284,7 @@ const BondRoom45 = (() => {
  }
  function arrows(e){
   if(mode==='shelf'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shelf(collection,shelfPage+(e.key==='ArrowLeft'?-1:1));return}
-  if(mode==='duet'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();perform(Math.max(0,index+(e.key==='ArrowRight'?1:-1)));return}
+  if((mode==='duet'||mode==='bonus87')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();perform(Math.max(0,index+(e.key==='ArrowRight'?1:-1)));return}
   if(mode!=='art'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
  }
@@ -265,6 +292,11 @@ const BondRoom45 = (() => {
   if(mode==='shelf'){
    chosen=focus46;collection=focus46=null;draw();
    root.querySelector('[data-shelf]').focus({preventScroll:true})
+  }else if(mode==='bonus87')keepsake();
+  else if(mode==='gift87'){
+   root.querySelector('.keeps87')?.remove();
+   for(const el of root.children)el.inert=false;
+   mode='map';root.querySelector('[data-gift87]')?.focus({preventScroll:true})
   }else if(mode==='duet'){
    root.querySelector('.kinDuet45')?.remove();
    for(const el of root.children)el.inert=false;
@@ -308,6 +340,10 @@ const BondRoom45 = (() => {
   else if('group' in d){filter46=d.group;shelf(allPhotos().filter(q=>filter46==='all'||q.a.level===4))}
   else if(d.chapter)select(+d.chapter);
   else if(d.person){chosen=people.find(p=>p.id===d.person);draw()}
+  else if('gift87' in d&&mode==='map')keepsake();
+  else if('epilogue87' in d&&mode==='gift87'){
+   root.querySelector('.keeps87')?.remove();mode='bonus87';perform()
+  }
   else if('duet' in d)perform();
   else if('advance' in d)perform(index+1);
   else if('prev' in d)perform(Math.max(0,index-1));
@@ -491,7 +527,7 @@ const NightPromise73=(()=>{
   const [,place,,extra]=book[p.id],name=branch[4],lines=branch[5].concat(both?extra:[]);
   frame=Math.min(Math.max(frame,0),lines.length-1);
   const who=frame%2?'阿翔':p.name,pose=frame<2?0:1;
-  const style=p.id==='ting'&&looks?'date':'day';
+  const style=p.id==='ting'&&looks?'date':p.wardrobe81.day?'day':'base';
   const heading=p.id==='dad'?'舊錄音　／　回憶':p.id==='lei'?'重播對決':'收車夜話';
   return '<div class="cut73" style="--scene:url(./assets/'+place+'.webp)">'+
    '<div class="pair73 '+(frame%2?'me':'you')+'">'+img('sho',style,pose,true)+img(p.id,style,pose,true)+'</div>'+
@@ -510,7 +546,7 @@ const NightPromise73=(()=>{
    btn('Back','返回人物羈絆','gold73')+'</article></div>';
   const [venue,place,invitation]=book[id],br=slot(id,pick),saved=br&&data?.[id]?.[pick];
   if(open&&saved&&Number.isInteger(frame))return scene(p,br,frame,wins===2,
-   p.id==='ting'&&NightWardrobe607.allowed(p,'date',people),saved);
+   p.id==='ting'&&NightWardrobe607.allowed(p,'date',people)&&NightWardrobe607.allowed(people.find(v=>v.id==='sho'),'date',people),saved);
   const total=people.filter(ready).reduce((n,x)=>n+earned(data,x.id),0);
   const rank=p.master81?'Ⅴ　'+title(id,wins):open?(p.level===4?'Ⅳ':'Ⅲ')+'　'+p.rank:'Ⅲ 階開放';
   const name=drivers[venue].name;
@@ -526,7 +562,7 @@ const NightPromise73=(()=>{
     return btn('Pick'+i,'<span>'+(done?'✓':'0'+(i+1))+'</span><b>'+b[0]+'</b><small>'+(done?'已收藏　·　'+b[4]:task(b))+'</small><strong>›</strong>','answer73'+(done?' got':''))
    }).join('');
    text='<small>'+places[venue][2]+'　／　600 m　·　全程零碰撞</small><p class="invite73">'+echo(p)+invitation+'</p>'+choices+
-    '<small>'+(wins===2?p.next||'兩份紀念物已集齊　·　重溫夜話可看尾聲':wins?'另一約 ＋15 點　·　解鎖雙線尾聲':'每約首次達成 ＋15 點　·　滿 90 點升 Ⅳ 階')+'</small>'
+    '<small>'+(wins===2?p.next||'兩份紀念物已集齊　·　重溫夜話可看尾聲':p.next)+'</small>'
   }else{
    const ok=last&&pass(br,last);
    const status=last?ok?'約定達成　／　'+br[4]:'未達成　·　'+retry[id]:saved?'已收藏　／　'+br[4]:'阿翔　／　你的回答';

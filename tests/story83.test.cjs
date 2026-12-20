@@ -32,11 +32,28 @@ test('The escort stopwatch cannot round a loss into five seconds',()=>{
  finish(g,{near80:r.near80});assert.match(g.html,/4\.960 \/ 5 秒　尚欠 0\.040 秒/);
  assert.doesNotMatch(g.html,/護航成功|data-np80="continue"/);
  const exact=start(5);
- const good={time:0,p:{s:460},bot:{s:505}};
+ const good={time:0,p:{s:460,v:12},bot:{s:505,v:12}};
  for(let i=0;i<=300;i++){
   good.time=i/60;exact.night.observe(good,road,exact.opt)
  }
  assert.equal(good.near80,5);assert.match(exact.goal.textContent,/護航成功/);
+});
+
+test('CH05 counts time only while both cars move at 18 km/h or more before the line',()=>{
+ const g=start(5),r={time:0,p:{s:974,v:0},bot:{s:931,v:12}};
+ function watch(frames){
+  for(let i=0;i<frames;i++){r.time+=1/60;g.night.observe(r,road,g.opt)}
+ }
+ watch(340);
+ assert.match(g.goal.textContent,/18 km\/h/);
+ assert.equal(r.near80||0,0);
+ r.p.v=5;r.bot.v=4.99;watch(80);assert.equal(r.near80||0,0);
+ r.bot.v=5;watch(121);assert.ok(Math.abs(r.near80-2)<1e-9);
+ r.p.v=0;watch(120);r.p.v=6;watch(61);assert.ok(Math.abs(r.near80-3)<1e-9);
+ r.bot.s=1000;r.bot.finishTime=r.time;watch(340);
+ assert.match(g.goal.textContent,/護航結束/);
+ assert.ok(Math.abs(r.near80-3)<1e-9);
+ assert.equal(finish(g,{near80:r.near80}).won,false)
 });
 
 test('CH01 and CH13 interpolate the shared split and give an exact deficit at the line',()=>{

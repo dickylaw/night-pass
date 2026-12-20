@@ -152,7 +152,7 @@ const NightWardrobe607=(()=>{
   return {back:exit,move:step,click:d=>'leave'in d?exit():step('earlier'in d?-1:1)}
  }
  function sunday(host,list,pick){
-  if(!tickets(list)[pick])return false;
+  if(!tickets(list)[pick]||!['ting','sho'].every(id=>allowed(list.find(p=>p.id===id),'date',list)))return false;
   overlay(host,(box,close)=>episode(box,list.find(p=>p.id==='ting'),pick,close));return true
  }
  function open(host,list,chosen,finish){
@@ -187,7 +187,7 @@ const NightWardrobe607=(()=>{
       (locked?'<i>◇</i>':pic(id,s,0,'swatch607'))+'<span><b>'+names[i]+'</b><small>'+(locked?p.wardrobe81[s+'Hint']:title(s))+'</small></span>'+
       (locked?'':current.style===s?'<em>使用中</em>':'')+'</button>'
     }).join('');
-    const glasses=dates.map((v,k)=>v?'<button data-episode="'+k+'">'+(k?'早餐之約':'兩個人行')+'　›</button>':'').join('');
+    const glasses=['ting','sho'].every(key=>allowed(cast.find(p=>p.id===key),'date',list))?dates.map((v,k)=>v?'<button data-episode="'+k+'">'+(k?'早餐之約':'兩個人行')+'　›</button>':'').join(''):'<small>二人解鎖第三套後開放</small>';
 
     box.setAttribute('aria-label','人物衣櫥');
     box.innerHTML='<div class="room607" data-who="'+id+'" data-style="'+style+'">'+

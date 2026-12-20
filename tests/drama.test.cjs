@@ -36,9 +36,9 @@ test('A failed leg cannot be rescued by an earlier lead. Restoring or retrying l
   assert.equal(g.opt.you80,'sho');assert.equal(g.opt.opp80,n===14?'viv':'lei');
   assert.equal(g.opt.reverse,n===14);assert.equal(g.save.first.lead,12);
   g.click('again');assert(g.finish(2,85));assert.equal(g.save.first,null);
-  assert.deepEqual(g.save.results[n],{time:168,lead:14,best:168,won:true});
+  assert.deepEqual(g.save.results[n],{time:168,lead:14,best:168,won:true,led86:true,...(n===21?{lastLead86:2}:{})});
   g=game(g.save);g.night.resume();assert.equal(g.scene.part,'post');
-  assert.equal(g.scene.lead,14);g.scene.onDone();assert.equal(g.save.done,n)
+  assert.equal(g.scene.lead,n===21?2:14);g.scene.onDone();assert.equal(g.save.done,n)
  }
 });
 

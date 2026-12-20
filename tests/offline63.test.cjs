@@ -44,7 +44,7 @@ test('Cold start has the opening, fallback poster and all 23 prologue shots',()=
 });
 test('Every story checkpoint, branch, special insert, radio and relay cut is installed',()=>{
  assert.equal(story.chapters.length,22);
- assert.equal(story.chapters.reduce((n,ch)=>n+check(ch),0),363);
+ assert.equal(story.chapters.reduce((n,ch)=>n+check(ch),0),365);
  const calls=story.chapters.flatMap(ch=>ch.radio);
  assert.equal(calls.length,100);
  for(const msg of calls)for(const mood of ['focus','laugh']){

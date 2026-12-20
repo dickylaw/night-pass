@@ -213,6 +213,8 @@ const NightMail67=(()=>{
   if(!validId(id)||typeof Night80==='undefined')return null;
   const {at}=MailText67[id];
   if(!(Night80.state().done>=at))return null;
+  // A saved answer stays readable on an old save, within its own chapter.
+  if(events.reduce((n,e)=>n+e.points,0)<30&&!(Number.isInteger(first?.kept87?.done)&&first.kept87.done>=at&&first.kept87.done<=21))return null;
   const p=mail.rows[id],title=Night80.chapters[at]?.title||'';
   return {at,source:'CH.'+String(at).padStart(2,'0')+'　'+title,
     pick:p?.pick??null,next:p?.next,active:mail.active===id,unread:!!p?.next&&!p.next.read}
@@ -250,7 +252,7 @@ const NightMail67=(()=>{
   if(!pending.length)return null;
   const p=pending.find(v=>v.mail67.active)||pending.at(-1);
   const radio={id:p.id,text:MailText67[p.id].paths[p.mail67.pick].radio};
-  return {mode,route,radio,waiting:pending.map(v=>({id:v.id,...v.mail67}))}
+  return {mode,route,radio,waiting:[{id:p.id,...p.mail67}]}
  }
  function finish(save,people,ticket,race){
   if(!ticket||!race.done)return [];
@@ -264,7 +266,7 @@ const NightMail67=(()=>{
     race.won?'good':'bad';
   for(const entry of ticket.waiting){
    const row=mail.rows[entry.id];
-   if(!row||row.next||!same(entry,row)||!people.some(p=>p.id===entry.id&&p.mail67))continue;
+   if(entry.id!==ticket.radio?.id||!row||row.next||!same(entry,row)||!people.some(p=>p.id===entry.id&&p.mail67))continue;
    row.next={mode:ticket.mode,route:ticket.route,result,read:false};
    changed.push(entry.id)
   }
@@ -315,8 +317,8 @@ const MailView67=(()=>{
    body='<div class="lines67"><p>'+esc(p.intro)+'</p><p>'+esc(p.ask)+'</p></div>'+
     (answered?reply:'<div class="choices67">'+p.options.map((text,i)=>'<button data-mail67="answer" data-option67="'+i+'"><i>'+(i?'B':'A')+'</i><b>'+esc(text)+'</b>'+right+'</button>').join('')+'</div>')
   }else{
-   const tail=p.after?'<div class="return67"><small>'+flag+esc(p.result)+'<strong>'+(p.points<100?'羈絆 +2':'羈絆已滿')+'</strong></small><p>'+esc(p.after)+'</p></div>':
-    '<div class="wait67"><p>'+(p.active?esc(p.name)+'會趁賽中空檔用對講機聯絡你。<br>':'')+'跑完故事正賽、車隊生涯、山路對決或車手挑戰，就會收到回信。</p>'+
+   const tail=p.after?'<div class="return67"><small>'+flag+esc(p.result)+'<strong>'+(p.points<100?'羈絆 +3':'羈絆已滿')+'</strong></small><p>'+esc(p.after)+'</p></div>':
+    '<div class="wait67"><p>'+(p.active?esc(p.name)+'會趁賽中空檔用對講機聯絡你。<br>':'')+'每場只收一封回信，最近回覆的車手優先。跑完故事正賽、車隊生涯、山路對決或車手挑戰即可。</p>'+
     '<button class="go67" data-mail67="drive">山路對決'+right+'</button></div>';
    body=reply+'<div class="lines67"><p>'+esc(p.now)+'</p></div>'+tail
   }
@@ -329,7 +331,7 @@ const MailView67=(()=>{
   const header='<header class="top67"><button data-mail67="back">'+left+'返回</button><h1>車手來信</h1><span>POST RACE</span>'+
    (notice?'<strong role="status">'+esc(notice)+'</strong>':'<b>'+letter+'來信 '+items.length+'　<span>待回覆 '+waiting+'</span></b>')+'</header>';
   const cover='<div class="sky67" style="background-image:url(./assets/'+MailText67[art(id)].scene+'.webp)"></div>';
-  const empty='<div class="empty67">'+letter+'<h2>還未收到來信</h2><p>完成第 01 章，就會收到第一封信。</p><button class="go67" data-mail67="drive">前往故事'+right+'</button></div>';
+  const empty='<div class="empty67">'+letter+'<h2>還未收到來信</h2><p>車手羈絆達到 Ⅱ 階（30 點），並完成相應章節後收到來信。</p><button class="go67" data-mail67="drive">前往故事'+right+'</button></div>';
   const body=()=>'<div class="read67">'+scene(p,original)+thread(p,original)+'</div>';
   root.innerHTML=cover+header+(p?inbox(items,p)+body():empty);
   root.onclick=e=>{

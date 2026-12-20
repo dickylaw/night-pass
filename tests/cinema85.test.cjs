@@ -124,3 +124,13 @@ test('Reduced motion, disabling film, muting, leaving and replacing the screen a
  h.doc.hidden=true;h.events.visibilitychange();h.clear();
  assert.deepEqual(h.launches,[true,true]);assert.deepEqual(h.sounds,[])
 });
+
+test('T24 receives the appropriate test-drive brief only on each new fitment, never on retry',()=>{
+ for(const [n,text] of [[9,'轉向反應'],[17,'換檔時間']]){
+  const h=mount();h.play(plan(n));
+  assert.equal(h.node.active,'workshop');assert(h.node.innerHTML.includes(text));
+  assert.equal(h.next(),2300);assert.equal(h.node.active,'belt');
+  h.click();h.clear();h.play(plan(n));assert.equal(h.node.active,'eyes');
+  assert.doesNotMatch(h.node.innerHTML,/setup88/);h.click();h.clear()
+ }
+});

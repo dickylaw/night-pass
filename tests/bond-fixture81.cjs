@@ -10,3 +10,7 @@ module.exports=function complete81(promises,sides){
  for(const {id} of sides.arcs)side604[id]={best:[0,1].map(()=>({won:true,hits:0,ms:5800,cm:550}))};
  return {promise73,side604}
 };
+
+// Reach III through a real alternative to the letters: clean chapter finishes.
+module.exports.clean87=(done=21)=>Object.fromEntries(Array.from({length:done+1},(_,n)=>n)
+ .filter(n=>n!==20).map(n=>[n,{won:true,time:84,lead:0,clean83:true}]));

@@ -13,7 +13,7 @@ function room(initial={},chapter=21){
  const {D,N,B,P,S}=load({createElement:()=>box});
  const progress={rows:initial,chapter,writes:0};
  D.connect({read:()=>progress.rows,write:rows=>{progress.rows=rows;progress.writes++},done:()=>progress.chapter});
- N.connect({read:()=>({done:chapter})});
+ N.connect({read:()=>({done:chapter,results:complete81.clean87(chapter)})});
  const slot=complete81(P,S),list=B.list(slot);
  const open=(id,people=list)=>D.open(page,people,people.find(p=>p.id===id));
  const hit=key=>{

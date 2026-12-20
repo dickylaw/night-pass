@@ -1,0 +1,85 @@
+/* Size to the same rotated play area as the story. The left-hand progress
+   index stays visible even on a folded phone. There is no page scrolling. */
+#journal90{position:absolute;inset:0;isolation:isolate;overflow:hidden;container-type:size;outline:none;
+ --ivory90:#fff6e9;--gold90:#ffcc87;--ink90:#081019;--sub90:#b4c8db;--rule90:#b2c9e035;
+ --label90:min(2.28cqw,4.25cqh);--text90:min(2.03cqw,3.8cqh);
+ background:linear-gradient(120deg,#18283bd9,#080f19f2 52%,#130f12ea),url(./assets/mo10fulln.webp) 50% 70%/cover;
+ color:var(--ivory90);text-align:left;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}
+#journal90 *{box-sizing:border-box}
+#journal90 :is(h1,h2,p){margin:0;padding:0}
+#journal90 button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:0;
+ height:auto;font:inherit;font-size:var(--text90);font-weight:780;line-height:1.18;letter-spacing:.035em;white-space:nowrap;
+ padding:0 1.65cqw;margin:0;touch-action:manipulation;border-radius:.55cqw;border:1px solid var(--rule90);background:#152331ed;color:var(--ivory90)}
+#journal90 button:is(:hover,:focus-visible){border-color:var(--gold90);filter:brightness(1.18)}
+#journal90 button:focus-visible{outline:2px solid var(--gold90);outline-offset:-2px}
+#journal90 button:active{filter:brightness(1.42)}
+#journal90 .top90,#journal90 .sum90,#journal90 .pager90,#journal90 .markers90,#journal90 .actions90{display:flex;align-items:center}
+#journal90 .top90{position:absolute;inset:0 3% auto;height:15%;gap:2.3cqw;border-bottom:1px solid var(--rule90)}
+#journal90 .back90{height:10cqh;background:transparent;border-color:transparent;padding-left:0;font-size:var(--label90)}
+#journal90 h1{font-size:min(3.4cqw,6.25cqh);font-weight:880;letter-spacing:.1em;line-height:1}
+#journal90 .sum90{margin-left:auto;gap:1.85cqw;text-align:right}
+#journal90 .sum90 span{min-width:23cqw;color:#f5eadc;font-size:var(--text90);font-weight:730}
+#journal90 .sum90 b{min-width:7cqw;font-size:min(4.65cqw,8.7cqh);font-style:italic;letter-spacing:-.025em;line-height:1;color:var(--gold90)}
+#journal90 .sum90 small{font-size:.52em;margin-left:.16em}
+#journal90 .bar90{display:block;background:#90b0d13b;height:max(2px,.74cqh);margin-top:.95cqh;overflow:hidden;border-radius:2px}
+#journal90 .bar90 i{display:block;height:100%;background:var(--gold90)}
+#journal90 .tabs90{position:absolute;inset:18% 62% 4% 3%;display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:.72cqh}
+#journal90 .line90{padding:0 1.4cqw;display:grid;grid-template-columns:3.35cqw 1fr 9.3cqw;gap:1.35cqw;
+ background:linear-gradient(110deg,#22354be5,#152130bf);border-color:#ffffff09;
+ text-align:left;font-size:var(--label90);letter-spacing:.045em;color:#e3ebf6}
+#journal90 .line90 svg{width:min(3.15cqw,5.6cqh);height:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;color:#a1b9cf}
+#journal90 .line90 b{font-size:1.05em;letter-spacing:0;text-align:right}
+#journal90 .line90 small,#journal90 .pager90 small{font-size:.83em;font-weight:680;color:var(--sub90)}
+#journal90 .line90[aria-pressed="true"]{background:linear-gradient(102deg,#ffe0a8,#f6b676);color:#21160d;box-shadow:inset .53cqw 0 #ef4936}
+#journal90 .line90[aria-pressed="true"] :is(svg,small){color:#5c341e}
+#journal90 .line90[aria-pressed="true"] .bar90{background:#8d461c47}
+#journal90 .line90[aria-pressed="true"] .bar90 i{background:#b7211a}
+#journal90 .print90{position:absolute;inset:18% 3% 16% 40%;isolation:isolate;overflow:hidden;
+ border-radius:.95cqw;border:1px solid #ecd8bb4a;background:var(--ink90)}
+#journal90 .paper90,#journal90 .image90,#journal90 .actors90,#journal90 .print90::after{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#journal90 .image90{object-fit:cover;object-position:50% 30%}
+#journal90 .archive90{filter:sepia(.6)}
+#journal90 .print90::after{content:'';background:linear-gradient(180deg,#04101b8f,transparent 26%,#06101b40 37%,#07111bf5 80%,#09111b),linear-gradient(55deg,#07121ddc,transparent 58%)}
+#journal90 .actors90{display:flex;align-items:flex-start;justify-content:center}
+#journal90 .actors90 img{position:relative;flex:none;width:51%;height:169%;top:7%;object-fit:contain;object-position:50% top;margin:0 -6%;filter:drop-shadow(0 .4cqh 1cqh #04162da6)}
+#journal90 .size1 img{width:77%;height:187%;margin-left:18%}
+#journal90 .size3 img{width:42%;height:149%;margin:0 -4.8%;top:9%}
+#journal90 .size4 img{width:36%;height:136%;margin:0 -5%;top:9%}
+#journal90 .size5 img{width:29%;height:117%;margin:0 -4.9%;top:8%}
+#journal90 .portrait90 .image90{filter:brightness(.54)}
+#journal90 .portrait90 img:not(.image90){margin:0 0 0 44%;height:119%;width:56%;top:4%}
+#journal90 :is(.markers90,.copy90,.actions90){position:absolute;z-index:1;left:4%;right:4%}
+#journal90 .markers90{top:5%;justify-content:space-between;gap:1cqw;font-size:min(1.83cqw,3.55cqh);color:var(--gold90);text-shadow:0 1px 5px #000}
+#journal90 .markers90 strong{padding:1.3cqh 1.4cqw;letter-spacing:.04em;background:#121c28dd;color:var(--ivory90);
+ border-left:.4cqw solid var(--gold90);white-space:nowrap}
+#journal90 .markers90 .done90{border-color:#78e0c5;color:#98efd8}
+#journal90 .markers90 span:not(:empty){padding:1.1cqh .95cqw;background:#0c1420cc}
+#journal90 .copy90{bottom:27%;text-shadow:0 2px 5px #03070d}
+#journal90 h2{font-size:min(3.7cqw,6.65cqh);font-weight:900;line-height:1.16;letter-spacing:.035em;text-wrap:balance}
+#journal90 p{font-size:var(--text90);font-weight:610;line-height:1.4;color:#e0e9f2;margin-top:1.32cqh;text-wrap:pretty}
+#journal90 .actions90{bottom:5%;gap:1.1cqw}
+#journal90 .actions90 button{height:10.65cqh;min-width:12.7cqw}
+#journal90 .hot90{min-width:17cqw!important;background:linear-gradient(113deg,#fa4b33,#c4161e);border-color:#ff7558}
+#journal90 .pager90{position:absolute;inset:auto 3% 4% 40%;height:10.4%;gap:1.2cqw}
+#journal90 .pager90 button{height:100%;min-width:7cqw;padding:0 1.5cqw;font-size:min(3.85cqw,7.8cqh)}
+#journal90 .pager90 b{min-width:10cqw;text-align:center;font-size:var(--label90)}
+#journal90 .pager90 :is(.jump90,span){margin-left:auto;font-size:var(--text90);color:var(--gold90)}
+#journal90 .lightbox90,#journal90 .full90{position:absolute;inset:0;width:100%;height:100%;background:#030508;padding:0;border:0;border-radius:0}
+#journal90 .full90:is(:hover,:active,:focus-visible){filter:none}
+#journal90 .lightbox90 .paper90{margin:auto;width:min(100cqw,177.778cqh);height:min(56.25cqw,100cqh)}
+#journal90 .lightbox90 .image90{object-fit:contain}
+#journal90 .close90{position:absolute;left:2cqw;top:3cqh;height:10.2cqh;background:#0a121aca}
+@container (aspect-ratio<1.4){
+ #journal90 .print90{bottom:19%}
+ #journal90 .copy90{bottom:26%}
+ #journal90 .actions90 button{height:9cqh}
+ #journal90 .portrait90 img:not(.image90){width:88%;height:125%;margin-left:18%}
+ #journal90 .line90{font-size:2.5cqw}
+ #journal90 .sum90 span,#journal90 p{font-size:2.26cqw}
+ #journal90 .pager90 :is(.jump90,span),#journal90 button{font-size:2.3cqw}
+ #journal90 .pager90{height:11.25%}
+}
+@media (prefers-reduced-motion:no-preference){
+ #journal90 .print90 .paper90{animation:paper90-in .32s ease-out both}
+ @keyframes paper90-in{from{opacity:.35;transform:scale(1.02)}to{opacity:1;transform:none}}
+}

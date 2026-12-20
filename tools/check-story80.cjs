@@ -1,5 +1,6 @@
 // From the project root: npm install --no-save playwright && npx playwright install chromium
 // Run: node tools/check-story80.cjs [--verbose] [--webgl]
+// Offline / no browser: node tools/check-story80.cjs --physics [--verbose] [--sweep]
 // To use an installed Chromium instead, set CHROMIUM_PATH to its executable.
 // The default uses the canvas fallback. Use --webgl to allow the 3D renderer.
 //
@@ -13,14 +14,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const site = 'https://night-pass.test/';
-const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
 const verbose = process.argv.includes('--verbose');
 const source = fs.readFileSync(path.join(root, 'night.js'), 'utf8');
 const hook = 'function hm(){';
 assert.equal(source.split(hook).length, 2, 'Update the race hook for the current game bundle');
 const instrumented = source.replace(hook, () =>
-  'window.storyTest80 = () => ({screen:e0, race:z1, road:B0, options:O1, sample:X2, finish:hm});\n' + hook);
+  'window.storyTest80 = () => ({screen:e0, race:z1, road:B0, options:O1, sample:X2, finish:hm});\n' +
+  'window.storyDrive88 = ' + runLeg.toString() + ';\n' + hook);
 
 // Executed in the game page, between the grid countdown and the finish screen.
 async function drive() {
@@ -44,7 +45,10 @@ async function drive() {
       observer.observe(document.body, {childList: true, subtree: true});
     });
   }
-  const {screen, race, road, options, sample, finish} = window.storyTest80();
+  return window.storyDrive88(window.storyTest80(), Night80);
+}
+
+function runLeg({screen, race, road, options, sample, finish}, Night80, pace = 1) {
   if (screen !== 'race' || race.time !== 0 || race.done) throw Error('Missed the start');
   const n = options.chapter80, player = race.p, points = road.points;
   const targets = new Float32Array(points.length);
@@ -59,13 +63,15 @@ async function drive() {
     targets[i] = Math.min(player.spec.top, apex, approach);
   }
   // Leave space for a side-by-side pass on the tightest courses.
-  const offset = n === 10 ? -1.2 : [9, 16, 19, 21].includes(n) ? 1.2 : 0;
+  const offset = n === 21 && options.leg80 === 2 ? -1.5 :
+    n === 10 || (n === 14 && options.leg80 === 2) ? -1.2 :
+    [9, 16, 19].includes(n) ? 1.2 : 0;
   for (let frame = 0; frame < 60 * 600 && !race.done; frame++) {
     const pt = sample(road, player.s + player.v * .16), grip = player.w14.grip ?? 1;
     const turn = (.9 * pt.bend609 + .1 * pt.k) * player.v ** 2 / (player.spec.grip * grip)
       - .75 * (player.x - offset) - .13 * player.lateral;
     const j = Math.min(targets.length - 1, Math.round((player.s + player.v * .06) / 2));
-    let speed = targets[j] * Math.sqrt(grip);
+    let speed = pace * targets[j] * Math.sqrt(grip);
     if (n === 5 && (race.near80 || 0) < 5) {
       const gap = player.s - race.bot.s;
       if (gap >= 22) speed = Math.min(speed, Math.max(5, race.bot.v - (gap - 22) / 7));
@@ -87,6 +93,9 @@ async function drive() {
   finish(); // Use the game's result handler to grade the objective and save the checkpoint.
   return {
     chapter: n, leg: options.leg80, route: options.route, driver: options.you80,
+    reverse: !!options.reverse, elevation: points.at(-1).y - points[0].y,
+    chassis: !!player.spec.chassis88, power: !!player.spec.power88,
+    dawn: race.sky88?.dawn88, rain: race.sky88?.rain,
     rival: options.opp80, car: options.rival, tactic: options.kind26, lead, time: race.time, hits: player.hit, wear: !!player.w14.sim,
     passed: race.won, photo: race.photo83, escort: race.near80, checkpoint: Night80.state().checkpoint
   };
@@ -129,6 +138,13 @@ async function playThrough(browser, wear) {
     if (document.querySelector('.scene80')) throw Error('Stuck in dialogue');
   });
   const state = () => page.evaluate(() => Night80.state());
+  await checkProgress({mode,wear,state,skip,select,errors,race:()=>page.evaluate(drive)});
+  assert.equal(await page.locator('#ending89').count(), 1, 'Missing ending');
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('np.night-pass.80')).saga80.done), 21);
+  await page.close();
+}
+
+async function checkProgress({mode,wear,state,skip,select,errors,race}) {
   let races = 0, hits = 0;
   const newRoads = {3:13, 10:14, 12:15, 13:13, 15:15, 18:14};
   for (let n = 0; n <= 21; n++) {
@@ -140,10 +156,13 @@ async function playThrough(browser, wear) {
     let total = 0, clean = true;
     for (let leg = 1; leg <= legs; leg++) {
       const label = chapter + ' leg ' + leg;
-      const r = await page.evaluate(drive);
+      const r = await race();
       if (verbose || !r.passed) console.log(label, r.driver, '/', r.rival,
         r.time.toFixed(2) + ' s, lead ' + r.lead.toFixed(2) + ' s, hits ' + r.hits);
       assert.deepEqual([r.chapter, r.leg, r.wear], [n, leg, wear], label);
+      assert.equal(r.chassis, r.driver === 'sho' && n >= 9, label + ' chassis');
+      assert.equal(r.power, r.driver === 'sho' && n >= 17, label + ' gearbox');
+      assert.equal(r.dawn != null, n === 21 && leg === 2, label + ' light');
       assert.ok(r.passed && r.time > 0 && Number.isFinite(r.lead), label + ' failed');
       assert.equal(r.checkpoint?.part, leg < legs ? 'grid' : 'post', label);
       if (n in newRoads) assert.equal(r.route, newRoads[n], label);
@@ -153,6 +172,9 @@ async function playThrough(browser, wear) {
       if (n === 21) {
         assert.deepEqual([r.rival, r.car], ['lei', 16], label);
         assert.equal(r.tactic === 'lastDescent80', leg === 2, label);
+        assert.equal(r.reverse, leg === 1, label);
+        assert.ok(leg === 1 ? r.elevation > 670 : r.elevation < -670, label);
+        if (leg === 2) assert.ok(r.dawn === 1 && r.rain < .1, label);
       }
       total += r.time;
       hits += r.hits;
@@ -174,13 +196,60 @@ async function playThrough(browser, wear) {
   assert.deepEqual(Object.keys(final.choices), ['5', '13', '20']);
   assert.equal(final.first, null);
   assert.equal(final.checkpoint, null);
-  assert.equal(await page.locator('.credits80').count(), 1, 'Missing closing credits');
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('np.night-pass.80')).saga80.done), 21);
   console.log(mode + ': 22 chapters, ' + races + ' legs passed, ' + hits + ' hits, credits reached');
-  await page.close();
+}
+
+// Share the same inputs, grading, choices, saves and assertions as the browser.
+// Only the DOM is replaced by the existing story fixture. Include the seven
+// extended roads and three story roads as well as the six original routes.
+async function physics(wear) {
+  const {game, slice} = require('../tests/story80-fixture.cjs');
+  const part = (a,b) => slice(source,a,b);
+  const {fo,l3,X2} = new Function('localStorage','W1',
+    part('var ho=', 'function tQ(') + ';const ' + part('V3=[[', ',_A=[{name:') +
+    ';const r8=[],r2=[],Gi=[],o5=[],f9=[],zt=[],y7=[],vA={},p0=[];' +
+    part('for(const[A,e]of XA.entries()){const t=A+10,','function g3(A={})') +
+    part('function rm(A,e){', 'var fc=') + part('const storyRoadInfo80 =', 'function routeStops68(') +
+    ';return {fo,l3,X2}')({getItem:()=>null, setItem(){}}, {sim14:wear});
+  const mode = wear ? 'Wear' : 'Arcade';
+  const roadFor = o => l3(o.route,o.reverse);
+  const g = game({}, {road:o=>({road:'test',length:roadFor(o).length,date:'test',image:'test'})});
+  g.night.book();
+  const sample = (options,pace,commit) => {
+    const road = roadFor(options);
+    assert.equal(road.route,options.route);
+    const race = fo(road,{...options,race608:'story',assist:true});
+    if(race.bot) assert.equal(race.bot.spec.fleetId,options.rival,'Unexpected opponent car');
+    return runLeg({screen:'race',race,road,options,sample:X2,
+      finish:()=>{if(commit)g.night.finish(race,options)}},g.night,pace);
+  };
+  const skip = () => {
+    if(g.screen!=='dialogue')return;
+    const id = {5:'ken',13:'man',20:'ting'}[g.scene.n];
+    if(id && g.scene.part==='pre')g.scene.onChoice(id);
+    g.scene.onDone();
+  };
+  const race = () => {
+    g.click('drive');
+    if(process.argv.includes('--sweep')){
+      // Changing braking targets does not scale the vehicle's actual speed.
+      const rows=[.92,.96].map(pace=>sample(g.opt,pace,false));
+      console.log(mode, g.opt.chapter80+'.'+g.opt.leg80, 'lead at 92%, 96% targets',
+        ...rows.map(r=>r.lead.toFixed(2)+'s ('+r.hits+' hits)'));
+    }
+    return sample(g.opt,1,true);
+  };
+  await checkProgress({mode,wear,state:g.night.state,skip,select:g.click,errors:[],race});
+  assert.equal(g.screen,'end');
+  assert.equal(g.save.done,21);
 }
 
 (async () => {
+  if(process.argv.includes('--physics')){
+    for(const wear of [false,true])await physics(wear);
+    return;
+  }
+  const {chromium} = require('playwright');
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     args: process.argv.includes('--webgl') ? [] : ['--disable-webgl']

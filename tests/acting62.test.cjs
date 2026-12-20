@@ -55,9 +55,9 @@ test('Typewriter reveal never skips the current line. Hidden tabs and disposal r
  f.dispose();assert.equal(f.done,0);assert.deepEqual(f.fx.at(-1),['',0])
 });
 
-test('The blank contacts, two keys, restored photo and new family picture use distinct inserts',()=>{
+test('The blank contacts, two keys, restored photo and countdown use distinct inserts',()=>{
  for(const [n,part,shot,labels] of [[0,'pre',2,['阿媽','荃灣德記車房']],[14,'post',11,['24','C T','L B']],
-  [15,'pre',5,['dad','lam','bin','tak']],[21,'post',20,['fish','ken','sho','ting']]]){
+  [15,'pre',5,['dad','lam','bin','tak']],[21,'post',21,['timer89','>3<','>2<','>1<']]]){
   const start=game().night.chapters[n][part].findIndex(d=>d.shot===shot);
   const f=film({n,part,start});assert.equal(f.shot(),shot);
   for(const label of labels)assert.ok(f.find('.s80actors').innerHTML.includes(label),label);

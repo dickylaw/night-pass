@@ -1,0 +1,59 @@
+#game .homeTop .log90{color:#ffe0a7;background:#302318e8;border:1px solid #f9c97e80;font-weight:800;font-size:1.91rem;min-height:4.55rem;border-radius:1rem;padding:0 1.35rem}
+#ending89{position:absolute;inset:0;isolation:isolate;container-type:size;overflow:hidden;text-align:left;background:#0b1016;color:#fff7e6;outline:none;font-family:system-ui,"PingFang HK",sans-serif}
+#ending89 *{box-sizing:border-box}
+#ending89 [hidden]{display:none!important}
+#ending89 :is(.film89,.base89){position:absolute;inset:0}
+#ending89 .base89{inset:-6%;background:center/cover;opacity:.26;filter:blur(2cqh)}
+#ending89 figure{position:absolute;inset:0 0 0 26%;margin:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+#ending89 figure img{width:100%;height:100%;object-fit:cover;object-position:53% center;animation:expose89 .7s both}
+@keyframes expose89{from{opacity:0}to{opacity:1}}
+#ending89 .film89:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#05090fd9,transparent 22%,transparent 68%,#05090ffa),linear-gradient(90deg,#060a10de 3%,#060a10a6 33%,transparent 62%)}
+#ending89 :is(header,footer,:where(.after89)){position:absolute;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;top:3cqh}
+#ending89 :is(header strong,.track89){font:700 min(1.58cqw,3.06cqh)/1.25 system-ui;letter-spacing:.12em;text-shadow:0 2px 6px #000}
+#ending89 header i,#ending89 .track89 span{font-style:normal;color:#f3c98d}
+#ending89 nav{display:flex;gap:.7cqw}
+#ending89 button{margin:0;background:#07111dbd;color:#fff5e6;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffedd64d;padding:0 1.35cqw;min-width:min(9cqw,17cqh);height:max(31px,8.2cqh);border-radius:1cqh;font:700 min(2.08cqw,3.54cqh)/1 system-ui;white-space:nowrap;cursor:pointer}
+#ending89 button:disabled{opacity:.42}
+#ending89 button:is(:active,:focus-visible,:hover){border-color:#ffce93;color:#ffd791}
+#ending89 article{z-index:1;position:absolute;left:5.7cqw;top:47%;width:35cqw;transform:translateY(-45%);text-shadow:0 .32cqh 1.5cqh #000;pointer-events:none}
+#ending89 article small{color:#ffc47b;font:800 min(1.65cqw,3cqh) system-ui;letter-spacing:.12em;white-space:pre}
+#ending89 h1{font:900 min(4.8cqw,9cqh)/1.2 "Noto Serif CJK TC",serif;letter-spacing:.02em;margin:2.8cqh 0}
+#ending89 article p{font:500 min(1.92cqw,3.74cqh)/1.56 system-ui;letter-spacing:.025em;margin:0;text-wrap:pretty}
+#ending89 article b{display:block;margin-top:3.8cqh;padding-top:2.3cqh;border-top:1px solid #ffe8bd59;width:max-content;max-width:100%;font:700 min(1.52cqw,3.07cqh)/1.4 system-ui;color:#ffdfb1}
+#ending89>footer{top:auto;bottom:3.8cqh}
+#ending89 .track89{letter-spacing:.03em}
+#ending89 .track89 span{margin-right:1.2cqw}
+#ending89 .bar89{position:absolute;bottom:0;left:0;right:0;height:max(2px,.6cqh);background:#ffffff20}
+#ending89 .bar89 i{display:block;width:100%;height:100%;transform-origin:left;background:#ffb264}
+#ending89[data-frame="6"] figure{inset:14% 3% 15% 40%;mask-image:none;display:grid;place-items:center}
+#ending89[data-frame="6"] figure img{width:min(56cqw,119cqh);height:auto;aspect-ratio:16/9;transform:rotate(1.75deg);border:.75cqh solid #fff0d6;box-shadow:0 1cqh 3cqh #0008}
+#ending89[data-frame="6"] .film89:after{background:linear-gradient(#05090fab,transparent 15%,transparent 78%,#05090fbd)}
+#ending89[data-frame="6"] article{width:33cqw}
+#ending89.finished89 :is(nav,footer,.bar89){display:none}
+#ending89 .after89{top:auto;bottom:5cqh;justify-content:flex-end;gap:1cqw}
+#ending89 .after89 button{font-size:min(1.9cqw,3.8cqh);padding:0 2.25cqw;height:max(34px,9.3cqh)}
+#ending89 .after89 button:first-child{margin-right:auto}
+#ending89 button[data-end89=journal]{background:linear-gradient(120deg,#ffdb9c,#ee984a);color:#241009}
+@media(max-aspect-ratio:3/2){
+ #ending89 article{width:39cqw}
+ #ending89 article p{font-size:2.2cqw}
+ #ending89 header strong,#ending89 .track89{font-size:1.9cqw}
+}
+@media(prefers-reduced-motion:reduce){#ending89 figure img{animation:none}}
+/* Leave the cast in view, even if a relationship changes on the last line. */
+#ending89~.kinCue45.for45-end{top:auto;bottom:5%;right:auto;left:3.4%;max-width:55%;font-size:1.55rem}
+#ending89.finished89~.kinCue45.for45-end{display:none}
+#ending89:has(~.kinCue45.for45-end) .track89{visibility:hidden}
+/* Reserve space for the brush lettering rather than letting the new journal
+   button spill over the logo on a 16:9 display or a rotated cover screen. */
+@media(min-aspect-ratio:10/23) and (max-aspect-ratio:23/10){
+ #game .startScreen47 .homeTop .bondHome46 span{display:none}
+ #game .startScreen47 .homeTop .bondHome46{padding-left:1.12rem}
+ #game .startScreen47 .homeTop{gap:.66rem}
+ #game .startScreen47 .homeTop :is(.vault21,.log90,.jukebox75){padding-inline:1.03rem}
+ #game .startScreen47 .mark{max-width:30vmax}
+}
+@media(min-aspect-ratio:10/13) and (max-aspect-ratio:13/10){
+ #game .startScreen47 .mark{max-width:40vmax;top:14%}
+ #game .startScreen47 .homeTop{top:3.2%}
+}

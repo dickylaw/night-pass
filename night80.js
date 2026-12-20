@@ -42,7 +42,7 @@ const Night80=(()=>{
   [8,0,0,0,'jason',2],[4,0,0,0,'snow',2],[14,1,0,1,'ting',2],[1,0,0,0,'jason',3],
   [15,0,0,1,'viv',3],[13,1,0,1,'fire',2],[1,0,0,1,'jason',2],
   [15,1,0,0,'lam',3],[2,1,0,0,'bin',3],[6,0,1,0,'ken',3],[14,0,0,1,'lei',3],
-  [2,0,0,1,'bin',3],null,[0,0,0,1,'lei',3]
+  [2,0,0,1,'bin',3],null,[0,1,0,1,'lei',3]
  ];
  const double=n=>n===14||n===21;
  const trackCode=n=>['S','W','P'][season(n)]+pad(Math.max(1,n-season(n)*7));
@@ -52,7 +52,7 @@ const Night80=(()=>{
  function normalize(data){
   const done=valid(data?.done)?data.done:-1,choices={},results={},favorites={};
   const checkpoint=data?.checkpoint;
-  const mark=done<21&&checkpoint?.n===done+1&&['pre','grid','post'].includes(checkpoint.part)&&
+  let mark=done<21&&checkpoint?.n===done+1&&['pre','grid','post'].includes(checkpoint.part)&&
    !(checkpoint.n===20&&checkpoint.part!=='pre')?{n:checkpoint.n,part:checkpoint.part,frame:Number.isSafeInteger(checkpoint.frame)&&checkpoint.frame>=0&&checkpoint.frame<40?checkpoint.frame:0}:null;
   for(const [n,allowed] of Object.entries(keys)){
    const key=data?.choices?.[n];
@@ -67,7 +67,16 @@ const Night80=(()=>{
     results[n]={won:row.won===true,time:row.time,lead:row.lead,best:row.best>0&&Number.isFinite(row.best)?Math.min(row.time,row.best):row.time};
     if(typeof row.move59==="string"&&Object.hasOwn(moves,row.move59))results[n].move59=row.move59;
     if(row.won===true&&row.clean83===true)results[n].clean83=true;
-    if(n===10&&row.won===true&&[0,1,2].includes(row.photo83))results[n].photo83=row.photo83
+    if(n===10&&row.won===true&&[0,1,2].includes(row.photo83))results[n].photo83=row.photo83;
+    if(row.won===true){
+     // An explicit false must survive. An earlier lead and a later picture
+     // cannot earn the same-run CH.10 award together.
+     results[n].led86=(row.led86===true||row.led86===undefined&&row.lead>0)&&(n!==10||results[n].photo83>0);
+     if(n===21&&Number.isFinite(row.lastLead86)&&row.lastLead86>0&&row.lastLead86<=row.lead)
+      results[n].lastLead86=row.lastLead86;
+     // R85 could overwrite a pending victory with a grid checkpoint on retry.
+     if(n===done+1&&mark?.part!=='post')mark={n,part:'post',frame:0}
+    }
    }
   }
   const first=data?.first;
@@ -78,8 +87,8 @@ const Night80=(()=>{
  function state(){return normalize(host?.read())}
  function save(patch){const s=normalize({...state(),...patch});host.write(s);return s}
  function card(){
-  const {done,checkpoint:m}=state(),n=Math.min(21,done+1);
-  return {season:season(n)+1,number:pad(n),label:done===21?'重溫故事':m?.part==='grid'?'前往起點':m||done>=0?'繼續故事':'開始故事',detail:chapters[n].title}
+  const {done,checkpoint:m,first}=state(),n=Math.min(21,done+1);
+  return {season:season(n)+1,number:pad(n),label:done===21?'重溫故事':first?(n===14?'接力第二棒':'山頂整備'):m?.part==='grid'?'前往起點':m||done>=0?'繼續故事':'開始故事',detail:chapters[n].title}
  }
  function button(cmd,text,extra=''){return '<button type="button" data-np80="'+cmd+'" '+extra+'>'+text+'</button>'}
  function bind(el,cb){
@@ -93,13 +102,14 @@ const Night80=(()=>{
  function book(selected){
   const replayBonus=active?.replayBonus;
   host.enter();active=null;
-  const {done,checkpoint:m,results}=state(),next=Math.min(21,done+1);
+  const {done,checkpoint:m,results,first}=state(),next=Math.min(21,done+1);
   const n=valid(selected)&&selected<=next?selected:next,s=season(n),[a,b]=span[s],ch=chapters[n],finished=n<=done;
   const tabs=names.map((name,i)=>button('s'+i,'<small>0'+(i+1)+'</small> '+name,(s===i?'aria-pressed="true" ':'')+(span[i][0]>next?'disabled':''))).join('');
   const cards=chapters.slice(a,b+1).map((d,i)=>{
    const j=a+i;return button('c'+j,'<small>'+pad(j)+'</small><span>'+(j>next?'未解鎖':d.title)+'</span><i>'+(j<=done?'✓':j===next?'›':'')+'</i>',(j===n?'aria-pressed="true" ':'')+(j>next?'disabled':''))
   }).join('');
-  const detail=m?.n===n?(m.part==='grid'?'已到起點':n===20?'道別　已儲存':(m.part==='post'?'賽後':'劇情')+'　'+(m.frame+1)+' / '+ch[m.part].length):finished?(results[n]?'最佳　'+host.time(results[n].best)+(n===10?'　／　'+photoLabels[results[n].photo83??1]:results[n].move59?'　／　首戰 '+moves[results[n].move59]:''):'已完成'):n===0?'序章':'下一章';
+  const atGrid=first?(n===14?'首棒已完成':'上山已完成'):'已到起點';
+  const detail=m?.n===n?(m.part==='grid'?atGrid:n===20?'道別　已儲存':(m.part==='post'?'賽後':'劇情')+'　'+(m.frame+1)+' / '+ch[m.part].length):finished?(results[n]?'最佳　'+host.time(results[n].best)+(n===10?'　／　'+photoLabels[results[n].photo83??1]:results[n].move59?'　／　首戰 '+moves[results[n].move59]:''):'已完成'):n===0?'序章':'下一章';
   const el=host.view('story29','<section class="np80 book80"><header>'+nav()+'</header><div class="spread80"><aside><nav>'+tabs+'</nav><div class="rail80">'+cards+'</div></aside><article style="--focus:'+focus[n]+'%;--art:url('+pic(art[n])+')"'+([0,5,17,19].includes(n)?' class="wide80"':'')+'>'+
    '<div class="info80"><small>CH.'+pad(n)+'　 /　'+detail+'</small><h1>'+ch.title+'</h1><p>'+taglines[n]+'</p><footer>'+
    (finished&&n!==20?button('race','重跑'):m?.n===n?button('restart','由頭看本章'):'')+
@@ -127,7 +137,13 @@ const Night80=(()=>{
  function resume(){const n=state().done+1;n<22?go(n):book(21)}
  function memo(part,frame=0){
   const {n,replay,choices,first}=active;
-  if(!replay&&state().done===n-1)save({choices,checkpoint:{n,part,frame},first})
+  if(replay)return;
+  const s=state();
+  if(s.done!==n-1)return;
+  // A retry is provisional until it succeeds. Leaving it must return to
+  // the saved handover or the saved post-race frame, even after a reload.
+  if(part!=='post'&&(s.results[n]?.won||s.first&&!first))return;
+  save({choices,checkpoint:{n,part,frame},first})
  }
  function scene(part,start=0){
   const a=active,{n,watch}=a,pre=part==='pre';
@@ -142,7 +158,7 @@ const Night80=(()=>{
   };
   // A rerun can tell its own version while the album keeps the best photo.
   const results83=state().results,result83=(!pre&&a.rerun83)||results83[n];
-  host.run({container:el,n,part,start,choices:a.choices,results83,result83,photo83:result83?.photo83??1,lead:result83?.lead,finalLabel:pre&&n!==20&&!watch?'前往起點':n===21?'第一部完':pre&&watch?'賽後劇情':'本章完成',
+  host.run({container:el,n,part,start,choices:a.choices,results83,result83,photo83:result83?.photo83??1,lead:n===21?result83?.lastLead86:result83?.lead,finalLabel:pre&&n!==20&&!watch?'前往起點':n===21?'第一部完':pre&&watch?'賽後劇情':'本章完成',
    onChoice:id=>{if(keys[n]?.includes(id))a.choices[n]=id},
    onFrame:i=>{if(active===a)memo(part,i)},onBack:()=>book(n),onDone:finish})
  }
@@ -157,6 +173,7 @@ const Night80=(()=>{
  }
  function credits(){
   active=null;
+  if(host.ending89)return host.ending89();
   const el=host.view('end','<section class="np80 credits80" style="--art:url('+pic('cg20')+')"><div class="info80"><small>NIGHT PASS　 /　第一部完</small><h1>返嚟就好。</h1><p>德記車房　·　清晨 05:45</p><footer>'+button('home','主頁')+button('book','重溫故事','class="hot80"')+'</footer></div></section>');
   bind(el,k=>k==='home'?host.home():book(21))
  }
@@ -165,14 +182,30 @@ const Night80=(()=>{
   const id=n===14&&!first?'ting':'sho',leg=first?2:1;
   const rival=vehicle(driver),own=vehicle(id);
   if(n===18){rival.car=8;rival.look.plate='IC 18'}
-  return {chapter80:n,leg80:leg,kind26:n===21&&first?'lastDescent80':'',margin80:first?.lead||0,route,reverse:first&&n===14?!rev:!!rev,day:!!dawn,rain:!!rain,ai,
+  return {chapter80:n,leg80:leg,kind26:n===21&&first?'lastDescent80':'',margin80:first?.lead||0,route,reverse:first&&double(n)?!rev:!!rev,day:!!dawn,rain:!!rain,ai,
+    chassis88:n>=9&&id==='sho',power88:n>=17&&id==='sho',
     driver30:n===18?'攔截車':roster[driver],opp80:driver,you80:id,...own,tune:n>=7?1:0,rival:rival.car,rivalLook:rival.look,
     tactics58:ai?{story:true}:null,title:chapters[n].title,drama:trackCode(n)}
  }
  function objective(n){
   if(n===0)return '跟阿婷跑到終點。左手輕按轉向，鬆手回正。'+(host.auto()?'自動加速，按右邊踏板下半部煞車。':'右手上推加速，下拉煞車。');
   if(n===10)return '影相區同阿婷並排，前後相距 6 米內入鏡。3 米內維持 1 秒得完美合照。完賽即可。';
-  return ({1:'緊隨嘉雯，落後不超過 3 秒或率先衝線。',5:'陪阿健過積水彎，後半程保持 45 米內累計 5 秒。',6:'在德叔的限時內完成鹿頸路。',13:'追上火雞哥，落後不超過 3 秒或率先衝線。',14:'石澳接力，兩棒都要率先衝線。',17:'陪練試車，完成東涌道。',18:'擺脫追車，率先抵達終點。',21:'大帽山決戰，兩回合都要勝出。'})[n]||'率先衝過終點，繼續故事。'
+  return ({1:'緊隨嘉雯，落後不超過 3 秒或率先衝線。',5:'護航區內，兩車過線前均須達 18 km/h，相距 45 米內累計 5 秒。',6:'在德叔的限時內完成鹿頸路。',9:'試新底盤，在清水灣道率先衝線。',13:'追上火雞哥，落後不超過 3 秒或率先衝線。',14:'石澳接力，兩棒都要率先衝線。',17:'試新波箱和中冷，完成東涌道即可。',18:'擺脫追車，率先抵達終點。',21:'先上山，再下山。兩回合都要率先衝線。'})[n]||'率先衝過終點，繼續故事。'
+ }
+ function briefing88(n,first,choices){
+  const line=(id,words)=>'<div class="radio88"><img alt="" src="'+portrait(id)+'"><div><b>'+roster[id]+'</b>　'+words+'</div></div>';
+  if(n===9)return line('snow','頭一個彎，輕輕扭一扭，試吓車頭係咪跟手咗。');
+  if(n===17)return line('ken','出髮夾彎順住加油，聽吓轉波之後副偈接得幾快！');
+  if(n!==21||!first)return '';
+  const replies={
+   ting:'廿五號喺終點等你。十隻燒鵝脾，記住呀！',
+   man:'副駕個位留畀我。你欠我嗰場，唔准走數。',
+   snow:'波箱油溫正常！你話車我兜嗰個圈，我揀路呀。',
+   viv:'中環張枱仲留住。等你過線，我先叫佢沖咖啡。'
+  };
+  const id=choices[20];
+  return line('tak',first.clean83?'架車一條花痕都冇，胎壓穩。落山小心積水。':'四條胎氣壓冇跌。試一腳迫力先，唔使急。')+
+   (replies[id]?line(id,replies[id]):line('fish','山腳啲雨開始細喇。阿翔，我預埋你影相㗎！'))
  }
  function grid(){
   const {n,first,choices}=active;
@@ -180,11 +213,15 @@ const Night80=(()=>{
   const desc=host.road(opt);
   if(n===6||n===14)opt.guide83=choices[n===6?5:13];
   opt.limit80=n===6?Math.ceil(desc.length/21):0;
+  const radio=briefing88(n,first,choices),summit=n===21&&first;
+  const weather=n===21?(summit?'破曉 · 雨勢漸弱':'深夜 · 暴雨'):desc.date;
   const who=opt.opp80,leg=double(n)?'　／　第 '+opt.leg80+(n===14?' 棒':' 回合'):'';
   const el=host.view('brief','<section class="np80 grid80" style="--art:url('+desc.image+')"><header>'+button('exit','‹　選章')+'<b>CH.'+pad(n)+leg+'</b></header>'+
    '<div class="line80">'+[opt.you80,who].map((id,i)=>'<div class="driver80">'+(n===18&&i?'<div class="interceptor80"></div>':'<img src="'+pic('dialogue/'+id+'/hero')+'" alt="">')+'<span><small>'+(i?(n===18?'雷震派出':n===6?'考核官':[0,5,10,17].includes(n)?'拍檔':'對手'):'你')+'</small>'+(i?opt.driver30:roster[id])+'</span></div>').join('')+
-   '<article><small>'+desc.date+' · '+(desc.length/1000).toFixed(2)+' km</small><h1>'+desc.road+'</h1><p>'+(n===21&&first?'尾場。雷震會遲煞搶入彎，守住內線，率先衝線。':objective(n))+(opt.limit80?'　限時 '+host.time(opt.limit80):'')+'</p>'+
-   (first?'<b>'+(n===14?'阿婷首棒':'首回合')+'領先 '+first.lead.toFixed(2)+' 秒</b>':'')+'<div class="song80">♫　'+NightSongs75.get(NightSongs75.story[trackCode(n)])?.title+'</div>'+
+   '<article'+(radio?' class="service88"':'')+'><small>'+weather+' · '+(desc.length/1000).toFixed(2)+' km</small><h1>'+desc.road+'</h1>'+
+   (first?'<b>'+(n===14?'阿婷首棒':'山頂整備　／　首回合')+'領先 '+seconds83(first.lead)+' 秒</b>':'')+radio+
+   '<p>'+(summit?'重新起步，守住內線，率先衝線。':objective(n))+(opt.limit80?'　限時 '+host.time(opt.limit80):'')+'</p>'+
+   '<div class="song80">♫　'+NightSongs75.get(NightSongs75.story[trackCode(n)])?.title+'</div>'+
    '<footer>'+button('auto',host.auto()?'自動油門':'手動油門')+button('drive','出發　›','class="hot80"')+'</footer></article></div></section>');
   bind(el,k=>{if(k==='exit')book(n);if(k==='auto'){host.auto(true);grid()}if(k==='drive'){
    const run=()=>host.race(opt);
@@ -274,16 +311,23 @@ const Night80=(()=>{
   if(n!==5)return;
   if(r.p.s<.44*road.length)return text('護航區前　'+Math.ceil(.44*road.length-r.p.s)+' m');
   if((r.near80||0)>=5)return text('護航成功　跑到終點',true);
-  const dt=Math.min(.1,Math.max(0,r.time-(r.prev80??r.time)));r.prev80=r.time;
+  // Only count an interval bounded by two valid observations. A parked car
+  // keeps its previous progress, and a finisher never becomes a stationary target.
+  const ended=r.done||r.p.s>=road.length||r.bot.s>=road.length||r.bot.finishTime!=null;
+  const moving=r.p.v>=5&&r.bot.v>=5;
   const gap=Math.abs(r.p.s-r.bot.s);
-  if(gap<=45){
+  const together=!ended&&moving&&gap<=45;
+  const dt=Math.min(.1,Math.max(0,r.time-(r.prev80??r.time)));
+  r.prev80=together?r.time:undefined;
+  if(together){
    r.near80=(r.near80||0)+dt;
    if(r.near80>=5-1e-9){
     r.near80=5;
     return text('護航成功　跑到終點',true)
    }
   }
-  text((gap>45?(r.p.s>r.bot.s?'等一等阿健':'追近阿健'):'護航中')+'　'+tenths83(r.near80||0)+' / 5.0 秒',gap<=45)
+  const hint=ended?'護航結束':gap>45?(r.p.s>r.bot.s?'等一等阿健':'追近阿健'):!moving?'兩車須達 18 km/h':'護航中';
+  text(hint+'　'+tenths83(r.near80||0)+' / 5.0 秒',together)
  }
  function outcome83(n,r,opt,opp,lead,passed){
   if(n===10){
@@ -319,18 +363,23 @@ const Night80=(()=>{
    if(relay){
     a.first={n,time,lead};
     if(clean)a.first.clean83=true;
+    a.handoff86=a.first;
     memo('grid')
    }else{
     const {results,done}=state(),total=time+(first?.time||0),old=results[n];
     const row=old?.won?old:{won:true,time:total,lead:lead+(first?.lead||0),best:total,move59:host.move?.(r)};
+    if(n===21&&!old?.won)row.lastLead86=lead;
     // An R80 owner already saw the regular photo. A retry never erases it.
     const priorGrade=old?.won?(old.photo83??1):0;
     // "Try again" can also be selected before this chapter is marked done.
     // Play this run's dialogue immediately, preserving earned rewards in storage.
-    a.rerun83={...row,time:total,lead:lead+(first?.lead||0),clean83:clean};
+    const led86=lead>0&&(n!==10||r.photo83>0);
+    a.rerun83={...row,time:total,lead:lead+(first?.lead||0),clean83:clean,led86};
+    if(n===21)a.rerun83.lastLead86=lead;
     if(n===10)a.rerun83.photo83=r.photo83||0;
-    if(a.replay&&((clean&&!row.clean83)||(n===10&&r.photo83>priorGrade)))a.replayBonus??=host.people();
+    if(a.replay&&((clean&&!row.clean83)||(led86&&!row.led86)||(n===10&&r.photo83>priorGrade)))a.replayBonus??=host.people();
     row.best=Math.min(row.best,total);
+    row.led86=!!row.led86||led86;
     if(clean)row.clean83=true;
     if(n===10)row.photo83=Math.max(priorGrade,r.photo83||0);
     results[n]=row;
@@ -338,15 +387,23 @@ const Night80=(()=>{
     else if(done===n-1)save({checkpoint:{n,part:'post',frame:0},first:null,results})
    }
   }
+  const retained=!passed&&(a.rerun83||!a.replay&&state().results[n]?.won);
+  const handoff=!passed&&!retained&&relay&&(a.handoff86||!a.replay&&state().first);
+  const keep=retained?'沿用成績，繼續劇情':handoff?(n===14?'沿用首棒，交棒給阿翔':'沿用首回合，繼續下山'):'';
   const label=!passed?'再試一次':relay?(n===14?'第一棒完成':'第一回合完成'):n===5?'護航成功':'完成本章賽事';
   const note=!passed?objective(n):line?(line.who+'　'+(line.words||line.text)):chapters[n].title;
   const el=host.view('finish','<section class="np80 result80" style="--art:url('+pic(art[n])+')"><header class="top">'+button('exit','‹　選章')+'<div class="row"><button data-a="flagWatch">衝線重播</button></div></header><div class="info80">'+
     '<small>CH.'+pad(n)+'　'+(first?'總時間　'+host.time(first.time+time):chapters[n].title)+(clean?'　／　零碰撞':'')+'</small><h1>'+label+'</h1><div class="time80">'+host.time(time)+'</div>'+
     '<b>'+outcome83(n,r,opt,opp,lead,passed)+'</b><p>'+note+'</p>'+
-    '<footer>'+button('again',n===10?'再影一次':n===14?'重跑這一棒':'重跑本回合')+(passed?button('continue',relay?(n===14?'交棒給阿翔　›':'第二回合　›'):'繼續劇情　›','class="hot80"'):'')+'</footer></div></section>');
+    '<footer>'+button('again',n===10?'再影一次':n===14?'重跑這一棒':'重跑本回合')+(passed?button('continue',relay?(n===14?'交棒給阿翔　›':'山頂整備　›'):'繼續劇情　›','class="hot80"'):keep?button('keep',keep+'　›','class="hot80"'):'')+'</footer></div></section>');
   bind(el,k=>{
    if(k==='exit')book(n);
-   else if(k==='again'){a.first=first;memo('grid');grid()}
+   else if(k==='again'){a.first=first;grid()}
+   else if(k==='keep'&&keep){
+    host.enter();
+    if(handoff){a.first=handoff;grid()}
+    else scene('post')
+   }
    else if(k==='continue'&&passed){host.enter();relay?grid():scene('post')}
   });
   host.film85?.(el,opt,null,{passed,lead,relay,near:r.near80||0,hits:r.p?.hit||0,photo:r.photo83||0});

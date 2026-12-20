@@ -106,6 +106,15 @@
 #over .npVault:has(.tally71) p:not(.checkpoint47){margin:.8rem 0;line-height:1.45}
 #over .npVault:has(.tally71) .op{margin-top:1.35rem}
 #over .npVault .op button{padding-inline:.55rem}
+#over .npVault.rewind64 .loss86{color:#ffca8b}
+#over .npVault .changes86{
+ display:flex;flex-wrap:wrap;gap:.35rem 2.1rem;list-style:none;margin:0 0 .9rem;
+ padding:0;text-align:left;line-height:1.5;color:#ffd9a5;font-size:1.8rem
+}
+#over .npVault .scope86{
+ width:100%;min-height:max(4.8rem,34px);font-size:1.85rem;
+ color:#a6ede2;border:1px solid #81ded64a;background:#20434365
+}
 @media (max-height:430px){
  #over .npVault:has(.tally71){padding:1.6rem 2.55rem 2rem}
  #over .npVault:has(.tally71) h3{margin:.55rem 0;font-size:2.45rem}

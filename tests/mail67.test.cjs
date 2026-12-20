@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=name=>fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
 const {B,M,T,S,N,V}=vm.runInNewContext(['scenes80.js','night80.js','mail.js','bonds-data.js','saves.js'].map(read).join('\n')+
  '\n;({B:NightBonds,M:NightMail67,T:MailText67,S:NightSave47,N:Night80,V:MailView67})');
+const arrival={tak:5,ting:3,ken:5,man:7,snow:14,fish:14,jason:11,viv:12,fire:14,lam:16,bin:17,lei:20};
 const routes=Array.from({length:13},(_,n)=>['路段'+n]);
 function story(done=21){
  return {saga80:{done},clears:{},choices:{}}
@@ -23,7 +24,7 @@ test('Only completed chapters unlock correspondence, including the three season 
   const p=story(n);
   p.saga80.checkpoint={part:'post',n:n+1,frame:0};
   const rows=inbox(p,legacy,legacy);
-  assert.deepEqual(Array.from(rows,m=>m.id).sort(),Object.keys(gates).filter(id=>gates[id]<=n).sort());
+  assert.deepEqual(Array.from(rows,m=>m.id).sort(),Object.keys(gates).filter(id=>arrival[id]<=n).sort());
   for(const row of rows){
    const at=gates[row.id];
    assert.equal(row.intro,T[row.id].neutral);
@@ -37,7 +38,7 @@ test('Only completed chapters unlock correspondence, including the three season 
 });
 test('Opening, answering and rereading every letter respects the current wardrobe',()=>{
  for(const id of M.ids){
-  const p=story(T[id].at),get=()=>who(cast(p),id);
+  const p=story(arrival[id]),get=()=>who(cast(p),id);
   const check=(person,mood,look)=>{
    const panel={},root={contains:()=>true,querySelector:()=>panel};
    V.render(root,M.items([person],routes),id,()=>{});
@@ -109,7 +110,7 @@ test('All 24 answers have their own immediate reaction, radio and four different
     assert.equal(M.finish(p,people(),ticket,r).length,0);
     p=clone(p);
     const out=msg(p,id);
-    assert.equal(out.points,Math.min(100,original+2));
+    assert.equal(out.points,Math.min(100,original+3));
     assert.equal(out.after,path[result]);assert.equal(out.unread,true);
     assert.ok(M.read(p,id));assert.ok(!M.read(p,id));
     assert.equal(msg(p,id).unread,false);
@@ -130,7 +131,7 @@ test('Race start freezes the recipient set, inactive modes and locked profiles c
  M.answer(p,people(),'man',0);
  const event={done:true,bot:{},won:true};
  assert.equal(M.finish(p,cast(story(0)),t,event).length,0);
- assert.equal(M.finish(p,people(),t,event).length,2);
+ assert.equal(M.finish(p,people(),t,event).length,1);
  assert.equal(msg(p,'man').after,'');assert.equal(msg(p,'man').active,true);
  assert.match(msg(p,'tak').result,/車隊生涯.*路段5.*勝出/);
  assert.equal(who(M.items(people(),[]),'tak').result,'車隊生涯　勝出')

@@ -9,14 +9,14 @@ const P=new Function('NightWardrobe607',read('bonds.js')+';return NightPromise73
 const {B,N}=new Function(read('night80.js')+'\n'+read('bonds-data.js')+
  '\nreturn {B:NightBonds,N:Night80}')();
 function cast(done,choices={}){
- N.connect({read:()=>({done,choices})});
+ N.connect({read:()=>({done,choices,results:require('./bond-fixture81.cjs').clean87(done)})});
  return B.list()
 }
 const people=cast(21);
 
 test('all 13 relationships can make promises, at III after their invitation chapter, and real choices shape invitations',()=>{
  assert.equal(P.ids.length,13);
- assert(people.every(p=>p.level===3&&p.points===60));
+ assert(people.every(p=>p.level===3&&p.points===(['sho','dad'].includes(p.id)?63:60)));
  assert.deepEqual(people.filter(P.ready).map(p=>p.id).sort(),[...P.ids].sort());
  assert(!cast(1).some(P.ready));
  assert(!P.ready({id:'ting',met:true,level:3}));

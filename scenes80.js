@@ -603,9 +603,9 @@ const Scenes80=(()=>{
    post:[],
    radio:[],
   },
-  {"n":21,"season":3,"title":"港山夜行","place":"大帽山・山頂","summary":"又一場暴雨，又一個凌晨兩點。今次，德記全員在線。",
+  {"n":21,"season":3,"title":"港山夜行","place":"大帽山・荃灣山腳","summary":"又一場暴雨，又一個凌晨兩點。今次，德記全員在線。",
    pre:[
-    {"shot":1,"id":"sho","who":"阿翔","words":"同七年前一樣，呢個閘口，呢場雨。今次企喺度嘅係我。","bg":"pass4","stage":"-","mode":"旁白","print":"暴雨決戰"},
+    {"shot":1,"id":"sho","who":"阿翔","words":"同七年前一樣，呢條山路，呢場雨。今次企喺起點嘅係我。","bg":"pass4","stage":"-","mode":"旁白","print":"暴雨決戰"},
     {"shot":2,"id":"lei","who":"雷總","words":"陳家細路，你比你老豆更難纏。連沈詠詩、程若琳同鬼手彬都肯出面幫你。","bg":"cg21","stage":"-"},
     {"shot":3,"id":"sho","who":"阿翔","words":"胎壓紀錄、油站菲林、行車卡，佢哋齊晒。張相入面隻金錶，你認得吖？","bg":"pass4","stage":"x"},
     {"shot":4,"id":"lei","who":"雷總","words":"你老豆都信行夜山有規矩。阿翔，喺香港，規矩係贏家寫嘅。","bg":"pass4","stage":"r"},
@@ -614,7 +614,7 @@ const Scenes80=(()=>{
     {"shot":7,"id":"sho","who":"阿翔","words":"我老豆輸畀你，係因為佢信你講規矩；我今晚贏你，係因為我由頭到尾都冇信過你。","bg":"pass4","stage":"x"},
     {"shot":8,"id":"tak","who":"德叔","words":"阿翔，無線電全段接通！放心跑，我哋睇實晒！","bg":"pass4","stage":"~d","mode":"對講機"},
     {"shot":9,"id":"sho","who":"阿翔","words":"德叔、阿婷，幫我留盞門燈，我好快返嚟。","bg":"pass4","stage":"x"},
-    {"shot":10,"id":"sho","who":"阿翔","words":"八點一八公里、落差六百七十五米。呢一程，為老豆，亦為我自己！","bg":"pass3","stage":"-","mode":"旁白"}
+    {"shot":10,"id":"sho","who":"阿翔","words":"一程上，一程落。每程八點一八公里，為老豆，亦為我自己！","bg":"pass3","stage":"-","mode":"旁白"}
    ],
    post:[
     {"shot":11,"id":"sho","who":"阿翔","words":"衝過終點嗰一刻，雨細咗。後視鏡入面，仲睇到架黑色轎跑。","bg":"set2","stage":"-","mode":"旁白"},
@@ -626,9 +626,11 @@ const Scenes80=(()=>{
     {"shot":17,"id":"sho","who":"阿翔","words":"返到德記，天啱啱光。盞黃燈仲着住，德叔、彬叔同琳姐企喺閘口等我哋。","bg":"set3","stage":"-","mode":"旁白","print":"新一代廿四號"},
     {"shot":18,"id":"tak","who":"德叔","words":"返嚟就好。洗咗手先，開飯喇——今朝我煲咗老火粥。","bg":"set0","stage":"d"},
     {"shot":19,"id":"sho","who":"阿翔","words":"老豆去咗邊，我仲未知。但係手冊嗰兩格，我由細到大都冇填錯。","bg":"ins10","stage":"keys","mode":"旁白"},
-    {"shot":20,"id":"sho","who":"阿翔","words":"小魚，少咗你呀。部機擺喺工具櫃，較十秒。……今次，齊人。","bg":"set0","stage":"family"},
-    {"shot":21,"id":"ting","who":"阿婷","words":"喂！新任全港夜山王，今晚唔計輸贏，敢唔敢再同廿五號跑一轉大帽山？","bg":"set2","stage":"~t","mode":"對講機"},
-    {"shot":22,"id":"sho","who":"阿翔","words":"奉陪到底。","bg":"cg21end","stage":"-"}
+    {"shot":20,"id":"sho","who":"阿翔","words":"小魚，少咗你呀！部機擺喺工具櫃，較十秒。中間留咗個位畀你。","bg":"np90/timer","stage":"-"},
+    {"shot":21,"id":"fish","who":"小魚","words":"三、二……喂，拉我一把呀，阿婷！","bg":"np90/dash","stage":"countdown"},
+    {"shot":22,"id":"sho","who":"阿翔","words":"相機響咗一下。今次，齊人。","bg":"np90/family","stage":"-","mode":"旁白"},
+    {"shot":23,"id":"ting","who":"阿婷","words":"喂！新任全港夜山王，今晚唔計輸贏，敢唔敢再同廿五號跑一轉大帽山？","bg":"set2","stage":"~t","mode":"對講機"},
+    {"shot":24,"id":"sho","who":"阿翔","words":"奉陪到底。","bg":"cg21end","stage":"-"}
    ],
    radio:[
     {"id":"lei","who":"雷總","words":"八百匹四驅加主動空力，你架老街跑憑咩喺暴雨同我鬥？！","cue":"第一回合起跑"},
@@ -661,7 +663,7 @@ const Scenes80=(()=>{
   14:{1:'rain',8:'crowd',11:'keys',18:'end'},15:{1:'shutter',5:'click',16:'engine'},
   16:{1:'gloves',9:'click',15:'phone'},17:{1:'garage',7:'ignition',13:'phone'},
   18:{1:'rain',7:'ignition',12:'phone'},19:{1:'rain',4:'click',7:'ignition',11:'shutter'},
-  20:{1:'rain',13:'camera',14:'ignition'},21:{1:'rain',10:'ignition',11:'crowd',19:'keys',20:'camera',21:'ignition',22:'end'}
+  20:{1:'rain',13:'camera',14:'ignition'},21:{1:'rain',10:'ignition',11:'crowd',19:'keys',20:'click',21:'click',22:'camera',23:'ignition',24:'end'}
  };
  const questions={
   5:{shot:10,part:'post',ask:'阿健望住壞咗嘅轉速錶。你點答佢？',options:[
@@ -699,10 +701,10 @@ const Scenes80=(()=>{
    const filled=stage==='book2';
    return '<article class="s80book"><small>學生手冊</small><strong>緊急聯絡人</strong><div>01<em>'+(filled?'阿媽':'')+'</em><span>電話</span><small>'+(filled?'••••　••••':'')+'</small></div><div>02<em>'+(filled?'荃灣德記車房':'')+'</em><span>電話</span><small>'+(filled?'••••　0024':'')+'</small></div></article>'
   }
+  if(stage==='countdown')return '<div class="timer89" aria-hidden="true"><i>3</i><i>2</i><i>1</i></div>';
   if(stage==='keys')return '<div class="s80keys">'+['24','C T<br>L B'].map(l=>'<div><b>'+l+'</b><i></i></div>').join('')+'</div>';
   const rows={
    old:['德記車房　・　七年前',['dad','tak','lam','bin']],
-   family:['德記車房　・　今朝',['bin','lam','ken','tak','sho','ting','fish','man','viv','snow']],
    mentor:['鹿頸　・　廿四號出師',['tak','sho']]
   };
   if(!rows[stage])return '';
@@ -815,7 +817,7 @@ const Scenes80=(()=>{
   function leave(fn){dispose();fn()}
   function schedule(){
    clearTimeout(timer);
-   if(auto&&!dim()&&!typer)timer=setTimeout(()=>{if(auto&&!dim())advance()},Math.max(1600,750+copy.length*73))
+   if(auto&&!dim()&&!typer)timer=setTimeout(()=>{if(auto&&!dim())advance()},Math.max(n===21&&frames[i]?.shot===21?2600:1600,750+copy.length*73))
   }
   function autoplay(v){
    auto=v;button('auto').setAttribute('aria-pressed',String(auto));button('auto').textContent=auto?'手動':'自動';
@@ -852,7 +854,7 @@ const Scenes80=(()=>{
    i=to;
    const d=frames[i];
    clearInterval(typer);typer=0;clearTimeout(timer);
-   const photo=still(d),isCG=photo.startsWith('np80/')||photo.startsWith('np85/');
+   const photo=still(d),isCG=photo.startsWith('np80/')||photo.startsWith('np85/')||photo.startsWith('np90/');
    if(bg.dataset.photo!==photo){
     bg.dataset.photo=photo;
     bg.style.setProperty('--still',isCG?'url("'+art(photo)+'")':'none');
@@ -863,7 +865,7 @@ const Scenes80=(()=>{
     }
    }
    root.classList.toggle('s80CG',isCG);
-   root.classList.toggle('s80insert',['keys','book','book2','mentor','family','old'].includes(d.stage));
+   root.classList.toggle('s80insert',['keys','book','book2','mentor','old'].includes(d.stage));
    root.classList.toggle('s80dawn',n===4||n===6||d.mode==='七年前'||n===17&&d.shot>=5);
    root.dataset.shot=d.shot;
    root.style.setProperty('--s80ink',colors[d.id]);

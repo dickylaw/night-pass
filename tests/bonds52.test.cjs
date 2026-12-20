@@ -22,11 +22,11 @@ test('bond history distinguishes choices, results, meetings and story memories',
   })) assert.equal(helpers.eventKind52({id}), label);
 });
 
-test('four milestones show exact thresholds without changing relationship data', () => {
+test('five milestones show exact thresholds without changing relationship data', () => {
   const html = helpers.milestones52({id: 'ting', points: 61, level: 3});
   assert.equal((html.match(/done52/g) || []).length, 3);
   assert.equal((html.match(/current52/g) || []).length, 1);
-  for (const label of ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', '相識', '片段', '信任', '珍藏']) {
+  for (const label of ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', '初識', '熟悉', '信任', '知己', '羈絆']) {
     assert.match(html, new RegExp(label));
   }
   assert.match(helpers.milestones52({id: 'sho', points: 10, level: 1}), /啟程/);
@@ -35,8 +35,8 @@ test('four milestones show exact thresholds without changing relationship data',
 });
 
 test('R80 cache and documentation describe the new story and its separate saves', () => {
-  assert.match(index, /回程留燈 · R85\.0/);
-  assert.ok((index.match(/v=85\.0/g) || []).length >= 10);
+  assert.match(index, /回程留燈 · R90\.0/);
+  assert.ok((index.match(/v=90\.0/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0|79\.0)/);
   assert.match(readme, /14 位角色.*47 個相簿項目/);
   assert.match(readme, /羈絆.*來信/);
