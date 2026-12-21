@@ -67,11 +67,11 @@ test('CH.07 progress opens four photos, the fifth requires 90 points, the CH.20 
   }
 });
 
-test('R92.3 release includes the new gallery and the three story arcs', () => {
-  assert.match(index, /回程留燈 · R92\.3/);
-  assert.ok((index.match(/v=92\.3/g) || []).length >= 10);
+test('R92.4 release includes the new gallery and the three story arcs', () => {
+  assert.match(index, /回程留燈 · R92\.4/);
+  assert.ok((index.match(/v=92\.4/g) || []).length >= 10);
   assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0|79\.0)/);
-  assert.match(readme, /^# 港山夜行.*R92\.3/m);
+  assert.match(readme, /^# 港山夜行.*R92\.4/m);
   assert.match(readme, /47 個相簿項目/);
   for(const name of ['回程留燈','第二條匙','少咗邊個'])assert.ok(readme.includes(name));
 });

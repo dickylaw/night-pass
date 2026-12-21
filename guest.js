@@ -39,8 +39,17 @@ window.NightGuest=(()=>{
   finally{clearTimeout(timeout)}
  }
  const tab='trial922';
- return Object.freeze({id,call,
-  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));location.replace('./race.html?v=92.3')},
+ // The parent owns fullscreen. Only signal the same-origin game hosting this view.
+ function host(event){
+  try{
+   if(window.parent!==window&&window.frameElement?.id==='worldFrame924'&&parent.location.origin===location.origin){
+    parent.postMessage('np924:'+event,location.origin);return true
+   }
+  }catch{}
+  return false
+ }
+ return Object.freeze({id,call,host,
+  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=92.4')},
   ticket(){try{return JSON.parse(sessionStorage.getItem(tab)||'null')}catch{return null}},
   clear(){try{sessionStorage.removeItem(tab)}catch{}}
  })

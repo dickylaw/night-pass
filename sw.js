@@ -1,5 +1,5 @@
 const CACHE_PREFIX='np92-static:'+self.registration.scope+':';
-const VERSION='92.3';
+const VERSION='92.4';
 const SHELL=CACHE_PREFIX+VERSION;
 const RUNTIME=CACHE_PREFIX+"runtime-"+VERSION;
 const MUSIC75='night-pass-music-75';
@@ -40,7 +40,7 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  './assets/spots68.webp?v=80.0','./assets/sunday607.webp','./assets/model0.webp','./assets/model1.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','acting82','dates84','cinema85','ending89','journal90','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
+ ...['boot','pwa','display','acting82','dates84','cinema85','ending89','journal90','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
   .map(name=>`./${name}.js?v=${VERSION}`),
  ...['night','story','dates84','cinema85','ending89','journal90','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
   .map(name=>`./${name}.css?v=${VERSION}`)

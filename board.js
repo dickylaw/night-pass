@@ -22,6 +22,9 @@
  let reverse=params.get('reverse')==='1', rain=params.get('rain')==='1';
  let request=0, pending=false, timer, touched=false;
  let connected=false,epoch=0,device='',erasing=false;
+ if(!window.NightGuest){
+  $('start').disabled=true;$('note').textContent='計時站未能載入，請重新整理頁面。';return
+ }
  const api=NightGuest.call;
  const standard=$('note').textContent;
  const pad=n=>String(n).padStart(2,'0');
@@ -90,7 +93,7 @@
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({v:"92.3",route,reverse:+reverse,rain:+rain});
+  const q=new URLSearchParams({v:"92.4",route,reverse:+reverse,rain:+rain});
   if($('filter').value)q.set('region',$('filter').value);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;
@@ -195,6 +198,10 @@
   catch(e){text($('infoNote'),e.message)}
   finally{erasing=false;$('wipe').disabled=false;text($('wipe'),'刪除車手資料、成績及走線')}
  };
+ document.querySelector('a.brand').addEventListener('click',e=>{
+  if(NightGuest.host('home'))e.preventDefault()
+ });
  NightGuest.clear();
  update();connect();
+ NightGuest.host('ready');
 })();

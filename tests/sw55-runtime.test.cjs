@@ -41,7 +41,7 @@ const context={
  self,caches,location:{origin:'https://dickylaw.github.io'},URL,
  fetch:async (request,options)=>{
   if(!online)throw Error('offline');
-  if(keyOf(request)===keyOf('./index.html?v=92.3')){
+  if(keyOf(request)===keyOf('./index.html?v=92.4')){
    assert.equal(options.cache,'reload');
    return response(`<script src="./night.js?v=${htmlVersion}"></script>`)
   }
@@ -66,13 +66,13 @@ async function routed(request){
  await assert.rejects(lifecycle('install'),/version differ/);
  assert(!skipped);
  assert(stores.has(prefix+'74.0'));
- assert(!stores.has(prefix+'92.3'));
- htmlVersion='92.3';
+ assert(!stores.has(prefix+'92.4'));
+ htmlVersion='92.4';
  await lifecycle('install');
  assert(skipped);
- assert(stores.has(prefix+'92.3'));
- const shell=stores.get(prefix+'92.3');
- for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/np85/icons/bin-smile.webp','./assets/np85/icons/ken-smile.webp','./assets/np85/icons/tak-serious.webp','./assets/workshop.webp','./side-stories.js?v=92.3','./side-stories.css?v=92.3','./wardrobe.js?v=92.3','./wardrobe.css?v=92.3','./assets/sunday607.webp','./assets/np80/ting/casual.webp','./assets/np80/fish/alt.webp','./race-radio.js?v=92.3','./race-radio.css?v=92.3','./assets/np85/icons/ting-smile.webp','./assets/np80/core.webp','./garage-book.js?v=92.3','./garage-book.css?v=92.3','./night.js?v=92.3','./pwa.js?v=92.3','./tandem.js?v=92.3','./tandem.css?v=92.3','./finish-replay.js?v=92.3','./finish-replay.css?v=92.3','./road-test.js?v=92.3','./road-test.css?v=92.3',
+ assert(stores.has(prefix+'92.4'));
+ const shell=stores.get(prefix+'92.4');
+ for(const core of ['./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp','./assets/np85/icons/bin-smile.webp','./assets/np85/icons/ken-smile.webp','./assets/np85/icons/tak-serious.webp','./assets/workshop.webp','./side-stories.js?v=92.4','./side-stories.css?v=92.4','./wardrobe.js?v=92.4','./wardrobe.css?v=92.4','./assets/sunday607.webp','./assets/np80/ting/casual.webp','./assets/np80/fish/alt.webp','./race-radio.js?v=92.4','./race-radio.css?v=92.4','./assets/np85/icons/ting-smile.webp','./assets/np80/core.webp','./garage-book.js?v=92.4','./garage-book.css?v=92.4','./night.js?v=92.4','./pwa.js?v=92.4','./tandem.js?v=92.4','./tandem.css?v=92.4','./finish-replay.js?v=92.4','./finish-replay.css?v=92.4','./road-test.js?v=92.4','./road-test.css?v=92.4',
   './assets/np80/cg07.webp','./assets/logo.webp','./assets/np85/icons/sho-serious.webp','./assets/np85/icons/ting-serious.webp'])assert(shell.has(keyOf(core)),core);
 
  stores.set(prefix+'54.1',new Map());
@@ -80,7 +80,7 @@ async function routed(request){
  stores.set(prefix+'runtime-56.0',new Map());
  stores.set(prefix+'57.0',new Map());
  stores.set(prefix+'runtime-57.0',new Map());
- const sibling='np92-static:https://dickylaw.github.io/other/:92.3';
+ const sibling='np92-static:https://dickylaw.github.io/other/:92.4';
  stores.set('unrelated-cache',new Map());
  stores.set(sibling,new Map());
  stores.set('night-pass-91.0',new Map());
@@ -157,14 +157,14 @@ async function routed(request){
  assert(stores.has('unrelated-cache'));
  assert(stores.has('night-pass-91.0'));
  assert(stores.has(sibling));
- for(const path of ['./world.html?route=5','./race.html','./board.js?v=92.3','./guest.js','./race.css','../other/night.js']){
+ for(const path of ['./world.html?route=5','./race.html','./board.js?v=92.4','./guest.js','./race.css','../other/night.js']){
   const mode=path.includes('html')?'navigate':'same-origin';
   const response=await routed({method:'GET',mode,url:keyOf(path)});
   assert.equal(response.called,false,path);
  }
 
  const gallery=keyOf('./compare.html?view=8');
- const runtime=await caches.open(prefix+'runtime-92.3');
+ const runtime=await caches.open(prefix+'runtime-92.4');
  await routed({method:'GET',mode:'navigate',url:gallery});
  assert.equal(await runtime.match('./index.html'),undefined);
  assert.equal((await runtime.match('./compare.html')).body,gallery);
@@ -180,9 +180,9 @@ async function routed(request){
  }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
- assert.equal(navigation.value.body,'<script src="./night.js?v=92.3"></script>');
+ assert.equal(navigation.value.body,'<script src="./night.js?v=92.4"></script>');
  assert.equal(shell.get(keyOf('./')).body,navigation.value.body);
- for(const path of ['./night.js?v=92.3','./tandem.js?v=92.3','./tandem.css?v=92.3','./finish-replay.js?v=92.3','./finish-replay.css?v=92.3','./road-test.js?v=92.3','./road-test.css?v=92.3']){
+ for(const path of ['./night.js?v=92.4','./tandem.js?v=92.4','./tandem.css?v=92.4','./finish-replay.js?v=92.4','./finish-replay.css?v=92.4','./road-test.js?v=92.4','./road-test.css?v=92.4']){
   const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
   assert(core.called);
   assert.equal(core.value.body,keyOf(path));
