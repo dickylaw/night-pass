@@ -16,9 +16,9 @@ for(const file of ['index.html','race.html','world.html']){
  assert.match(page,/name="referrer" content="no-referrer"/);
  assert.doesNotMatch(page,/<script[^>]*src="https?:/i);
 }
-assert.match(html,/R92\.2/);
-assert.match(html,/src="\.\/tandem\.js\?v=92\.2" defer><\/script>\s*<script src="\.\/start\.js\?v=92\.2"/);
-assert.match(html,/href="\.\/screens\.css\?v=92\.2" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=92\.2" data-core>/);
+assert.match(html,/R92\.3/);
+assert.match(html,/src="\.\/tandem\.js\?v=92\.3" defer><\/script>\s*<script src="\.\/start\.js\?v=92\.3"/);
+assert.match(html,/href="\.\/screens\.css\?v=92\.3" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=92\.3" data-core>/);
 assert.equal(manifest.start_url,'./?source=pwa');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
@@ -34,7 +34,7 @@ assert.match(sw,/caches\.match\(key,\{cacheName:RUNTIME\}\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'92\.2'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=92\.2'/);
+assert.match(pwa,/version:'92\.3'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=92\.3'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

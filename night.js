@@ -16786,7 +16786,7 @@ function openRoad63(){
  oe('bench63','<section id="road63" aria-label="效能試跑"></section>');
  globalThis.NP11guide=false;globalThis.NP11finish=0;
  const api={
-  version:'R92.2',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
+  version:'R92.3',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
   sound:()=>Sound.scene('race'),quiet:()=>Sound.scene('pause'),
   release(){
    if(!ownsScene)return;
@@ -18230,7 +18230,7 @@ if(z1.trial58){
 let{p:i,bot:o}=z1;d5=Math.max(d5,i.speed),it!==i.gear&&(it=i.gear,Sound.fx("shift")),i.hit!==W7&&(W7=i.hit,Sound.fx("hit")),Sound.drive({car:O1.car,tune:O1.tune,rivalId:O1.rival,speed:i.speed,rpm:i.rpm,throttle:t.throttle,brake:i.brake,slip:i.slip,rain:z1.sky88?.rain??z1.weather58?.rain??O1.rain,weather58:z1.sky88||z1.weather58,rivalCar:o,ownCar:i,rival:o&&!o.finishTime?o.s-i.s:null}),k0.race(z1,e,Pe(),f5(),gA||$0>=0||z1.trial58||z1.call602?0:Math.max(0,-o2)),U6(),m6(A,!0);if(z1.trial58)return;if(z1.call602)return Sh(z1,e);iU(z1,e),mU(),gA?bU():$0>=0?z1.cleanPass>0&&!i.hit&&i.s>=B0.passes[$0][0]&&i.s<=B0.passes[$0][1]?Uc(!0):(i.hit||i.s>B0.passes[$0][1]||z1.time>32||z1.done)&&Uc(!1):z1.done&&(n2?UU():hm())}function F6(){if(typeof NightCinema85!=="undefined"&&NightCinema85.back())return true;if(typeof NightDates84!=="undefined"&&NightDates84.back())return true;if(typeof NightScore75!=="undefined"&&NightScore75.close())return true;if(typeof clean69!=="undefined"&&clean69.back())return true;if(e0==="mail67"){leaveMail67();return true}if(q0==='home65'){hidePanel65(true);return true}if(trial63){trial63.back();return true}if(NightWardrobe607.back())return true;if(q0==="book603"){close603();return true}if(e0==="promise73"&&!q0){back73();return true}if(e0==="side604"&&!q0){back604();return true}if(e0==="rivals602"){U4();return true}if(c0==="rivals602"&&e0==="loading"){show602(openIndex602);return true}if(e0==="read58"){leaveRead58();return true}if(e0==="tandem57"){U4();return true}if(e0==="opening48"){dismiss48?.();return true}if(e0==="coach47")return leaveSchool47(),!0;if(e0==="journal90")return NightJournal90.back(),!0;if(e0==="end"&&NightEnding89.active())return NightEnding89.back(),!0;if(e0==="bonds45")return BondRoom45.back(),!0;if(oU()||m2.back())return!0;if(s0("np14shop"))return K6(),!0;if(e0==="cinema"){if(m4?.node.classList.contains("clear62"))m4.clip.command("cutClear");else Q6();return true}if(e0==="replay")return cc(),!0;if(e0==="drama")return Ne.back(),!0;if(q0)return v5(),!0;switch(e0){case"home":return!1;case"garage":if(s0("swatches")&&!s0("swatches").hidden){w6(!1);break}if(oA){y5(0);break}t3==="brief"?V2():t3==="league"?Y5():U4();break;case"league":U4();break;case"story29":U4();break;case"album44":N3();break;case"selector":case"end":P3();break;case"dialogue":C5?.back();break;case"brief":c0==="story"?N3():c0==="test"?(c0=j7,P2()):c0==="league"?Y5():U4();break;case"loading":case"finish":mc();break;case"ride":if(s0("lens31")){s0("lens31").action("lensBack");break}if(s0("views30")){p6();break}H5();break;case"race":Ke();break;case"pause":p9();break}return!0}window.nightPassBack=F6,window.nightPassPause=Ke;function no(A){
   if(A==='world92' && e0==='home' && !q0){
    if(navigator.onLine===false){Et('世界計時榜','連線後即可挑戰世界計時榜。現在仍可玩單機計時。');return}
-   location.assign('./world.html');return
+   location.assign('./world.html?v=92.3');return
   }
  if(A==="songs75"){openMusic75();return}
  if(A==="journal90"&&e0==="home"&&!q0){Sound.unlock();Sound.fx("tap");showJournal90();return}

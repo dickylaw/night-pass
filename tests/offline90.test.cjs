@@ -59,7 +59,7 @@ test('Cold install downloads each of 16 identical pairs just once and still serv
   assert.equal(await w.get('../sibling/'+two.slice(2)),undefined)
  }
  for(const name of ['journal90.js','journal90.css','ending89.js','ending89.css']){
-  const url='./'+name+'?v=92.2';
+  const url='./'+name+'?v=92.3';
   assert.equal(await w.get(url),url)
  }
  for(const name of ['timer','dash','family']){
@@ -97,7 +97,7 @@ test('Upgrade carries only intact named packs from R85, then activates a self-co
  await w.lifecycle('install');
  assert(w.stores.has('night-pass-85.0'));
  assert(!w.requests.includes(pack));
- for(const url of [broken,mutable,untrusted,other,'./night.js?v=92.2'])assert(w.requests.includes(url),url);
+ for(const url of [broken,mutable,untrusted,other,'./night.js?v=92.3'])assert(w.requests.includes(url),url);
  await w.lifecycle('activate');
  assert(w.stores.has('night-pass-85.0'));
  assert(w.stores.has('night-pass-runtime-85.0'));

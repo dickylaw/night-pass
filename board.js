@@ -75,10 +75,12 @@
    text($('gap'),delta(me.timeMs,leaderMs));
   }
  }
+ const photo=i=>'./assets/'+(i===5?'mo10upper':i===0?'mo10full':'course9'+i)+'n.webp';
  function update(){
   const track=courses[route], mountain=[0,2,3,5].includes(route);
-  $('route').value=String(route);
-  const scene='./assets/'+(route===5?'mo10upper':route===0?'mo10full':'course9'+route)+'n.webp';
+  $('route').setAttribute('aria-label','選擇賽道，現時為'+track[0]);
+  for(const [i,b] of Array.from($('choices').children).entries())b.setAttribute('aria-pressed',String(i===route));
+  const scene=photo(route);
   if($('coursePhoto').getAttribute('src')!==scene)$('coursePhoto').src=scene;
   text($('title'),track[0]);
   text($('english'),track[1]);
@@ -88,7 +90,7 @@
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({route,reverse:+reverse,rain:+rain});
+  const q=new URLSearchParams({v:"92.3",route,reverse:+reverse,rain:+rain});
   if($('filter').value)q.set('region',$('filter').value);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;
@@ -126,8 +128,20 @@
    note(e.status===429?'出發次數較多，請稍候再試。':e.message,true);
   }
  }
- courses.forEach(([label],i)=>$('route').add(new Option(label,String(i))));
- $('route').onchange=()=>{route=Number($('route').value);update()};
+ // Keep the picker in the same landscape coordinate system as the race.
+ courses.forEach(([label,,km],i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.dataset.track=String(i);
+  const image=document.createElement('img');image.alt='';image.loading='lazy';image.src=photo(i);
+  b.append(image,part('span',label),part('small',km.toFixed(3)+' KM'));
+  b.onclick=()=>{$('tracks').close();if(route!==i){route=i;update()}};
+  $('choices').append(b);
+ });
+ $('route').onclick=()=>{
+  $('tracks').showModal();
+  $('choices').children[route].focus({preventScroll:true})
+ };
+ $('cancelTrack').onclick=()=>$('tracks').close();
  $('prev').onclick=()=>{route=(route+courses.length-1)%courses.length;update()};
  $('next').onclick=()=>{route=(route+1)%courses.length;update()};
  $('back').onclick=()=>{reverse=true;update()};
@@ -139,7 +153,12 @@
  $('refresh').onclick=()=>connected?update():connect();
  $('filter').value=/^[A-Z]{2}$/.test(params.get('region'))?params.get('region'):'';
  $('filter').oninput=()=>{clearTimeout(timer);$('filter').value=$('filter').value.toUpperCase();timer=setTimeout(update,180)};
- $('filter').onkeydown=e=>{if(e.key==='Enter')update()};
+ for(const id of ['filter','name','region']){
+  $(id).onkeydown=e=>{
+   if(e.key!=='Enter'||e.isComposing)return;
+   e.preventDefault();$(id).blur();if(id==='filter')update()
+  }
+ }
  $('region').oninput=()=>{$('region').value=$('region').value.toUpperCase()};
  function lock(on){
   connected=!on;

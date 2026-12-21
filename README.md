@@ -1,10 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R92.2
+# 港山夜行　｜　NIGHT PASS　·　R92.3
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=92.2)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=92.2&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=92.2&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=92.2&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=92.2&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=92.2&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=92.3)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=92.3&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=92.3&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=92.3&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=92.3&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=92.3&hub=career)
+
+## R92.3　計時榜橫向選單
+
+世界計時榜沿用主遊戲的橫向顯示。即使手機鎖定直向，也能在同一畫面選擇賽道及查看排名。點賽道名稱可直接從 13 條路線中選擇。車手資料、起跑和結算畫面沿用相同方向。訪客身分、成績、走線及遊戲存檔繼續沿用。
 
 ## R92.2　世界計時榜
 
-[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=92.2)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
+[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=92.3)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
 
 - 主選單按「世界計時榜」，可直接挑戰，毋須註冊。預設從大帽山上段下山開始。可選 13 條路線、兩個方向和乾地或雨天，共 52 個獨立組別。統一使用原裝 T24、街機模式和轉向輔助，可選手動或自動油門。
 - 每組顯示前 100 名、自己的名次和落後榜首時間，成績相同則並列。榜單地區輸入兩個英文字母即可篩選，留空查看全球排名。點「追影」挑戰其他車手分享的走線。

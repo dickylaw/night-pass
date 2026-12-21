@@ -40,7 +40,7 @@ window.NightGuest=(()=>{
  }
  const tab='trial922';
  return Object.freeze({id,call,
-  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));location.replace('./race.html')},
+  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));location.replace('./race.html?v=92.3')},
   ticket(){try{return JSON.parse(sessionStorage.getItem(tab)||'null')}catch{return null}},
   clear(){try{sessionStorage.removeItem(tab)}catch{}}
  })
