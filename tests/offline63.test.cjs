@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const core=vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE');
+const core=vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE',{self:{registration:{scope:'https://example.test/night-pass/'}}});
 const shell=new Set(core);
 const game=read('night.js');
 // Expose the real per-shot render helpers in this VM only. This exercises both

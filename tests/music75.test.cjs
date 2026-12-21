@@ -70,10 +70,10 @@ test('Install does not download songs. Activation preserves the player’s exist
  await w.tick('install');
  assert(w.state.skipped);assert(!w.stores.has(music));
  assert(![...w.CORE,...w.added,...w.fetches].some(k=>/\.mp3|\/assets\/music\//i.test(k)));
- w.save();w.bucket('night-pass-runtime-previous');w.bucket('another-app');
+ w.save();w.bucket('np92-static:'+scope+':runtime-previous');w.bucket('another-app');
  await w.tick('activate');
  assert(w.state.claimed);assert(w.stores.has(music));assert(w.stores.has(w.SHELL));
- assert(w.stores.has('another-app'));assert(!w.stores.has('night-pass-runtime-previous'));
+ assert(w.stores.has('another-app'));assert(!w.stores.has('np92-static:'+scope+':runtime-previous'));
  w.state.online=false;
  assert.deepEqual(await body(await w.get()),bytes)
 });
@@ -166,5 +166,5 @@ test('Music navigation cannot replace the shell. Non-GET and cross-origin reques
  assert.equal(w.fetches.length,0);
  w.state.online=true;w.state.reply=new Response('other');
  assert.equal(await w.get(null,{url:url('assets/menu.mp3')}),w.state.reply);
- assert.equal(w.lookups.at(-1)[1],undefined)
+ assert.deepEqual(w.lookups.slice(-2).map(row=>row[1]),[w.SHELL,w.RUNTIME])
 });

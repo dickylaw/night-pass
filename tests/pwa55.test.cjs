@@ -7,9 +7,18 @@ const html=read('index.html'),manifest=JSON.parse(read('manifest.webmanifest')),
 
 assert.match(html,/rel="manifest" href="\.\/manifest\.webmanifest"/);
 assert.match(html,/apple-touch-icon/);
-assert.match(html,/R91\.0/);
-assert.match(html,/src="\.\/tandem\.js\?v=91\.0" defer><\/script>\s*<script src="\.\/start\.js\?v=91\.0"/);
-assert.match(html,/href="\.\/screens\.css\?v=91\.0" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=91\.0" data-core>/);
+const guestOrigin=new URL(read('guest.js').match(/https:\/\/[\w.-]+\.supabase\.co\//)[0]).origin;
+for(const file of ['index.html','race.html','world.html']){
+ const page=read(file),policy=page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+ const allowed=policy.match(/connect-src\s+([^;]+)/)[1].trim().split(/\s+/);
+ assert(allowed.every(url=>["'self'",'stun:',guestOrigin].includes(url)),file);
+ if(file!=='index.html')assert(allowed.includes(guestOrigin),file);
+ assert.match(page,/name="referrer" content="no-referrer"/);
+ assert.doesNotMatch(page,/<script[^>]*src="https?:/i);
+}
+assert.match(html,/R92\.2/);
+assert.match(html,/src="\.\/tandem\.js\?v=92\.2" defer><\/script>\s*<script src="\.\/start\.js\?v=92\.2"/);
+assert.match(html,/href="\.\/screens\.css\?v=92\.2" data-core>\s*<link rel="stylesheet" href="\.\/tandem\.css\?v=92\.2" data-core>/);
 assert.equal(manifest.start_url,'./?source=pwa');
 assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
@@ -19,11 +28,13 @@ assert(manifest.icons.some(icon=>icon.sizes==='512x512'&&icon.purpose==='maskabl
 for(const icon of manifest.icons)assert(fs.existsSync(path.join(root,icon.src)));
 assert.match(sw,/request\.mode==='navigate'/);
 for(const asset of ['logo.webp','np80/cg07.webp','np80/','sho','ting'])assert(sw.includes(asset),asset);
-assert.match(sw,/caches\.match\('\.\/index\.html'\)/);
+assert.match(sw,/currentCache\('\.\/index\.html'\)/);
+assert.match(sw,/caches\.match\(key,\{cacheName:SHELL\}\)/);
+assert.match(sw,/caches\.match\(key,\{cacheName:RUNTIME\}\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'91\.0'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=91\.0'/);
+assert.match(pwa,/version:'92\.2'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=92\.2'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

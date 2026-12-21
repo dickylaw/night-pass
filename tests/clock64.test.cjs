@@ -10,7 +10,7 @@ const {fo,l3}=new Function('localStorage','W1',
  part('var ho=','function tQ(')+';const '+part('V3=[[',',_A=[{name:')+
  ';return {fo,l3}')({getItem:()=>null,setItem(){assert.fail('unexpected save')}},{sim14:false});
 const bind=new Function('z1','auto','start','online',
- 'const W1={auto,assist:true,sim14:false},Ni={brake:0,throttle:0},ot=new Map,D4=new Set;'+
+ 'const window={},W1={auto,assist:true,sim14:false},Ni={brake:0,throttle:0},ot=new Map,D4=new Set;'+
  'const fake={classList:{toggle(){}},firstElementChild:{lastChild:{}}},s0=()=>fake,KB={update(){}},requestAnimationFrame=()=>{};'+
  'let e0="race",c0="duel",d3=10000,o2=-start,ao=d3+start*1000,i3=null;'+
  'const resetTouches44=()=>{Ni.brake=Ni.throttle=0},f=online?{}:null,O0=(x,l,h)=>Math.min(h,Math.max(l,x));'+

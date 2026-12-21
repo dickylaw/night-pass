@@ -208,6 +208,7 @@ const NightMenu65=(()=>{
   story:'M3 5l3-2h14v16H6a2 2 0 0 0-2 2M4 21h16M4 5v16M8 3v15m4-10h5m-5 4h3',
   side65:'M12 21l-8-8C-2 6 7 .5 12 7c5-6.5 14-1 8 6Z',
   duel:'M4 22V3m0 1q4-3 8 0t9 0v11q-4 3-9 0t-8 0m0-5q4-3 8 0t9 0M9 3v11m7-9v11',
+  world92:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2a16 16 0 0 0 0 20 16 16 0 0 0 0-20Z',
   clock:'M20.5 13a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM10 1h4m-2 0v3m7 3 2-2m-9 8 4-5',
   clubHub:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H2q0 7 5 7M17 5h5q0 7-5 7M12 15v5m-5 1h10M10 7h4',
   meets65:'M3 7l6-3 6 3 6-3m-18 8 6-3 6 3 6-3M3 17l6-3 6 3 6-3M3 21l6-3 6 3 6-3',
@@ -228,7 +229,7 @@ const NightMenu65=(()=>{
   return '<button data-a="'+key+'">'+icon(key)+'<b>'+(card.season?'故事選章':'人物支線')+'</b></button>'
  }
  function dock(crew,car){
-  return [['duel','山路對決','自選對手、天氣'],['clock','計時挑戰','刷新個人最佳'],
+  return [['duel','山路對決','自選對手、天氣'],['clock','計時挑戰','刷新個人最佳'],['world92','世界計時榜','免註冊挑戰'],
    ['clubHub','車隊生涯',crew],['meets65','更多賽事','宿敵・拍檔・好友'],['motor65','我的車房',car]]
    .map(([key,label,detail])=>'<button data-a="'+key+'"'+(key.endsWith('65')?' aria-haspopup="dialog"':'')+'>'+
     '<span>'+icon(key)+'<span><b>'+label+'</b><small>'+detail+'</small></span></span></button>').join('')

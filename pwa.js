@@ -2,7 +2,7 @@
 // private invite payloads stay in the browser and are never sent by this code.
 const pwaNavigator=typeof navigator==='undefined'?{}:navigator;
 const pwa55=window.NightPWA55={
- version:'91.0',
+ version:'92.2',
  supported:'serviceWorker' in pwaNavigator,
  registration:null
 };
@@ -23,8 +23,8 @@ const pwa55=window.NightPWA55={
   const version=pwa55.version;
   if(sw.controller?.scriptURL===new URL('./sw.js?v='+version,location.href).href){
    try{
-    if(await caches.match('./index.html',{cacheName:'night-pass-'+version})){
-     const pending=await caches.match('./__missing-art-71',{cacheName:'night-pass-'+version});
+    if(await caches.match('./index.html',{cacheName:'np92-static:'+new URL('./',location.href).href+':'+version})){
+     const pending=await caches.match('./__missing-art-71',{cacheName:'np92-static:'+new URL('./',location.href).href+':'+version});
      if(pending?.json){
       const n=(await pending.json()).length;
       if(n)return show('partial','可離線 · 尚欠 '+n+' 張圖片')
@@ -66,7 +66,7 @@ const pwa55=window.NightPWA55={
  const seen=new WeakSet();
  async function install(){
   try{
-   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=91.0',{
+   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=92.2',{
     scope:'./',updateViaCache:'none'
    });
    pwa55.registration=registration;

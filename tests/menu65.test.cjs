@@ -7,13 +7,22 @@ const ids=html=>Array.from(html.matchAll(/data-a="(\w+)"/g),m=>m[1]);
 const first={season:1,number:'00',label:'開始故事',detail:'序章　兩格空白'};
 test('Only one resume action, separate chapter browsing, and a side story shortcut after three seasons',()=>{
  const a=M.body(first,'選擇車隊簽約','T24');
- assert.deepEqual(ids(a),['continueStory','school65','story','duel','clock','clubHub','meets65','motor65']);
+ assert.deepEqual(ids(a),['continueStory','school65','story','duel','clock','world92','clubHub','meets65','motor65']);
  assert.match(a,/駕駛練習，手動油門，不計成績/);
  assert.deepEqual(ids(M.switcher({season:0})),['side65']);
  const start=src.indexOf('function no(A){');
- const dispatch=new Function('A','e0','q0',`
+ const dispatch=new Function('A','e0','q0','navigator','location','Et',`
   const Sound={unlock(){},fx(){}},school47=home=>home?'practice':'brief',panelHome65=key=>key;
   `+src.slice(start+'function no(A){'.length,src.indexOf("if(q0==='home65'){",start)));
+ const calls=[],location={assign:path=>calls.push(path)},notice=heading=>calls.push(heading);
+ const open=(mode,online)=>dispatch('world92',mode,'',{onLine:online},location,notice);
+ open('brief',true);
+ assert.deepEqual(calls,[]);
+ open('home',false);
+ assert.deepEqual(calls,['世界計時榜']);
+ open('home',true);
+ assert.match(calls[1],/^\.\/world\.html(?:\?|$)/);
+ assert.equal(calls.length,2);
  for(const [name,expected] of [['school65','practice'],['meets65','meets65'],['motor65','motor65']]){
   assert.equal(dispatch(name,'home',''),expected);
   assert.equal(dispatch(name,'brief',''),undefined)
@@ -35,7 +44,7 @@ test('Grouped shortcuts keep the original mode handlers and all thumbnails in th
  assert.deepEqual(ids(garage),['closePanel65','garage','cabin','book603','classic']);
  assert(!ids(panel('meets65',false)).includes('ghHome17'));
  const assets=Array.from((races+garage).matchAll(/url\((.*?)\)/g),m=>m[1]);
- const cached=new Set(vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE'));
+ const cached=new Set(vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE',{self:{registration:{scope:'https://example.test/night-pass/'}}}));
  assert.equal(assets.length,8);
  for(const url of assets)assert.ok(cached.has(url),url)
 });

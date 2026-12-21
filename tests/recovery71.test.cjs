@@ -13,7 +13,7 @@ function mock(){
  };
  const api=vm.runInNewContext(sw+';({installShell,navigation,CORE,pending71})',{
   Response,URL,caches:{open:async()=>cache,match:cache.match},
-  self:{addEventListener:(k,h)=>hooks[k]=h,clients:{matchAll:async()=>[{postMessage:v=>events.push(v)}]},skipWaiting(){}},
+  self:{registration:{scope:'https://example.org/night-pass/'},addEventListener:(k,h)=>hooks[k]=h,clients:{matchAll:async()=>[{postMessage:v=>events.push(v)}]},skipWaiting(){}},
   fetch:async key=>typeof key==='string'?new Response(fs.readFileSync(path.join(__dirname,'..','index.html'))):new Response('server error',{status:503})
  });
  return {...api,data,requests,broken,events,repair:()=>new Promise((resolve,reject)=>{

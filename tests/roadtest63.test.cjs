@@ -119,7 +119,7 @@ test('Offline badge requires current controller and completed shell, even on an 
  assert.equal(label.dataset.state,'waiting');
  sw.controller.scriptURL='https://example.test/play/sw.js?v='+api.version;
  await api.checkOffline();
- assert.equal(asked,'night-pass-'+api.version);
+ assert.equal(asked,'np92-static:https://example.test/play/:'+api.version);
  assert.equal(label.dataset.state,'off');
  cached=true;navigator.onLine=false;
  await api.checkOffline();

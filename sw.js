@@ -1,6 +1,7 @@
-const VERSION='91.0';
-const SHELL=`night-pass-${VERSION}`;
-const RUNTIME=`night-pass-runtime-${VERSION}`;
+const CACHE_PREFIX='np92-static:'+self.registration.scope+':';
+const VERSION='92.2';
+const SHELL=CACHE_PREFIX+VERSION;
+const RUNTIME=CACHE_PREFIX+"runtime-"+VERSION;
 const MUSIC75='night-pass-music-75';
 const CORE=[
  ...['reveal', 'promise', 'morning', 'open', 'fix', 'mentor', 'twentyfive', 'supper', 'radio', 'shutter', 'shadow', 'duel', 'rain', 'engine', 'flag', 'test', 'harbour', 'key', 'van', 'euro', 'respect', 'old', 'alley', 'mist', 'notes', 'torch', 'finish', 'ting', 'man', 'snow', 'viv', 'fish', 'lam'].map(id=>'./assets/np91/'+id+'.webp'),
@@ -129,7 +130,7 @@ self.addEventListener('install',event=>event.waitUntil(installShell()));
 self.addEventListener('activate',event=>{
  event.waitUntil(Promise.all([
   caches.keys().then(keys=>Promise.all(keys
-   .filter(key=>key.startsWith('night-pass-')&&key!==SHELL&&key!==RUNTIME&&key!==MUSIC75)
+   .filter(key=>key.startsWith(CACHE_PREFIX)&&key!==SHELL&&key!==RUNTIME&&key!==MUSIC75)
    .map(key=>caches.delete(key)))),
   self.clients.claim()
  ]))
@@ -149,6 +150,10 @@ self.addEventListener('message',event=>{
  repairing71??=repair71().finally(()=>{repairing71=null});
  event.waitUntil(repairing71)
 });
+const onlineOnly=new Set(["board.css","board.js","guest.js","race.css","race.js","world.html","race.html"].map(f=>new URL(f,self.registration.scope).pathname));
+async function currentCache(key){
+ return (await caches.match(key,{cacheName:SHELL})) || caches.match(key,{cacheName:RUNTIME})
+}
 async function navigation(request){
  // The comparison is a separate document. Its query only selects a view.
  const gallery=new URL(request.url).pathname.endsWith('/compare.html');
@@ -156,7 +161,7 @@ async function navigation(request){
  try{
   const response=await fetch(request);
   if(response.status>=500||response.status===408){
-   const copy=await caches.match(target);
+   const copy=await currentCache(target);
    if(copy)return copy
   }
   if(response.ok){
@@ -164,17 +169,17 @@ async function navigation(request){
   }
   return response
  }catch{
-  if(gallery)return (await caches.match(target))||Response.error();
-  return (await caches.match('./index.html'))||(await caches.match('./'))
+  if(gallery)return (await currentCache(target))||Response.error();
+  return (await currentCache('./index.html'))||(await currentCache('./'))
  }
 }
 
 async function asset(request){
- const cached=await caches.match(request);
+ const cached=await currentCache(request);
  if(cached)return cached;
  const alternate=twin90(request.url);
  if(alternate){
-  const copy=await caches.match(alternate);
+  const copy=await currentCache(alternate);
   if(copy)return copy
  }
  const response=await fetch(request);
@@ -243,7 +248,8 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);
- if(url.origin!==location.origin)return;
+ if(url.origin!==location.origin||!url.href.startsWith(self.registration.scope)||onlineOnly.has(url.pathname))return;
+ if(request.mode==='navigate'&&!isMusic75(url)&&!['./','./index.html','./compare.html'].some(name=>url.pathname===new URL(name,self.registration.scope).pathname))return;
  if(isMusic75(url))return event.respondWith(music75(request,url));
  if(request.mode==='navigate')return event.respondWith(navigation(request));
  event.respondWith(asset(request))

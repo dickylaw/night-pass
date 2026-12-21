@@ -1,0 +1,181 @@
+'use strict';
+(() => {
+ // Route IDs and coordinates follow r2, rm and O7 in the R91.1 race engine.
+ const courses=[
+  ['大帽山全段','TAI MO SHAN',8.178,'大帽山道閘口','荃錦交匯處'],
+  ['石澳','SHEK O ROAD',4.046,'歌連臣角','土地灣'],
+  ['飛鵝山','FEI NGO SHAN ROAD',3.806,'飛鵝山觀景台','茶寮坳'],
+  ['山頂','PEAK ROAD',3.774,'山頂廣場','司徒拔道迴旋處'],
+  ['清水灣','CLEAR WATER BAY ROAD',4.344,'坑口迴旋處','大坳門迴旋處'],
+  ['大帽山上段','TAI MO SHAN ROAD',1.976,'大帽山道閘口','荃錦公路'],
+  ['東涌道','TUNG CHUNG ROAD',7.146,'松仁路','嶼南道'],
+  ['嶼南道','SOUTH LANTAU ROAD',8.408,'梅窩碼頭路','長沙大橋'],
+  ['大潭道','TAI TAM ROAD',4.698,'石澳道','赤柱峽道'],
+  ['淺水灣道','REPULSE BAY ROAD',5.646,'黃泥涌峽','赫蘭道'],
+  ['大埔滘','TAI PO KAU',4.338,'赤泥坪','雍宜路'],
+  ['北潭路','PAK TAM ROAD',5.552,'鯽魚湖','黃石碼頭'],
+  ['鹿頸路','LUK KENG ROAD',2.388,'石涌凹','新娘潭路']
+ ];
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ let route=/^([0-9]|1[0-2])$/.test(params.get('route'))?Number(params.get('route')):5;
+ let reverse=params.get('reverse')==='1', rain=params.get('rain')==='1';
+ let request=0, pending=false, timer, touched=false;
+ let connected=false,epoch=0,device='',erasing=false;
+ const api=NightGuest.call;
+ const standard=$('note').textContent;
+ const pad=n=>String(n).padStart(2,'0');
+ const time=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
+ const delta=(ms,lead)=>ms===lead?'領先':'+'+((ms-lead)/1000).toFixed(3);
+ const text=(el,str)=>{el.textContent=str;return el};
+ const part=(tag,str)=>text(document.createElement(tag),str);
+ function note(msg=standard,bad=false){
+  text($('note'),msg);
+  $('note').classList.toggle('error',bad);
+ }
+ function status(caption,hint=''){
+  $('list').hidden=true;
+  $('list').replaceChildren();
+  $('empty').hidden=false;
+  text($('caption'),caption); text($('hint'),hint);
+  for(const id of ['position','mytime','gap'])text($(id),'—');
+  text($('count'),'');
+ }
+ function show({rows,total,me,leaderMs}){
+  if(!rows.length)status('這組還未有紀錄','跑畢全程，留下第一個時間。');
+  else{
+   $('list').hidden=false;
+   $('empty').hidden=true;
+   const items=document.createDocumentFragment();
+   for(const row of rows){
+    const line=document.createElement('div');
+    line.setAttribute('role','listitem');
+    line.className='row cols'+(row.mine?' mine':'');
+    const driver=document.createElement('div');
+    driver.className='driver';
+    const name=part('div',row.name);
+    name.title=row.name;
+    driver.append(name,part('small',[row.region,row.mine?'我':''].filter(Boolean).join(' · ')));
+    const gap=part('span',delta(row.timeMs,leaderMs));gap.className='delta';
+    const button=part('button','追影');
+    button.type='button';
+    button.setAttribute('aria-label','挑戰 '+row.name+' 的走線');
+    button.onclick=()=>start(row.id);
+    const none=part('span','—');none.className='none';
+    line.append(part('b',pad(row.rank)),driver,part('time',time(row.timeMs)),gap,row.hasGhost?button:none);
+    items.append(line);
+   }
+   $('list').replaceChildren(items);
+   $('list').scrollTop=0;
+  }
+  text($('count'),total+' 位車手');
+  if(me){
+   text($('position'),'#'+me.rank);
+   text($('mytime'),time(me.timeMs));
+   text($('gap'),delta(me.timeMs,leaderMs));
+  }
+ }
+ function update(){
+  const track=courses[route], mountain=[0,2,3,5].includes(route);
+  $('route').value=String(route);
+  const scene='./assets/'+(route===5?'mo10upper':route===0?'mo10full':'course9'+route)+'n.webp';
+  if($('coursePhoto').getAttribute('src')!==scene)$('coursePhoto').src=scene;
+  text($('title'),track[0]);
+  text($('english'),track[1]);
+  text($('length'),track[2].toFixed(3)+' KM');
+  text($('direction'),[track[reverse?4:3],track[reverse?3:4]].join(' → '));
+  text($('out'),mountain?'下山':'去程');
+  text($('back'),mountain?'上山':'回程');
+  for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
+  text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
+  const q=new URLSearchParams({route,reverse:+reverse,rain:+rain});
+  if($('filter').value)q.set('region',$('filter').value);
+  history.replaceState(null,'','./world.html?'+q);
+  if(!connected)return;
+  clearTimeout(timer);const token=++request;
+  const region=$('filter').value;
+  if(region&&!/^[A-Z]{2}$/.test(region)){
+   status('請輸入兩個英文字母','例如 HK、JP。留空顯示所有地區。');return;
+  }
+  status('正在讀取成績');
+  api('board',{course:4*route+2*Number(reverse)+Number(rain),region}).then(data=>{if(token===request)show(data)})
+    .catch(e=>{if(token!==request)return;if(e.status===403)unavailable(e);else status('暫時未能讀取計時榜',e.message)});
+ }
+ async function start(ghost){
+  if(pending||!connected)return;
+  const name=$('name').value.trim()||'夜行者'+device.slice(0,4).toUpperCase(), region=$('region').value.trim().toUpperCase();
+  if(!/^[\p{L}\p{N} _-]{1,16}$/u.test(name)){
+   note('暱稱可用 1–16 個中英文字、數字、空格、_ 或 -。',true);
+   $('name').focus();return;
+  }
+  if(region&&!/^[A-Z]{2}$/.test(region)){
+   note('地區可留空，或填兩個英文字母，例如 HK。',true);
+   $('region').focus();return;
+  }
+  pending=true;
+  document.querySelectorAll('button,select,input').forEach(b=>b.disabled=true);
+  note('正在準備賽道…');
+  try{
+   const course=4*route+2*Number(reverse)+Number(rain);
+   const {raceId}=await api('start',{name,region,course});
+   if(!raceId)throw Error('未收到場次，請再出發。');
+   NightGuest.enter({raceId,route,reverse,rain,name,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
+  }catch(e){
+   pending=false;
+   document.querySelectorAll('button,select,input').forEach(b=>b.disabled=false);
+   note(e.status===429?'出發次數較多，請稍候再試。':e.message,true);
+  }
+ }
+ courses.forEach(([label],i)=>$('route').add(new Option(label,String(i))));
+ $('route').onchange=()=>{route=Number($('route').value);update()};
+ $('prev').onclick=()=>{route=(route+courses.length-1)%courses.length;update()};
+ $('next').onclick=()=>{route=(route+1)%courses.length;update()};
+ $('back').onclick=()=>{reverse=true;update()};
+ $('out').onclick=()=>{reverse=false;update()};
+ $('wet').onclick=()=>{rain=true;update()};
+ $('dry').onclick=()=>{rain=false;update()};
+ $('pilot').onsubmit=e=>{e.preventDefault();start()};
+ $('pilot').oninput=()=>{touched=true;note()};
+ $('refresh').onclick=()=>connected?update():connect();
+ $('filter').value=/^[A-Z]{2}$/.test(params.get('region'))?params.get('region'):'';
+ $('filter').oninput=()=>{clearTimeout(timer);$('filter').value=$('filter').value.toUpperCase();timer=setTimeout(update,180)};
+ $('filter').onkeydown=e=>{if(e.key==='Enter')update()};
+ $('region').oninput=()=>{$('region').value=$('region').value.toUpperCase()};
+ function lock(on){
+  connected=!on;
+  $('start').disabled=on;
+  $('wipe').hidden=on;
+  $('start').querySelector('span').textContent=on?'暫未連線':'出發計時';
+ }
+ function unavailable(e){
+  lock(true);++request;
+  if(e.status===403){
+   status('訪客榜暫時無法使用','請稍後重新連線，或返回主選單玩單機模式。');
+   $('wipe').hidden=false;
+   note('無需註冊。網頁版與 APK 各自使用一個訪客身分。');
+  }else{status('暫時未能連線',e.message);note('可按更新重試，或返回主選單玩單機模式。')}
+ }
+ async function connect(){
+  const n=++epoch;++request;lock(true);status('正在連接世界計時榜');
+  try{
+   device=await NightGuest.id();
+   $('name').placeholder='夜行者'+device.slice(0,4).toUpperCase();
+   const p=await api('profile');
+   if(n!==epoch)return;
+   if(!touched){$('name').value=p.name||'';$('region').value=p.region||''}
+   lock(false);note();update()
+  }catch(e){if(n===epoch)unavailable(e)}
+ }
+ $('manage').onclick=()=>{erasing=false;text($('wipe'),'刪除車手資料、成績及走線');text($('infoNote'),'');$('info').showModal()};
+ $('dismiss').onclick=()=>$('info').close();
+ $('retry').onclick=()=>{$('info').close();connect()};
+ $('wipe').onclick=async()=>{
+  if(!erasing){erasing=true;text($('wipe'),'確定永久刪除？');text($('infoNote'),'所有組別成績將無法復原。');return}
+  $('wipe').disabled=true;
+  try{await api('erase',{confirm:true});$('info').close();touched=false;$('name').value='';$('region').value='';note('已刪除車手資料、全部成績及走線。');update()}
+  catch(e){text($('infoNote'),e.message)}
+  finally{erasing=false;$('wipe').disabled=false;text($('wipe'),'刪除車手資料、成績及走線')}
+ };
+ NightGuest.clear();
+ update();connect();
+})();

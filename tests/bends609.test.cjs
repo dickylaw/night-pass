@@ -123,3 +123,35 @@ test('lifting, braking and changing lock still work mid-slide on dry and wet roa
   assert(approach('hand').hand>.95)
  }
 });
+
+test('Fu Yung Shan Rd has no short high-load reversal in either direction',()=>{
+ for(const uphill of [true,false]){
+  const road=l3(0,uphill);
+  for(let s=236;s<=328;s+=2){
+   const p=road.points[(uphill?s:road.length-s)/2];
+   assert(Math.abs(p.k)<.007,'unexpected kink at '+s)
+  }
+  for(const assist of [true,false])for(const rain of [true,false])
+   for(const hz of [30,60,120])for(const speed of [60,80,100])for(const throttle of [0,1]){
+    const r=fo(road,{assist,rain}),p=r.p,end=uphill?320:road.length-245;
+    Object.assign(p,{s:uphill?245:road.length-325,x:0,v:speed/3.6,speed,gear:3,rpm:4000});
+    let lo=0,hi=0;
+    for(let i=0;i<15*hz&&p.s<end;i++){
+     r.step(1/hz,{steer:0,throttle,brake:0,hand:false});
+     assert.equal(p.steer,0);assert.equal(p.hit,0);
+     lo=Math.min(lo,p.x);hi=Math.max(hi,p.x)
+    }
+    assert(p.s>=end);
+    assert(hi-lo<(assist?.9:1.85),JSON.stringify({uphill,hz,assist,rain,speed,throttle,lo,hi}))
+   }
+ }
+});
+
+test('a neutral cockpit wheel stays centred while the body rolls',()=>{
+ const wheel=new Function(part('function Jg(A)','function wD(')+';return Jg')();
+ for(const roll of [-.065,.065])for(const pitch of [-.02,0,.02])for(const tyreUse of [0,1.3]){
+  const pose={roll,pitch,tyreUse};
+  assert.equal(wheel({...pose,steer:0}),0);
+  for(const steer of [-1,-.03,.03,1])assert.equal(Math.sign(wheel({...pose,steer})),Math.sign(steer))
+ }
+});

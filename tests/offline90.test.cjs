@@ -21,7 +21,9 @@ function worker(){
    }}
  };
  const caches={open:async n=>cache(n),keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),
-  async match(k){for(const row of stores.values())if(row.has(absolute(k)))return row.get(absolute(k)).clone()}};
+  async match(k,{cacheName}={}){
+   for(const [name,row] of stores)if((!cacheName||cacheName===name)&&row.has(absolute(k)))return row.get(absolute(k)).clone()
+  }};
  const self={registration:{scope},addEventListener:(type,fn)=>hooks[type]=fn,skipWaiting(){},
   clients:{claim(){},matchAll:async()=>[{postMessage:m=>messages.push(m)}]}};
  const api=vm.runInNewContext(source+';({CORE,shell90,twins90,SHELL,pending71})',{
@@ -37,7 +39,7 @@ function worker(){
  const get=async key=>{
   let result;
   hooks.fetch({request:{method:'GET',url:absolute(key)},respondWith:r=>result=r});
-  return (await result).text()
+  return result && (await result).text()
  };
  return {...api,cache,stores,requests,failures,messages,lifecycle,get}
 }
@@ -54,10 +56,10 @@ test('Cold install downloads each of 16 identical pairs just once and still serv
   assert.equal(await w.get(one),one);
   assert.equal(await w.get(two),one);
   await assert.rejects(w.get(two+'?revision=next'),/offline/);
-  await assert.rejects(w.get('../sibling/'+two.slice(2)),/offline/)
+  assert.equal(await w.get('../sibling/'+two.slice(2)),undefined)
  }
  for(const name of ['journal90.js','journal90.css','ending89.js','ending89.css']){
-  const url='./'+name+'?v=91.0';
+  const url='./'+name+'?v=92.2';
   assert.equal(await w.get(url),url)
  }
  for(const name of ['timer','dash','family']){
@@ -78,7 +80,7 @@ test('Either image in a pair works. If both fail the repair queue retries one ca
  assert.equal(w.messages.at(-1).left,0);assert.equal(await shell.match(w.pending71),undefined);
  assert.equal(await w.get(d),c)
 });
-test('Upgrade carries only intact named packs from R85, then activates a self-contained R90 shell',async()=>{
+test('Upgrade carries only intact named packs from R85, then activates a self-contained scoped shell',async()=>{
  const w=worker(),old=w.cache('night-pass-85.0'),runtime=w.cache('night-pass-runtime-85.0');
  const pack='./assets/np85/date-viv.webp',broken='./assets/np85/rain.webp',
   mutable='./assets/sector1f.webp',untrusted='./assets/np85/perfect.webp',other='./assets/np85/date-man.webp';
@@ -95,10 +97,12 @@ test('Upgrade carries only intact named packs from R85, then activates a self-co
  await w.lifecycle('install');
  assert(w.stores.has('night-pass-85.0'));
  assert(!w.requests.includes(pack));
- for(const url of [broken,mutable,untrusted,other,'./night.js?v=91.0'])assert(w.requests.includes(url),url);
+ for(const url of [broken,mutable,untrusted,other,'./night.js?v=92.2'])assert(w.requests.includes(url),url);
  await w.lifecycle('activate');
- assert(!w.stores.has('night-pass-85.0'));
- assert(!w.stores.has('night-pass-runtime-85.0'));
+ assert(w.stores.has('night-pass-85.0'));
+ assert(w.stores.has('night-pass-runtime-85.0'));
+ assert.equal(await w.get(broken),broken);
+ assert.equal(await w.get(untrusted),untrusted);
  const restored=await w.cache(w.SHELL).match(pack);
  assert.ok(Buffer.from(await restored.arrayBuffer()).equals(read(pack)))
 });

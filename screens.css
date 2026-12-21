@@ -577,3 +577,43 @@
 
 /* The side-by-side call and the start signal can coexist during the first second. */
 #app:has(#count:not(:empty)) #overtake:not(:empty){top:5.6%}
+
+/* R92.2. Keep the six event cards level with the existing skewed menu.
+   The stage is landscape even on portrait devices. */
+#game .startScreen47 .dock65{
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:.66rem;
+}
+#game .startScreen47 .dock65 button>span{
+ display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;
+ justify-content:center;gap:.65rem .51vmax;min-width:0;
+}
+#game .startScreen47 .dock65 button span span{display:contents}
+#game .startScreen47 .dock65 button b{
+ font-size:1.96vmax;letter-spacing:.01em;justify-self:start;
+}
+#game .startScreen47 .dock65 button svg{width:2.41vmax;height:2.41vmax;justify-self:end}
+#game .startScreen47 .dock65 button small{
+ font-size:1.4vmax;max-width:13.1vmax;line-height:1.24;
+ text-align:center;grid-column:1/-1;justify-self:center;
+ overflow:hidden;text-overflow:ellipsis;
+}
+#game .startScreen47 .dock65 [data-a=world92]{
+ color:#f2fffd;border-color:#74e8dcce;border-top-color:#bcfff5;
+ background:linear-gradient(116deg,#126961f7,#123d4bf7 68%,#0b2939fa);
+ box-shadow:inset 0 .36rem #6fe9d1,0 .55rem 1.5rem #01060db5;
+}
+#game .startScreen47 .dock65 [data-a=world92] b{font-size:1.84vmax}
+#game .startScreen47 .dock65 [data-a=world92] svg{color:#94ffed}
+#game .startScreen47 .dock65 [data-a=world92] small{color:#b6f4e7}
+@media(max-aspect-ratio:13/10) and (orientation:landscape),(min-aspect-ratio:10/13) and (orientation:portrait),
+ (max-width:700px) and (orientation:landscape),(max-height:700px) and (orientation:portrait){
+ #game .startScreen47 .dock65 button>span{grid-template-columns:1fr;grid-template-rows:auto auto;gap:.65rem}
+ #game .startScreen47 .dock65 button svg{width:3.35vmax;height:3.35vmax;justify-self:center}
+ #game .startScreen47 .dock65 button b,
+ #game .startScreen47 .dock65 [data-a=world92] b{font-size:2.23vmax;justify-self:center}
+ #game .startScreen47 .dock65 button small{font-size:1.52vmax}
+}
+@media(max-width:700px) and (orientation:landscape),(max-height:700px) and (orientation:portrait){
+ #game .startScreen47 .dock65 button small{display:none}
+}

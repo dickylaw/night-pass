@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const shell=new Set(vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE'));
+const shell=new Set(vm.runInNewContext(read('sw.js').split('async function installShell')[0]+';CORE',{self:{registration:{scope:'https://example.test/night-pass/'}}}));
 const game=read('night.js');
 function check(key){
  assert.ok(shell.has(key),'Not installed for first offline visit: '+key);

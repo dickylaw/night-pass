@@ -82,7 +82,7 @@ test('vegetation exclusion covers the existing Pui O petrol station only on its 
 });
 test('all route and upper-road bookmarks have a unique offline image and reject out-of-range indices',()=>{
  const sw=file('sw.js').toString();
- const core=vm.runInNewContext(sw.split('async function installShell')[0]+';CORE');
+ const core=vm.runInNewContext(sw.split('async function installShell')[0]+';CORE',{self:{registration:{scope:'https://example.test/night-pass/'}}});
  const sheetURL=core.find(url=>url.startsWith('./assets/spots68.webp?v='));
  assert(sheetURL&&file('night.css').includes(sheetURL));
  const sheet=file('assets/spots68.webp');
