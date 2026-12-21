@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>港山夜行 ｜ 世界計時榜 · R92.5</title>
+<title>港山夜行 ｜ 世界計時榜 · R93.0</title>
 <meta name="theme-color" content="#0d131b">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ioorldngfyihbylocaok.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<script defer src="./guest.js?v=92.5"></script>
-<link rel="stylesheet"  href="./board.css?v=92.5">
-<script defer src="./board.js?v=92.5"></script>
+<script defer src="./guest.js?v=93.0"></script>
+<link rel="stylesheet"  href="./board.css?v=93.0">
+<script defer src="./board.js?v=93.0"></script>
 </head>
 <body>
 <main>
 <header>
   <img class="logo" alt="港山夜行" src="./assets/logo.webp">
-  <a class="brand" href="./index.html?v=92.5">‹ 主選單</a>
-  <aside><b>R92.5</b><span>免註冊</span><button id="manage">車手資料</button></aside>
+  <a class="brand" href="./index.html?v=93.0">‹ 主選單</a>
+  <aside><b>R93.0</b><span id="identity" role="status">連線中</span><button id="manage" aria-haspopup="dialog" aria-controls="info">車手資料</button></aside>
 </header>
 <div class="pit">
 <form id="pilot" novalidate>
@@ -37,11 +37,11 @@
     </div>
     <div class="spec"><strong>T24</strong> 原裝 <i></i> 街機模式 <i></i> 轉向輔助開啟</div>
     <div class="fields">
-      <label>車手暱稱<input id="name" type="text" enterkeyhint="done" autocomplete="off" placeholder="自動分配" maxlength="32" spellcheck="false"></label>
+      <label>公開暱稱<input id="name" type="text" enterkeyhint="done" autocomplete="off" placeholder="自動分配" maxlength="32" spellcheck="false"></label>
       <label>地區（選填）<input class="country" id="region" type="text" enterkeyhint="done" aria-label="自己的地區代碼，選填" maxlength="2" autocomplete="off" autocapitalize="characters" placeholder="例 HK"></label>
     </div>
     <button type="submit" id="start"><span>出發計時</span><em aria-hidden="true">❯❯</em></button>
-    <small role="status" id="note">完賽後自選上榜。請用暱稱，勿填真名。</small>
+    <small role="status" id="note">完賽後自選上榜。勿填真名或登入名稱。</small>
   </div>
 </form>
 <section class="board" aria-labelledby="boardTitle">
@@ -80,14 +80,14 @@
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle">
  <section>
-  <div class="eyebrow">NIGHT PASS　/　GUEST</div>
-  <h2 id="infoTitle">訪客車手</h2>
-  <p>不用註冊。網頁和 APK 共用排名，各自保存車手身分。清除網站資料或解除安裝會失去這個身分。</p>
-  <p>出發時會暫存暱稱、地區和場次。確認上榜後才會上傳操作，伺服器重演後公布最佳時間及碰撞次數。新暱稱和地區會套用至你所有組別的紀錄。</p>
-  <p>走線預設不分享。若想移除已分享的走線，可用更快的未分享成績取代，或在這裏刪除全部紀錄。刪除後仍可重新參賽。</p>
+  <div class="eyebrow">NIGHT PASS　/　DRIVER</div>
+  <h2 id="infoTitle">車手資料</h2>
+  <p id="identityHint"></p>
+  <p>出發時暫存暱稱、地區和場次。確認上榜才會上傳操作，核實後公開最佳時間及碰撞次數。暱稱和地區適用於所有組別。</p>
+  <p>走線預設不分享。刪除會移除所有組別的成績、走線、公開暱稱和地區，保留帳戶及雲端存檔。</p>
   <p id="infoNote" role="status"></p>
   <div class="tools"><button id="dismiss">關閉</button><button id="retry">重新連線</button></div>
-  <button id="wipe" hidden>刪除車手資料、成績及走線</button>
+  <button id="wipe" hidden>刪除全部成績、走線及公開資料</button>
  </section>
 </dialog>
 </body>

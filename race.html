@@ -12,14 +12,14 @@
  <meta name="apple-mobile-web-app-title" content="港山夜行">
  <meta name="description" content="七年前，廿四號回到荃灣，車手卻消失了。沿香港夜山追查一條紅車匙的來歷。三季 22 章粵語劇情、十四位角色、賽中對講機、羈絆與車隊生涯。">
  <meta property="og:image" content="https://dickylaw.github.io/night-pass/assets/np80/cg07.webp">
- <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';script-src 'self' 'sha256-DLVegHncuAvd/H3So0ImKy+qCzuBFvI8pA7rAvxgCTQ=';img-src 'self' data: blob:;font-src 'self';media-src 'self' blob:;connect-src 'self' stun: https://ioorldngfyihbylocaok.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
- <title>港山夜行 ｜ 世界計時榜 · R92.5</title>
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';script-src 'self' 'sha256-N0AGLoHkk/xLFT4WmiLxYfRYim3hzWIWxdtdGtOhUxA=';img-src 'self' data: blob:;font-src 'self';media-src 'self' blob:;connect-src 'self' stun: https://ioorldngfyihbylocaok.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+ <title>港山夜行 ｜ 世界計時榜 · R93.0</title>
  <link rel="icon" type="image/svg+xml" href="./np.svg">
  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
  <link rel="manifest" href="./manifest.webmanifest">
  <link rel="preload" as="image" href="./assets/np80/cg07.webp">
  <link rel="preload" as="font" crossorigin href="./assets/race.ttf" type="font/ttf">
- <link id="bundle47" rel="preload" as="script" href="./night.js?v=92.5">
+ <link id="bundle47" rel="preload" as="script" href="./night.js?v=93.0">
  <style>
   /* Recovery must still work without the game's stylesheets, fonts or images. */
   #boot47{position:fixed;inset:0;z-index:2147483647;display:grid;align-content:center;justify-items:center;padding:14px 6%;box-sizing:border-box;overflow:auto;color:#f9f7ef;background:linear-gradient(90deg,#060c16e8,#060c16bd),#080e17 url(./assets/np80/cg07.webp) center/cover;font:15px/1.5 system-ui,sans-serif;text-align:center}
@@ -36,16 +36,16 @@
   #boot47[data-error] progress{display:none}
   @keyframes showRetry47{from{visibility:hidden}to{visibility:visible}}
  </style>
- <link id="skin925" rel="preload" as="style" href="./kit925.css?v=92.5">
- <link id="modules925" rel="preload" as="script" href="./kit925.js?v=92.5">
- <script src="./pwa.js?v=92.5" async></script>
- <link id="panel925" rel="preload" as="style" href="./race.css?v=92.5">
- <link id="guest925" rel="preload" as="script" href="./guest.js?v=92.5">
- <link id="trial925" rel="preload" as="script" href="./race.js?v=92.5">
+ <link id="skin925" rel="preload" as="style" href="./kit925.css?v=93.0">
+ <link id="modules925" rel="preload" as="script" href="./kit925.js?v=93.0">
+ <script src="./pwa.js?v=93.0" async></script>
+ <link id="panel925" rel="preload" as="style" href="./race.css?v=93.0">
+ <link id="guest925" rel="preload" as="script" href="./guest.js?v=93.0">
+ <link id="trial925" rel="preload" as="script" href="./race.js?v=93.0">
 </head>
 <body>
  <section id="boot47" aria-label="啟動遊戲">
-  <small>NIGHT PASS　/　R92.5</small>
+  <small>NIGHT PASS　/　R93.0</small>
   <h1>港山夜行</h1>
   <progress aria-label="載入遊戲"></progress>
   <p role="status" aria-live="polite">正在載入遊戲…</p>
@@ -107,7 +107,8 @@
  }
  function modulesReady(){
   if(typeof NightRoadTest63==='undefined')return false;
-  return typeof NightDisplay924!=='undefined'&&typeof NightSongs75!=='undefined'&&
+  return !!window.NightGuest?.account&&!!window.NightAccount93?.attach&&!!window.NightDriver93?.render&&
+   typeof NightDisplay924!=='undefined'&&typeof NightSongs75!=='undefined'&&
    typeof NightScore75!=='undefined'&&!!NightScore75&&typeof Night80!=='undefined'&&typeof Scenes80!=='undefined'&&
    typeof Acting82!=='undefined'&&typeof NightDates84!=='undefined'&&typeof NightCinema85!=='undefined'&&
    typeof NightEnding89!=='undefined'&&typeof NightJournal90!=='undefined'&&

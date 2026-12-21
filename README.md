@@ -1,6 +1,14 @@
-# 港山夜行　｜　NIGHT PASS　·　R92.5
+# 港山夜行　｜　NIGHT PASS　·　R93.0
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=92.5)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=92.5&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=92.5&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=92.5&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=92.5&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=92.5&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=93.0)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=93.0&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=93.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=93.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=93.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=93.0&hub=career)
+
+## R93.0　車手帳戶測試版
+
+從主選單「帳戶登入」註冊。登入名稱限 3–24 個英文字母、數字或底線，不分大小寫。密碼長 8–64 個字元，請使用獨立密碼並妥善保存。測試期間可在登入後更改密碼，沒有電郵、第三方登入或忘記密碼重設。更改密碼後，其他裝置須重新登入。
+
+網頁版與 Android 版登入同一帳戶後會同步完整存檔。換機前請按「車手帳戶」→「立即同步」確認成功。若兩邊都改過，請選擇保留哪一份進度。登出後，本機仍會保留進度。共用裝置的玩家請留意。匯出檔只用於備份遊戲進度，沒有帳戶憑證。
+
+世界計時繼續接受訪客，公開顯示自選車手暱稱。要保留舊成績，請先在原裝置、原瀏覽器或原安裝版，將本機訪客紀錄合併到帳戶。每條賽道保留較快成績。已合併的成績不能轉給其他帳戶。切勿在合併前清除網站資料或移除應用程式。
 
 ## R92.5　iPhone 啟動修正
 
@@ -19,14 +27,14 @@
 
 ## R92.2　世界計時榜
 
-[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=92.5)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
+[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=93.0)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
 
 - 主選單按「世界計時榜」，可直接挑戰，毋須註冊。預設從大帽山上段下山開始。可選 13 條路線、兩個方向和乾地或雨天，共 52 個獨立組別。統一使用原裝 T24、街機模式和轉向輔助，可選手動或自動油門。
 - 每組顯示前 100 名、自己的名次和落後榜首時間，成績相同則並列。榜單地區輸入兩個英文字母即可篩選，留空查看全球排名。點「追影」挑戰其他車手分享的走線。
-- 瀏覽榜單時會在本機建立訪客識別。出發會向計時站傳送暱稱、選填地區及賽道組別，請勿填真名。每次起跑會取代上一張起跑票，有效期 30 分鐘。每位車手每分鐘最多起跑 6 次。單次成績最多計 15 分鐘。
+- 未登入時，瀏覽榜單會在本機建立訪客識別。出發會向計時站傳送暱稱、選填地區及賽道組別，請勿填真名。每次起跑會取代上一張起跑票，有效期 30 分鐘。每位車手每分鐘最多起跑 6 次。單次成績最多計 15 分鐘。
 - 衝線後按「核實並上榜」才會傳送駕駛操作，伺服器以每秒 120 步重演並核對時間。核實後會更新所有組別的公開暱稱和地區，只保留各組最佳時間和碰撞次數。走線需主動勾選，且只在創造新最佳時間時更新。
 - 瀏覽器與 Android 版共用排名，各自保存訪客身分。若要移除資料，請先在原裝置的「車手資料」連按兩次確認刪除。清除網站資料或移除程式會失去該身分。遊戲存檔不包含排行榜身分。
-- 故事、生涯、單機計時和原有好友邀請保留。離線時可使用已備妥的單機遊戲。單機計時不會自動上傳。網上榜單需要連線，服務繁忙時可稍後再試。
+- 故事、生涯、單機計時和原有好友邀請保留。離線時可使用已備妥的單機遊戲。單機計時不會自動上榜。網上榜單需要連線，服務繁忙時可稍後再試。
 
 ## R91.1　大帽山山腳試車版
 

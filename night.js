@@ -15261,7 +15261,7 @@ function A1(m,L){if(f!==m||m.dc||L.label!=="np20"){L.close();return}m.dc=L,L.ono
  const old=U5;
  st=safe47.write(1,JSON.stringify(OA),old,raw=>{
   if(old&&old!==raw)try{localStorage.setItem(zi,old)}catch{}
-  U5=raw;st=true
+  U5=raw;st=true;if(old!==raw)signalSave93()
  })
 }
 function Rp(){try{const A=w3(i8);if(!safe47.has(0)&&A&&A!==FB){const t=JSON.parse(A),i=JSON.parse(RB);flush603(t);if(t.mail67||W1.mail67||i.mail67)W1.mail67=NightMail67.merge(W1.mail67,t.mail67,i.mail67);if(t.side604||W1.side604)W1.side604=NightSide604.merge(W1.side604,t.side604,i.side604);if(t.promise73||W1.promise73)W1.promise73=NightPromise73.merge(W1.promise73,t.promise73);if(t.dates84||W1.dates84)W1.dates84={...NightDates84.normalise(W1.dates84),...NightDates84.normalise(t.dates84)};const o=(a,s)=>JSON.stringify(a)===JSON.stringify(s);t.dash600&&(W1.dash600??={});for(const a of["times","dash600","sectors","badges","clears","choices","bank","slots"]){let s=W1[a];if(!(!s||!t[a]))for(const[r,n]of Object.entries(t[a]))a==="times"?(!s[r]||n<s[r])&&(s[r]=n,t.sectors?.[r]&&(W1.sectors[r]=t.sectors[r])):a==="dash600"?(!s[r]||n<s[r])&&(s[r]=n):a==="sectors"?W1.times[r]===t.times?.[r]&&(s[r]=n):a==="badges"?s[r]=(s[r]||0)|n:o(s[r],i[a]?.[r])&&(s[r]=n)}const here86={saga80:W1.saga80};if(t.saga80&&(o(W1.saga80,i.saga80)||t.saga80.done>W1.saga80.done))W1.saga80=Night80.normalize(t.saga80);
@@ -15274,7 +15274,7 @@ function Rp(){try{const A=w3(i8);if(!safe47.has(0)&&A&&A!==FB){const t=JSON.pars
  }
  }catch{/* A malformed external value must not discard this tab's progress. */}
  if(freeJobs603.length)flush603();
- safe47.write(0,JSON.stringify(W1),FB,raw=>{FB=RB=raw})
+ safe47.write(0,JSON.stringify(W1),FB,raw=>{const changed=FB!==raw;FB=RB=raw;if(changed)signalSave93()})
 }
 function $a(){return safe47.snapshot()}
 function A6(A){const e=()=>{throw Error("invalid")},t=(g,B=1e9)=>Number.isInteger(g)&&g>=0&&g<=B,i=g=>!!g&&typeof g=="object"&&!Array.isArray(g),o=(g,B=0)=>{if(B>12&&e(),typeof g=="number"&&!Number.isFinite(g)&&e(),typeof g=="string"&&(g.length>170||/[<>&]/.test(g))&&e(),g&&typeof g=="object")for(const[h,c]of Object.entries(g))(h.length>180||["__proto__","prototype","constructor"].includes(h)||/[<>&]/.test(h))&&e(),o(c,B+1)};(!A||A.format!=="night-pass/save/1"||!Array.isArray(A.slots)||A.slots.length!==4)&&e(),o(A);const[a,s,r,n]=A.slots;(!i(a)||!i(a.times)||!i(a.sectors)||!i(a.clears)||!t(a.ch,6)||!t(a.cam,3)||!t(a.quality,2)||!t(a.car,29)||!t(a.plays)||!t(a.wins)||!Object.values(a.times).every(g=>Number.isFinite(g)&&g>=0)||!Object.values(a.sectors).every(g=>Array.isArray(g)&&g.every(Number.isFinite)))&&e();let l={...V7};for(const g of[...Object.keys(V7),"mark30","team30","guide","sim14","drive28","music28","dynamic28","finale28","dash600"])g in a&&(l[g]=a[g]);for(const g of["auto","assist","cinema","muted","mirror","meter","end","sim14","guide","dynamic28","finale28"])g in l&&(l[g]=!!l[g]);(!i(l.badges)||!i(l.choices))&&e(),l.dash600&&(!i(l.dash600)||!Object.values(l.dash600).every(g=>Number.isFinite(g)&&g>0))&&e();for(const g of["drive28","music28"])t(l[g],100)||delete l[g];l.arrange76=l.arrange76!==false;if(typeof NightSongs75!=="undefined")l.song75=NightSongs75.preference(l.song75);if(!i(a.saga80))e();l.saga80=Night80.normalize(a.saga80);
@@ -16786,7 +16786,7 @@ function openRoad63(){
  oe('bench63','<section id="road63" aria-label="效能試跑"></section>');
  globalThis.NP11guide=false;globalThis.NP11finish=0;
  const api={
-  version:'R92.5',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
+  version:'R93.0',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
   sound:()=>Sound.scene('race'),quiet:()=>Sound.scene('pause'),
   release(){
    if(!ownsScene)return;
@@ -17292,7 +17292,7 @@ function endTrial58(timeout){
 function U4(){if(window.Trial92?.active())return Trial92.back();
  _i();pe=null;Sound.scene("menu");c0="story";d2=false;
  oe("home",'<div class="homebg veil"></div><section class="screen enter startScreen47">'+
-  '<div class="top homeTop">'+BondRoom45.entry("home",readBonds45())+i0("journal90","完成度","smallBtn log90")+i0("songs75","<i>♫</i>選曲","smallBtn jukebox75")+i0("vault21","存檔","smallBtn vault21")+
+  '<div class="top homeTop">'+BondRoom45.entry("home",readBonds45())+i0("journal90","完成度","smallBtn log90")+i0("songs75","<i>♫</i>選曲","smallBtn jukebox75")+(window.Trial92?"":i0("account93",accountLabel93(),"smallBtn account93"))+i0("vault21","存檔","smallBtn vault21")+
   i2("audio",W1.muted?"muted":"sound","音效")+i2("settings","gear","設定")+
   (!location.hostname.includes("androidplatform")?i2("full","full","全螢幕"):"")+
   '</div><div class="mark"><img src="'+vA.logo+'" alt="港山夜行"><div class="en"><i class="slashes"></i>NIGHT PASS</div>'+
@@ -17463,6 +17463,66 @@ function EU(e){
 window.addEventListener("storage",EU);
 const safe47=NightSave47.connect({keys:u4,base:()=>W1,defaults:V7,validate:A6,
  hooks:{ghost:m2.valid71,tandem:run=>NightTandem57.valid(run)}});
+
+function accountLabel93(){
+ try{if(window.NightGuest?.account?.()?.name)return '車手帳戶'}catch{}
+ return '帳戶登入'
+}
+function signalSave93(){
+ window.dispatchEvent(new Event('np-save93'))
+}
+// Cloud saves and manual full exports share a validator, record allowlist,
+// undo slot and rollback path. No credentials or session storage are copied.
+function createSaveBridge93(){
+ let last=null;
+ const same=(a,b)=>JSON.stringify(a.slots)===JSON.stringify(b.slots)&&JSON.stringify(a.records)===JSON.stringify(b.records);
+ function canSync(){
+  return e0==='home'&&(!q0||q0==='account93')&&!NightScore75.visible&&!safe47.has()
+ }
+ function setOpen(on){
+  if(on&&e0==='home'&&!q0){ie();q0='account93'}
+  if(!on&&q0==='account93')q0='';
+  const button=YA.querySelector('[data-a="account93"]');
+  if(button)button.textContent=accountLabel93()
+ }
+ function pristine(){
+  try{
+   return !safe47.has()&&[...u4,qa,zi,'np.story.previous80'].every(k=>localStorage.getItem(k)===null)&&!safe47.snapshot71().length
+  }catch{return false}
+ }
+ function snapshot(){
+  if(safe47.has())throw Error('pending');
+  const pack=safe47.backup();
+  // Preserve the original time and checksum while the contents are identical.
+  if(!last||!same(last,pack))last=pack;
+  return JSON.stringify(last)
+ }
+ function decode(text){
+  const pack=safe47.decode71(text);
+  if(!Array.isArray(pack.records))throw Error('full save required');
+  return pack
+ }
+ function summary(text){
+  const {slots:[main,team]}=decode(text),done=Night80.normalize(main.saga80).done;
+  const progress=done===21?'三季完成':'已完成 '+(done+1)+' / 22 章';
+  return progress+(team?' · '+he(team.cash)+' · '+team.cars.length+' 部車':' · 未簽約')
+ }
+ function restore(text,expectedLocalText){
+  if(safe47.has())throw Error('pending');
+  if(!canSync())throw Error('busy');
+  const target=decode(text);
+  const before=u4.map(k=>localStorage.getItem(k)),records=safe47.snapshot71();
+  // Recheck the save shown to the player, then let restore check the exact
+  // storage rows again before committing, including other tabs' ghost times.
+  const expected=expectedLocalText===undefined?last:decode(expectedLocalText);
+  if(expected&&!same(expected,safe47.backup()))throw Error('stale');
+  safe47.restore(before,target.slots,qa,false,target.records,records);
+  try{localStorage.removeItem(zi)}catch{}
+  last=null
+ }
+ return {snapshot,restore,summary,canSync,pristine,setOpen}
+}
+if(!window.Trial92)window.NightSaveBridge93=createSaveBridge93();
 
 NightDates84.connect({
  read:()=>W1.dates84,write:rows=>{W1.dates84=rows;K2()},
@@ -18227,10 +18287,11 @@ if(z1.trial58){
  observe58(z1);
  if(z1.done||z1.time>=45)return endTrial58(!z1.done)
 }
-let{p:i,bot:o}=z1;d5=Math.max(d5,i.speed),it!==i.gear&&(it=i.gear,Sound.fx("shift")),i.hit!==W7&&(W7=i.hit,Sound.fx("hit")),Sound.drive({car:O1.car,tune:O1.tune,rivalId:O1.rival,speed:i.speed,rpm:i.rpm,throttle:t.throttle,brake:i.brake,slip:i.slip,rain:z1.sky88?.rain??z1.weather58?.rain??O1.rain,weather58:z1.sky88||z1.weather58,rivalCar:o,ownCar:i,rival:o&&!o.finishTime?o.s-i.s:null}),k0.race(z1,e,Pe(),f5(),gA||$0>=0||z1.trial58||z1.call602?0:Math.max(0,-o2)),U6(),m6(A,!0);if(z1.trial58)return;if(z1.call602)return Sh(z1,e);iU(z1,e),mU(),gA?bU():$0>=0?z1.cleanPass>0&&!i.hit&&i.s>=B0.passes[$0][0]&&i.s<=B0.passes[$0][1]?Uc(!0):(i.hit||i.s>B0.passes[$0][1]||z1.time>32||z1.done)&&Uc(!1):z1.done&&(n2?UU():hm())}function F6(){if(q0==="world924")return NightDisplay924.back();if(typeof NightCinema85!=="undefined"&&NightCinema85.back())return true;if(typeof NightDates84!=="undefined"&&NightDates84.back())return true;if(typeof NightScore75!=="undefined"&&NightScore75.close())return true;if(typeof clean69!=="undefined"&&clean69.back())return true;if(e0==="mail67"){leaveMail67();return true}if(q0==='home65'){hidePanel65(true);return true}if(trial63){trial63.back();return true}if(NightWardrobe607.back())return true;if(q0==="book603"){close603();return true}if(e0==="promise73"&&!q0){back73();return true}if(e0==="side604"&&!q0){back604();return true}if(e0==="rivals602"){U4();return true}if(c0==="rivals602"&&e0==="loading"){show602(openIndex602);return true}if(e0==="read58"){leaveRead58();return true}if(e0==="tandem57"){U4();return true}if(e0==="opening48"){dismiss48?.();return true}if(e0==="coach47")return leaveSchool47(),!0;if(e0==="journal90")return NightJournal90.back(),!0;if(e0==="end"&&NightEnding89.active())return NightEnding89.back(),!0;if(e0==="bonds45")return BondRoom45.back(),!0;if(oU()||m2.back())return!0;if(s0("np14shop"))return K6(),!0;if(e0==="cinema"){if(m4?.node.classList.contains("clear62"))m4.clip.command("cutClear");else Q6();return true}if(e0==="replay")return cc(),!0;if(e0==="drama")return Ne.back(),!0;if(q0)return v5(),!0;switch(e0){case"home":return!1;case"garage":if(s0("swatches")&&!s0("swatches").hidden){w6(!1);break}if(oA){y5(0);break}t3==="brief"?V2():t3==="league"?Y5():U4();break;case"league":U4();break;case"story29":U4();break;case"album44":N3();break;case"selector":case"end":P3();break;case"dialogue":C5?.back();break;case"brief":c0==="story"?N3():c0==="test"?(c0=j7,P2()):c0==="league"?Y5():U4();break;case"loading":case"finish":mc();break;case"ride":if(s0("lens31")){s0("lens31").action("lensBack");break}if(s0("views30")){p6();break}H5();break;case"race":Ke();break;case"pause":p9();break}return!0}window.nightPassBack=F6,window.nightPassPause=Ke;function no(A){
+let{p:i,bot:o}=z1;d5=Math.max(d5,i.speed),it!==i.gear&&(it=i.gear,Sound.fx("shift")),i.hit!==W7&&(W7=i.hit,Sound.fx("hit")),Sound.drive({car:O1.car,tune:O1.tune,rivalId:O1.rival,speed:i.speed,rpm:i.rpm,throttle:t.throttle,brake:i.brake,slip:i.slip,rain:z1.sky88?.rain??z1.weather58?.rain??O1.rain,weather58:z1.sky88||z1.weather58,rivalCar:o,ownCar:i,rival:o&&!o.finishTime?o.s-i.s:null}),k0.race(z1,e,Pe(),f5(),gA||$0>=0||z1.trial58||z1.call602?0:Math.max(0,-o2)),U6(),m6(A,!0);if(z1.trial58)return;if(z1.call602)return Sh(z1,e);iU(z1,e),mU(),gA?bU():$0>=0?z1.cleanPass>0&&!i.hit&&i.s>=B0.passes[$0][0]&&i.s<=B0.passes[$0][1]?Uc(!0):(i.hit||i.s>B0.passes[$0][1]||z1.time>32||z1.done)&&Uc(!1):z1.done&&(n2?UU():hm())}function F6(){if(q0==="account93"){window.NightAccount93?.close();return true}if(q0==="world924")return NightDisplay924.back();if(typeof NightCinema85!=="undefined"&&NightCinema85.back())return true;if(typeof NightDates84!=="undefined"&&NightDates84.back())return true;if(typeof NightScore75!=="undefined"&&NightScore75.close())return true;if(typeof clean69!=="undefined"&&clean69.back())return true;if(e0==="mail67"){leaveMail67();return true}if(q0==='home65'){hidePanel65(true);return true}if(trial63){trial63.back();return true}if(NightWardrobe607.back())return true;if(q0==="book603"){close603();return true}if(e0==="promise73"&&!q0){back73();return true}if(e0==="side604"&&!q0){back604();return true}if(e0==="rivals602"){U4();return true}if(c0==="rivals602"&&e0==="loading"){show602(openIndex602);return true}if(e0==="read58"){leaveRead58();return true}if(e0==="tandem57"){U4();return true}if(e0==="opening48"){dismiss48?.();return true}if(e0==="coach47")return leaveSchool47(),!0;if(e0==="journal90")return NightJournal90.back(),!0;if(e0==="end"&&NightEnding89.active())return NightEnding89.back(),!0;if(e0==="bonds45")return BondRoom45.back(),!0;if(oU()||m2.back())return!0;if(s0("np14shop"))return K6(),!0;if(e0==="cinema"){if(m4?.node.classList.contains("clear62"))m4.clip.command("cutClear");else Q6();return true}if(e0==="replay")return cc(),!0;if(e0==="drama")return Ne.back(),!0;if(q0)return v5(),!0;switch(e0){case"home":return!1;case"garage":if(s0("swatches")&&!s0("swatches").hidden){w6(!1);break}if(oA){y5(0);break}t3==="brief"?V2():t3==="league"?Y5():U4();break;case"league":U4();break;case"story29":U4();break;case"album44":N3();break;case"selector":case"end":P3();break;case"dialogue":C5?.back();break;case"brief":c0==="story"?N3():c0==="test"?(c0=j7,P2()):c0==="league"?Y5():U4();break;case"loading":case"finish":mc();break;case"ride":if(s0("lens31")){s0("lens31").action("lensBack");break}if(s0("views30")){p6();break}H5();break;case"race":Ke();break;case"pause":p9();break}return!0}window.nightPassBack=F6,window.nightPassPause=Ke;function no(A){
+  if(A==='account93' && e0==='home' && !q0){window.NightAccount93?.open();return}
   if(A==='world92' && e0==='home' && !q0){
    if(navigator.onLine===false){Et('世界計時榜','連線後即可挑戰世界計時榜。現在仍可玩單機計時。');return}
-   const board='./world.html?v=92.5';
+   const board='./world.html?v=93.0';
    if(typeof NightDisplay924!=='undefined'&&NightDisplay924.open(board,on=>{
     ie();q0=on?'world924':'';Sound.mute(on||!!W1.muted)
    },Et))return;
@@ -18310,3 +18371,4 @@ for(let A of["pointerup","pointercancel","lostpointercapture"])document.addEvent
   Re();
  });var g8=p0.findIndex(([A])=>A===new URLSearchParams(location.search).get("car"));if(g8>=0){m9(g8);let A=Number(new URLSearchParams(location.search).get("view"));Number.isInteger(A)&&A>=1&&A<=5&&y5(A);try{let e=new URL(location.href);e.searchParams.delete("car"),e.searchParams.delete("view"),history.replaceState(null,"",e)}catch{}}var s3=new URLSearchParams(location.search).get("drive"),kc={rain:0,dawn:0,mo:0,summit:0,upper:5,twisk:0,peak:3,harbour:3,victoria:3,shek:1,fei:2,clear:4,...Object.fromEntries(dc.map((A,e)=>[A,e+6]))};if(g8<0&&Object.hasOwn(kc,s3)){let A=new URLSearchParams(location.search),e=["mo","summit","upper","twisk","victoria","shek","fei","clear",...dc].includes(s3);c0="duel",A8={...A8,route:kc[s3],reverse:s3==="summit"||s3==="fei"&&A.get("reverse")!=="0"||A.get("reverse")==="1",rain:s3==="rain"||s3==="peak"||A.get("wet")==="1",day:A.get("time")==="night"?!1:A.get("time")==="dawn"?!0:e?2:s3==="dawn"},pe=3,ct=W1.car===5?6:5,V2();let t=new URLSearchParams(location.search).get("ride");t&&Number.isInteger(+t)&&+t>=1&&+t<=a3(O1).length?D9(+t-1):new URLSearchParams(location.search).get("practice")==="1"?u9():new URLSearchParams(location.search).get("dash")==="1"?$B():new URLSearchParams(location.search).get("race")==="1"?Re():VU()}if(g8<0&&!s3&&new URLSearchParams(location.search).get("season")==="1"&&Night80.book(0),g8<0&&!s3&&new URLSearchParams(location.search).get("season")==="2"&&Night80.book(8),g8<0&&!s3&&new URLSearchParams(location.search).get("season")==="3"&&Night80.book(15),g8<0&&!s3&&e0==="home"){let A=new URLSearchParams(location.search).get("hub");const ch80=new URLSearchParams(location.search).get("chapter");/^([01]?\d|2[01])$/.test(ch80||"")?Night80.book(+ch80):new URLSearchParams(location.search).get("prologue")==="1"?(y0=Bt(),openPrologue35()):A==="practice"&&!location.hash?school47(true):A==="performance"&&!location.hash?openRoad63():A==="garage"&&!location.hash?open603(new URLSearchParams(location.search).get("team")==="1"):A==="rivals"&&!location.hash?show602():A==="duel"&&!location.hash?openDuel608():A==="shower"&&!location.hash?openShower58():A==="wardrobe"&&!location.hash?(bonds45(true),s0("bonds45")?.querySelector("[data-closet]")?.click()):A==="radio"&&!location.hash?(Object.assign(reading58,{index:4,lead:false,bluff:false}),openRead58("home")):A==="feint"&&!location.hash?(Object.assign(reading58,{index:2,lead:false,bluff:true}),openRead58("home")):A==="tactics"&&!location.hash?openRead58("home"):A==="tandem"&&!location.hash.includes("invite=")?openTandem57():A==="journal"?showJournal90():A==="opening"?playOpening48("poster"):A==="story"?P3():A==="side"?side604():A==="after"?side604("",false,null,"shelf"):A==="mail"&&!location.hash?(U4(),openMail67()):A==="bonds"?bonds45(true):A==="career"?(new URLSearchParams(location.search).get("series")==="1"?(m5(),round43=next43(progress43(OA)),Ue("series")):Ue()):A==="online"&&typeof Ki=="function"&&!location.hash?Ki():A==="music"&&!location.hash?NightScore75.open():A==="clock"&&!location.hash?no("clock"):A==="setup"||A==="dyno"||A==="tune"||A==="body"?(no("garage"),z0.tab=A==="body"?2:4,P2(),A==="dyno"?no("np25open"):A==="tune"&&no("lab74")):A==="seat"?no("cabin"):A==="save"&&H3()}e0==="brief"&&c0==="duel"&&!q0&&new URLSearchParams(location.search).get("relay")==="1"&&o9()})()})();
 window.npGameReady925=true;
+if(!window.Trial92)window.NightAccount93?.attach();

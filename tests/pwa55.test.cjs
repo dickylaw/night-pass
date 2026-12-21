@@ -12,13 +12,13 @@ for(const file of ['index.html','race.html','world.html']){
  const page=read(file),policy=page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
  const allowed=policy.match(/connect-src\s+([^;]+)/)[1].trim().split(/\s+/);
  assert(allowed.every(url=>["'self'",'stun:',guestOrigin].includes(url)),file);
- if(file!=='index.html')assert(allowed.includes(guestOrigin),file);
+ assert(allowed.includes(guestOrigin),file);
  assert.match(page,/name="referrer" content="no-referrer"/);
  assert.doesNotMatch(page,/<script[^>]*src="https?:/i);
 }
-assert.match(html,/R92\.5/);
-assert.match(html,/id="modules925"[^>]+href="\.\/kit925\.js\?v=92\.5"/);
-assert.match(html,/id="skin925"[^>]+href="\.\/kit925\.css\?v=92\.5"/);
+assert.match(html,/R93\.0/);
+assert.match(html,/id="modules925"[^>]+href="\.\/kit925\.js\?v=93\.0"/);
+assert.match(html,/id="skin925"[^>]+href="\.\/kit925\.css\?v=93\.0"/);
 for(const [bundle,a,b] of [['kit925.js','tandem.js','start.js'],['kit925.css','screens.css','tandem.css']]){
  const data=read(bundle);
  assert(data.includes(read(a))&&data.includes(read(b)));
@@ -39,7 +39,7 @@ assert.match(sw,/caches\.match\(key,\{cacheName:RUNTIME\}\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'92\.5'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=92\.5'/);
+assert.match(pwa,/version:'93\.0'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=93\.0'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

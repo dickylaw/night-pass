@@ -22,16 +22,38 @@
  let reverse=params.get('reverse')==='1', rain=params.get('rain')==='1';
  let request=0, pending=false, timer, touched=false;
  let connected=false,epoch=0,device='',erasing=false;
- if(!window.NightGuest){
-  $('start').disabled=true;$('note').textContent='計時站未能載入，請重新整理頁面。';return
+ if(!window.NightGuest?.account){
+  $('start').disabled=true;$('identity').textContent='未連線';$('note').textContent='計時站未能載入，請重新整理頁面。';return
  }
- const api=NightGuest.call;
+ // Bind this page to one identity. A sign-out in another tab must never
+ // redirect an action (especially erase) to a different driver.
+ const currentOwner=()=>NightGuest.account()?.id??null;
+ const owner93=currentOwner();
+ async function api(op,data){
+  const check=()=>{
+   if(currentOwner()!==owner93)throw Object.assign(Error('車手身分已變更'),{status:401,changed:true})
+  };
+  check();
+  const result=await NightGuest.call(op,data);
+  check();
+  return result
+ }
  const standard=$('note').textContent;
+ const eraseLabel=$('wipe').textContent;
  const pad=n=>String(n).padStart(2,'0');
  const time=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
  const delta=(ms,lead)=>ms===lead?'領先':'+'+((ms-lead)/1000).toFixed(3);
  const text=(el,str)=>{el.textContent=str;return el};
  const part=(tag,str)=>text(document.createElement(tag),str);
+ function identity(state,label,hint){
+  text($('identity'),label).dataset.state=state;
+  text($('infoTitle'),'車手資料 · '+label);
+  text($('identityHint'),hint)
+ }
+ function driver(){
+  if(owner93)identity('account','已登入','網頁版和 Android APK 登入同一帳戶，即可共用排名。榜單以公開暱稱識別車手。');
+  else identity('guest','訪客','網頁版和 APK 的訪客身分各自獨立。清除資料前，請到「主選單 → 帳戶登入」註冊或登入，合併訪客紀錄。')
+ }
  function note(msg=standard,bad=false){
   text($('note'),msg);
   $('note').classList.toggle('error',bad);
@@ -93,7 +115,7 @@
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({v:"92.5",route,reverse:+reverse,rain:+rain});
+  const q=new URLSearchParams({v:"93.0",route,reverse:+reverse,rain:+rain});
   if($('filter').value)q.set('region',$('filter').value);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;
@@ -104,7 +126,7 @@
   }
   status('正在讀取成績');
   api('board',{course:4*route+2*Number(reverse)+Number(rain),region}).then(data=>{if(token===request)show(data)})
-    .catch(e=>{if(token!==request)return;if(e.status===403)unavailable(e);else status('暫時未能讀取計時榜',e.message)});
+    .catch(e=>{if(token!==request)return;if(e.status===401||e.status===403)unavailable(e);else status('暫時未能讀取計時榜',e.message)});
  }
  async function start(ghost){
   if(pending||!connected)return;
@@ -124,10 +146,11 @@
    const course=4*route+2*Number(reverse)+Number(rain);
    const {raceId}=await api('start',{name,region,course});
    if(!raceId)throw Error('未收到場次，請再出發。');
-   NightGuest.enter({raceId,route,reverse,rain,name,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
+   NightGuest.enter({raceId,owner93,route,reverse,rain,name,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
   }catch(e){
    pending=false;
    document.querySelectorAll('button,select,input').forEach(b=>b.disabled=false);
+   if(e.status===401||e.status===403)return unavailable(e);
    note(e.status===429?'出發次數較多，請稍候再試。':e.message,true);
   }
  }
@@ -152,7 +175,7 @@
  $('wet').onclick=()=>{rain=true;update()};
  $('dry').onclick=()=>{rain=false;update()};
  $('pilot').onsubmit=e=>{e.preventDefault();start()};
- $('pilot').oninput=()=>{touched=true;note()};
+ $('pilot').oninput=()=>{touched=true;if(connected)note()};
  $('refresh').onclick=()=>connected?update():connect();
  $('filter').value=/^[A-Z]{2}$/.test(params.get('region'))?params.get('region'):'';
  $('filter').oninput=()=>{clearTimeout(timer);$('filter').value=$('filter').value.toUpperCase();timer=setTimeout(update,180)};
@@ -171,10 +194,16 @@
  }
  function unavailable(e){
   lock(true);++request;
-  if(e.status===403){
-   status('訪客榜暫時無法使用','請稍後重新連線，或返回主選單玩單機模式。');
+  if(e.status===401){
+   const reason=e.changed?'身分變更':owner93?'登入過期':'驗證失敗';
+   const hint=e.changed?'請回主選單確認身分，再開啟計時榜。':owner93?'請回「主選單 → 帳戶登入」重新登入。':'請重新連線，或回主選單登入帳戶。';
+   identity('expired',reason,hint);
+   status(reason,hint);note(hint,true);
+   if($('info').open)text($('infoNote'),'暫停操作，未能核實車手身分。')
+  }else if(e.status===403){
+   status('世界計時榜暫時無法使用','請稍後重新連線，或返回主選單玩單機模式。');
    $('wipe').hidden=false;
-   note('無需註冊。網頁版與 APK 各自使用一個訪客身分。');
+   note('請稍後再試。');
   }else{status('暫時未能連線',e.message);note('可按更新重試，或返回主選單玩單機模式。')}
  }
  async function connect(){
@@ -185,23 +214,23 @@
    const p=await api('profile');
    if(n!==epoch)return;
    if(!touched){$('name').value=p.name||'';$('region').value=p.region||''}
-   lock(false);note();update()
+   driver();lock(false);note();update()
   }catch(e){if(n===epoch)unavailable(e)}
  }
- $('manage').onclick=()=>{erasing=false;text($('wipe'),'刪除車手資料、成績及走線');text($('infoNote'),'');$('info').showModal()};
+ $('manage').onclick=()=>{erasing=false;text($('wipe'),eraseLabel);text($('infoNote'),'');$('info').showModal()};
  $('dismiss').onclick=()=>$('info').close();
  $('retry').onclick=()=>{$('info').close();connect()};
  $('wipe').onclick=async()=>{
-  if(!erasing){erasing=true;text($('wipe'),'確定永久刪除？');text($('infoNote'),'所有組別成績將無法復原。');return}
+  if(!erasing){erasing=true;text($('wipe'),'確定永久刪除？');text($('infoNote'),'所有組別成績將無法復原。帳戶及雲端存檔會保留。');return}
   $('wipe').disabled=true;
-  try{await api('erase',{confirm:true});$('info').close();touched=false;$('name').value='';$('region').value='';note('已刪除車手資料、全部成績及走線。');update()}
-  catch(e){text($('infoNote'),e.message)}
-  finally{erasing=false;$('wipe').disabled=false;text($('wipe'),'刪除車手資料、成績及走線')}
+  try{await api('erase',{confirm:true});$('info').close();touched=false;$('name').value='';$('region').value='';note('已刪除全部成績、走線及公開資料。');update()}
+  catch(e){if(e.status===401)unavailable(e);else text($('infoNote'),e.message)}
+  finally{erasing=false;$('wipe').disabled=false;text($('wipe'),eraseLabel)}
  };
  document.querySelector('a.brand').addEventListener('click',e=>{
   if(NightGuest.host('home'))e.preventDefault()
  });
  NightGuest.clear();
- update();connect();
+ driver();update();connect();
  NightGuest.host('ready');
 })();

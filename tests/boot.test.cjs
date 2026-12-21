@@ -17,8 +17,8 @@ test('both loaders match source and the CSP allows only the expected inline hash
   assert.doesNotMatch(page,/<script[^>]+src="[^"]*night\.js/);
   assert.match(page,/<script src="\.\/pwa\.js\?v=[\d.]+" async>/);
  }
- assert.equal(scripts.length,22);
- assert.equal(sheets.length,20);
+ assert.equal(scripts.length,25);
+ assert.equal(sheets.length,21);
 });
 async function boot(problem=''){
  const original='https://example.test/game/?hub=story#invite=fixture';

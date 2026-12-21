@@ -59,13 +59,13 @@ test('Cold install downloads each of 16 identical pairs just once and still serv
   assert.equal(await w.get('../sibling/'+two.slice(2)),undefined)
  }
  for(const name of ['pwa.js','kit925.js','kit925.css','night.js']){
-  const url='./'+name+'?v=92.5';
+  const url='./'+name+'?v=93.0';
   assert.equal(await w.get(url),url)
  }
  for(const name of ['journal90.js','journal90.css','ending89.js','ending89.css']){
   const bundle=name.endsWith('.css')?'kit925.css':'kit925.js';
   assert(read(bundle).includes(read(name)),name+' missing from '+bundle);
-  assert(!w.requests.includes('./'+name+'?v=92.5'),'redundant download '+name)
+  assert(!w.requests.includes('./'+name+'?v=93.0'),'redundant download '+name)
  }
  for(const name of ['timer','dash','family']){
   const key='./assets/np90/'+name+'.webp';
@@ -102,7 +102,7 @@ test('Upgrade carries only intact named packs from R85, then activates a self-co
  await w.lifecycle('install');
  assert(w.stores.has('night-pass-85.0'));
  assert(!w.requests.includes(pack));
- for(const url of [broken,mutable,untrusted,other,'./night.js?v=92.5'])assert(w.requests.includes(url),url);
+ for(const url of [broken,mutable,untrusted,other,'./night.js?v=93.0'])assert(w.requests.includes(url),url);
  await w.lifecycle('activate');
  assert(w.stores.has('night-pass-85.0'));
  assert(w.stores.has('night-pass-runtime-85.0'));

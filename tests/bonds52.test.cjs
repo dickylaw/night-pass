@@ -35,8 +35,8 @@ test('five milestones show exact thresholds without changing relationship data',
 });
 
 test('R80 cache and documentation describe the new story and its separate saves', () => {
-  assert.match(index, /回程留燈 · R92\.5/);
-  assert.deepEqual([...index.matchAll(/\?v=([\d.]+)"/g)].map(m=>m[1]),Array(4).fill("92.5"));
+  assert.match(index, /回程留燈 · R93\.0/);
+  assert.deepEqual([...index.matchAll(/\?v=([\d.]+)"/g)].map(m=>m[1]),Array(4).fill("93.0"));
   assert.doesNotMatch(index, /v=(?:51\.2|52\.0|52\.1|54\.0|79\.0)/);
   assert.match(readme, /14 位角色.*47 個相簿項目/);
   assert.match(readme, /羈絆.*來信/);
