@@ -49,7 +49,7 @@ window.NightGuest=(()=>{
   return false
  }
  return Object.freeze({id,call,host,
-  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=92.4')},
+  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=92.5')},
   ticket(){try{return JSON.parse(sessionStorage.getItem(tab)||'null')}catch{return null}},
   clear(){try{sessionStorage.removeItem(tab)}catch{}}
  })

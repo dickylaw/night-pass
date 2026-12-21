@@ -93,7 +93,7 @@
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({v:"92.4",route,reverse:+reverse,rain:+rain});
+  const q=new URLSearchParams({v:"92.5",route,reverse:+reverse,rain:+rain});
   if($('filter').value)q.set('region',$('filter').value);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;

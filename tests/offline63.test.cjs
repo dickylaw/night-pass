@@ -33,7 +33,8 @@ test('The offline shell has no duplicate cache keys, missing files or eagerly fe
  assert.equal(shell.size,core.length);
  for(const file of core)assert.ok(fs.statSync(path.join(root,file.split('?')[0])).size>0,file);
  const pages=[...read('index.html').matchAll(/(?:src|href)="(\.\/[^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)];
- assert.ok(pages.length>=10);
+ assert.deepEqual(pages.map(([,file])=>file.split('?')[0]).sort(),
+   ['./kit925.css','./kit925.js','./night.js','./pwa.js']);
  for(const [,file] of pages)assert.ok(shell.has(file),file);
  assert.ok(!shell.has('./assets/opening48.mp4'))
 });

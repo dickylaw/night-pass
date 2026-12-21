@@ -2,7 +2,7 @@
 // private invite payloads stay in the browser and are never sent by this code.
 const pwaNavigator=typeof navigator==='undefined'?{}:navigator;
 const pwa55=window.NightPWA55={
- version:'92.4',
+ version:'92.5',
  supported:'serviceWorker' in pwaNavigator,
  registration:null
 };
@@ -66,7 +66,7 @@ const pwa55=window.NightPWA55={
  const seen=new WeakSet();
  async function install(){
   try{
-   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=92.4',{
+   const registration=await pwaNavigator.serviceWorker.register('./sw.js?v=92.5',{
     scope:'./',updateViaCache:'none'
    });
    pwa55.registration=registration;
@@ -93,5 +93,11 @@ const pwa55=window.NightPWA55={
    console.warn('離線安裝暫時不可用',error)
   }
  }
- addEventListener('load',install,{once:true})
+ // The installer must not compete with a browser recovering a failed download.
+ const afterGame=()=>{
+  if(document.readyState==='complete')install();
+  else addEventListener('load',install,{once:true})
+ };
+ if(window.npGameReady925)afterGame();
+ else addEventListener('np-ready925',afterGame,{once:true})
 })();

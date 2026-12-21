@@ -6,7 +6,7 @@ window.Trial92=(()=>{
  const limit=108000;
  const fmt=ms=>[String(Math.floor(ms/60000)).padStart(2,'0'),String(Math.floor(ms/1000)%60).padStart(2,'0')].join(':')+'.'+String(ms%1000).padStart(3,'0');
  function back(){
-  const q=rules?'?v=92.4&route='+rules.route+'&reverse='+(+rules.reverse)+'&rain='+(+rules.rain)+(rules.filter?'&region='+encodeURIComponent(rules.filter):''):'?v=92.4';
+  const q=rules?'?v=92.5&route='+rules.route+'&reverse='+(+rules.reverse)+'&rain='+(+rules.rain)+(rules.filter?'&region='+encodeURIComponent(rules.filter):''):'?v=92.5';
   NightGuest.clear();
   if(navigator.onLine===false&&NightGuest.host('home'))return;
   NightGuest.host('loading');
@@ -51,8 +51,7 @@ window.Trial92=(()=>{
   return {ms:last,car:0,len:a[a.length-1][1],frames:rows}
  }
  async function load(start){
-  NightGuest.host('ready');
-  panel('R92.4   /   TIME ATTACK','檢錄中','正在核對組別及起跑設定');
+  panel('R92.5   /   TIME ATTACK','檢錄中','正在核對組別及起跑設定');
   try{
    if(!id)throw Error('請先在世界計時榜選擇賽道，再按「出發計時」。');
    rules=ticket;
@@ -62,11 +61,11 @@ window.Trial92=(()=>{
     if(rival.course!==4*rules.route+2*Number(rules.reverse)+Number(rules.rain))throw Error('追影組別不同。請重新選擇對手。');
     target=shadowOf(rival);opponent='　追影　'+rival.name+'  '+fmt(target.ms)
    }
-   const dialog=panel('R92.4   /   TIME ATTACK     •     T24',rules.name+'　準備起跑', (rules.rain?'雨天':'乾地')+'　原裝車　轉向輔助開啟'+opponent+'\n方向鍵操控，或用畫面按鍵。衝線後自行決定是否送交成績和走線。');
+   const dialog=panel('R92.5   /   TIME ATTACK     •     T24',rules.name+'　準備起跑', (rules.rain?'雨天':'乾地')+'　原裝車　轉向輔助開啟'+opponent+'\n方向鍵操控，或用畫面按鍵。衝線後自行決定是否送交成績和走線。');
    const race=auto=>{started=true;dialog.box.remove();start(rules,auto)};
    dialog.add('手動油門',()=>race(false));
    dialog.add('自動油門起跑',()=>race(true),true).id='raceGo92';
-  }catch(e){panel('R92.4   /   TIME ATTACK','無法開賽',e.message)}
+  }catch(e){panel('R92.5   /   TIME ATTACK','無法開賽',e.message)}
  }
  function begin(run,options,mode){
   owned=null;history=[];ticks=0;
@@ -83,7 +82,7 @@ window.Trial92=(()=>{
  }
  function end(run){
   const local=Math.round(run.time*1000);
-  const d=panel('R92.4   /   FINISH',fmt(local),ticks>limit?'超過 15 分鐘，這次成績僅供參考。':'碰撞 '+run.p.hit+' 次　·　尚未提交\n提交後將重演操作，並更新所有組別的公開暱稱和地區。');
+  const d=panel('R92.5   /   FINISH',fmt(local),ticks>limit?'超過 15 分鐘，這次成績僅供參考。':'碰撞 '+run.p.hit+' 次　·　尚未提交\n提交後將重演操作，並更新所有組別的公開暱稱和地區。');
   if(ticks>limit)return;
   const label=document.createElement('label'),share=document.createElement('input');
   share.type='checkbox';share.id='share92';label.append(share,'刷新個人最佳時，分享走線供其他車手追影');

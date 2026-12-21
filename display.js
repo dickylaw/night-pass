@@ -97,6 +97,10 @@ const NightDisplay924=(()=>{
    if(closing)return;
    const doc=frame.contentDocument;
    if(doc?.URL==='about:blank')return;
+   // A retry can outlive the frame's first load event. Wait for its
+   // verified grid or the loader's explicit failure, with the same timeout.
+   const loader=doc?.getElementById('boot47');
+   if(loader&&doc.getElementById('trial925')&&!loader.hasAttribute('data-error')&&!frame.contentWindow.npGameReady925)return;
    // A network error, missing script or stale redirect must not trap a
    // player in an empty frame. The race can also be waiting at its grid.
    if(!doc||!frame.contentWindow.NightGuest||!(doc.getElementById('pilot')?.onsubmit||frame.contentWindow.Trial92&&frame.contentWindow.nightPassBack)){
@@ -109,6 +113,7 @@ const NightDisplay924=(()=>{
   function message(e){
    if(e.source!==frame.contentWindow||e.origin!==location.origin||closing)return;
    if(e.data==='np924:home')leave();
+   if(e.data==='np924:failed')leave(true);
    if(e.data==='np924:loading')wait();
    if(e.data==='np924:ready')ready()
   }

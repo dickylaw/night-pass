@@ -28,7 +28,7 @@ test('R54.1 audio survives the current cache release', () => {
   assert.ok(version && Number(version) >= 80);
   assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
   const tags = [...index.matchAll(/\?v=([\d.]+)"/g)];
-  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
+  assert.ok(tags.length === 4 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(index, /v=54\.0/);
   assert.match(readme, /同一場只會響一次/);
   assert.match(readme, /1\.12 秒內降至 24%/);

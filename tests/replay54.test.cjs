@@ -28,7 +28,7 @@ test('R54.0 replay survives the current cache release', () => {
   assert.ok(version && Number(version) >= 80);
   assert.ok(index.includes('回程留燈 · R' + version + '</title>'));
   const tags = [...index.matchAll(/\?v=([\d.]+)"/g)];
-  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
+  assert.ok(tags.length === 4 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(index, /v=(?:52\.0|52\.1|53\.0|54\.0)/);
   assert.match(readme, /186 幀提高至 360 幀/);
   assert.match(readme, /自動播放的結算鏡頭維持原來 4 秒/);

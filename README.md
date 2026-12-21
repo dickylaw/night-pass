@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R92.4
+# 港山夜行　｜　NIGHT PASS　·　R92.5
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=92.4)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=92.4&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=92.4&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=92.4&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=92.4&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=92.4&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=92.5)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=92.5&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=92.5&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=92.5&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=92.5&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=92.5&hub=career)
+
+## R92.5　iPhone 啟動修正
+
+網頁版會等到介面樣式生效才啟動遊戲。選單程式與樣式各自合併下載。若檔案下載中斷，啟動頁會單獨重試該檔案，最多兩次。無法恢復時會顯示出錯的部分和代碼。原有存檔、訪客身分及全螢幕模式繼續沿用。
+
+修改介面程式、樣式或啟動程式後，請執行 `node tools/pack925.cjs` 更新網頁資源及啟動程式的安全雜湊值。`node tools/pack925.cjs --check` 可驗證是否已同步。
 
 ## R92.4　網頁全螢幕
 
@@ -13,7 +19,7 @@
 
 ## R92.2　世界計時榜
 
-[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=92.4)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
+[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=92.5)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
 
 - 主選單按「世界計時榜」，可直接挑戰，毋須註冊。預設從大帽山上段下山開始。可選 13 條路線、兩個方向和乾地或雨天，共 52 個獨立組別。統一使用原裝 T24、街機模式和轉向輔助，可選手動或自動油門。
 - 每組顯示前 100 名、自己的名次和落後榜首時間，成績相同則並列。榜單地區輸入兩個英文字母即可篩選，留空查看全球排名。點「追影」挑戰其他車手分享的走線。

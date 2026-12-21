@@ -28,7 +28,7 @@ test('R49 landmark links survive the current cache release', () => {
   assert.ok(version && Number(version) >= 80);
   assert.ok(html.includes('回程留燈 · R' + version + '</title>'));
   const tags = [...html.matchAll(/\?v=([\d.]+)"/g)];
-  assert.ok(tags.length >= 10 && tags.every(([,tag]) => tag === version));
+  assert.ok(tags.length === 4 && tags.every(([,tag]) => tag === version));
   assert.doesNotMatch(html, /v=(?:50\.0|52\.0|52\.1|54\.0)/);
   assert.match(readme, /## R49　灣岸白樓/);
   assert.match(readme, /drive=repulse&ride=4/);

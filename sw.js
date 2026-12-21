@@ -1,5 +1,5 @@
 const CACHE_PREFIX='np92-static:'+self.registration.scope+':';
-const VERSION='92.4';
+const VERSION='92.5';
 const SHELL=CACHE_PREFIX+VERSION;
 const RUNTIME=CACHE_PREFIX+"runtime-"+VERSION;
 const MUSIC75='night-pass-music-75';
@@ -40,10 +40,10 @@ const CORE=[
  // first driving the road or having unlocked them on the current device.
  ...Array.from({length:8},(_,n)=>'./assets/spot31-'+n+'.webp'),
  './assets/spots68.webp?v=80.0','./assets/sunday607.webp','./assets/model0.webp','./assets/model1.webp','./assets/workshop.webp','./assets/race.ttf',
- ...['boot','pwa','display','acting82','dates84','cinema85','ending89','journal90','scenes80','night80','mail','bonds-data','bonds','songs','soundtrack','saves','wardrobe','race-radio','side-stories','garage-book','tandem','road-test','finish-replay','start','night']
-  .map(name=>`./${name}.js?v=${VERSION}`),
- ...['night','story','dates84','cinema85','ending89','journal90','night80','scenes80','opening80','soundtrack','bonds','return','wardrobe','race-radio','side-stories','garage-book','screens','tandem','road-test','finish-replay']
-  .map(name=>`./${name}.css?v=${VERSION}`)
+ // Match the bundled entry points exactly. Source modules remain in the
+ // repository for editing and do not need separate requests at install.
+ ...['pwa.js','kit925.js','kit925.css','night.js']
+  .map(name=>`./${name}?v=${VERSION}`)
 ];
 
 // R71: Only a complete, version-checked set of scripts and driving textures
@@ -151,10 +151,30 @@ self.addEventListener('message',event=>{
  event.waitUntil(repairing71)
 });
 const onlineOnly=new Set(["board.css","board.js","guest.js","race.css","race.js","world.html","race.html"].map(f=>new URL(f,self.registration.scope).pathname));
-async function currentCache(key){
- return (await caches.match(key,{cacheName:SHELL})) || caches.match(key,{cacheName:RUNTIME})
+// A failed or stalled cache lookup should not block a working connection.
+// Handle each store separately so a runtime copy still works offline.
+async function read925(lookup){
+ let timer;
+ try{
+  const limit=new Promise(resolve=>{timer=globalThis.setTimeout?.(resolve,1000)});
+  return await Promise.race([lookup(),limit])
+ }catch{}
+ finally{globalThis.clearTimeout?.(timer)}
 }
-async function navigation(request){
+async function currentCache(key){
+ return (await read925(()=>caches.match(key,{cacheName:SHELL})))||
+  read925(()=>caches.match(key,{cacheName:RUNTIME}))
+}
+// Return network responses immediately. Cache Storage may also be stalled
+// when a page or script is written, and the browser can stream it meanwhile.
+function remember925(event,key,response){
+ try{
+  const copy=response.clone();
+  const write=caches.open(RUNTIME).then(cache=>cache.put(key,copy)).catch(()=>{});
+  event?.waitUntil?.(write)
+ }catch{}
+}
+async function navigation(request,event){
  // The comparison is a separate document. Its query only selects a view.
  const gallery=new URL(request.url).pathname.endsWith('/compare.html');
  const target=gallery?'./compare.html':'./index.html';
@@ -164,30 +184,38 @@ async function navigation(request){
    const copy=await currentCache(target);
    if(copy)return copy
   }
-  if(response.ok){
-   try{await (await caches.open(RUNTIME)).put(target,response.clone())}catch{}
-  }
+  if(response.ok)remember925(event,target,response);
   return response
  }catch{
   if(gallery)return (await currentCache(target))||Response.error();
-  return (await currentCache('./index.html'))||(await currentCache('./'))
+  return (await currentCache('./index.html'))||(await currentCache('./'))||Response.error()
  }
 }
 
-async function asset(request){
- const cached=await currentCache(request);
- if(cached)return cached;
- const alternate=twin90(request.url);
- if(alternate){
-  const copy=await currentCache(alternate);
-  if(copy)return copy
+async function asset(request,event){
+ const refresh=request.cache==='reload'&&/\.(?:js|css)(?:\?|$)/.test(request.url);
+ if(!refresh){
+  const cached=await currentCache(request);
+  if(cached)return cached;
+  const alternate=twin90(request.url);
+  if(alternate){
+   const copy=await currentCache(alternate);
+   if(copy)return copy
+  }
  }
- const response=await fetch(request);
+ let response;
+ try{response=await fetch(request)}
+ catch(error){
+  if(refresh){
+   const cached=await currentCache(request);
+   if(cached)return cached
+  }
+  throw error
+ }
+ if(refresh&&(response.status>=500||response.status===408))return (await currentCache(request))||response;
  // Browsers reject status-206 responses in Cache Storage. Opening48.mp4 may
  // use byte ranges, so a cache miss must still return the playable response.
- if(response.status===200&&response.type==='basic'){
-  try{await (await caches.open(RUNTIME)).put(request,response.clone())}catch{}
- }
+ if(response.status===200&&response.type==='basic')remember925(event,request,response);
  return response
 }
 
@@ -250,7 +278,10 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  if(url.origin!==location.origin||!url.href.startsWith(self.registration.scope)||onlineOnly.has(url.pathname))return;
  if(request.mode==='navigate'&&!isMusic75(url)&&!['./','./index.html','./compare.html'].some(name=>url.pathname===new URL(name,self.registration.scope).pathname))return;
+ // A boot retry must reach the network even if the original response was
+ // truncated. Do not store per-attempt URLs in the runtime cache.
+ if(/\.(?:js|css)$/.test(url.pathname)&&(url.searchParams.has('retry925')||request.cache==='no-store'))return;
  if(isMusic75(url))return event.respondWith(music75(request,url));
- if(request.mode==='navigate')return event.respondWith(navigation(request));
- event.respondWith(asset(request))
+ if(request.mode==='navigate')return event.respondWith(navigation(request,event));
+ event.respondWith(asset(request,event))
 });
