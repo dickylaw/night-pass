@@ -1,6 +1,12 @@
-# 港山夜行　｜　NIGHT PASS　·　R93.0
+# 港山夜行　｜　NIGHT PASS　·　R93.1
 
-[開始遊戲](https://dickylaw.github.io/night-pass/?v=93.0)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=93.0&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=93.0&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=93.0&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=93.0&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=93.0&hub=career)
+[開始遊戲](https://dickylaw.github.io/night-pass/?v=93.1)　·　[夜行手帳](https://dickylaw.github.io/night-pass/?v=93.1&hub=journal)　·　[片頭](https://dickylaw.github.io/night-pass/?v=93.1&hub=opening)　·　[故事選章](https://dickylaw.github.io/night-pass/?v=93.1&hub=story)　·　[人物羈絆](https://dickylaw.github.io/night-pass/?v=93.1&hub=bonds)　·　[車隊生涯](https://dickylaw.github.io/night-pass/?v=93.1&hub=career)
+
+## R93.1　世界計時榜
+
+世界計時榜與計時挑戰共用頁首、返回鍵、選項及起跑按鍵樣式。點賽道名稱打開香港山路選單。同一格內的大帽山全段和上段可分開點選，成績仍分開計算。榜首三名按名次標示金、銀、銅色，自己的紀錄以薄荷綠突出。捲動榜單時仍可查看個人最佳和落後時間。
+
+共用的選單樣式在 `menu.css`，榜單排版在 `world.css`。編輯後執行 `node tools/pack925.cjs` 重建遊戲樣式及 `board.css`。起跑和完賽面板由 `race.css` 處理。
 
 ## R93.0　車手帳戶測試版
 
@@ -27,7 +33,7 @@
 
 ## R92.2　世界計時榜
 
-[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=93.0)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
+[進入世界計時榜](https://dickylaw.github.io/night-pass/world.html?v=93.1)　·　[大帽山全段雨夜上山](https://dickylaw.github.io/night-pass/world.html?route=0&reverse=1&rain=1)
 
 - 主選單按「世界計時榜」，可直接挑戰，毋須註冊。預設從大帽山上段下山開始。可選 13 條路線、兩個方向和乾地或雨天，共 52 個獨立組別。統一使用原裝 T24、街機模式和轉向輔助，可選手動或自動油門。
 - 每組顯示前 100 名、自己的名次和落後榜首時間，成績相同則並列。榜單地區輸入兩個英文字母即可篩選，留空查看全球排名。點「追影」挑戰其他車手分享的走線。

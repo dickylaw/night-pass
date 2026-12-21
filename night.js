@@ -16786,7 +16786,7 @@ function openRoad63(){
  oe('bench63','<section id="road63" aria-label="效能試跑"></section>');
  globalThis.NP11guide=false;globalThis.NP11finish=0;
  const api={
-  version:'R93.0',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
+  version:'R93.1',quality:W1.quality,history:()=>report63,remember:data=>{report63=data},
   sound:()=>Sound.scene('race'),quiet:()=>Sound.scene('pause'),
   release(){
    if(!ownsScene)return;
@@ -18291,7 +18291,7 @@ let{p:i,bot:o}=z1;d5=Math.max(d5,i.speed),it!==i.gear&&(it=i.gear,Sound.fx("shif
   if(A==='account93' && e0==='home' && !q0){window.NightAccount93?.open();return}
   if(A==='world92' && e0==='home' && !q0){
    if(navigator.onLine===false){Et('世界計時榜','連線後即可挑戰世界計時榜。現在仍可玩單機計時。');return}
-   const board='./world.html?v=93.0';
+   const board='./world.html?v=93.1';
    if(typeof NightDisplay924!=='undefined'&&NightDisplay924.open(board,on=>{
     ie();q0=on?'world924':'';Sound.mute(on||!!W1.muted)
    },Et))return;

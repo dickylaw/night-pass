@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>港山夜行 ｜ 世界計時榜 · R93.0</title>
+<title>港山夜行 ｜ 世界計時榜 · R93.1</title>
 <meta name="theme-color" content="#0d131b">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ioorldngfyihbylocaok.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<script defer src="./guest.js?v=93.0"></script>
-<link rel="stylesheet"  href="./board.css?v=93.0">
-<script defer src="./board.js?v=93.0"></script>
+<script defer src="./guest.js?v=93.1"></script>
+<link rel="preload" as="font" crossorigin href="./assets/race.ttf" type="font/ttf">
+<link rel="stylesheet" href="./board.css?v=93.1">
+<script defer src="./board.js?v=93.1"></script>
 </head>
-<body>
+<body class="world931">
 <main>
+<div class="scene" aria-hidden="true"><img id="coursePhoto" alt="" fetchpriority="high"></div>
 <header>
-  <img class="logo" alt="港山夜行" src="./assets/logo.webp">
-  <a class="brand" href="./index.html?v=93.0">‹ 主選單</a>
-  <aside><b>R93.0</b><span id="identity" role="status">連線中</span><button id="manage" aria-haspopup="dialog" aria-controls="info">車手資料</button></aside>
+  <a class="brand npBack" href="./index.html?v=93.1" aria-label="返回主選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-8 8 8 8"/></svg>返回</a>
+  <h1 class="npTitle" id="boardTitle">世界計時榜<span class="en">WORLD RANKING</span></h1>
+  <aside>
+    <div class="spec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l2-6h14l2 6v8h-3v-2H6v2H3zM3 11h18M6 14h2m8 0h2M2 9h2m16 0h2"/></svg> T24 / 原裝<span>街機模式　轉向輔助</span></div>
+    <span id="identity" role="status">連線中</span>
+    <button type="button" id="manage" aria-haspopup="dialog" aria-controls="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2"/></svg>車手資料</button>
+  </aside>
 </header>
 <div class="pit">
 <form id="pilot" novalidate>
   <div class="art">
-    <img id="coursePhoto" alt="" fetchpriority="high">
-    <div class="idline"><span class="slashes"></span> <span id="english"></span></div>
+    <div class="idline"><span id="english"></span></div>
     <div class="route">
-      <button type="button" id="prev" aria-label="上一條賽道">‹</button>
-      <button type="button" id="route" class="select" aria-haspopup="dialog" aria-controls="tracks"><span id="title"></span></button>
-      <button type="button" id="next" aria-label="下一條賽道">›</button>
+      <button type="button" id="route" class="select" aria-haspopup="dialog" aria-controls="tracks"><span id="title"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <button type="button" id="prev" aria-label="上一條賽道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-8 8 8 8"/></svg></button>
+      <button type="button" id="next" aria-label="下一條賽道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
     </div>
-    <div class="details"><b id="length"></b><span id="direction"></span></div>
+    <div class="details"><span id="direction"></span><b id="length"></b></div>
   </div>
   <div class="controls">
     <div class="conditions">
-      <div class="pair" role="group" aria-label="方向"><button id="out" type="button">下山</button><button id="back" type="button">上山</button></div>
-      <div class="pair" role="group" aria-label="路況"><button id="dry" type="button">乾地</button><button id="wet" type="button">雨天</button></div>
+      <div class="pair" role="group" aria-label="方向"><strong>方向</strong><button id="out" type="button">下山</button><button id="back" type="button">上山</button></div>
+      <div class="pair" role="group" aria-label="天氣"><strong>天氣</strong><button id="dry" type="button">乾地</button><button id="wet" type="button">雨天</button></div>
     </div>
-    <div class="spec"><strong>T24</strong> 原裝 <i></i> 街機模式 <i></i> 轉向輔助開啟</div>
     <div class="fields">
       <label>公開暱稱<input id="name" type="text" enterkeyhint="done" autocomplete="off" placeholder="自動分配" maxlength="32" spellcheck="false"></label>
       <label>地區（選填）<input class="country" id="region" type="text" enterkeyhint="done" aria-label="自己的地區代碼，選填" maxlength="2" autocomplete="off" autocapitalize="characters" placeholder="例 HK"></label>
     </div>
-    <button type="submit" id="start"><span>出發計時</span><em aria-hidden="true">❯❯</em></button>
+    <button type="submit" id="start" class="npGo" disabled><span>出發計時</span></button>
     <small role="status" id="note">完賽後自選上榜。勿填真名或登入名稱。</small>
   </div>
 </form>
 <section class="board" aria-labelledby="boardTitle">
   <div class="boardhead">
-    <div><div class="eyebrow">WORLD RANKING</div><h1 id="boardTitle">世界計時榜</h1></div>
+    <div class="context"><strong id="group"></strong><span id="count" aria-live="polite"></span></div>
     <div class="filter">
       <label>榜單地區<input class="country" type="text" enterkeyhint="done" maxlength="2" id="filter" autocomplete="off" autocapitalize="characters" placeholder="全部" aria-label="篩選榜單地區，兩個英文字母，留空顯示全部"></label>
-      <button type="button" id="refresh" aria-label="更新榜單"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-1.6 6M20 5v6h-6"/></svg></button>
+      <button type="button" id="refresh" aria-label="更新榜單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-1.6 6M20 5v6h-6"/></svg></button>
     </div>
   </div>
-  <div class="context"><strong id="group"></strong><span id="count" aria-live="polite"></span></div>
   <div class="heads cols"><span>名次</span><span>車手</span><span>全程時間</span><span>落後榜首</span><span>挑戰</span></div>
   <div id="list" role="list" aria-label="最快成績"></div>
   <div id="empty" role="status">
@@ -72,21 +75,21 @@
 <dialog id="tracks" aria-labelledby="chooseTitle">
  <section>
   <div class="pickerHead">
-   <h2 id="chooseTitle">選擇賽道</h2>
-   <button type="button" id="cancelTrack">返回</button>
+   <h2 id="chooseTitle">香港山路<span class="en">ROUTE SELECT　 /　 12</span></h2>
+   <button type="button" id="cancelTrack" aria-label="返回計時榜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <div id="choices"></div>
  </section>
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle">
  <section>
-  <div class="eyebrow">NIGHT PASS　/　DRIVER</div>
+  <div class="eyebrow">NIGHT PASS　/　DRIVER PROFILE</div>
   <h2 id="infoTitle">車手資料</h2>
   <p id="identityHint"></p>
   <p>出發時暫存暱稱、地區和場次。確認上榜才會上傳操作，核實後公開最佳時間及碰撞次數。暱稱和地區適用於所有組別。</p>
   <p>走線預設不分享。刪除會移除所有組別的成績、走線、公開暱稱和地區，保留帳戶及雲端存檔。</p>
   <p id="infoNote" role="status"></p>
-  <div class="tools"><button id="dismiss">關閉</button><button id="retry">重新連線</button></div>
+  <div class="tools"><button class="npBack" id="dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-8 8 8 8"/></svg>返回榜單</button><button class="npGo" id="retry">重新連線</button></div>
   <button id="wipe" hidden>刪除全部成績、走線及公開資料</button>
  </section>
 </dialog>

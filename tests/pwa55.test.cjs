@@ -16,9 +16,9 @@ for(const file of ['index.html','race.html','world.html']){
  assert.match(page,/name="referrer" content="no-referrer"/);
  assert.doesNotMatch(page,/<script[^>]*src="https?:/i);
 }
-assert.match(html,/R93\.0/);
-assert.match(html,/id="modules925"[^>]+href="\.\/kit925\.js\?v=93\.0"/);
-assert.match(html,/id="skin925"[^>]+href="\.\/kit925\.css\?v=93\.0"/);
+assert.match(html,/R93\.1/);
+assert.match(html,/id="modules925"[^>]+href="\.\/kit925\.js\?v=93\.1"/);
+assert.match(html,/id="skin925"[^>]+href="\.\/kit925\.css\?v=93\.1"/);
 for(const [bundle,a,b] of [['kit925.js','tandem.js','start.js'],['kit925.css','screens.css','tandem.css']]){
  const data=read(bundle);
  assert(data.includes(read(a))&&data.includes(read(b)));
@@ -39,7 +39,7 @@ assert.match(sw,/caches\.match\(key,\{cacheName:RUNTIME\}\)/);
 assert.match(sw,/url\.origin!==location\.origin/);
 assert.doesNotMatch(sw+pwa,/matchmaking|leaderboard|fetch\([^)]*(invite|room)/i);
 assert.match(pwa,/updateViaCache:'none'/);
-assert.match(pwa,/version:'93\.0'/);
-assert.match(pwa,/register\('\.\/sw\.js\?v=93\.0'/);
+assert.match(pwa,/version:'93\.1'/);
+assert.match(pwa,/register\('\.\/sw\.js\?v=93\.1'/);
 assert.doesNotMatch(pwa,/location\.reload/);
 console.log('PASS: install manifest, safe update, landscape icons and offline shell');

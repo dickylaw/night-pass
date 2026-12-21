@@ -66,6 +66,17 @@
   for(const id of ['position','mytime','gap'])text($(id),'—');
   text($('count'),'');
  }
+ // Fit whole leaderboard rows between the heading and the fixed personal best.
+ // Writes only affect the items, never the observed viewport.
+ function fitRows(){
+  const list=$('list'),h=list.clientHeight;
+  if(!h)return;
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const n=Math.max(1,Math.floor(h/Math.max(39,rem*5.1)));
+  list.style.setProperty('--rowH',100/n+'%')
+ }
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitRows).observe($('list'));
+ else window.addEventListener('resize',fitRows);
  function show({rows,total,me,leaderMs}){
   if(!rows.length)status('這組還未有紀錄','跑畢全程，留下第一個時間。');
   else{
@@ -75,11 +86,13 @@
    for(const row of rows){
     const line=document.createElement('div');
     line.setAttribute('role','listitem');
+    line.dataset.rank=String(row.rank);
     line.className='row cols'+(row.mine?' mine':'');
     const driver=document.createElement('div');
     driver.className='driver';
     const name=part('div',row.name);
     name.title=row.name;
+    name.dir='auto';
     driver.append(name,part('small',[row.region,row.mine?'我':''].filter(Boolean).join(' · ')));
     const gap=part('span',delta(row.timeMs,leaderMs));gap.className='delta';
     const button=part('button','追影');
@@ -91,7 +104,7 @@
     items.append(line);
    }
    $('list').replaceChildren(items);
-   $('list').scrollTop=0;
+   $('list').scrollTop=0;fitRows();
   }
   text($('count'),total+' 位車手');
   if(me){
@@ -100,6 +113,9 @@
    text($('gap'),delta(me.timeMs,leaderMs));
   }
  }
+ // Use the road book numbers. The full and upper Tai Mo Shan have
+ // separate records but share road 01 in the solo route picker.
+ const roadNumber=i=>i===5?'01':pad(i>5?i:i+1);
  const photo=i=>'./assets/'+(i===5?'mo10upper':i===0?'mo10full':'course9'+i)+'n.webp';
  function update(){
   const track=courses[route], mountain=[0,2,3,5].includes(route);
@@ -108,14 +124,14 @@
   const scene=photo(route);
   if($('coursePhoto').getAttribute('src')!==scene)$('coursePhoto').src=scene;
   text($('title'),track[0]);
-  text($('english'),track[1]);
+  text($('english'),roadNumber(route)+' / '+track[1]);
   text($('length'),track[2].toFixed(3)+' KM');
   text($('direction'),[track[reverse?4:3],track[reverse?3:4]].join(' → '));
   text($('out'),mountain?'下山':'去程');
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({v:"93.0",route,reverse:+reverse,rain:+rain});
+  const q=new URLSearchParams({v:"93.1",route,reverse:+reverse,rain:+rain});
   if($('filter').value)q.set('region',$('filter').value);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;
@@ -139,27 +155,29 @@
    note('地區可留空，或填兩個英文字母，例如 HK。',true);
    $('region').focus();return;
   }
-  pending=true;
+  pending=true;text($('start').querySelector('span'),'準備賽道中…');
   document.querySelectorAll('button,select,input').forEach(b=>b.disabled=true);
   note('正在準備賽道…');
   try{
    const course=4*route+2*Number(reverse)+Number(rain);
    const {raceId}=await api('start',{name,region,course});
    if(!raceId)throw Error('未收到場次，請再出發。');
-   NightGuest.enter({raceId,owner93,route,reverse,rain,name,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
+   NightGuest.enter({raceId,owner93,route,reverse,rain,name,group:$('group').textContent,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
   }catch(e){
-   pending=false;
+   pending=false;text($('start').querySelector('span'),'出發計時');
    document.querySelectorAll('button,select,input').forEach(b=>b.disabled=false);
    if(e.status===401||e.status===403)return unavailable(e);
    note(e.status===429?'出發次數較多，請稍候再試。':e.message,true);
   }
  }
  // Keep the picker in the same landscape coordinate system as the race.
- courses.forEach(([label,,km],i)=>{
+ courses.forEach(([label,,km,from,to],i)=>{
   const b=document.createElement('button');
   b.type='button';b.dataset.track=String(i);
   const image=document.createElement('img');image.alt='';image.loading='lazy';image.src=photo(i);
-  b.append(image,part('span',label),part('small',km.toFixed(3)+' KM'));
+  b.setAttribute('aria-label',label+'，'+km.toFixed(3)+' 公里');
+  b.append(image,part('b',roadNumber(i)),part('span',label),part('small',km.toFixed(2)+' KM'));
+  if(i!==0&&i!==5)b.append(part('em',from+'　›　'+to));
   b.onclick=()=>{$('tracks').close();if(route!==i){route=i;update()}};
   $('choices').append(b);
  });
@@ -207,7 +225,7 @@
   }else{status('暫時未能連線',e.message);note('可按更新重試，或返回主選單玩單機模式。')}
  }
  async function connect(){
-  const n=++epoch;++request;lock(true);status('正在連接世界計時榜');
+  const n=++epoch;++request;lock(true);text($('start').querySelector('span'),'連線中…');status('正在連接世界計時榜');
   try{
    device=await NightGuest.id();
    $('name').placeholder='夜行者'+device.slice(0,4).toUpperCase();

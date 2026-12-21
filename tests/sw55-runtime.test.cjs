@@ -45,7 +45,7 @@ const context={
  fetch:async (request,options)=>{
   network.push(keyOf(request));
   if(!online)throw Error('offline');
-  if(keyOf(request)===keyOf('./index.html?v=93.0')){
+  if(keyOf(request)===keyOf('./index.html?v=93.1')){
    assert.equal(options.cache,'reload');
    return response(`<script src="./night.js?v=${htmlVersion}"></script>`)
   }
@@ -73,13 +73,13 @@ async function routed(request){
  await assert.rejects(lifecycle('install'),/version differ/);
  assert(!skipped);
  assert(stores.has(prefix+'74.0'));
- assert(!stores.has(prefix+'93.0'));
- htmlVersion='93.0';
+ assert(!stores.has(prefix+'93.1'));
+ htmlVersion='93.1';
  await lifecycle('install');
  assert(skipped);
- assert(stores.has(prefix+'93.0'));
- const shell=stores.get(prefix+'93.0');
- const bundles=['./pwa.js?v=93.0','./kit925.js?v=93.0','./kit925.css?v=93.0','./night.js?v=93.0'];
+ assert(stores.has(prefix+'93.1'));
+ const shell=stores.get(prefix+'93.1');
+ const bundles=['./pwa.js?v=93.1','./kit925.js?v=93.1','./kit925.css?v=93.1','./night.js?v=93.1'];
  for(const core of [
   ...bundles,'./index.html','./assets/pass1.webp','./assets/pass4.webp','./assets/ins17.webp','./assets/ins18.webp',
   './assets/np85/icons/bin-smile.webp','./assets/np85/icons/ken-smile.webp','./assets/np85/icons/tak-serious.webp',
@@ -94,7 +94,7 @@ async function routed(request){
  stores.set(prefix+'runtime-56.0',new Map());
  stores.set(prefix+'57.0',new Map());
  stores.set(prefix+'runtime-57.0',new Map());
- const sibling='np92-static:https://dickylaw.github.io/other/:93.0';
+ const sibling='np92-static:https://dickylaw.github.io/other/:93.1';
  stores.set('unrelated-cache',new Map());
  stores.set(sibling,new Map());
  stores.set('night-pass-91.0',new Map());
@@ -171,14 +171,14 @@ async function routed(request){
  assert(stores.has('unrelated-cache'));
  assert(stores.has('night-pass-91.0'));
  assert(stores.has(sibling));
- for(const path of ['./world.html?route=5','./race.html','./board.js?v=93.0','./guest.js','./race.css','../other/night.js']){
+ for(const path of ['./world.html?route=5','./race.html','./board.js?v=93.1','./guest.js','./race.css','../other/night.js']){
   const mode=path.includes('html')?'navigate':'same-origin';
   const response=await routed({method:'GET',mode,url:keyOf(path)});
   assert.equal(response.called,false,path);
  }
 
  const gallery=keyOf('./compare.html?view=8');
- const runtime=await caches.open(prefix+'runtime-93.0');
+ const runtime=await caches.open(prefix+'runtime-93.1');
  await routed({method:'GET',mode:'navigate',url:gallery});
  assert.equal(await runtime.match('./index.html'),undefined);
  assert.equal((await runtime.match('./compare.html')).body,gallery);
@@ -194,7 +194,7 @@ async function routed(request){
  }
  const navigation=await routed({method:'GET',mode:'navigate',url:'https://dickylaw.github.io/night-pass/?source=pwa'});
  assert(navigation.called);
- assert.equal(navigation.value.body,'<script src="./night.js?v=93.0"></script>');
+ assert.equal(navigation.value.body,'<script src="./night.js?v=93.1"></script>');
  assert.equal(shell.get(keyOf('./')).body,navigation.value.body);
  for(const path of bundles){
   const core=await routed({method:'GET',mode:'same-origin',url:keyOf(path)});
@@ -204,14 +204,14 @@ async function routed(request){
  const outside=await routed({method:'GET',mode:'cors',url:'https://stun.example.test/private-room'});
  assert.equal(outside.called,false);
  // The offline runtime copy still works when the shell cannot be read.
- const script={method:'GET',mode:'no-cors',url:keyOf('./kit925.js?v=93.0')};
+ const script={method:'GET',mode:'no-cors',url:keyOf('./kit925.js?v=93.1')};
  await runtime.put(script,response('runtime copy'));
- denied.add(prefix+'93.0');
+ denied.add(prefix+'93.1');
  const before=network.length;
  assert.equal((await routed(script)).value.body,'runtime copy');
  assert.equal(network.length,before);
  // Both cache lookups can fail even though a network request succeeds.
- denied.add(prefix+'runtime-93.0');
+ denied.add(prefix+'runtime-93.1');
  online=true;
  for(const path of bundles){
   const req={...script,url:keyOf(path)},count=network.length;
@@ -237,7 +237,7 @@ async function routed(request){
  assert.equal(network.length,count+1);
  assert.equal((await routed({...script,cache:'no-store'})).called,false);
  // Neither storage lookup resolves. A usable network must still be tried.
- stalled.add(prefix+'93.0');stalled.add(prefix+'runtime-93.0');
+ stalled.add(prefix+'93.1');stalled.add(prefix+'runtime-93.1');
  const abort=AbortSignal.timeout(3500);
  const stop=new Promise((_,reject)=>abort.addEventListener('abort',()=>reject(Error('stalled cache blocked startup'))));
  assert.equal((await Promise.race([routed(script),stop])).value.body,script.url);

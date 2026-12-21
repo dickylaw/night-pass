@@ -64,7 +64,25 @@ try{
  });
  await page.goto(base+'world.html');await page.locator('.row').first().waitFor();
  await page.evaluate(()=>document.fonts.ready);
+ // The game and this separate frame must both retain the shared paint.
+ const menuCheck=async (area,back,go)=>{
+  const result=await page.evaluate(([area,back,go])=>{
+   const node=document.querySelector(area);
+   const paint=q=>getComputedStyle(node.querySelector(q),'::before');
+   const paper=getComputedStyle(node).getPropertyValue('--np48-paper').trim();
+   return [paper,paint(back).backgroundColor,paint(back).clipPath,paint(go).backgroundImage];
+  },[area,back,go]);
+  assert.equal(result[0],'#fff5e7');
+  assert.match(result[1],/255, 245, 231/);
+  assert.match(result[2],/polygon/);
+  assert.match(result[3],/linear-gradient/);
+ };
+ await menuCheck('main','a.brand','#start');
  await tap('#wet');await tap('#back');
+ for(const id of ['wet','back']){
+  assert.equal(await page.locator('#'+id).getAttribute('aria-pressed'),'true');
+  assert.match(await page.locator('#'+id).evaluate(e=>getComputedStyle(e).backgroundImage),/linear-gradient/);
+ }
  await page.locator('.row').first().waitFor();
  for(const mode of ['main','tracks','info']){
   if(mode==='tracks'){await tap('#route');assert.equal(await page.locator('#choices button').count(),13)}
@@ -81,9 +99,12 @@ try{
  for(const h of [155,195,232,266]){await set([800,h]);await scan('keyboard')}
  await set([390,844]);await page.locator('#name').fill('大帽山計時測試車手0123456');
  await page.locator('#name').blur();await tap('#start');await page.locator('#raceGo92').waitFor();
+ await menuCheck('#trial92','.npBack','#raceGo92');
+ assert.match(await page.locator('#trial92 h2').innerText(),/大帽山全段.*上山.*雨天/);
  for(const dims of sizes){await set(dims);await scan('trial');if([390,568,737].includes(dims[0]))await shot('grid'+dims.join('x'))}
  await page.evaluate(()=>Trial92.end({time:89.678,p:{hit:1}}));
  for(const dims of sizes){await set(dims);await scan('trial');if([390,568,737].includes(dims[0]))await shot('result'+dims.join('x'))}
+ await menuCheck('#trial92','.npBack','#submit92');
  await set([390,844]);await tap('#share92');assert(await page.locator('#share92').isChecked());
  await tap('#trial92 button');await tap('#trial92 button');await page.locator('.row').first().waitFor();
  assert.match(await page.locator('#group').innerText(),/大帽山全段.*上山.*雨天/);

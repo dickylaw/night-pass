@@ -93,7 +93,7 @@ window.NightGuest=window.NightGuest||(()=>{
   return false
  }
  return Object.freeze({id,call,host,account,auth,clear,
-  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=93.0')},
+  enter(q){sessionStorage.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=93.1')},
   ticket(){try{return JSON.parse(sessionStorage.getItem(tab)||'null')}catch{return null}}
  })
 })();

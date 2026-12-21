@@ -18,7 +18,8 @@ test('both loaders match source and the CSP allows only the expected inline hash
   assert.match(page,/<script src="\.\/pwa\.js\?v=[\d.]+" async>/);
  }
  assert.equal(scripts.length,25);
- assert.equal(sheets.length,21);
+ assert.equal(sheets.length,22);
+ for(const css of ['kit925.css','board.css'])assert(read(css).includes(read('menu.css')));
 });
 async function boot(problem=''){
  const original='https://example.test/game/?hub=story#invite=fixture';
