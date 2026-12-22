@@ -1,15 +1,16 @@
 #!/bin/bash
 # A fresh Simulator install. This test only navigates by clicking the game's own offline buttons.
 set -eu -o pipefail
-if [ -d /Applications/Xcode_16.4.app ]; then export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer; fi
 xcodebuild -version
 xcrun simctl list runtimes
 bash iphone/build.sh check
 udid="$(xcrun simctl list devices available -j | python3 -c '
 import json,sys,re
-rows=[(d["name"].endswith("Pro Max"),"18-5" in k,list(map(int,re.findall(r"[0-9]+",k))),d["name"],d["udid"]) for k,ds in json.load(sys.stdin)["devices"].items() if "iOS-" in k and "26-" not in k for d in ds if d["name"].startswith("iPhone")]
+rows=[(d["name"].endswith("Pro Max"),list(map(int,re.findall(r"[0-9]+",k))),d["name"],d["udid"]) for k,ds in json.load(sys.stdin)["devices"].items() if "iOS-26-" in k for d in ds if d["name"].startswith("iPhone")]
 print(max(rows)[-1])')"
 xcrun simctl list devices | grep "$udid"
+xcrun simctl bootstatus "$udid" -b >"$RUNNER_TEMP/sim-boot.log" &
+boot=$!
 # The test is inserted only in this temporary checkout for the simulator.
 python3 - <<'PY'
 from pathlib import Path
@@ -27,7 +28,7 @@ xcodebuild -project iphone/ios/NightPass.xcodeproj -scheme NightPass -derivedDat
   ONLY_ACTIVE_ARCH=YES COMPRESS_PNG_FILES=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -quiet build
 app="$work/DD/Build/Products/Debug-iphonesimulator/NightPass.app"
 python3 iphone/ios/tests/verify.py "$app"
-xcrun simctl bootstatus "$udid" -b
+wait "$boot"
 xcrun simctl install "$udid" "$app"
 mkdir -p captures
 data="$(xcrun simctl get_app_container "$udid" hk.nightpass.game data)/Documents"
@@ -42,6 +43,7 @@ for i in {1..90}; do
       [ ! -f "$f" ] || [ -f "captures/$(basename "$f")" ] || cp "$f" captures/
     done
     if [ "$note" = Finished ]; then break; fi
+    if [[ "$note" == *"timed out"* ]]; then break; fi
   fi
   if [ "$i" = 28 ] || [ "$i" = 56 ]; then
     xcrun simctl io "$udid" screenshot "captures/boot-$i.png" || true
@@ -50,3 +52,5 @@ done
 ls -lh captures
 test -s captures/01-Home.png
 test -s captures/03-Clock.png
+test -s captures/05-Race.png
+grep -q Finished captures/R99-progress.txt

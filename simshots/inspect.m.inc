@@ -36,12 +36,23 @@
                         [self touch:@"start" after:12 next:^{
                             [self capture:@"04-Race" next:^{
                                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW,12*NSEC_PER_SEC),dispatch_get_main_queue(),^{
-                                    [self capture:@"05-Race" next:^{ [self event:@"Finished"]; }];
+                                    [self capture:@"05-Race" next:^{ [self loadGame]; [self waitForSchool:0]; }];
                                 });
                             }];
                         }];
                     }];
                 }];
+            }];
+        }];
+    });
+}
+- (void)waitForSchool:(int)i {
+    if (i>60) { [self event:@"School menu timed out"]; return; }
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,2*NSEC_PER_SEC),dispatch_get_main_queue(),^{
+        [self.game evaluateJavaScript:@"!!document.querySelector('[data-a=school65]')?.offsetWidth && !document.getElementById('boot47')" completionHandler:^(id ok,NSError *error){
+            if (![ok isKindOfClass:NSNumber.class] || ![ok boolValue]) { [self waitForSchool:i+1]; return; }
+            [self touch:@"school65" after:12 next:^{
+                [self capture:@"06-School" next:^{ [self event:@"Finished"]; }];
             }];
         }];
     });
