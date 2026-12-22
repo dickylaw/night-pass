@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build:
     if: github.event.repository.visibility == 'public' && github.event.repository.private == false
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -29,25 +29,22 @@ jobs:
           test -f r99/index.html
           xcrun simctl list runtimes
       - name: Build and verify unsigned iPhone package
-        if: hashFiles('iphone/build.sh') != ''
         run: bash iphone/build.sh device
       - name: Save unsigned device build
-        if: success() && hashFiles('out/*.ipa') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: NightPass-R99-Preview-Unsigned-iPhone
+          name: NightPass-R99-Unsigned-iPhone
           path: out/
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
       - name: Build, install and launch in iOS Simulator
-        if: hashFiles('iphone/build.sh') != ''
         run: bash iphone/build.sh simulator
       - name: Save simulator captures
         if: always() && hashFiles('captures/*.png') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: NightPass-R99-Preview-Simulator
+          name: NightPass-R99-Simulator
           path: captures/
           if-no-files-found: error
           retention-days: 1

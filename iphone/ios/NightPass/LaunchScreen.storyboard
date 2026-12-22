@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Lau-nc-h00">
+    <device id="retina6_1" orientation="landscape" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="Lau-nc-h01">
+            <objects>
+                <viewController id="Lau-nc-h00" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Lau-nc-h02">
+                        <rect key="frame" x="0" y="0" width="896" height="414"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="LaunchMark" translatesAutoresizingMaskIntoConstraints="NO" id="Lau-nc-h03">
+                                <rect key="frame" x="394" y="153" width="108" height="108"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="108" id="Lau-nc-h04"/>
+                                    <constraint firstAttribute="height" constant="108" id="Lau-nc-h05"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Lau-nc-h06"/>
+                        <color key="backgroundColor" red="0.0353" green="0.0471" blue="0.0706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Lau-nc-h03" firstAttribute="centerX" secondItem="Lau-nc-h02" secondAttribute="centerX" id="Lau-nc-h07"/>
+                            <constraint firstItem="Lau-nc-h03" firstAttribute="centerY" secondItem="Lau-nc-h02" secondAttribute="centerY" id="Lau-nc-h08"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Lau-nc-h09" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources><image name="LaunchMark" width="324" height="324"/></resources>
+</document>
