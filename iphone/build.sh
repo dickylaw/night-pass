@@ -14,7 +14,7 @@ case "$1" in
     xcodebuild "${common[@]}" -configuration Release -destination 'generic/platform=iOS' -sdk iphoneos -quiet build
     app="$work/DD/Build/Products/Release-iphoneos/$target.app"
     python3 ios/tests/verify.py "$app"
-    xcrun lipo -verify_arch arm64 "$app/$target"
+    xcrun lipo "$app/$target" -verify_arch arm64
     test ! -e "$app/embedded.mobileprovision"
     test ! -d "$app/_CodeSignature"
     mkdir -p "$work/Payload" ../out
