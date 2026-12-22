@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+ <meta charset="utf-8">
+ <meta name="referrer" content="no-referrer">
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+ <meta name="theme-color" content="#090c12">
+ <meta name="color-scheme" content="dark">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ <meta name="apple-mobile-web-app-title" content="港山夜行">
+ <meta name="description" content="七年前，廿四號回到荃灣，車手卻消失了。沿香港夜山追查一條紅車匙的來歷。三季 22 章粵語劇情、十四位角色、賽中對講機、羈絆與車隊生涯。">
+ <meta property="og:image" content="https://dickylaw.github.io/night-pass/assets/np80/cg07.webp">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';script-src 'self' 'sha256-Bb52ZJvdfPbuCTpFkbrJG10H9+FAj0WsHkPhN6v9mfU=' 'sha256-N0AGLoHkk/xLFT4WmiLxYfRYim3hzWIWxdtdGtOhUxA=';img-src 'self' data: blob:;font-src 'self';media-src 'self' blob:;connect-src 'self' blob: stun: https://ioorldngfyihbylocaok.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+ <title>港山夜行 ｜ 世界計時榜 · R99.0</title>
+ <link rel="icon" type="image/svg+xml" href="./np.svg">
+ <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+ <link rel="manifest" href="./manifest.webmanifest">
+ <link rel="preload" as="image" href="./assets/np80/cg07.webp">
+ <link rel="preload" as="font" crossorigin href="./assets/race.ttf" type="font/ttf">
+ <link id="bundle47" rel="preload" as="script" href="./night.js?v=99.0">
+ <style>
+  /* Recovery must still work without the game's stylesheets, fonts or images. */
+  #boot47{position:fixed;inset:0;z-index:2147483647;display:grid;align-content:center;justify-items:center;padding:14px 6%;box-sizing:border-box;overflow:auto;color:#f9f7ef;background:linear-gradient(90deg,#060c16e8,#060c16bd),#080e17 url(./assets/np80/cg07.webp) center/cover;font:15px/1.5 system-ui,sans-serif;text-align:center}
+  #boot47 h1{margin:0 0 8px;font-size:clamp(30px,9vmin,62px);font-weight:900;letter-spacing:.1em;transform:skew(-9deg);text-shadow:0 3px 15px #05070c}
+  #boot47 small{font:bold italic 12px system-ui,sans-serif;letter-spacing:.25em}
+  #boot47 small:before{content:"";display:inline-block;width:22px;height:10px;margin-right:9px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,#fa4438 0 5px,transparent 5px 8px)}
+  #boot47 p{font:inherit;letter-spacing:.02em;margin:0}
+  #boot47 progress{margin:13px 0 8px;width:min(270px,70vw);height:6px;accent-color:#ff4438}
+  #boot47 button{display:none;padding:0 20px;font:inherit;border:0;cursor:pointer;align-items:center;justify-content:center;background:#cb241f;color:white;font-weight:bold;text-decoration:none;border-radius:4px;min-height:44px;min-width:140px;margin-top:14px;touch-action:manipulation}
+  #boot47 button[data-bound],#boot47[data-error] button{display:inline-flex}
+  #boot47 button:focus-visible{outline:2px solid white;outline-offset:3px}
+  #boot47 .delay47{animation:showRetry47 14s step-end both}
+  #boot47[data-error] .delay47{animation:none}
+  #boot47[data-error] progress{display:none}
+  @keyframes showRetry47{from{visibility:hidden}to{visibility:visible}}
+ </style>
+ <link id="skin925" rel="preload" as="style" href="./kit925.css?v=99.0">
+ <link id="modules925" rel="preload" as="script" href="./kit925.js?v=99.0">
+ <script>// Keep game state inside the R99 playtest without modifying Web Storage globals.
+(()=>{
+ const scope='rc99:',select=kind=>window[kind+'Storage'];
+ for(const k of ['local','session']){
+  const storage=()=>select(k);
+  const names=()=>Object.keys(storage()).filter(x=>x.startsWith(scope));
+  const cache=Object.freeze({
+   getItem:key=>storage().getItem(scope+key),
+   setItem:(key,value)=>storage().setItem(scope+key,value),
+   removeItem:key=>storage().removeItem(scope+key),
+   get length(){return names().length},
+   key:i=>names()[i]?.slice(scope.length)??null,
+   clear:()=>names().forEach(n=>storage().removeItem(n))
+  });
+  Object.defineProperty(window,'rc99'+k,{value:cache});
+ }
+ window.addEventListener('storage',ev=>{
+  if(!ev.isTrusted||ev.key===null)return;
+  ev.stopImmediatePropagation();
+  if(ev.key.startsWith(scope))window.dispatchEvent(new StorageEvent('storage',{key:ev.key.slice(scope.length),oldValue:ev.oldValue,newValue:ev.newValue,url:ev.url,storageArea:ev.storageArea}));
+ },true);
+})();
+</script>
+<script src="./pwa.js?v=99.0" async></script>
+ <link id="panel925" rel="preload" as="style" href="./race.css?v=99.0">
+ <link id="guest925" rel="preload" as="script" href="./guest.js?v=99.0">
+ <link id="trial925" rel="preload" as="script" href="./race.js?v=99.0">
+</head>
+<body>
+ <section id="boot47" aria-label="啟動遊戲">
+  <small>NIGHT PASS　/　R99.0</small>
+  <h1>港山夜行</h1>
+  <progress aria-label="載入遊戲"></progress>
+  <p role="status" aria-live="polite">正在載入遊戲…</p>
+  <div class="delay47">
+   <p data-hint>載入時間較長。如一直沒有反應，可重新載入。</p>
+   <button type="button" id="bootRetry47">重新載入</button>
+  </div>
+ </section>
+ <main id="game">
+  <div id="cover"></div><canvas id="view"></canvas><canvas id="fx"></canvas>
+  <div id="app"></div>
+  <div id="over"></div>
+ </main>
+ <script id="loader925">
+// Embedded in index.html and race.html by tools/pack925.cjs. The loader itself
+// needs no network request, even when other resources are missing.
+(()=>{
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ const card=byId('boot47'),retry=byId('bootRetry47'),here=location.href;
+ const line=card.querySelector('[role=status]'),hint=card.querySelector('[data-hint]');
+ const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+ const codeName={C1:'介面樣式',C2:'計時畫面',J1:'遊戲選單',J2:'車手資料',J3:'計時模式',G1:'遊戲主程式'};
+ const status=text=>{line.textContent=text};
+ let failed=false;
+ retry.dataset.bound='1';
+ retry.addEventListener('click',event=>{
+  event.preventDefault();
+  if(location.href!==here){
+   try{history.replaceState(history.state,'',here)}
+   catch{location.replace(here);return}
+  }
+  location.reload()
+ });
+ // A resource may finish downloading after DOMContentLoaded on WebKit.
+ // Wait for its own load event AND a property from the last rule. Reading
+ // link.sheet.cssRules at DOMContentLoaded can reject an entirely healthy page.
+ function style(url,marker){
+  return new Promise((resolve,reject)=>{
+   const link=document.createElement('link');
+   link.rel='stylesheet';link.href=url;link.dataset.core='';
+   let finished=false,checks=0;
+   const done=ok=>{
+    if(finished)return;
+    finished=true;clearTimeout(timer);link.onerror=link.onload=null;
+    if(ok)resolve();
+    else{link.remove();reject(new Error('stylesheet'))}
+   };
+   const verify=()=>{
+    if(finished)return;
+    if(getComputedStyle(card).getPropertyValue(marker).trim()==='ready')done(true);
+    else if(++checks<30)setTimeout(verify,50);
+    else done(false)
+   };
+   const timer=setTimeout(()=>done(false),30000);
+   link.onerror=()=>done(false);link.onload=verify;
+   document.head.append(link)
+  })
+ }
+ function modulesReady(){
+  if(typeof NightRoadTest63==='undefined')return false;
+  return !!window.NightGuest?.account&&!!window.NightAccount93?.attach&&!!window.NightDriver93?.render&&
+   typeof NightDisplay924!=='undefined'&&typeof NightSongs75!=='undefined'&&
+   typeof NightScore75!=='undefined'&&!!NightScore75&&typeof Night80!=='undefined'&&typeof Scenes80!=='undefined'&&
+   typeof Acting82!=='undefined'&&typeof NightDates84!=='undefined'&&typeof NightCinema85!=='undefined'&&
+   typeof NightEnding89!=='undefined'&&typeof NightJournal90!=='undefined'&&
+   typeof NightMail67!=='undefined'&&typeof MailView67!=='undefined'&&typeof NightBonds!=='undefined'&&typeof BondRoom45!=='undefined'&&
+   typeof NightSide604!=='undefined'&&typeof NightWardrobe607!=='undefined'&&typeof NightRadio606!=='undefined'&&
+   typeof NightGarage603!=='undefined'&&typeof NightSave47!=='undefined'&&typeof NightTandem57!=='undefined'&&
+   typeof NightFinish62!=='undefined'&&typeof NightStart47!=='undefined'
+ }
+ function script(url,ready,started){
+  return new Promise((resolve,reject)=>{
+   const tag=document.createElement('script');tag.src=url;
+   let crashed=false;
+   const onError=event=>{if(event.filename===tag.src)crashed=true};
+   window.addEventListener('error',onError);
+   tag.onload=tag.onerror=event=>{
+    tag.onload=tag.onerror=null;
+    window.removeEventListener('error',onError);
+    if(event.type==='load'&&!crashed&&ready()){resolve();return}
+    // Never evaluate partially executed code again in the same document.
+    const problem=new Error('script');
+    problem.executed=started()||crashed;
+    tag.remove();reject(problem)
+   };
+   document.head.append(tag)
+  })
+ }
+ async function load(id,code,attempt){
+  const path=byId(id).href;
+  for(let n=0;n<3;n++){
+   if(failed)return;
+   try{
+    const url=new URL(path);
+    if(n)url.searchParams.set('retry925',n);
+    await attempt(url.href);return
+   }catch(err){
+    if(failed)return;
+    if(err.executed||n===2)throw {code,executed:err.executed};
+    const offline=navigator.onLine===false;
+    status(offline?'等候網絡連線…':'正在重試載入'+codeName[code]+'…');
+    if(offline)await new Promise(ok=>window.addEventListener('online',ok,{once:true}));
+    else await pause(n?1100:350)
+   }
+  }
+ }
+ async function launch(){
+  const race=!!byId('trial925');
+  async function styles(){
+   if(race)await load('panel925','C2',url=>style(url,'--np-trial925'));
+   await load('skin925','C1',url=>style(url,'--np-kit925'))
+  }
+  async function scripts(){
+   await load('modules925','J1',url=>script(url,modulesReady,()=>!!window.npKitStarted925));
+   if(race){
+    await load('guest925','J2',url=>script(url,()=>!!window.NightGuest,()=>!!window.NightGuest));
+    await load('trial925','J3',url=>script(url,()=>!!window.Trial92,()=>!!window.Trial92))
+   }
+  }
+  // The main bundle may be prefetched but must not consume an invite, read
+  // saves or start a trial until all dependencies have been verified.
+  await Promise.all([styles(),scripts()]);
+  status('正在啟動遊戲…');
+  await load('bundle47','G1',url=>script(url,()=>typeof window.nightPassBack==='function'&&window.npGameReady925,()=>!!window.npGameStarted925));
+  card.remove();
+  if(race)window.NightGuest.host('ready');
+  window.dispatchEvent(new Event('np-ready925'))
+ }
+ launch().catch(problem=>{
+  failed=true;
+  const code=problem.code||'B1';
+  card.dataset.error=code;
+  if(byId('trial925')&&window.parent!==window)parent.postMessage('np924:failed',location.origin);
+  status((codeName[code]||'遊戲')+(problem.executed?'啟動失敗':'未能載入')+'（'+code+'）');
+  hint.textContent=problem.executed?'請重新載入。如仍有問題，請保留此畫面。':'請檢查網絡連線，再按「重新載入」。'
+ })
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+#driver93 .rcLinks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:1px;flex-shrink:0}
+#driver93 .rcLinks button{min-height:36px;font-size:clamp(12px,1.6rem,16px);padding:4px 2px;line-height:1.2;white-space:nowrap;letter-spacing:0}
+#driver93.d93Narrow .rcLinks{max-width:100%;min-width:185px}
+#rc99{font:500 16px/1.62 system-ui,"PingFang HK",sans-serif;position:fixed;inset:0;margin:0;border:0;background:#030811dc;color:#f8f6ef;width:100%;max-width:none;height:100%;max-height:none;padding:max(9px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));place-items:center;z-index:2147483647;box-sizing:border-box;touch-action:manipulation;color-scheme:dark;text-align:left;-webkit-text-size-adjust:100%;text-transform:none;letter-spacing:normal}
+#rc99[open],main#rc99{display:grid}
+#rc99::backdrop{background:#060914a6}
+#rc99 *{box-sizing:border-box;touch-action:manipulation;font-family:inherit}
+#rc99 .rcFrame{display:grid;grid-template-rows:auto minmax(0,1fr);width:min(690px,99%);height:min(640px,98%);max-height:100%;overflow:hidden;border:1px solid #516176a3;border-radius:9px;background:linear-gradient(125deg,#192431,#0a101a 84%);box-shadow:0 18px 46px #01030bb0}
+#rc99 header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 24px;background:linear-gradient(90deg,#060a12e6,#09142460),url(./assets/np80/cg07.webp) 65% 53%/cover;border-bottom:1px solid #8598aa44}
+#rc99 .rcMark{font:italic 850 12px/1.4 system-ui;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+#rc99 .rcMark:before{content:'';width:25px;height:11px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#fd5143 0 22%,transparent 22% 36%)}
+#rc99 h2{font:italic 900 clamp(21px,3.4vw,30px)/1.3 system-ui;margin:4px 0 0;letter-spacing:.06em;color:white;outline:none}
+#rc99 form{display:flex;flex-direction:column;gap:13px;overflow:auto;overscroll-behavior:contain;padding:20px 24px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#rc99 form>*{flex:none;min-width:0;max-width:100%}
+#rc99 p,#rc99 h3{font-size:1em;line-height:1.6;color:#dde5f1;margin:0;overflow-wrap:anywhere}
+#rc99 h3{color:#fff;font-weight:850;margin:0 0 3px}
+#rc99 p,#rc99 code,#rc99 pre{-webkit-user-select:text;user-select:text}
+#rc99 code{font:700 19px/1.7 ui-monospace,monospace;letter-spacing:.06em;background:#040c15;padding:12px;overflow-wrap:anywhere;text-align:center;color:#93f3e0;border-radius:5px}
+#rc99 pre{white-space:pre-wrap;font:14px/1.6 monospace;overflow-wrap:anywhere}
+#rc99 [role=status]{color:#81edd6;font-weight:700}
+#rc99 [role=status]:empty{display:none}
+#rc99 a,#rc99 summary{color:#acdbff;text-underline-offset:3px;cursor:pointer}
+#rc99 button,#rc99 input:not([type=checkbox]){appearance:none;background:#1a2839;border:1px solid #485568;border-radius:5px;color:white;min-height:45px;font:700 16px/1.25 system-ui;cursor:pointer;padding:9px 11px;letter-spacing:.035em;text-shadow:none;transform:none;max-width:100%;box-shadow:none}
+#rc99 input:not([type=checkbox]){background:#09111d;cursor:text;width:100%;font-weight:500;letter-spacing:normal}
+#rc99 label{font-size:14px;display:grid;gap:4px;color:#d9e6f6}
+#rc99 .rcCheck{display:flex;align-items:center;gap:9px;min-height:38px}
+#rc99 input[type=checkbox]{appearance:auto;width:20px;height:20px;accent-color:#f33d32}
+#rc99 button.rcOK{background:linear-gradient(116deg,#e63e30,#b21c1e);border-color:#f35849}
+#rc99 .rcClose{background:#0e1824e0;padding-inline:19px}
+#rc99 button.rcWarn,#rc99 .rcAlert{color:#ffb29e}
+#rc99 button.rcDanger{background:#9e2019;border-color:#ff8576}
+#rc99 button:active{filter:brightness(1.35)}
+#rc99 button:disabled{opacity:.5}
+#rc99 :focus-visible:not(h2){outline:2px solid #82daff;outline-offset:2px}
+#rc99 .rcChoices{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#rc99 .rcChoices button{min-height:56px;text-align:left;padding-left:17px}
+body.rcStandalone{margin:0;background:#060a12 url(./assets/np80/cg07.webp) center/cover no-repeat fixed;color:#fff;min-height:100vh}
+@media(max-height:490px),(max-width:530px){
+ #rc99{font-size:14px}
+ #rc99 header{padding:10px 14px}
+ #rc99 form{padding:12px 15px;gap:9px}
+ #rc99 .rcChoices button{min-height:44px;padding:8px 7px;font-size:14px;text-align:center}
+ #rc99 h2{font-size:22px}
+ #rc99 button{font-size:14px;min-height:40px}
+ #rc99 .rcMark{font-size:10px}
+}
+@media(max-height:250px){#rc99 header{padding:3px 10px}#rc99 .rcMark{display:none}#rc99 .rcClose{min-height:32px}}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a101a"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Bb52ZJvdfPbuCTpFkbrJG10H9+FAj0WsHkPhN6v9mfU='; connect-src https://ioorldngfyihbylocaok.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>港山夜行 ｜ 私隱政策</title><link rel="stylesheet" href="./rc99.css?v=99.0">
+<script>// Keep game state inside the R99 playtest without modifying Web Storage globals.
+(()=>{
+ const scope='rc99:',select=kind=>window[kind+'Storage'];
+ for(const k of ['local','session']){
+  const storage=()=>select(k);
+  const names=()=>Object.keys(storage()).filter(x=>x.startsWith(scope));
+  const cache=Object.freeze({
+   getItem:key=>storage().getItem(scope+key),
+   setItem:(key,value)=>storage().setItem(scope+key,value),
+   removeItem:key=>storage().removeItem(scope+key),
+   get length(){return names().length},
+   key:i=>names()[i]?.slice(scope.length)??null,
+   clear:()=>names().forEach(n=>storage().removeItem(n))
+  });
+  Object.defineProperty(window,'rc99'+k,{value:cache});
+ }
+ window.addEventListener('storage',ev=>{
+  if(!ev.isTrusted||ev.key===null)return;
+  ev.stopImmediatePropagation();
+  if(ev.key.startsWith(scope))window.dispatchEvent(new StorageEvent('storage',{key:ev.key.slice(scope.length),oldValue:ev.oldValue,newValue:ev.newValue,url:ev.url,storageArea:ev.storageArea}));
+ },true);
+})();
+</script>
+<script defer src="./guest.js?v=99.0"></script><script defer src="./centre.js?v=99.0"></script>
+</head><body class="rcStandalone" data-rc-public="privacy">
+<noscript>港山夜行 ｜ 私隱政策。請開啟 JavaScript 以使用自助功能。一般技術問題可至 <a href="https://github.com/dickylaw/night-pass/issues">開發者的公開問題頁</a>，請勿公開帳密、存檔或任何私人資料。</noscript></body></html>
