@@ -15,16 +15,11 @@ python3 - <<'PY'
 from pathlib import Path
 p=Path('iphone/ios/NightPass/main.m')
 s=p.read_text()
-needle='    if (!code.length)'
-assert s.count(needle)==1
-p.write_text(s.replace(needle,'''#if TARGET_OS_SIMULATOR
-    NSString *action = NSProcessInfo.processInfo.environment[@"CAPTURE_MENU"];
-    if ([@[@"story",@"clock",@"garage",@"race",@"school65"] containsObject:action]) {
-        NSString *test = @"\\n;(() => { const ready = setInterval(()=>{const a=k=>document.querySelector('[data-a='+k+']');if(!a('story')?.offsetWidth)return;clearInterval(ready);const tap=k=>a(k)?.click();setTimeout(()=>{const k='%@';if(k==='garage'){tap('motor65');setTimeout(()=>tap('garage'),850)} else if(k==='race'){tap('clock');setTimeout(()=>tap('rain1'),700);setTimeout(()=>tap('start'),1400)}else tap(k);},900)},250)})();";
-        code = [code stringByAppendingFormat:test, action];
-    }
-#endif
-'''+needle))
+methods=Path('simshots/inspect.m.inc').read_text()
+assert s.count('@implementation NPGame')==1
+s=s.replace('@implementation NPGame', '@implementation NPGame'+chr(10)+methods)
+s=s.replace('    [self loadGame];','    [self loadGame];'+chr(10)+'    [self event:@"Starting"]; [self watchMenu:0];',1)
+p.write_text(s)
 PY
 work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/snap.XXXXXXXX")"
 xcodebuild -project iphone/ios/NightPass.xcodeproj -scheme NightPass -derivedDataPath "$work/DD" \
@@ -35,11 +30,23 @@ python3 iphone/ios/tests/verify.py "$app"
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$app"
 mkdir -p captures
-for item in home story clock garage race school65; do
-  echo "Launching $item"
-  SIMCTL_CHILD_CAPTURE_MENU="$item" xcrun simctl launch --terminate-running-process "$udid" hk.nightpass.game
-  sleep 14
-  xcrun simctl io "$udid" screenshot "captures/$item.png"
-  sips -g pixelHeight -g pixelWidth "captures/$item.png"
-  if [ "$item" = race ]; then sleep 7; xcrun simctl io "$udid" screenshot "captures/race2.png"; fi
+data="$(xcrun simctl get_app_container "$udid" hk.nightpass.game data)/Documents"
+xcrun simctl launch "$udid" hk.nightpass.game
+for i in {1..90}; do
+  sleep 5
+  if [ -f "$data/R99-progress.txt" ]; then
+    note="$(cat "$data/R99-progress.txt")"
+    echo "$note"
+    cp "$data/R99-progress.txt" captures/
+    for f in "$data"/0*.png; do
+      [ ! -f "$f" ] || [ -f "captures/$(basename "$f")" ] || cp "$f" captures/
+    done
+    if [ "$note" = Finished ]; then break; fi
+  fi
+  if [ "$i" = 28 ] || [ "$i" = 56 ]; then
+    xcrun simctl io "$udid" screenshot "captures/boot-$i.png" || true
+  fi
 done
+ls -lh captures
+test -s captures/01-Home.png
+test -s captures/03-Clock.png
