@@ -70,6 +70,11 @@
   document.addEventListener('DOMContentLoaded', () => {
     const style = document.createElement('style');
     style.textContent = '[data-a="full"]{display:none!important}';
+    // Chapter numbers must clear either landscape cutout, even on WebKit
+    // versions that initially report zero for a safe-area inset.
+    style.textContent += '@media (orientation:landscape){#game .book80 .spread80{'+
+      'left:max(6.5vw,env(safe-area-inset-left,0px));'+
+      'right:max(6.5vw,env(safe-area-inset-right,0px))}}';
     document.head.append(style);
   }, {once:true});
   document.addEventListener('click', e => {

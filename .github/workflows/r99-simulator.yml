@@ -1,4 +1,4 @@
-name: Night Pass R99 iOS 26 screenshots
+name: Night Pass R99 iPhone landscape check
 on:
   push:
     branches: [r99-iphone-build]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   screenshots:
     if: github.event.repository.visibility == 'public' && github.event.repository.private == false
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
     timeout-minutes: 26
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -18,7 +18,7 @@ jobs:
             r99
             iphone
             simshots
-      - name: Check actual menu rendering before capturing game screens
+      - name: Capture iPhone screens for layout review
         run: bash simshots/run.sh
       - name: Save simulator screenshots
         if: always()

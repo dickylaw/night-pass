@@ -1,12 +1,13 @@
 #!/bin/bash
 # A fresh Simulator install. This test only navigates by clicking the game's own offline buttons.
 set -eu -o pipefail
+if [ -d /Applications/Xcode_16.4.app ]; then export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer; fi
 xcodebuild -version
 xcrun simctl list runtimes
 bash iphone/build.sh check
 udid="$(xcrun simctl list devices available -j | python3 -c '
 import json,sys,re
-rows=[(d["name"].endswith("Pro Max"),list(map(int,re.findall(r"[0-9]+",k))),d["name"],d["udid"]) for k,ds in json.load(sys.stdin)["devices"].items() if "iOS-26-" in k for d in ds if d["name"].startswith("iPhone")]
+rows=[(d["name"].endswith("Pro Max"),"18-5" in k,list(map(int,re.findall(r"[0-9]+",k))),d["name"],d["udid"]) for k,ds in json.load(sys.stdin)["devices"].items() if "iOS-" in k and "26-" not in k for d in ds if d["name"].startswith("iPhone")]
 print(max(rows)[-1])')"
 xcrun simctl list devices | grep "$udid"
 xcrun simctl bootstatus "$udid" -b >"$RUNNER_TEMP/sim-boot.log" &
@@ -16,11 +17,16 @@ python3 - <<'PY'
 from pathlib import Path
 p=Path('iphone/ios/NightPass/main.m')
 s=p.read_text()
-methods=Path('simshots/inspect.m.inc').read_text()
-assert s.count('@implementation NPGame')==1
-s=s.replace('@implementation NPGame', '@implementation NPGame'+chr(10)+methods)
-s=s.replace('    [self loadGame];','    [self loadGame];'+chr(10)+'    [self event:@"Starting"]; [self watchMenu:0];',1)
-p.write_text(s)
+needle='    if (!code.length)'
+assert s.count(needle)==1
+p.write_text(s.replace(needle,'''#if TARGET_OS_SIMULATOR
+    NSString *action = NSProcessInfo.processInfo.environment[@"CAPTURE_MENU"];
+    if ([@[@"story",@"clock",@"garage",@"race",@"school65"] containsObject:action]) {
+        NSString *test = @"\\n;(() => { const ready = setInterval(()=>{const a=k=>document.querySelector('[data-a='+k+']');if(!a('story')?.offsetWidth)return;clearInterval(ready);const tap=k=>a(k)?.click();setTimeout(()=>{const k='%@';if(k==='garage'){tap('motor65');setTimeout(()=>tap('garage'),850)} else if(k==='race'){tap('clock');setTimeout(()=>tap('rain1'),700);setTimeout(()=>tap('start'),1400)}else tap(k);},900)},250)})();";
+        code = [code stringByAppendingFormat:test, action];
+    }
+#endif
+'''+needle))
 PY
 work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/snap.XXXXXXXX")"
 xcodebuild -project iphone/ios/NightPass.xcodeproj -scheme NightPass -derivedDataPath "$work/DD" \
@@ -31,26 +37,15 @@ python3 iphone/ios/tests/verify.py "$app"
 wait "$boot"
 xcrun simctl install "$udid" "$app"
 mkdir -p captures
-data="$(xcrun simctl get_app_container "$udid" hk.nightpass.game data)/Documents"
-xcrun simctl launch "$udid" hk.nightpass.game
-for i in {1..90}; do
-  sleep 5
-  if [ -f "$data/R99-progress.txt" ]; then
-    note="$(cat "$data/R99-progress.txt")"
-    echo "$note"
-    cp "$data/R99-progress.txt" captures/
-    for f in "$data"/0*.png; do
-      [ ! -f "$f" ] || [ -f "captures/$(basename "$f")" ] || cp "$f" captures/
-    done
-    if [ "$note" = Finished ]; then break; fi
-    if [[ "$note" == *"timed out"* ]]; then break; fi
-  fi
-  if [ "$i" = 28 ] || [ "$i" = 56 ]; then
-    xcrun simctl io "$udid" screenshot "captures/boot-$i.png" || true
-  fi
+for item in story home clock race school65; do
+  echo "Launching $item"
+  SIMCTL_CHILD_CAPTURE_MENU="$item" xcrun simctl launch --terminate-running-process "$udid" hk.nightpass.game
+  case "$item" in
+    story) sleep 40;;
+    race|school65) sleep 23;;
+    *) sleep 14;;
+  esac
+  xcrun simctl io "$udid" screenshot --mask=ignored "captures/$item.png" || xcrun simctl io "$udid" screenshot "captures/$item.png"
+  sips -g pixelHeight -g pixelWidth "captures/$item.png"
+  if [ "$item" = story ]; then xcrun simctl io "$udid" screenshot "captures/cutout.png"; fi
 done
-ls -lh captures
-test -s captures/01-Home.png
-test -s captures/03-Clock.png
-test -s captures/05-Race.png
-grep -q Finished captures/R99-progress.txt

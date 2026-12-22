@@ -64,5 +64,6 @@ vm.runInContext(code,run);
  assert.equal(fixtures.at(-1).name,a.download);
  a.download='bad.bin';a.click();assert.equal(clicked,1);
  listeners.DOMContentLoaded();assert.match(css,/data-a="full"/);
+ assert.ok(css.includes('.book80 .spread80') && ['left','right'].every(side=>css.includes('safe-area-inset-'+side)));
  console.log('PASS iOS JS bridge / local SHA / save + photo export / cancellation / fullscreen control');
 })().catch(e=>{console.error(e);process.exitCode=1});
