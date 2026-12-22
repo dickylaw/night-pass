@@ -8,12 +8,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: r99-public-preview-${{ github.ref }}
+  group: r99-iphone-xcode-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     if: github.event.repository.visibility == 'public' && github.event.repository.private == false
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
