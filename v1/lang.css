@@ -1,0 +1,58 @@
+#game .startScreen47 .homeTop .npLocaleRow,.startScreen47 .homeTop .npLocaleRow{position:absolute;top:calc(100% + max(5px,.72rem));right:0;display:flex;align-items:center;gap:.76rem;white-space:nowrap}
+.startScreen47 .homeTop .npLocaleRow [data-a="account93"]{position:static!important}
+.startScreen47 .homeTop #npLanguage{display:flex;position:static;align-items:center;justify-content:center;gap:.7rem;min-height:clamp(38px,5.2rem,58px);padding:0 1.35rem;color:#e1fffa;background:linear-gradient(110deg,#10292ef7,#101a25ed);border:1px solid #528480;border-radius:.55rem;font-size:clamp(12px,1.89rem,21px);font-weight:700;cursor:pointer;letter-spacing:0}
+#npLanguage svg{height:1.26em;width:1.26em;color:#86eadf}
+#npLocaleDialog,#npLocaleDialog *{box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang HK",sans-serif;letter-spacing:normal}
+#npLocaleDialog{position:fixed;inset:0;z-index:2147483646;width:min(368px,90vw);height:auto;max-height:92dvh;overflow:auto;margin:auto;padding:16px 19px 20px;background:linear-gradient(125deg,#182334,#0a111d);color:#fff;border:1px solid #6c859d;border-radius:13px;box-shadow:0 16px 70px #000a;touch-action:manipulation}
+#npLocaleDialog::backdrop{background:#030913b8;backdrop-filter:blur(4px)}
+#npLocaleDialog header,#npLocaleDialog button{display:flex;align-items:center;gap:10px}
+#npLocaleDialog h2{margin:0 auto 0 0;font-size:20px;font-weight:700}
+#npLocaleDialog h2 span{font-size:12px;color:#a0b4c9;letter-spacing:1.8px}
+#npLocaleDialog button{appearance:none;border-radius:7px;width:100%;margin-top:10px;padding:10px 16px;min-height:48px;border:1px solid #415269;color:white;background:#ffffff06;font-size:17px;line-height:1.15;cursor:pointer}
+#npLocaleDialog .npDismiss{margin:0;padding:0;width:38px;min-height:36px;justify-content:center;background:none;border:0;font-size:28px}
+#npLocaleDialog button small{font-size:13px;color:#c3cfdd}
+#npLocaleDialog button i{margin-left:auto;font-style:normal;font-size:21px}
+#npLocaleDialog button[aria-pressed=true]{background:#093f43;border-color:#5be1cf;color:#a3fff0}
+#npLocaleDialog button:hover,#npLocaleDialog button:focus-visible,#npLanguage:focus-visible{outline:2px solid #d6fffa;outline-offset:1px}
+html[data-nplang=en] #np14mini.np25hot:after{content:"HOT BRAKES"!important}
+html[data-nplang=en] .startScreen47 :is(button,.title47 b,.dock65 b,.dock65 small,.homeTop b,.actions65 b){letter-spacing:0!important}
+html[data-nplang=en] .startScreen47 .dock65 button b{font-size:clamp(11px,1.95rem,22px)!important}
+html[data-nplang=en] .startScreen47 .dock65 button small{font-size:clamp(9px,1.5rem,16px)!important}
+html[data-nplang=en] .startScreen47 .actions65 b{font-size:clamp(12px,2rem,24px)!important}
+html[data-nplang=en] .startScreen47 .homeTop :is(.smallBtn,.bondHome46 b){font-size:clamp(11px,1.8rem,20px)!important}
+html[data-nplang=en] .s80dialog p{letter-spacing:0!important;word-break:normal!important;overflow-wrap:break-word}
+#npLocaleDialog[open]{height:fit-content;min-height:0}
+html[data-nplang=en] .world931 .pair {grid-template-columns:minmax(5.9em,auto) 1fr 1fr!important}
+html[data-nplang=en] .world931 .pair strong {font-size:.84em;letter-spacing:0}
+html[data-nplang=en] #route.select{font-size:clamp(13px,2.38rem,28px);letter-spacing:0;justify-content:flex-start;text-align:left}
+html[data-nplang=en] #title{white-space:normal;line-height:1.04;letter-spacing:0}
+html[data-nplang=en] :is(.world931,#trial92) .npTitle small.en{display:none}
+html[data-nplang=en] #game .npR19grid strong{bottom:3.68rem;font-size:1.76rem;letter-spacing:0}
+html[data-nplang=en] #game .npR19grid small{white-space:normal;bottom:.64rem;font-size:1.24rem;text-wrap:balance;line-height:1.12}
+html[data-nplang=en] #game .readMenu58 nav button{padding-inline:.18rem;justify-content:center;white-space:normal}
+html[data-nplang=en] #game .readMenu58 nav b{font-size:1.55rem;letter-spacing:0;line-height:1.03}
+html[data-nplang=en] #game .readMenu58 nav small{font-size:1.35rem;letter-spacing:0}
+html[data-nplang=en] #game .rv602 nav b{font-size:1.43rem;line-height:1.08;letter-spacing:0;white-space:normal;padding-bottom:.38rem}
+html[data-nplang=en] #game .rv602 nav img{height:100%;object-fit:cover;object-position:center 28%}
+html[data-nplang=en] #game .bkJob :is(small,b){letter-spacing:0;white-space:normal;line-height:1.11;font-size:1.49rem}
+html[data-nplang=en] #game .shop .partRow>b{width:7.3rem;font-size:1.42rem;letter-spacing:0;line-height:1.05;white-space:normal;flex-shrink:0}
+html[data-nplang=en] #game .shop .looks .partRow .picks button[data-a]{font-size:1.32rem;line-height:1.1;letter-spacing:0;white-space:normal}
+html[data-nplang=en] .startScreen47 .play48 span{font-variant-emoji:text}
+html[data-nplang=en] .scene80 button[data-scenecmd]{letter-spacing:0}
+html[data-nplang=en] #game .hand{letter-spacing:0;font-size:1.38rem}
+html[data-nplang=en] .world931 #boardTitle .en{display:none}
+html[data-nplang=en] #game .spread80 nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-nplang=en] #game .spread80 nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12em;min-width:0;white-space:normal;letter-spacing:0;font-size:min(1.47vmax,3.04vmin);line-height:1.04;padding:0 1px;text-align:center}
+html[data-nplang=en] #game .spread80 nav button small{display:block;font-size:.78em;letter-spacing:.13em;line-height:1.05}
+html[data-nplang=en] #game .rail80 button span{font-size:min(1.87vmax,3.65vmin);letter-spacing:0}
+html[data-nplang=en] #game .spread80 h1{font-size:min(3.2vmax,6.6vmin);letter-spacing:0;line-height:1.05}
+html[data-nplang=en] #game .setup .route h2{font-size:2.43rem!important;letter-spacing:0;line-height:1.09;white-space:normal}
+html[data-nplang=en] #game .setup .route .tiny{font-size:1.41rem;letter-spacing:0}
+html[data-nplang=en] #game .setup :is(.buttonrow button,.buttonrow>span,.smallBtn){font-size:1.64rem!important;letter-spacing:0!important}
+html[data-nplang=en] #game .setup .route .buttons{min-width:10rem;flex-shrink:0}
+html[data-nplang=en] #game .kinTabs45 button{font-size:1.61rem!important;letter-spacing:0!important;gap:.14rem}
+html[data-nplang=en] #game :is(.book80,.kinTabs45,.s80dialog,.rv602) :is(p,b,button:not(.num),blockquote){font-family:Arial,"Liberation Sans",system-ui,sans-serif}
+html[data-nplang=en] #game :is(.presets,.paintcap)>b{width:7.3rem;min-width:7.3rem;flex-shrink:0;font-size:1.42rem;letter-spacing:0;white-space:normal}
+html[data-nplang=en] #game .presets button{font-size:1.42rem;letter-spacing:0;padding-inline:.1rem}
+html[data-nplang=en] #game .shopHeader strong{font-family:Arial,"Liberation Sans",system-ui,sans-serif;letter-spacing:.035em}
+html[data-nplang=en] .room607 :is(.voice607 p,.voice607 span,.who607 small,.rack607 small){font-family:Arial,"Liberation Sans",system-ui,sans-serif;letter-spacing:0}
