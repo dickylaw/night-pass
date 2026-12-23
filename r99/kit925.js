@@ -7986,7 +7986,7 @@ window.NightGuest=window.NightGuest||(()=>{
   return r
  }
  return Object.freeze({id,call,host,account,auth,clear,removeRemote,resetPassword,forgetGuest,
-  enter(q){window.rc99session.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=99.0')},
+  enter(q){window.rc99session.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=99.1')},
   ticket(){try{return JSON.parse(window.rc99session.getItem(tab)||'null')}catch{return null}}
  })
 })();
@@ -8019,12 +8019,13 @@ window.NightRC99=(()=>{
    case 'security':return '<p>已登入　<b>'+esc(name||'')+'</b></p>'+paragraph('密碼及復原','復原碼只顯示一次。忘記密碼時可用它重設。更改密碼或產生新碼後，舊碼即時失效。')+action('recovery','領取新復原碼','rcOK')+action('privacy','查閱私隱政策')+action('delete','刪除帳戶','rcWarn');
    case 'reset':return '<p>使用已保存的復原碼。成功後所有裝置需重新登入，請再領取新碼。</p>'+username+field('code','一次性復原碼','password','off',48)+newPass+submit('確認重設密碼');
    case 'recovery':return '<p>確認密碼後會產生一組新復原碼。之前保存的復原碼將即時失效。</p>'+password+submit('產生新復原碼');
-   case 'delete':return '<p class="rcAlert">此操作無法復原。完成後所有裝置將登出。</p>'+paragraph('會刪除','登入資料、復原碼、雲端存檔、已合併的世界排名、公開代號和走線。')+paragraph('不受影響','各裝置上的本機存檔、已匯出的備份及未合併的訪客紀錄。只想移除排名，請到世界計時榜的「車手資料」。')+(publicSite()||!name?username:'<p>即將刪除　<b>'+esc(name)+'</b></p>')+password+ack('我明白刪除的資料無法復原')+submit('繼續確認','rcDanger')+action('reset','忘記密碼')+action('privacy','私隱政策');
+   case 'delete':return '<p class="rcAlert">此操作無法復原。完成後所有裝置將登出。</p>'+paragraph('會刪除','登入資料、復原碼、雲端存檔、已合併的世界排名、公開暱稱、地區和走線。')+paragraph('不受影響','各裝置上的本機存檔、已匯出的備份及未合併的訪客紀錄。只想移除排名，請到世界計時榜的「車手資料」。')+(publicSite()||!name?username:'<p>即將刪除　<b>'+esc(name)+'</b></p>')+password+ack('我明白刪除的資料無法復原')+submit('繼續確認','rcDanger')+action('reset','忘記密碼')+action('privacy','私隱政策');
    case 'visitor':return '<p>請在使用訪客模式的原裝置操作。將刪除此訪客的世界排名、走線及本機訪客識別，保留單機遊戲進度。已合併到帳戶的成績須在該帳戶另行處理。</p>'+ack('我明白訪客紀錄將無法復原')+submit('刪除此訪客資料','rcDanger');
-   case 'privacy':return '<p>《港山夜行》　／　dickylaw<br>版本 R99　・　2026 年 12 月 22 日</p>'+
+   case 'privacy':return '<p>《港山夜行》　／　dickylaw<br>版本 R99.1　・　2026 年 12 月 23 日</p>'+
     paragraph('本機遊戲','無須註冊即可進行單機賽事。本機會保留進度、設定、重播和匯入的好友紀錄。登出不會清除這些資料。共用裝置請先匯出必要備份，再清除本站或應用程式資料。')+
     paragraph('帳戶與同步','登入名稱及密碼以加密連線送至驗證服務。伺服器保留帳戶識別、密碼及復原碼的驗證值。登入憑證存放於裝置，伺服器登入期限最長 30 天。登入後可跨裝置同步可攜存檔，包括故事、車房、個人及好友圈速和本機走線。存檔只供該帳戶取回。')+
-    paragraph('訪客與世界計時','訪客使用本機產生的隨機識別。出發時送出賽道、場次及自行選填的地區代碼，場次票有效 30 分鐘。提交成績時會傳送油門、煞車、轉向和手掣紀錄供服務重演核實。榜上公開系統代號、地區、時間和碰撞次數，無須填寫真名。')+
+    paragraph('訪客與世界計時','訪客以本機產生的隨機識別參賽。儲存公開暱稱及地區後，所有組別的舊成績及追影會即時更新。暱稱留空會使用系統代號，地區可選「不公開」。登入名稱不會自動公開。請勿使用真名或私人資料。')+
+    paragraph('比賽紀錄','出發時送出賽道、場次和所選地區，場次票有效 30 分鐘。提交成績時會傳送油門、煞車、轉向和手掣紀錄供重演核實。榜上顯示車手暱稱或代號、所選地區、時間和碰撞次數。未有上榜紀錄的車手資料可於儲存 30 天後清理。')+
     paragraph('追影與好友連線','選擇分享且刷新最佳成績時，其他車手可以取得追影走線。可在車手資料撤回全部公開走線。舊最佳的分享不會因較慢一場的選擇改變。撤回無法收回他人已下載的副本。好友直連會交換網絡位址，跨網開房使用 Cloudflare STUN，請只邀請信任的朋友。')+
     paragraph('處理和保存','網頁由 GitHub Pages 託管，帳戶、存檔及排名透過 Supabase 處理。網絡服務需處理 IP 及連線資料，登入服務以 IP 摘要限制濫用。服務商的安全日誌及輪替備份依各自保留設定管理。遊戲沒有廣告追蹤功能。')+
     paragraph('查閱及刪除','本區只供 R99 測試，未移入舊版帳戶。帳戶和存檔保留至刪除或結束測試。世界最佳及公開走線可另行移除。確認刪帳後系統即時處理主資料庫資料及所有登入。未合併的訪客請在原裝置清除。對已匯出檔案、服務商輪替備份及安全記錄，處理範圍不同。遭封鎖的訪客會保留阻止再次濫用所需的識別及封鎖狀態，直至解除封鎖。')+

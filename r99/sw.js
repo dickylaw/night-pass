@@ -1,5 +1,5 @@
 const CACHE_PREFIX='np92-static:'+self.registration.scope+':';
-const VERSION='99.0';
+const VERSION='99.1';
 const SHELL=CACHE_PREFIX+VERSION;
 const RUNTIME=CACHE_PREFIX+"runtime-"+VERSION;
 const MUSIC75='night-pass-music-99';

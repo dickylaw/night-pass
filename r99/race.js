@@ -19,7 +19,7 @@ window.Trial92=(()=>{
  const limit=108000;
  const fmt=ms=>[String(Math.floor(ms/60000)).padStart(2,'0'),String(Math.floor(ms/1000)%60).padStart(2,'0')].join(':')+'.'+String(ms%1000).padStart(3,'0');
  function back(){
-  const q=rules?'?v=99.0&route='+rules.route+'&reverse='+(+rules.reverse)+'&rain='+(+rules.rain)+(rules.filter?'&region='+encodeURIComponent(rules.filter):''):'?v=99.0';
+  const q=rules?'?v=99.1&route='+rules.route+'&reverse='+(+rules.reverse)+'&rain='+(+rules.rain)+(rules.filter?'&region='+encodeURIComponent(rules.filter):''):'?v=99.1';
   NightGuest.clear();
   if(navigator.onLine===false&&NightGuest.host('home'))return;
   NightGuest.host('loading');
@@ -103,7 +103,7 @@ window.Trial92=(()=>{
  }
  function end(run){
   const local=Math.round(run.time*1000);
-  const d=panel('FINISH',fmt(local),ticks>limit?'超過 15 分鐘，這次成績僅供參考。':'碰撞 '+run.p.hit+' 次　·　尚未提交\n提交後將重演操作，並更新所有組別的公開暱稱和地區。');
+  const d=panel('FINISH',fmt(local),ticks>limit?'超過 15 分鐘，這次成績僅供參考。':'碰撞 '+run.p.hit+' 次　·　尚未提交\n提交後會重演操作，核實後以現有公開暱稱或代號上榜。');
   if(ticks>limit)return;
   const label=document.createElement('label'),share=document.createElement('input');
   share.type='checkbox';share.id='share92';label.append(share,'刷新個人最佳時，分享走線供其他車手追影');

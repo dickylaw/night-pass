@@ -166,7 +166,7 @@ window.NightGuest=window.NightGuest||(()=>{
   return r
  }
  return Object.freeze({id,call,host,account,auth,clear,removeRemote,resetPassword,forgetGuest,
-  enter(q){window.rc99session.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=99.0')},
+  enter(q){window.rc99session.setItem(tab,JSON.stringify(q));host('loading');location.replace('./race.html?v=99.1')},
   ticket(){try{return JSON.parse(window.rc99session.getItem(tab)||'null')}catch{return null}}
  })
 })();

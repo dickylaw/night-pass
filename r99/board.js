@@ -20,8 +20,9 @@
  const params=new URLSearchParams(location.search);
  let route=/^([0-9]|1[0-2])$/.test(params.get('route'))?Number(params.get('route')):5;
  let reverse=params.get('reverse')==='1', rain=params.get('rain')==='1';
- let request=0, pending=false, timer, touched=false;
- let connected=false,epoch=0,device='',erasing=false;
+ let request=0, pending=false, saving=false, managing=false;
+ let connected=false,epoch=0,erasing=false;
+ let saved=null;
  if(!window.NightGuest?.account){
   $('start').disabled=true;$('identity').textContent='未連線';$('note').textContent='計時站未能載入，請重新整理頁面。';return
  }
@@ -45,13 +46,79 @@
  const delta=(ms,lead)=>ms===lead?'領先':'+'+((ms-lead)/1000).toFixed(3);
  const text=(el,str)=>{el.textContent=str;return el};
  const part=(tag,str)=>text(document.createElement(tag),str);
+ // Same codes as np99board.region99. Keep the filter independent of the
+ // driver's public region, including each selector's different empty state.
+ const regions=new Set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '));
+ const common={HK:'香港',MO:'澳門',TW:'台灣',CN:'中國內地',JP:'日本',SG:'新加坡',MY:'馬來西亞',KR:'韓國',TH:'泰國',US:'美國',CA:'加拿大',GB:'英國',AU:'澳洲',NZ:'紐西蘭'};
+ let names;
+ try{names=new Intl.DisplayNames(['zh-Hant-HK','zh-Hant'],{type:'region'})}catch{}
+ function populateRegions(){
+  const nearby=document.createElement('optgroup'),others=document.createElement('optgroup');
+  nearby.label='常用地區';others.label='其他地區 · 按代碼排序';
+  for(const [code,label] of Object.entries(common))nearby.append(new Option(label,code));
+  for(const code of regions){
+   if(common[code])continue;
+   const label=names?.of(code);
+   others.append(new Option(label&&label!==code?code+' · '+label:code,code))
+  }
+  $('region').append(nearby,others);
+  $('filter').append(nearby.cloneNode(true),others.cloneNode(true))
+ }
+ populateRegions();
+ const selectedRegion=id=>regions.has($(id).value)?$(id).value:'';
+ const nickname=()=>$('name').value.trim().normalize('NFC');
+ const dirty=()=>!!saved&&(nickname()!==saved.name||selectedRegion('region')!==saved.region);
+ function syncControls(){
+  const busy=pending||saving||managing;
+  $('name').disabled=$('region').disabled=$('start').disabled=!connected||busy;
+  $('saveProfile').disabled=!connected||busy||!dirty();
+  $('manage').disabled=$('retry').disabled=busy;
+  $('wipe').disabled=$('unshare').disabled=busy;
+  text($('saveProfile'),saving?'儲存中…':'儲存資料')
+ }
+ function profile(p,keepDraft=false){
+  saved={name:p.customName||'',region:regions.has(p.region)?p.region:''};
+  $('name').placeholder=p.alias||(!p.customName&&p.name)||'自動分配';
+  if(!keepDraft){
+   $('name').value=saved.name;
+   $('region').value=saved.region;
+   $('name').removeAttribute('aria-invalid')
+  }
+  syncControls()
+ }
+ function edited(){
+  $('name').removeAttribute('aria-invalid');
+  syncControls();
+  if(connected)note(dirty()?'儲存後所有排名會顯示新暱稱及所選地區。':standard)
+ }
+ async function saveProfile(){
+  if(!connected||pending||saving||managing||!dirty())return;
+  const name=nickname(),region=selectedRegion('region');
+  if(name&&(!/^[\p{L}\p{N} _-]{1,16}$/u.test(name)||!/[\p{L}\p{N}]/u.test(name))){
+   $('name').setAttribute('aria-invalid','true');
+   note([...name].length>16?'暱稱最多 16 字。':'請用文字或數字，可加空格、底線及短橫。',true);
+   $('name').focus();return
+  }
+  saving=true;syncControls();note('正在儲存車手資料…');
+  try{
+   const p=await api('profile',{name,region});
+   if(!connected)return;
+   if(p.customName!==name||p.region!==region)throw Error('未能確認儲存，請重新連線。');
+   profile(p);
+   note('已儲存，所有排名已更新。');
+   update()
+  }catch(e){
+   if(e.status===401||e.status===403)unavailable(e);
+   else note(e.message||'未能儲存，請稍後再試。',true)
+  }finally{saving=false;syncControls()}
+ }
  function identity(state,label,hint){
   text($('identity'),label).dataset.state=state;
   text($('infoTitle'),'車手資料 · '+label);
   text($('identityHint'),hint)
  }
  function driver(){
-  if(owner93)identity('account','已登入','登入同一帳戶即可共用排名。公開代號由系統分配，登入名稱不會上榜。');
+  if(owner93)identity('account','已登入','登入同一帳戶即可共用排名。更改公開暱稱不會改動登入名稱、存檔或成績。');
   else identity('guest','訪客','不同裝置的訪客身分各自獨立。清除資料前，請到「主選單 → 帳戶登入」註冊或登入，合併訪客紀錄。')
  }
  function note(msg=standard,bad=false){
@@ -131,26 +198,23 @@
   text($('back'),mountain?'上山':'回程');
   for(const [id,on] of [['out',!reverse],['back',reverse],['dry',!rain],['wet',rain]])$(id).setAttribute('aria-pressed',String(on));
   text($('group'),[track[0],$(reverse?'back':'out').textContent,rain?'雨天':'乾地'].join(' · '));
-  const q=new URLSearchParams({v:"99.0",route,reverse:+reverse,rain:+rain});
-  if($('filter').value)q.set('region',$('filter').value);
+  const q=new URLSearchParams({v:"99.1",route,reverse:+reverse,rain:+rain});
+  const region=selectedRegion('filter');
+  if(region)q.set('region',region);
   history.replaceState(null,'','./world.html?'+q);
   if(!connected)return;
-  clearTimeout(timer);const token=++request;
-  const region=$('filter').value;
-  if(region&&!/^[A-Z]{2}$/.test(region)){
-   status('請輸入兩個英文字母','例如 HK、JP。留空顯示所有地區。');return;
-  }
+  const token=++request;
   status('正在讀取成績');
   api('board',{course:4*route+2*Number(reverse)+Number(rain),region}).then(data=>{if(token===request)show(data)})
     .catch(e=>{if(token!==request)return;if(e.status===401||e.status===403)unavailable(e);else status('暫時未能讀取計時榜',e.message)});
  }
  async function start(ghost){
-  if(pending||!connected)return;
-  const region=$('region').value.trim().toUpperCase();
-  if(region&&!/^[A-Z]{2}$/.test(region)){
-   note('地區可留空，或填兩個英文字母，例如 HK。',true);
-   $('region').focus();return;
+  if(pending||saving||managing||!connected)return;
+  if(dirty()){
+   note('請先按「儲存資料」更新排名，再出發。',true);
+   $('saveProfile').focus();return
   }
+  const region=saved.region;
   pending=true;text($('start').querySelector('span'),'準備賽道中…');
   document.querySelectorAll('button,select,input').forEach(b=>b.disabled=true);
   note('正在準備賽道…');
@@ -158,10 +222,11 @@
    const course=4*route+2*Number(reverse)+Number(rain);
    const {raceId,name}=await api('start',{region,course});
    if(!raceId)throw Error('未收到場次，請再出發。');
-   NightGuest.enter({raceId,owner93,route,reverse,rain,name,group:$('group').textContent,filter:/^[A-Z]{2}$/.test($('filter').value)?$('filter').value:'',ghost:ghost||null});
+   NightGuest.enter({raceId,owner93,route,reverse,rain,name,group:$('group').textContent,filter:selectedRegion('filter'),ghost:ghost||null});
   }catch(e){
    pending=false;text($('start').querySelector('span'),'出發計時');
    document.querySelectorAll('button,select,input').forEach(b=>b.disabled=false);
+   syncControls();
    if(e.status===401||e.status===403)return unavailable(e);
    note(e.status===429?'出發次數較多，請稍候再試。':e.message,true);
   }
@@ -189,20 +254,20 @@
  $('wet').onclick=()=>{rain=true;update()};
  $('dry').onclick=()=>{rain=false;update()};
  $('pilot').onsubmit=e=>{e.preventDefault();start()};
- $('pilot').oninput=()=>{touched=true;if(connected)note()};
+ $('name').oninput=edited;
+ $('name').onblur=()=>{$('name').value=nickname()};
+ $('region').onchange=edited;
+ $('saveProfile').onclick=saveProfile;
  $('refresh').onclick=()=>connected?update():connect();
- $('filter').value=/^[A-Z]{2}$/.test(params.get('region'))?params.get('region'):'';
- $('filter').oninput=()=>{clearTimeout(timer);$('filter').value=$('filter').value.toUpperCase();timer=setTimeout(update,180)};
- for(const id of ['filter','name','region']){
-  $(id).onkeydown=e=>{
-   if(e.key!=='Enter'||e.isComposing)return;
-   e.preventDefault();$(id).blur();if(id==='filter')update()
-  }
- }
- $('region').oninput=()=>{$('region').value=$('region').value.toUpperCase()};
+ $('filter').value=regions.has(params.get('region'))?params.get('region'):'';
+ $('filter').onchange=update;
+ $('name').onkeydown=e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();$('name').blur()
+ };
  function lock(on){
   connected=!on;
-  $('start').disabled=on;
+  syncControls();
   $('wipe').hidden=on;$('unshare').hidden=on;
   $('start').querySelector('span').textContent=on?'暫未連線':'出發計時';
  }
@@ -221,24 +286,24 @@
   }else{status('暫時未能連線',e.message);note('可按更新重試，或返回主選單玩單機模式。')}
  }
  async function connect(){
+  if(saving||pending||managing)return;
   const n=++epoch;++request;lock(true);text($('start').querySelector('span'),'連線中…');status('正在連接世界計時榜');
   try{
-   device=await NightGuest.id();
-   $('name').placeholder='出發時分配';
+   await NightGuest.id();
    const p=await api('profile');
    if(n!==epoch)return;
-   $('name').value=p.name||'';if(!touched)$('region').value=p.region||''
-   driver();lock(false);note();update()
+   profile(p,dirty());
+   driver();lock(false);edited();update()
   }catch(e){if(n===epoch)unavailable(e)}
  }
  let revoke=false;
  const cancelShare=()=>{revoke=false;text($('unshare'),'撤回所有公開走線')};
  $('unshare').onclick=async()=>{
    if(!revoke){erasing=false;text($('wipe'),eraseLabel);revoke=true;text($('unshare'),'確認撤回走線');text($('infoNote'),'其他車手將不能再下載這些走線。你的時間及排名會保留。');return}
-   $('unshare').disabled=$('wipe').disabled=true;
+   managing=true;syncControls();
    try{const r=await api('unshare',{confirm:true});text($('infoNote'),'已撤回 '+r.unshared+' 條走線。時間及排名已保留。');update()}
    catch(e){if(e.status===401)unavailable(e);else text($('infoNote'),e.message)}
-   finally{cancelShare();$('unshare').disabled=$('wipe').disabled=false}
+   finally{cancelShare();managing=false;syncControls()}
  };
  $('manage').onclick=()=>{cancelShare();erasing=false;text($('wipe'),eraseLabel);text($('infoNote'),'');$('info').showModal()};
  $('dismiss').onclick=()=>$('info').close();
@@ -246,10 +311,10 @@
  $('wipe').onclick=async()=>{
   cancelShare();
   if(!erasing){erasing=true;text($('wipe'),'確定永久刪除？');text($('infoNote'),'所有組別成績將無法復原。帳戶及雲端存檔會保留。');return}
-  $('unshare').disabled=$('wipe').disabled=true;
-  try{await api('erase',{confirm:true});$('info').close();touched=false;$('name').value='';$('region').value='';note('已刪除全部成績、走線及公開資料。');update()}
+  managing=true;syncControls();
+  try{await api('erase',{confirm:true});$('info').close();profile({});note('已刪除全部成績、走線及公開資料。');update()}
   catch(e){if(e.status===401)unavailable(e);else text($('infoNote'),e.message)}
-  finally{erasing=false;$('unshare').disabled=$('wipe').disabled=false;text($('wipe'),eraseLabel)}
+  finally{erasing=false;managing=false;syncControls();text($('wipe'),eraseLabel)}
  };
  document.querySelector('a.brand').addEventListener('click',e=>{
   if(NightGuest.host('home'))e.preventDefault()
