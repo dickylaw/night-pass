@@ -199,8 +199,8 @@ select option,select optgroup{background:#111c2c;color:#f6f5ef}
  border-block:1px solid #f1f5ff30;
 }
 .boardhead{justify-content:space-between;gap:.6rem}
-.context{display:grid;gap:.18rem}
-#group{font-size:max(12px,1.68rem);font-weight:800;letter-spacing:.035em;line-height:1.3}
+.context{display:grid;gap:.18rem;min-width:0}
+#group{font-size:max(12px,1.48rem);font-weight:800;letter-spacing:.01em;line-height:1.3;word-break:keep-all;text-wrap:balance}
 #count{font-size:var(--minor);color:var(--mint);line-height:1.25}
 .filter,.filter label{gap:var(--gap);white-space:nowrap}
 #refresh{padding:0;text-align:center}
